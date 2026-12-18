@@ -1,26 +1,47 @@
 {
-  "phien_ban": "MẪU 0.1 (18/12/2026) — Claude giao file thật ngày 21/12",
-  "mau": true,
-  "ghi_chu": "MẪU: cấu trúc đúng SPEC mục 4. Không lên mạng khi còn mau=true.",
+  "phien_ban": "1.0 (18/12/2026) — Claude soạn, chờ chủ kênh duyệt",
+  "mau": false,
+  "ghi_chu": "Dữ liệu thật có nguồn. Mọi nhận định là quan niệm dân gian, chỉ để tham khảo. Câu giải nghĩa do Claude viết lại bằng lời thường từ các nguồn ghi kèm, không chép nguyên văn.",
   "nam_xem": 2027,
   "can_chi_nam": "Đinh Mùi",
   "menh_nam": {
     "ten": "Thiên Hà Thuỷ",
+    "nghia": "Nước trên trời (nước mưa)",
     "hanh": "thuy",
     "nguon": {
-      "ten": "luatminhkhue.vn",
-      "link": "https://luatminhkhue.vn",
+      "ten": "CafeF — Năm Đinh Mùi 2027 hợp tuổi gì?",
+      "link": "https://cafef.vn/nam-dinh-mui-2027-hop-tuoi-gi-188261207112409787.chn",
       "ngay_truy_cap": "2026-12-18"
-    }
+    },
+    "nguon_doi_chieu": [
+      {
+        "ten": "VTC News — Năm 2027 là năm con gì?",
+        "link": "https://vtcnews.vn/nam-2027-la-nam-con-gi-ar1053757.html",
+        "ngay_truy_cap": "2026-12-18"
+      },
+      {
+        "ten": "Chợ Giá (chogia.vn) — Sinh năm 2027, tuổi Đinh Mùi",
+        "link": "https://chogia.vn/lich-am/sinh-nam/2027/",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    ],
+    "ghi_chu": "Có trang ghi nhầm năm 2027 mệnh Hỏa (Thiên Thượng Hỏa); theo bảng 60 hoa giáp, Đinh Mùi 1967/2027 là Thiên Hà Thủy."
   },
   "tet": {
     "bat_dau_duong": "2027-02-06",
     "ket_thuc_duong": "2028-01-25",
     "nguon": {
-      "ten": "Thuật toán Hồ Ngọc Đức (amlich, TZ+7)",
-      "link": "https://www.informatik.uni-leipzig.de/~duc/amlich/",
+      "ten": "Hồ Ngọc Đức — Computing the Vietnamese lunar calendar",
+      "link": "https://www.informatik.uni-leipzig.de/~duc/amlich/calrules_en.html",
       "ngay_truy_cap": "2026-12-18"
-    }
+    },
+    "nguon_doi_chieu": [
+      {
+        "ten": "Xem Lịch Âm (xemlicham.com) — Sao hạn 2027",
+        "link": "https://www.xemlicham.com/sao-han/2027",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    ]
   },
   "sao_chieu_menh": {
     "cong_thuc": "tuoi_mu = nam_xem - nam_am + 1; du = tuoi_mu % 9",
@@ -46,87 +67,1124 @@
       "8": "Thái Bạch",
       "0": "Thuỷ Diệu"
     },
+    "phan_loai_theo": "xemlicham.com: tốt = Thái Dương, Thái Âm, Mộc Đức; trung bình = Thổ Tú, Thủy Diệu, Vân Hớn; xấu = La Hầu, Thái Bạch, Kế Đô.",
+    "sao": {
+      "La Hầu": {
+        "muc_do": "xau",
+        "nhan": "Xấu",
+        "giai_thich": "Theo dân gian, sao chủ về chuyện cãi vã, giấy tờ, kiện tụng; nên giữ lời nói và cẩn thận giấy tờ. Được cho là nặng hơn với nam."
+      },
+      "Thổ Tú": {
+        "muc_do": "trung_binh",
+        "nhan": "Trung bình",
+        "giai_thich": "Theo dân gian, sao chủ về trắc trở nhỏ và người nói ra nói vào; nửa cuối năm dễ thở hơn. Nam nữ như nhau."
+      },
+      "Thuỷ Diệu": {
+        "muc_do": "trung_binh",
+        "nhan": "Trung bình",
+        "giai_thich": "Theo dân gian, sao chủ về tiền bạc và tin vui, đi xa có lợi; nên giữ lời nói và cẩn thận sông nước. Hợp nam hơn nữ."
+      },
+      "Thái Bạch": {
+        "muc_do": "xau",
+        "nhan": "Xấu",
+        "giai_thich": "Theo dân gian, sao chủ về hao tiền, việc chưa như ý; nên giữ tiền và xem kỹ việc làm ăn. Được cho là nặng hơn với nữ."
+      },
+      "Thái Dương": {
+        "muc_do": "tot",
+        "nhan": "Tốt",
+        "giai_thich": "Theo dân gian, sao chủ về công việc và tài lộc, đi xa gặp may. Hợp nam hơn; nữ nên giữ sức khỏe."
+      },
+      "Vân Hớn": {
+        "muc_do": "trung_binh",
+        "nhan": "Trung bình",
+        "giai_thich": "Theo dân gian, sao chủ về sức khỏe và chuyện tranh chấp; nên giữ nếp cũ hơn là mở việc mới. Nam nữ như nhau."
+      },
+      "Kế Đô": {
+        "muc_do": "xau",
+        "nhan": "Xấu",
+        "giai_thich": "Theo dân gian, sao chủ về điều tiếng và lo nghĩ; đi làm xa có thể có lợi nhưng nên giữ hòa khí trong nhà. Được cho là nặng hơn với nữ."
+      },
+      "Thái Âm": {
+        "muc_do": "tot",
+        "nhan": "Tốt",
+        "giai_thich": "Theo dân gian, sao chủ về danh tiếng và tin vui, việc làm và tiền bạc thuận. Tốt cho cả nam và nữ; nữ nên giữ sức khỏe."
+      },
+      "Mộc Đức": {
+        "muc_do": "tot",
+        "nhan": "Tốt",
+        "giai_thich": "Theo dân gian, sao chủ về hòa thuận và bình an, gia đạo êm ấm, có người giúp. Tốt cho cả nam và nữ."
+      }
+    },
+    "khac_biet_nguon": "Có trang xếp Vân Hớn là sao xấu (ngaydep.com gọi là \"tai tinh\"); web theo cách xếp của xemlicham.com và ghi chú điểm khác này.",
     "nguon": {
-      "ten": "xemlicham.com (đối chiếu ngaydep.com)",
-      "link": "https://xemlicham.com",
+      "ten": "Xem Lịch Âm (xemlicham.com) — Sao hạn 2027",
+      "link": "https://www.xemlicham.com/sao-han/2027",
       "ngay_truy_cap": "2026-12-18"
     },
-    "giai_thich": "MẪU — Sao chiếu mệnh: theo dân gian, mỗi năm một trong chín sao được cho là chiếu vào tuổi của bạn (tính theo tuổi mụ và giới tính)."
+    "nguon_doi_chieu": [
+      {
+        "ten": "Xem Lịch Âm — Tra sao hạn 2027 theo năm sinh",
+        "link": "https://www.xemlicham.com/xem-sao-han/2027",
+        "ngay_truy_cap": "2026-12-18"
+      },
+      {
+        "ten": "Ngày Đẹp (ngaydep.com) — Sao chiếu mệnh và hạn niên 2027",
+        "link": "https://ngaydep.com/xem-sao-chieu-menh-va-han-nien-nam-2027.html",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    ]
   },
   "thai_tue_2027": {
-    "pho_bien": ["mui", "suu", "tys", "tuat"],
-    "vtc_them": ["thin"],
+    "pho_bien": [
+      "mui",
+      "suu",
+      "tys",
+      "tuat"
+    ],
+    "vtc_them": [
+      "thin"
+    ],
+    "quan_he": {
+      "mui": "Trực Thái Tuế (năm tuổi)",
+      "suu": "Xung Thái Tuế",
+      "tuat": "Hình và Phá Thái Tuế",
+      "tys": "Hại Thái Tuế",
+      "thin": "Hình Thái Tuế (chỉ VTC News ghi)"
+    },
+    "khac_biet_nguon": "CafeF, Znews, Thế Giới Di Động ghi 4 tuổi Mùi, Sửu, Tuất, Tý. VTC News ghi 5 tuổi, thêm Thìn (Hình Thái Tuế theo cặp Thìn–Mùi trong Lục Hình) và xếp Tuất là Phá Thái Tuế.",
     "nguon_pho_bien": [
       {
-        "ten": "CafeF",
-        "link": "https://cafef.vn",
+        "ten": "CafeF — Lời khuyên cho 4 tuổi phạm Thái Tuế năm 2027",
+        "link": "https://cafef.vn/loi-khuyen-cho-4-tuoi-pham-thai-tue-nam-2027-188261201160940074.chn",
         "ngay_truy_cap": "2026-12-18"
       },
       {
-        "ten": "Znews",
-        "link": "https://znews.vn",
+        "ten": "Znews — 4 con giáp phạm Thái Tuế năm 2027",
+        "link": "https://znews.vn/4-con-giap-pham-thai-tue-nam-2027-post1700718.html",
         "ngay_truy_cap": "2026-12-18"
       },
       {
-        "ten": "Thế Giới Di Động",
-        "link": "https://www.thegioididong.com",
+        "ten": "Thế Giới Di Động — Trị Thái Tuế là gì",
+        "link": "https://www.thegioididong.com/hoi-dap/tri-thai-tue-la-gi-2025-1601646",
         "ngay_truy_cap": "2026-12-18"
       }
     ],
     "nguon_vtc": {
-      "ten": "VTC News",
-      "link": "https://vtc.vn",
-      "ngay_truy_cap": "2026-12-18"
-    },
-    "giai_thich": "MẪU — Thái Tuế: theo dân gian, năm trùng hoặc xung với tuổi của bạn được gọi là phạm Thái Tuế, nên cẩn trọng hơn trong việc lớn."
-  },
-  "tam_tai": {
-    "nhom": [
-      {
-        "members": ["hoi", "mao", "mui"],
-        "nam": [2025, 2026, 2027]
-      },
-      {
-        "members": ["dan", "ngo", "tuat"],
-        "nam": [2028, 2029, 2030]
-      }
-    ],
-    "nguon": {
-      "ten": "chogia.vn",
-      "link": "https://chogia.vn",
-      "ngay_truy_cap": "2026-12-18"
-    },
-    "giai_thich": "MẪU — Tam Tai: theo dân gian, là ba năm liền nhau được cho là nên cẩn trọng hơn, theo nhóm tuổi tam hợp."
-  },
-  "quan_he_mui": {
-    "nhi_hop": ["ngo"],
-    "tam_hop": ["mao", "hoi"],
-    "xung": ["suu"],
-    "nguon": {
-      "ten": "Việt Báo",
-      "link": "https://vietbao.vn",
+      "ten": "VTC News — Tuổi nào phạm Thái Tuế năm 2027?",
+      "link": "https://vtcnews.vn/tuoi-nao-pham-thai-tue-nam-2027-ar1054134.html",
       "ngay_truy_cap": "2026-12-18"
     }
   },
-  "mau_hop": {
-    "theo_hanh": {
-      "kim": { "ban_menh": ["trắng", "xám", "ghi", "bạc"], "tuong_sinh": ["vàng", "nâu đất"], "han_che": ["đỏ", "cam", "hồng", "tím"] },
-      "moc": { "ban_menh": ["xanh lá"], "tuong_sinh": ["đen", "xanh dương"], "han_che": ["trắng", "xám", "ghi", "bạc"] },
-      "thuy": { "ban_menh": ["đen", "xanh dương"], "tuong_sinh": ["trắng", "xám", "ghi", "bạc"], "han_che": ["vàng", "nâu đất"] },
-      "hoa": { "ban_menh": ["đỏ", "cam", "hồng", "tím"], "tuong_sinh": ["xanh lá"], "han_che": ["đen", "xanh dương"] },
-      "tho": { "ban_menh": ["vàng", "nâu đất"], "tuong_sinh": ["đỏ", "cam", "hồng", "tím"], "han_che": ["xanh lá"] }
-    },
-    "nguon": [
+  "tam_tai": {
+    "quy_tac": "Mỗi nhóm tam hợp gặp Tam Tai 3 năm liền, lặp lại 12 năm một lần.",
+    "nhom": [
       {
-        "ten": "Bách Hoá Xanh",
-        "link": "https://www.bachhoaxanh.com",
-        "ngay_truy_cap": "2026-12-18"
+        "members": [
+          "hoi",
+          "mao",
+          "mui"
+        ],
+        "nam_chi": [
+          "Tỵ",
+          "Ngọ",
+          "Mùi"
+        ],
+        "nam": [
+          2025,
+          2026,
+          2027
+        ]
       },
       {
-        "ten": "Thế Giới Di Động",
-        "link": "https://www.thegioididong.com",
+        "members": [
+          "dan",
+          "ngo",
+          "tuat"
+        ],
+        "nam_chi": [
+          "Thân",
+          "Dậu",
+          "Tuất"
+        ],
+        "nam": [
+          2028,
+          2029,
+          2030
+        ]
+      },
+      {
+        "members": [
+          "tyr",
+          "dau",
+          "suu"
+        ],
+        "nam_chi": [
+          "Hợi",
+          "Tý",
+          "Sửu"
+        ],
+        "nam": [
+          2031,
+          2032,
+          2033
+        ]
+      },
+      {
+        "members": [
+          "than",
+          "tys",
+          "thin"
+        ],
+        "nam_chi": [
+          "Dần",
+          "Mão",
+          "Thìn"
+        ],
+        "nam": [
+          2034,
+          2035,
+          2036
+        ]
+      }
+    ],
+    "nguon": {
+      "ten": "Xem Lịch Âm (xemlicham.com) — Sao hạn 2027",
+      "link": "https://www.xemlicham.com/sao-han/2027",
+      "ngay_truy_cap": "2026-12-18"
+    },
+    "nguon_doi_chieu": [
+      {
+        "ten": "Chợ Giá (chogia.vn) — Sinh năm 2027, tuổi Đinh Mùi",
+        "link": "https://chogia.vn/lich-am/sinh-nam/2027/",
         "ngay_truy_cap": "2026-12-18"
       }
     ]
+  },
+  "quan_he_mui": {
+    "nhi_hop": [
+      "ngo"
+    ],
+    "tam_hop": [
+      "mao",
+      "hoi"
+    ],
+    "xung": [
+      "suu"
+    ],
+    "hai": [
+      "tys"
+    ],
+    "nguon": {
+      "ten": "Chợ Giá (chogia.vn) — Sinh năm 2027, tuổi Đinh Mùi",
+      "link": "https://chogia.vn/lich-am/sinh-nam/2027/",
+      "ngay_truy_cap": "2026-12-18"
+    },
+    "nguon_doi_chieu": [
+      {
+        "ten": "CafeF — Năm Đinh Mùi 2027 hợp tuổi gì?",
+        "link": "https://cafef.vn/nam-dinh-mui-2027-hop-tuoi-gi-188261207112409787.chn",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    ]
+  },
+  "nap_am_60": {
+    "ghi_chu": "Mỗi cặp can chi liền nhau chung một nạp âm. Một số trang viết \"Lô Trung Hỏa\" thay cho \"Lư Trung Hỏa\".",
+    "bang": [
+      {
+        "stt": 1,
+        "can_chi": "Giáp Tý",
+        "nam_sinh": [
+          1924,
+          1984
+        ],
+        "nap_am": "Hải Trung Kim",
+        "nghia": "Vàng trong biển",
+        "hanh": "kim"
+      },
+      {
+        "stt": 2,
+        "can_chi": "Ất Sửu",
+        "nam_sinh": [
+          1925,
+          1985
+        ],
+        "nap_am": "Hải Trung Kim",
+        "nghia": "Vàng trong biển",
+        "hanh": "kim"
+      },
+      {
+        "stt": 3,
+        "can_chi": "Bính Dần",
+        "nam_sinh": [
+          1926,
+          1986
+        ],
+        "nap_am": "Lư Trung Hỏa",
+        "nghia": "Lửa trong lò",
+        "hanh": "hoa"
+      },
+      {
+        "stt": 4,
+        "can_chi": "Đinh Mão",
+        "nam_sinh": [
+          1927,
+          1987
+        ],
+        "nap_am": "Lư Trung Hỏa",
+        "nghia": "Lửa trong lò",
+        "hanh": "hoa"
+      },
+      {
+        "stt": 5,
+        "can_chi": "Mậu Thìn",
+        "nam_sinh": [
+          1928,
+          1988
+        ],
+        "nap_am": "Đại Lâm Mộc",
+        "nghia": "Gỗ rừng già",
+        "hanh": "moc"
+      },
+      {
+        "stt": 6,
+        "can_chi": "Kỷ Tỵ",
+        "nam_sinh": [
+          1929,
+          1989
+        ],
+        "nap_am": "Đại Lâm Mộc",
+        "nghia": "Gỗ rừng già",
+        "hanh": "moc"
+      },
+      {
+        "stt": 7,
+        "can_chi": "Canh Ngọ",
+        "nam_sinh": [
+          1930,
+          1990
+        ],
+        "nap_am": "Lộ Bàng Thổ",
+        "nghia": "Đất bên đường",
+        "hanh": "tho"
+      },
+      {
+        "stt": 8,
+        "can_chi": "Tân Mùi",
+        "nam_sinh": [
+          1931,
+          1991
+        ],
+        "nap_am": "Lộ Bàng Thổ",
+        "nghia": "Đất bên đường",
+        "hanh": "tho"
+      },
+      {
+        "stt": 9,
+        "can_chi": "Nhâm Thân",
+        "nam_sinh": [
+          1932,
+          1992
+        ],
+        "nap_am": "Kiếm Phong Kim",
+        "nghia": "Vàng mũi kiếm",
+        "hanh": "kim"
+      },
+      {
+        "stt": 10,
+        "can_chi": "Quý Dậu",
+        "nam_sinh": [
+          1933,
+          1993
+        ],
+        "nap_am": "Kiếm Phong Kim",
+        "nghia": "Vàng mũi kiếm",
+        "hanh": "kim"
+      },
+      {
+        "stt": 11,
+        "can_chi": "Giáp Tuất",
+        "nam_sinh": [
+          1934,
+          1994
+        ],
+        "nap_am": "Sơn Đầu Hỏa",
+        "nghia": "Lửa trên núi",
+        "hanh": "hoa"
+      },
+      {
+        "stt": 12,
+        "can_chi": "Ất Hợi",
+        "nam_sinh": [
+          1935,
+          1995
+        ],
+        "nap_am": "Sơn Đầu Hỏa",
+        "nghia": "Lửa trên núi",
+        "hanh": "hoa"
+      },
+      {
+        "stt": 13,
+        "can_chi": "Bính Tý",
+        "nam_sinh": [
+          1936,
+          1996
+        ],
+        "nap_am": "Giản Hạ Thủy",
+        "nghia": "Nước dưới khe",
+        "hanh": "thuy"
+      },
+      {
+        "stt": 14,
+        "can_chi": "Đinh Sửu",
+        "nam_sinh": [
+          1937,
+          1997
+        ],
+        "nap_am": "Giản Hạ Thủy",
+        "nghia": "Nước dưới khe",
+        "hanh": "thuy"
+      },
+      {
+        "stt": 15,
+        "can_chi": "Mậu Dần",
+        "nam_sinh": [
+          1938,
+          1998
+        ],
+        "nap_am": "Thành Đầu Thổ",
+        "nghia": "Đất trên thành",
+        "hanh": "tho"
+      },
+      {
+        "stt": 16,
+        "can_chi": "Kỷ Mão",
+        "nam_sinh": [
+          1939,
+          1999
+        ],
+        "nap_am": "Thành Đầu Thổ",
+        "nghia": "Đất trên thành",
+        "hanh": "tho"
+      },
+      {
+        "stt": 17,
+        "can_chi": "Canh Thìn",
+        "nam_sinh": [
+          1940,
+          2000
+        ],
+        "nap_am": "Bạch Lạp Kim",
+        "nghia": "Vàng chân đèn",
+        "hanh": "kim"
+      },
+      {
+        "stt": 18,
+        "can_chi": "Tân Tỵ",
+        "nam_sinh": [
+          1941,
+          2001
+        ],
+        "nap_am": "Bạch Lạp Kim",
+        "nghia": "Vàng chân đèn",
+        "hanh": "kim"
+      },
+      {
+        "stt": 19,
+        "can_chi": "Nhâm Ngọ",
+        "nam_sinh": [
+          1942,
+          2002
+        ],
+        "nap_am": "Dương Liễu Mộc",
+        "nghia": "Gỗ cây dương liễu",
+        "hanh": "moc"
+      },
+      {
+        "stt": 20,
+        "can_chi": "Quý Mùi",
+        "nam_sinh": [
+          1943,
+          2003
+        ],
+        "nap_am": "Dương Liễu Mộc",
+        "nghia": "Gỗ cây dương liễu",
+        "hanh": "moc"
+      },
+      {
+        "stt": 21,
+        "can_chi": "Giáp Thân",
+        "nam_sinh": [
+          1944,
+          2004
+        ],
+        "nap_am": "Tuyền Trung Thủy",
+        "nghia": "Nước giữa suối",
+        "hanh": "thuy"
+      },
+      {
+        "stt": 22,
+        "can_chi": "Ất Dậu",
+        "nam_sinh": [
+          1945,
+          2005
+        ],
+        "nap_am": "Tuyền Trung Thủy",
+        "nghia": "Nước giữa suối",
+        "hanh": "thuy"
+      },
+      {
+        "stt": 23,
+        "can_chi": "Bính Tuất",
+        "nam_sinh": [
+          1946,
+          2006
+        ],
+        "nap_am": "Ốc Thượng Thổ",
+        "nghia": "Đất trên mái nhà",
+        "hanh": "tho"
+      },
+      {
+        "stt": 24,
+        "can_chi": "Đinh Hợi",
+        "nam_sinh": [
+          1947,
+          2007
+        ],
+        "nap_am": "Ốc Thượng Thổ",
+        "nghia": "Đất trên mái nhà",
+        "hanh": "tho"
+      },
+      {
+        "stt": 25,
+        "can_chi": "Mậu Tý",
+        "nam_sinh": [
+          1948,
+          2008
+        ],
+        "nap_am": "Tích Lịch Hỏa",
+        "nghia": "Lửa sấm sét",
+        "hanh": "hoa"
+      },
+      {
+        "stt": 26,
+        "can_chi": "Kỷ Sửu",
+        "nam_sinh": [
+          1949,
+          2009
+        ],
+        "nap_am": "Tích Lịch Hỏa",
+        "nghia": "Lửa sấm sét",
+        "hanh": "hoa"
+      },
+      {
+        "stt": 27,
+        "can_chi": "Canh Dần",
+        "nam_sinh": [
+          1950,
+          2010
+        ],
+        "nap_am": "Tùng Bách Mộc",
+        "nghia": "Gỗ tùng bách",
+        "hanh": "moc"
+      },
+      {
+        "stt": 28,
+        "can_chi": "Tân Mão",
+        "nam_sinh": [
+          1951,
+          2011
+        ],
+        "nap_am": "Tùng Bách Mộc",
+        "nghia": "Gỗ tùng bách",
+        "hanh": "moc"
+      },
+      {
+        "stt": 29,
+        "can_chi": "Nhâm Thìn",
+        "nam_sinh": [
+          1952,
+          2012
+        ],
+        "nap_am": "Trường Lưu Thủy",
+        "nghia": "Nước chảy dài",
+        "hanh": "thuy"
+      },
+      {
+        "stt": 30,
+        "can_chi": "Quý Tỵ",
+        "nam_sinh": [
+          1953,
+          2013
+        ],
+        "nap_am": "Trường Lưu Thủy",
+        "nghia": "Nước chảy dài",
+        "hanh": "thuy"
+      },
+      {
+        "stt": 31,
+        "can_chi": "Giáp Ngọ",
+        "nam_sinh": [
+          1954,
+          2014
+        ],
+        "nap_am": "Sa Trung Kim",
+        "nghia": "Vàng trong cát",
+        "hanh": "kim"
+      },
+      {
+        "stt": 32,
+        "can_chi": "Ất Mùi",
+        "nam_sinh": [
+          1955,
+          2015
+        ],
+        "nap_am": "Sa Trung Kim",
+        "nghia": "Vàng trong cát",
+        "hanh": "kim"
+      },
+      {
+        "stt": 33,
+        "can_chi": "Bính Thân",
+        "nam_sinh": [
+          1956,
+          2016
+        ],
+        "nap_am": "Sơn Hạ Hỏa",
+        "nghia": "Lửa dưới chân núi",
+        "hanh": "hoa"
+      },
+      {
+        "stt": 34,
+        "can_chi": "Đinh Dậu",
+        "nam_sinh": [
+          1957,
+          2017
+        ],
+        "nap_am": "Sơn Hạ Hỏa",
+        "nghia": "Lửa dưới chân núi",
+        "hanh": "hoa"
+      },
+      {
+        "stt": 35,
+        "can_chi": "Mậu Tuất",
+        "nam_sinh": [
+          1958,
+          2018
+        ],
+        "nap_am": "Bình Địa Mộc",
+        "nghia": "Gỗ đồng bằng",
+        "hanh": "moc"
+      },
+      {
+        "stt": 36,
+        "can_chi": "Kỷ Hợi",
+        "nam_sinh": [
+          1959,
+          2019
+        ],
+        "nap_am": "Bình Địa Mộc",
+        "nghia": "Gỗ đồng bằng",
+        "hanh": "moc"
+      },
+      {
+        "stt": 37,
+        "can_chi": "Canh Tý",
+        "nam_sinh": [
+          1960,
+          2020
+        ],
+        "nap_am": "Bích Thượng Thổ",
+        "nghia": "Đất trên vách",
+        "hanh": "tho"
+      },
+      {
+        "stt": 38,
+        "can_chi": "Tân Sửu",
+        "nam_sinh": [
+          1961,
+          2021
+        ],
+        "nap_am": "Bích Thượng Thổ",
+        "nghia": "Đất trên vách",
+        "hanh": "tho"
+      },
+      {
+        "stt": 39,
+        "can_chi": "Nhâm Dần",
+        "nam_sinh": [
+          1962,
+          2022
+        ],
+        "nap_am": "Kim Bạch Kim",
+        "nghia": "Vàng thếp",
+        "hanh": "kim"
+      },
+      {
+        "stt": 40,
+        "can_chi": "Quý Mão",
+        "nam_sinh": [
+          1963,
+          2023
+        ],
+        "nap_am": "Kim Bạch Kim",
+        "nghia": "Vàng thếp",
+        "hanh": "kim"
+      },
+      {
+        "stt": 41,
+        "can_chi": "Giáp Thìn",
+        "nam_sinh": [
+          1964,
+          2024
+        ],
+        "nap_am": "Phú Đăng Hỏa",
+        "nghia": "Lửa ngọn đèn",
+        "hanh": "hoa"
+      },
+      {
+        "stt": 42,
+        "can_chi": "Ất Tỵ",
+        "nam_sinh": [
+          1965,
+          2025
+        ],
+        "nap_am": "Phú Đăng Hỏa",
+        "nghia": "Lửa ngọn đèn",
+        "hanh": "hoa"
+      },
+      {
+        "stt": 43,
+        "can_chi": "Bính Ngọ",
+        "nam_sinh": [
+          1966,
+          2026
+        ],
+        "nap_am": "Thiên Hà Thủy",
+        "nghia": "Nước trên trời",
+        "hanh": "thuy"
+      },
+      {
+        "stt": 44,
+        "can_chi": "Đinh Mùi",
+        "nam_sinh": [
+          1967,
+          2027
+        ],
+        "nap_am": "Thiên Hà Thủy",
+        "nghia": "Nước trên trời",
+        "hanh": "thuy"
+      },
+      {
+        "stt": 45,
+        "can_chi": "Mậu Thân",
+        "nam_sinh": [
+          1968,
+          2028
+        ],
+        "nap_am": "Đại Trạch Thổ",
+        "nghia": "Đất cồn lớn",
+        "hanh": "tho"
+      },
+      {
+        "stt": 46,
+        "can_chi": "Kỷ Dậu",
+        "nam_sinh": [
+          1969,
+          2029
+        ],
+        "nap_am": "Đại Trạch Thổ",
+        "nghia": "Đất cồn lớn",
+        "hanh": "tho"
+      },
+      {
+        "stt": 47,
+        "can_chi": "Canh Tuất",
+        "nam_sinh": [
+          1970,
+          2030
+        ],
+        "nap_am": "Thoa Xuyến Kim",
+        "nghia": "Vàng trang sức",
+        "hanh": "kim"
+      },
+      {
+        "stt": 48,
+        "can_chi": "Tân Hợi",
+        "nam_sinh": [
+          1971,
+          2031
+        ],
+        "nap_am": "Thoa Xuyến Kim",
+        "nghia": "Vàng trang sức",
+        "hanh": "kim"
+      },
+      {
+        "stt": 49,
+        "can_chi": "Nhâm Tý",
+        "nam_sinh": [
+          1972,
+          2032
+        ],
+        "nap_am": "Tang Đố Mộc",
+        "nghia": "Gỗ cây dâu",
+        "hanh": "moc"
+      },
+      {
+        "stt": 50,
+        "can_chi": "Quý Sửu",
+        "nam_sinh": [
+          1973,
+          2033
+        ],
+        "nap_am": "Tang Đố Mộc",
+        "nghia": "Gỗ cây dâu",
+        "hanh": "moc"
+      },
+      {
+        "stt": 51,
+        "can_chi": "Giáp Dần",
+        "nam_sinh": [
+          1974,
+          2034
+        ],
+        "nap_am": "Đại Khê Thủy",
+        "nghia": "Nước khe lớn",
+        "hanh": "thuy"
+      },
+      {
+        "stt": 52,
+        "can_chi": "Ất Mão",
+        "nam_sinh": [
+          1975,
+          2035
+        ],
+        "nap_am": "Đại Khê Thủy",
+        "nghia": "Nước khe lớn",
+        "hanh": "thuy"
+      },
+      {
+        "stt": 53,
+        "can_chi": "Bính Thìn",
+        "nam_sinh": [
+          1976,
+          2036
+        ],
+        "nap_am": "Sa Trung Thổ",
+        "nghia": "Đất trong cát",
+        "hanh": "tho"
+      },
+      {
+        "stt": 54,
+        "can_chi": "Đinh Tỵ",
+        "nam_sinh": [
+          1977,
+          2037
+        ],
+        "nap_am": "Sa Trung Thổ",
+        "nghia": "Đất trong cát",
+        "hanh": "tho"
+      },
+      {
+        "stt": 55,
+        "can_chi": "Mậu Ngọ",
+        "nam_sinh": [
+          1978,
+          2038
+        ],
+        "nap_am": "Thiên Thượng Hỏa",
+        "nghia": "Lửa trên trời",
+        "hanh": "hoa"
+      },
+      {
+        "stt": 56,
+        "can_chi": "Kỷ Mùi",
+        "nam_sinh": [
+          1979,
+          2039
+        ],
+        "nap_am": "Thiên Thượng Hỏa",
+        "nghia": "Lửa trên trời",
+        "hanh": "hoa"
+      },
+      {
+        "stt": 57,
+        "can_chi": "Canh Thân",
+        "nam_sinh": [
+          1980,
+          2040
+        ],
+        "nap_am": "Thạch Lựu Mộc",
+        "nghia": "Gỗ cây lựu",
+        "hanh": "moc"
+      },
+      {
+        "stt": 58,
+        "can_chi": "Tân Dậu",
+        "nam_sinh": [
+          1981,
+          2041
+        ],
+        "nap_am": "Thạch Lựu Mộc",
+        "nghia": "Gỗ cây lựu",
+        "hanh": "moc"
+      },
+      {
+        "stt": 59,
+        "can_chi": "Nhâm Tuất",
+        "nam_sinh": [
+          1982,
+          2042
+        ],
+        "nap_am": "Đại Hải Thủy",
+        "nghia": "Nước biển lớn",
+        "hanh": "thuy"
+      },
+      {
+        "stt": 60,
+        "can_chi": "Quý Hợi",
+        "nam_sinh": [
+          1983,
+          2043
+        ],
+        "nap_am": "Đại Hải Thủy",
+        "nghia": "Nước biển lớn",
+        "hanh": "thuy"
+      }
+    ],
+    "nguon": {
+      "ten": "Chợ Giá — Bảng 60 hoa giáp, nạp âm và ngũ hành",
+      "link": "https://chogia.vn/lich-am/xem-tuoi/",
+      "ngay_truy_cap": "2026-12-18"
+    },
+    "nguon_doi_chieu": [
+      {
+        "ten": "Ngày Đẹp — Ngũ hành tương sinh, bảng năm sinh",
+        "link": "https://ngaydep.com/xem-menh-ngu-hanh-tuong-sinh.html",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    ]
+  },
+  "mau_hop": {
+    "theo_hanh": {
+      "kim": {
+        "ban_menh": [
+          "trắng",
+          "xám",
+          "ghi",
+          "bạc"
+        ],
+        "tuong_sinh": [
+          "vàng",
+          "nâu đất"
+        ],
+        "han_che": [
+          "đỏ",
+          "cam",
+          "hồng",
+          "tím"
+        ]
+      },
+      "moc": {
+        "ban_menh": [
+          "xanh lá"
+        ],
+        "tuong_sinh": [
+          "đen",
+          "xanh dương"
+        ],
+        "han_che": [
+          "trắng",
+          "xám",
+          "ghi",
+          "bạc"
+        ]
+      },
+      "thuy": {
+        "ban_menh": [
+          "đen",
+          "xanh dương"
+        ],
+        "tuong_sinh": [
+          "trắng",
+          "xám",
+          "ghi",
+          "bạc"
+        ],
+        "han_che": [
+          "vàng",
+          "nâu đất"
+        ]
+      },
+      "hoa": {
+        "ban_menh": [
+          "đỏ",
+          "cam",
+          "hồng",
+          "tím"
+        ],
+        "tuong_sinh": [
+          "xanh lá"
+        ],
+        "han_che": [
+          "đen",
+          "xanh dương"
+        ]
+      },
+      "tho": {
+        "ban_menh": [
+          "vàng",
+          "nâu đất"
+        ],
+        "tuong_sinh": [
+          "đỏ",
+          "cam",
+          "hồng",
+          "tím"
+        ],
+        "han_che": [
+          "xanh lá"
+        ]
+      }
+    },
+    "ma_mau_hien_thi": {
+      "trắng": "#FFFFFF",
+      "xám": "#9AA0A6",
+      "ghi": "#6B7280",
+      "bạc": "#C0C0C0",
+      "xanh lá": "#2E9E5B",
+      "đen": "#1F1F1F",
+      "xanh dương": "#2F6FD6",
+      "đỏ": "#E5483B",
+      "cam": "#F5A332",
+      "hồng": "#F48FB1",
+      "tím": "#8E5BB5",
+      "vàng": "#F2C230",
+      "nâu đất": "#8B5A2B"
+    },
+    "ghi_chu_ma_mau": "Mã màu chỉ để vẽ ô màu minh họa trên web, không phải màu chuẩn của nguồn.",
+    "vong_sinh": [
+      "kim>thuy",
+      "thuy>moc",
+      "moc>hoa",
+      "hoa>tho",
+      "tho>kim"
+    ],
+    "vong_khac": [
+      "moc>tho",
+      "tho>thuy",
+      "thuy>hoa",
+      "hoa>kim",
+      "kim>moc"
+    ],
+    "khac_biet_nguon": "Màu tính theo mệnh nạp âm của năm sinh, không theo con giáp. Một số trang còn chỉnh màu theo từng năm hoặc thêm nhóm \"màu hao khí\"; web chỉ dùng quy tắc chung.",
+    "nguon": [
+      {
+        "ten": "Bách Hóa Xanh — Bảng màu phong thủy cho các mạng mệnh",
+        "link": "https://www.bachhoaxanh.com/kinh-nghiem-hay/chi-tiet-bang-mau-phong-thuy-cho-cac-mang-menh-1366141",
+        "ngay_truy_cap": "2026-12-18"
+      },
+      {
+        "ten": "Hoàng Hà Mobile — Mệnh Kim hợp màu gì",
+        "link": "https://hoanghamobile.com/tin-tuc/?p=571415",
+        "ngay_truy_cap": "2026-12-18"
+      },
+      {
+        "ten": "Hoàng Hà Mobile — Mệnh Thổ hợp màu gì",
+        "link": "https://hoanghamobile.com/tin-tuc/menh-tho-hop-mau-gi/",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    ]
+  },
+  "la_gi": {
+    "sao_chieu_menh": {
+      "tieu_de": "Sao chiếu mệnh là gì?",
+      "noi_dung": "Theo tục xưa, mỗi năm âm lịch có một trong 9 ngôi sao \"chiếu\" vào tuổi của mỗi người. Sao tính theo tuổi mụ và khác nhau giữa nam và nữ, 9 năm quay lại một vòng.",
+      "nguon": {
+        "ten": "Xem Lịch Âm (xemlicham.com) — Sao hạn 2027",
+        "link": "https://www.xemlicham.com/sao-han/2027",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    },
+    "tuoi_mu": {
+      "tieu_de": "Tuổi mụ là gì?",
+      "noi_dung": "Tuổi mụ là tuổi tính theo âm lịch, cộng thêm 1 so với số năm đã qua. Ví dụ sinh năm 1990, đến năm 2027 là 38 tuổi mụ.",
+      "nguon": {
+        "ten": "Xem Lịch Âm (xemlicham.com) — Sao hạn 2027",
+        "link": "https://www.xemlicham.com/sao-han/2027",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    },
+    "thai_tue": {
+      "tieu_de": "Thái Tuế là gì?",
+      "noi_dung": "Theo dân gian, Thái Tuế là vị thần cai quản một năm. Người có tuổi trùng hoặc xung với con giáp của năm được gọi là \"phạm Thái Tuế\" và thường được khuyên cẩn trọng hơn.",
+      "nguon": {
+        "ten": "Thế Giới Di Động — Trị Thái Tuế là gì",
+        "link": "https://www.thegioididong.com/hoi-dap/tri-thai-tue-la-gi-2025-1601646",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    },
+    "tam_tai": {
+      "tieu_de": "Tam Tai là gì?",
+      "noi_dung": "\"Tam\" là ba, \"tai\" là tai họa. Theo dân gian, đây là ba năm liền nên đi chậm: giữ việc đang làm, hoãn việc lớn mới. Mỗi nhóm ba con giáp gặp một lần, 12 năm lặp lại.",
+      "nguon": {
+        "ten": "Xem Lịch Âm (xemlicham.com) — Sao hạn 2027",
+        "link": "https://www.xemlicham.com/sao-han/2027",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    },
+    "nap_am": {
+      "tieu_de": "Mệnh nạp âm là gì?",
+      "noi_dung": "Là \"mệnh\" tính theo can chi năm sinh, trong bảng 60 hoa giáp. Hai người cùng con giáp có thể khác mệnh, vì can của năm sinh khác nhau.",
+      "nguon": {
+        "ten": "Chợ Giá — Bảng 60 hoa giáp, nạp âm và ngũ hành",
+        "link": "https://chogia.vn/lich-am/xem-tuoi/",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    },
+    "tuong_sinh": {
+      "tieu_de": "Tương sinh là gì?",
+      "noi_dung": "Là hai hành nuôi nhau theo vòng: Kim sinh Thủy, Thủy sinh Mộc, Mộc sinh Hỏa, Hỏa sinh Thổ, Thổ sinh Kim.",
+      "nguon": {
+        "ten": "Bách Hóa Xanh — Bảng màu phong thủy cho các mạng mệnh",
+        "link": "https://www.bachhoaxanh.com/kinh-nghiem-hay/chi-tiet-bang-mau-phong-thuy-cho-cac-mang-menh-1366141",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    },
+    "tuong_khac": {
+      "tieu_de": "Tương khắc là gì?",
+      "noi_dung": "Là hai hành chế ngự nhau: Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim, Kim khắc Mộc.",
+      "nguon": {
+        "ten": "Bách Hóa Xanh — Bảng màu phong thủy cho các mạng mệnh",
+        "link": "https://www.bachhoaxanh.com/kinh-nghiem-hay/chi-tiet-bang-mau-phong-thuy-cho-cac-mang-menh-1366141",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    },
+    "nhi_hop": {
+      "tieu_de": "Nhị hợp là gì?",
+      "noi_dung": "Là cặp hai con giáp được cho là hợp nhau nhất. Với năm Mùi, cặp nhị hợp (lục hợp) là Ngọ.",
+      "nguon": {
+        "ten": "Chợ Giá (chogia.vn) — Sinh năm 2027, tuổi Đinh Mùi",
+        "link": "https://chogia.vn/lich-am/sinh-nam/2027/",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    },
+    "tam_hop": {
+      "tieu_de": "Tam hợp là gì?",
+      "noi_dung": "Là nhóm ba con giáp hợp nhau. Năm Mùi thuộc nhóm Hợi, Mão, Mùi.",
+      "nguon": {
+        "ten": "Chợ Giá (chogia.vn) — Sinh năm 2027, tuổi Đinh Mùi",
+        "link": "https://chogia.vn/lich-am/sinh-nam/2027/",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    },
+    "xung": {
+      "tieu_de": "Xung là gì?",
+      "noi_dung": "Là cặp con giáp đối nhau trên vòng 12 con giáp. Năm Mùi xung với tuổi Sửu.",
+      "nguon": {
+        "ten": "Chợ Giá (chogia.vn) — Sinh năm 2027, tuổi Đinh Mùi",
+        "link": "https://chogia.vn/lich-am/sinh-nam/2027/",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    }
   }
 }
