@@ -2,12 +2,14 @@ import { useMemo, useState, type CSSProperties } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { RIG_IDS, CON_GIAP_TEN, type RigId } from '../lib/rig'
 import { cauChucData, cauChucTheoConGiap, locCauChuc } from '../lib/cau-chuc'
-import { MAU_THIEP_V1, type MauThiepId } from '../thiep/types'
+import { MAU_THIEP_V1, type KhoThiep, type MauThiepId } from '../thiep/types'
+import { saveThiepDraft } from '../thiep/thiep-state'
 
 /** M4 — pattern: multi-step form on one scroll page (forms). */
 export function ManLamThiep() {
   const navigate = useNavigate()
   const [mau, setMau] = useState<MauThiepId>('troi-xanh-mai-vang')
+  const [kho, setKho] = useState<KhoThiep>('story')
   const [rigId, setRigId] = useState<RigId>('mui')
   const [gui, setGui] = useState('Bố mẹ')
   const [tu, setTu] = useState('')
@@ -66,18 +68,17 @@ export function ManLamThiep() {
   }
 
   function xemThiep() {
-    const params = new URLSearchParams({
+    saveThiepDraft({
       mau,
-      rig: rigId,
+      kho,
+      rigId,
       gui,
       tu,
-      loi: mau === 'cau-doi' ? '' : loiHienThi,
+      loiChuc: mau === 'cau-doi' ? '' : loiHienThi,
+      ve1: mau === 'cau-doi' ? cauDoi?.ve_1 : undefined,
+      ve2: mau === 'cau-doi' ? cauDoi?.ve_2 : undefined,
     })
-    if (mau === 'cau-doi' && cauDoi) {
-      params.set('ve1', cauDoi.ve_1)
-      params.set('ve2', cauDoi.ve_2)
-    }
-    navigate(`/gui-thiep?${params.toString()}`)
+    navigate('/gui-thiep')
   }
 
   return (
@@ -105,6 +106,35 @@ export function ManLamThiep() {
               {m.ten}
             </button>
           ))}
+        </div>
+        <p className="muted" style={{ marginTop: 12 }}>
+          Khổ ảnh
+        </p>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+          <button
+            type="button"
+            className="btn-secondary"
+            aria-pressed={kho === 'story'}
+            style={{
+              background: kho === 'story' ? 'var(--cream)' : 'var(--white)',
+              borderColor: kho === 'story' ? 'var(--navy)' : 'var(--teal)',
+            }}
+            onClick={() => setKho('story')}
+          >
+            Dọc 9:16 (story)
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            aria-pressed={kho === 'feed'}
+            style={{
+              background: kho === 'feed' ? 'var(--cream)' : 'var(--white)',
+              borderColor: kho === 'feed' ? 'var(--navy)' : 'var(--teal)',
+            }}
+            onClick={() => setKho('feed')}
+          >
+            Vuông 4:5 (bảng tin)
+          </button>
         </div>
       </div>
 

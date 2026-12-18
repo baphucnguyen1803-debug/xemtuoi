@@ -40,7 +40,8 @@ export function ManXemThem() {
   const nam = Number(params.get('nam'))
   const gioi = (params.get('gioi') as GioiTinh) || 'nam'
   const truocTet = params.get('truocTet')
-  const boQua = params.get('boQuaRanh') === '1'
+  const thang3 = params.get('thang3') === '1'
+  const khongNho = params.get('khongNho') === '1'
   const [mo, setMo] = useState<'vong' | 'sao' | 'menh' | null>('vong')
   const [giaiThich, setGiaiThich] = useState('')
 
@@ -48,9 +49,9 @@ export function ManXemThem() {
     if (!Number.isInteger(nam)) return null
     return lunarYearFromBirth({
       solarYear: nam,
-      beforeTet: boQua ? false : truocTet === '1',
+      beforeTet: thang3 || khongNho ? false : truocTet === '1',
     })
-  }, [nam, truocTet, boQua])
+  }, [nam, truocTet, thang3, khongNho])
 
   if (lunarYear == null || !Number.isInteger(nam)) {
     return (

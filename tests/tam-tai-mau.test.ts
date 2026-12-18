@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { danhGiaTamTai } from '../src/lib/tam-tai'
+import { chuKyTamTai, danhGiaTamTai } from '../src/lib/tam-tai'
 import { mauHopTheoHanh, type NguHanh } from '../src/lib/menh-mau'
 import { RIG_IDS } from '../src/lib/rig'
 
@@ -19,6 +19,16 @@ describe('Tam Tai', () => {
       expect(kq2027.namTamTai).toEqual([2028, 2029, 2030])
       expect(danhGiaTamTai(id, 2028).gapTamTai).toBe(true)
     }
+  })
+
+  it('Thân–Tý–Thìn: chu kỳ sắp tới 2034–2036 (lặp 12 năm)', () => {
+    expect(chuKyTamTai(2022, 2027)).toEqual([2034, 2035, 2036])
+    for (const id of ['than', 'tys', 'thin'] as const) {
+      const kq = danhGiaTamTai(id, 2027)
+      expect(kq.gapTamTai).toBe(false)
+      expect(kq.namTamTai).toEqual([2034, 2035, 2036])
+    }
+    expect(danhGiaTamTai('tys', 2035).gapTamTai).toBe(true)
   })
 
   it('mọi RIG_IDS có nhóm tam hợp', () => {

@@ -11,6 +11,7 @@ import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { danhGiaTamTai } from '../lib/tam-tai'
 import { MucDoBadge } from '../components/MucDoBadge'
 import { ConGiapView } from '../components/ConGiapView'
+import { NguonButton } from '../components/NguonButton'
 
 const DISCLAIMER =
   'Nội dung theo quan niệm dân gian, chỉ nhằm mục đích tham khảo thông tin, không phải lời khuyên.'
@@ -21,7 +22,8 @@ export function ManKetQua() {
   const nam = Number(params.get('nam'))
   const gioi = (params.get('gioi') as GioiTinh) || 'nam'
   const truocTet = params.get('truocTet')
-  const boQua = params.get('boQuaRanh') === '1'
+  const thang3 = params.get('thang3') === '1'
+  const khongNho = params.get('khongNho') === '1'
 
   if (!Number.isInteger(nam) || nam < 1930 || nam > 2026) {
     return (
@@ -36,7 +38,7 @@ export function ManKetQua() {
 
   const lunarYear = lunarYearFromBirth({
     solarYear: nam,
-    beforeTet: boQua ? false : truocTet === '1',
+    beforeTet: thang3 || khongNho ? false : truocTet === '1',
   })
   const rigId = rigIdFromLunarYear(lunarYear)
   const { canChi } = canChiNam(lunarYear)
@@ -56,6 +58,12 @@ export function ManKetQua() {
           Tuổi {tenConGiap(lunarYear)} · {canChi} {lunarYear}
         </h1>
         <p className="muted">Năm dương lịch khai báo: {nam}</p>
+        {khongNho ? (
+          <p className="muted" role="note">
+            Bạn chọn &quot;Tôi không nhớ&quot; ngày Tết — kết quả lấy theo năm dương lịch {nam}. Nếu
+            bạn sinh tháng 1–2, có thể thuộc năm âm trước.
+          </p>
+        ) : null}
       </div>
 
       <ul style={{ listStyle: 'none', padding: 0, margin: '16px 0', display: 'grid', gap: 8 }}>
@@ -65,13 +73,18 @@ export function ManKetQua() {
             <span>{sao.ten}</span>
             <MucDoBadge nhan={sao.nhan} mucDo={sao.mucDo} />
           </div>
+          <NguonButton muc="sao_chieu_menh" />
         </li>
         <li className="card">
           <strong>Thái Tuế 2027</strong>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 8 }}>
-            <span>{thaiTue.phamTheoVtc ? 'Có nguồn ghi phạm' : 'Không phạm'}</span>
+            <span>{thaiTue.tomTat}</span>
             <MucDoBadge nhan={thaiTue.nhan} mucDo={thaiTue.mucDo} />
           </div>
+          <p className="muted" style={{ marginTop: 8 }}>
+            {thaiTue.giaiThich}
+          </p>
+          <NguonButton muc="thai_tue" />
         </li>
         <li className="card">
           <strong>Tam Tai</strong>
@@ -79,6 +92,7 @@ export function ManKetQua() {
             <span>{tamTai.gapTamTai ? 'Đang trong chu kỳ' : 'Không gặp năm này'}</span>
             <MucDoBadge nhan={tamTai.nhan} mucDo={tamTai.mucDo} />
           </div>
+          <NguonButton muc="tam_tai" />
         </li>
       </ul>
 

@@ -10,7 +10,6 @@ export function ManNamSinh() {
   const [gioiTinh, setGioiTinh] = useState<GioiTinh | null>(null)
   const [loi, setLoi] = useState('')
   const [buocTet, setBuocTet] = useState(false)
-  const [beforeTet, setBeforeTet] = useState<boolean | null>(null)
 
   const nam = Number(namSinh)
   const tet = useMemo(() => {
@@ -41,18 +40,24 @@ export function ManNamSinh() {
 
   function onXemTuoi() {
     if (!validateNam()) return
-    // Tháng 1–2: hỏi thêm trước/sau Tết (M1b)
     setBuocTet(true)
   }
 
-  function goKetQua(opts: { beforeTet?: boolean; skipBoundary?: boolean }) {
+  function goKetQua(opts: {
+    beforeTet?: boolean
+    /** Sinh từ tháng 3 → lấy theo năm dương */
+    thang3TroDi?: boolean
+    khongNho?: boolean
+  }) {
     if (!gioiTinh) return
     const params = new URLSearchParams({
       nam: String(nam),
       gioi: gioiTinh,
     })
-    if (opts.skipBoundary) {
-      params.set('boQuaRanh', '1')
+    if (opts.thang3TroDi) {
+      params.set('thang3', '1')
+    } else if (opts.khongNho) {
+      params.set('khongNho', '1')
     } else if (opts.beforeTet != null) {
       params.set('truocTet', opts.beforeTet ? '1' : '0')
     }
@@ -62,24 +67,40 @@ export function ManNamSinh() {
   if (buocTet && tet) {
     return (
       <main>
-        <Link className="btn-secondary" to="/nam-sinh" onClick={(e) => {
-          e.preventDefault()
-          setBuocTet(false)
-        }}>
+        <Link
+          className="btn-secondary"
+          to="/nam-sinh"
+          onClick={(e) => {
+            e.preventDefault()
+            setBuocTet(false)
+          }}
+        >
           Quay lại
         </Link>
         <div className="card" style={{ marginTop: 16 }}>
-          <h1>Bạn sinh trước hay sau ngày {tet.day}/{tet.month}/{tet.year}?</h1>
+          <h1>Bạn sinh tháng nào năm {nam}?</h1>
           <p className="muted">
-            Đó là mùng 1 Tết năm {nam}. Sinh trước ngày này vẫn thuộc con giáp năm trước.
+            Chỉ người sinh tháng 1–2 cần chọn trước hay sau Tết ({tet.day}/{tet.month}/{tet.year}).
           </p>
           <button
             type="button"
             className="btn-primary"
-            onClick={() => {
-              setBeforeTet(true)
-              goKetQua({ beforeTet: true })
-            }}
+            onClick={() => goKetQua({ thang3TroDi: true })}
+          >
+            Tôi sinh từ tháng 3 trở đi
+          </button>
+        </div>
+
+        <div className="card" style={{ marginTop: 12 }}>
+          <h2 style={{ fontSize: 20, margin: '0 0 8px' }}>Sinh tháng 1 hoặc tháng 2</h2>
+          <p className="muted">
+            Mùng 1 Tết năm {nam} là {tet.day}/{tet.month}/{tet.year}. Sinh trước ngày này vẫn thuộc
+            con giáp năm trước.
+          </p>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => goKetQua({ beforeTet: true })}
           >
             Sinh trước Tết
           </button>
@@ -87,10 +108,7 @@ export function ManNamSinh() {
             type="button"
             className="btn-primary"
             style={{ background: 'var(--teal)', color: 'var(--navy)' }}
-            onClick={() => {
-              setBeforeTet(false)
-              goKetQua({ beforeTet: false })
-            }}
+            onClick={() => goKetQua({ beforeTet: false })}
           >
             Sinh từ mùng 1 Tết trở đi
           </button>
@@ -98,11 +116,10 @@ export function ManNamSinh() {
             type="button"
             className="btn-secondary"
             style={{ width: '100%', marginTop: 12 }}
-            onClick={() => goKetQua({ skipBoundary: true })}
+            onClick={() => goKetQua({ khongNho: true })}
           >
             Tôi không nhớ
           </button>
-          {beforeTet != null ? null : null}
         </div>
       </main>
     )
