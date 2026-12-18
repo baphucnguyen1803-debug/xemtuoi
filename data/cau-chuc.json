@@ -1,7 +1,7 @@
 {
   "phien_ban": "1.0 (18/12/2026, chờ chủ kênh duyệt)",
   "nguon": "Claude viết mới cho kênh Lều báo Happy, không chép từ nguồn khác",
-  "ghi_chu": "Id con giáp cần khớp RIG_IDS trong repo remotion-econ (src/custom/tuoi12/rigCore.ts); Tỵ tạm đặt \"ti\".",
+  "ghi_chu": "Id con giáp khớp RIG_IDS trong rigCore.ts: tys (Tý), suu, dan, mao, thin, tyr (Tỵ), ngo, mui, than, dau, tuat, hoi.",
   "chu_de": {
     "an_nhien": "Cuộc sống an nhiên",
     "cong_viec": "Công việc thuận lợi",
@@ -795,7 +795,7 @@
   ],
   "theo_con_giap": [
     {
-      "id": "ty",
+      "id": "tys",
       "con_giap": "Tý",
       "chu_de": [
         "cong_viec",
@@ -839,7 +839,7 @@
       "noi_dung": "Chúc người tuổi Thìn năm mới vươn cao như rồng gặp mây, sự nghiệp thăng tiến, mọi việc hanh thông."
     },
     {
-      "id": "ti",
+      "id": "tyr",
       "con_giap": "Tỵ",
       "chu_de": [
         "cong_viec",
