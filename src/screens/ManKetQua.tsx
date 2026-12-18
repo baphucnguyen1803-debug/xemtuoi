@@ -86,12 +86,16 @@ export function ManKetQua() {
 
       <p className="disclaimer card">{DISCLAIMER}</p>
 
-      <Link className="btn-primary" to="/cach-tinh" style={{ textDecoration: 'none' }}>
+      <Link className="btn-primary" to="/lam-thiep" style={{ textDecoration: 'none' }}>
+        Làm thiệp Tết
+      </Link>
+      <Link
+        className="btn-secondary"
+        to="/cach-tinh"
+        style={{ width: '100%', marginTop: 8, display: 'flex', justifyContent: 'center' }}
+      >
         Cách tính và nguồn
       </Link>
-      <p className="muted" style={{ marginTop: 12, textAlign: 'center' }}>
-        Thiệp Tết và lớp 2 đang dựng tiếp (bước 5–7).
-      </p>
     </main>
   )
 }

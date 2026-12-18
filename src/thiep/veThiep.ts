@@ -1,0 +1,251 @@
+import { HAPPY } from '../brand/happy'
+import { CON_GIAP_TEN } from '../lib/rig'
+import { KICH_THUOC, LOGO_W, SAFE, type ThiepInput } from './types'
+import { LIEN_KET } from '../config/lien-ket'
+
+function roundRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+) {
+  const rr = Math.min(r, w / 2, h / 2)
+  ctx.beginPath()
+  ctx.moveTo(x + rr, y)
+  ctx.arcTo(x + w, y, x + w, y + h, rr)
+  ctx.arcTo(x + w, y + h, x, y + h, rr)
+  ctx.arcTo(x, y + h, x, y, rr)
+  ctx.arcTo(x, y, x + w, y, rr)
+  ctx.closePath()
+}
+
+function wrapText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  maxWidth: number,
+  lineHeight: number,
+  maxLines = 6,
+) {
+  const words = text.trim().split(/\s+/).filter(Boolean)
+  const lines: string[] = []
+  let line = ''
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line)
+      line = word
+    } else {
+      line = test
+    }
+  }
+  if (line) lines.push(line)
+  const shown = lines.slice(0, maxLines)
+  shown.forEach((l, i) => {
+    ctx.fillText(l, x, y + i * lineHeight)
+  })
+  return shown.length * lineHeight
+}
+
+function veLogoVaDomain(ctx: CanvasRenderingContext2D, w: number, h: number, dem: boolean) {
+  const logoH = 56
+  const logoX = w - SAFE - LOGO_W
+  const logoY = h - SAFE - logoH
+  // vùng cấm logo: nền trắng ngà
+  roundRect(ctx, logoX - 8, logoY - 8, LOGO_W + 16, logoH + 16, 12)
+  ctx.fillStyle = HAPPY.cream
+  ctx.fill()
+  ctx.fillStyle = HAPPY.navy
+  ctx.font = '700 28px system-ui, sans-serif'
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'middle'
+  ctx.fillText('Happy', logoX + 16, logoY + logoH / 2)
+  // chấm cam thay bong bóng chữ p
+  ctx.fillStyle = HAPPY.orange
+  ctx.beginPath()
+  ctx.arc(logoX + 98, logoY + logoH / 2 - 4, 5, 0, Math.PI * 2)
+  ctx.arc(logoX + 112, logoY + logoH / 2 - 4, 5, 0, Math.PI * 2)
+  ctx.fill()
+
+  ctx.fillStyle = dem ? HAPPY.white : HAPPY.navy
+  ctx.font = '400 28px system-ui, sans-serif'
+  ctx.textAlign = 'right'
+  ctx.fillText(LIEN_KET.domainThiep, logoX - 16, logoY + logoH / 2)
+}
+
+function veConGiapPlaceholder(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  size: number,
+  ten: string,
+) {
+  ctx.fillStyle = HAPPY.cream
+  roundRect(ctx, cx - size / 2, cy - size / 2, size, size, 24)
+  ctx.fill()
+  ctx.strokeStyle = HAPPY.teal
+  ctx.lineWidth = 6
+  ctx.stroke()
+  ctx.fillStyle = HAPPY.navy
+  ctx.font = '700 48px system-ui, sans-serif'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(ten, cx, cy)
+}
+
+/** Vẽ thiệp lên canvas đã có sẵn kích thước. */
+export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Promise<void> {
+  await document.fonts.ready
+  const { w, h } = KICH_THUOC[input.kho]
+  canvas.width = w
+  canvas.height = h
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('Không tạo được canvas 2D')
+
+  const dem = input.mau === 'giao-thua' || !!input.nenDem
+  const tenGiap = CON_GIAP_TEN[input.rigId]
+
+  // Nền
+  if (input.mau === 'giao-thua') {
+    ctx.fillStyle = HAPPY.navy
+    ctx.fillRect(0, 0, w, h)
+    // pháo hoa đơn giản
+    for (const [x, y, c] of [
+      [200, 280, HAPPY.orange],
+      [800, 220, HAPPY.teal],
+      [540, 160, HAPPY.red],
+    ] as const) {
+      ctx.strokeStyle = c
+      ctx.lineWidth = 3
+      for (let a = 0; a < 8; a++) {
+        const ang = (a * Math.PI) / 4
+        ctx.beginPath()
+        ctx.moveTo(x, y)
+        ctx.lineTo(x + Math.cos(ang) * 40, y + Math.sin(ang) * 40)
+        ctx.stroke()
+      }
+    }
+  } else if (input.mau === 'bao-li-xi') {
+    ctx.fillStyle = HAPPY.red
+    ctx.fillRect(0, 0, w, h)
+    ctx.fillStyle = HAPPY.navy
+    roundRect(ctx, 80, 120, w - 160, h - 280, 32)
+    ctx.fill()
+    ctx.strokeStyle = HAPPY.orange
+    ctx.lineWidth = 10
+    ctx.stroke()
+  } else if (input.mau === 'tem-thu') {
+    ctx.fillStyle = HAPPY.cream
+    ctx.fillRect(0, 0, w, h)
+    ctx.strokeStyle = HAPPY.navy
+    ctx.lineWidth = 8
+    ctx.strokeRect(SAFE, SAFE, w - SAFE * 2, h - SAFE * 2 - 100)
+  } else {
+    ctx.fillStyle = HAPPY.sky
+    ctx.fillRect(0, 0, w, h)
+    // mai vàng đơn giản
+    ctx.fillStyle = HAPPY.orange
+    for (const [x, y] of [
+      [140, 200],
+      [200, 260],
+      [160, 320],
+      [900, 240],
+      [940, 300],
+    ] as const) {
+      ctx.beginPath()
+      ctx.arc(x, y, 18, 0, Math.PI * 2)
+      ctx.fill()
+    }
+  }
+
+  // Tiêu đề / kính lúp
+  ctx.fillStyle = dem ? HAPPY.white : HAPPY.navy
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'top'
+  ctx.font = '700 52px system-ui, sans-serif'
+  if (input.mau === 'kinh-lup') {
+    ctx.fillText('Soi vận may 2027', w / 2, SAFE + 20)
+    ctx.strokeStyle = HAPPY.navy
+    ctx.lineWidth = 12
+    ctx.beginPath()
+    ctx.arc(w / 2, 520, 220, 0, Math.PI * 2)
+    ctx.stroke()
+    veConGiapPlaceholder(ctx, w / 2, 520, 280, tenGiap)
+  } else if (input.mau === 'cau-doi') {
+    ctx.fillText('Xuân Đinh Mùi 2027', w / 2, SAFE + 20)
+    // hai dải câu đối
+    ctx.fillStyle = HAPPY.red
+    roundRect(ctx, SAFE, 220, 160, 900, 16)
+    ctx.fill()
+    roundRect(ctx, w - SAFE - 160, 220, 160, 900, 16)
+    ctx.fill()
+    ctx.fillStyle = HAPPY.cream
+    ctx.font = '600 36px system-ui, sans-serif'
+    const ve1 = input.ve1 ?? ''
+    const ve2 = input.ve2 ?? ''
+    // vẽ dọc đơn giản: mỗi chữ một dòng
+    const drawDoc = (text: string, x: number) => {
+      const chars = [...text.replace(/\s+/g, '')]
+      chars.forEach((ch, i) => {
+        ctx.fillText(ch, x, 260 + i * 48)
+      })
+    }
+    ctx.textAlign = 'center'
+    drawDoc(ve1, SAFE + 80)
+    drawDoc(ve2, w - SAFE - 80)
+    veConGiapPlaceholder(ctx, w / 2, 520, 320, tenGiap)
+  } else {
+    ctx.fillText('Chúc mừng năm mới', w / 2, SAFE + 20)
+    const cy = input.mau === 'bao-li-xi' ? 480 : 560
+    veConGiapPlaceholder(ctx, w / 2, cy, 360, tenGiap)
+  }
+
+  // Tem thư dấu bưu điện
+  if (input.mau === 'tem-thu') {
+    ctx.strokeStyle = HAPPY.red
+    ctx.lineWidth = 4
+    ctx.beginPath()
+    ctx.arc(w - SAFE - 120, SAFE + 120, 70, 0, Math.PI * 2)
+    ctx.stroke()
+    ctx.fillStyle = HAPPY.red
+    ctx.font = '600 22px system-ui, sans-serif'
+    ctx.fillText('Xuân Đinh Mùi', w - SAFE - 120, SAFE + 110)
+    ctx.fillText('2027', w - SAFE - 120, SAFE + 140)
+  }
+
+  // Gửi / Từ + lời chúc (tránh vùng logo)
+  const textBottomLimit = h - SAFE - 100
+  ctx.fillStyle = dem || input.mau === 'bao-li-xi' ? HAPPY.white : HAPPY.navy
+  ctx.textAlign = 'left'
+  ctx.font = '600 36px system-ui, sans-serif'
+  const boxX = SAFE + 24
+  const boxW = w - SAFE * 2 - LOGO_W - 48
+  let y = textBottomLimit - 320
+  if (input.mau === 'cau-doi') y = textBottomLimit - 200
+
+  ctx.fillText(`Gửi: ${input.gui || '…'}`, boxX, y)
+  ctx.fillText(`Từ: ${input.tu || '…'}`, boxX, y + 56)
+
+  if (input.mau !== 'cau-doi') {
+    ctx.font = '400 34px system-ui, sans-serif'
+    wrapText(ctx, input.loiChuc, boxX, y + 130, boxW, 48, 5)
+  }
+
+  veLogoVaDomain(ctx, w, h, dem || input.mau === 'bao-li-xi')
+}
+
+export function canvasToJpegBlob(canvas: HTMLCanvasElement, quality = 0.9): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(
+      (blob) => {
+        if (!blob) reject(new Error('Không xuất được ảnh'))
+        else resolve(blob)
+      },
+      'image/jpeg',
+      quality,
+    )
+  })
+}
