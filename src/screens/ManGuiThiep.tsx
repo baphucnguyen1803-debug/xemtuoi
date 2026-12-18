@@ -19,6 +19,49 @@ function isAbortError(e: unknown): boolean {
   )
 }
 
+/** Hình hướng dẫn: Bấm ⋯ góc trên phải → Mở bằng trình duyệt */
+function HuongDanMoTrinhDuyet() {
+  return (
+    <svg
+      viewBox="0 0 320 160"
+      width="100%"
+      role="img"
+      aria-label="Bấm ba chấm góc trên phải, rồi chọn Mở bằng trình duyệt"
+      style={{ display: 'block', borderRadius: 12, background: 'var(--cream)' }}
+    >
+      <rect x="8" y="8" width="304" height="144" rx="12" fill="#FFF8EE" stroke="#1F3A68" strokeWidth="3" />
+      {/* thanh app */}
+      <rect x="20" y="20" width="280" height="36" rx="8" fill="#1F3A68" />
+      <text x="36" y="44" fill="#FFF8EE" fontSize="16" fontFamily="system-ui,sans-serif" fontWeight="700">
+        Zalo / Facebook
+      </text>
+      {/* nút ⋯ */}
+      <circle cx="276" cy="38" r="14" fill="#F5A332" />
+      <text x="276" y="44" textAnchor="middle" fill="#1F3A68" fontSize="18" fontWeight="700">
+        ⋯
+      </text>
+      <text x="276" y="72" textAnchor="middle" fill="#1F3A68" fontSize="16" fontFamily="system-ui,sans-serif">
+        góc trên phải
+      </text>
+      {/* mũi tên */}
+      <path d="M260 82 L248 104 L272 104 Z" fill="#2EC4B6" />
+      {/* menu */}
+      <rect x="120" y="108" width="180" height="40" rx="8" fill="#FFFFFF" stroke="#2EC4B6" strokeWidth="3" />
+      <text
+        x="210"
+        y="134"
+        textAnchor="middle"
+        fill="#1F3A68"
+        fontSize="16"
+        fontFamily="system-ui,sans-serif"
+        fontWeight="700"
+      >
+        Mở bằng trình duyệt
+      </text>
+    </svg>
+  )
+}
+
 /** M5 — pattern: share / download result (page-patterns). */
 export function ManGuiThiep() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -44,7 +87,6 @@ export function ManGuiThiep() {
           ve2: draft.ve2,
         })
         if (cancelled) return
-        // data URL để nhấn giữ lưu trong Zalo/FB
         setPreviewUrl(canvasToJpegDataUrl(canvas, 0.9))
       } catch (e) {
         setLoi(e instanceof Error ? e.message : 'Không vẽ được thiệp.')
@@ -121,20 +163,26 @@ export function ManGuiThiep() {
 
       {inApp ? (
         <div className="card" style={{ marginTop: 12 }}>
-          <p>Nhấn giữ vào ảnh thiệp, rồi chọn &quot;Lưu ảnh&quot;.</p>
-          <a className="btn-secondary" href={window.location.href} target="_blank" rel="noreferrer">
-            Mở bằng trình duyệt
-          </a>
+          <p style={{ fontSize: 18, fontWeight: 700 }}>
+            Nhấn giữ vào ảnh thiệp, rồi chọn &quot;Lưu ảnh&quot;.
+          </p>
+          <p className="muted">Hoặc mở trang này bằng trình duyệt để tải ảnh dễ hơn:</p>
+          <HuongDanMoTrinhDuyet />
+          <p className="muted" style={{ marginTop: 8 }}>
+            Bấm ⋯ góc trên phải → Mở bằng trình duyệt
+          </p>
         </div>
       ) : null}
 
-      <button type="button" className="btn-primary" onClick={() => void chiaSe()}>
-        Gửi thiệp
-      </button>
+      {!inApp ? (
+        <button type="button" className="btn-primary" onClick={() => void chiaSe()}>
+          Gửi thiệp
+        </button>
+      ) : null}
       <button
         type="button"
-        className="btn-secondary"
-        style={{ width: '100%', marginTop: 8 }}
+        className={inApp ? 'btn-primary' : 'btn-secondary'}
+        style={{ width: '100%', marginTop: inApp ? 16 : 8, minHeight: 56 }}
         onClick={() => void taiVe()}
       >
         Tải ảnh về
@@ -142,13 +190,13 @@ export function ManGuiThiep() {
 
       <div className="card" style={{ marginTop: 16 }}>
         <p>Follow để xem tử vi tháng của tuổi bạn</p>
-        <a className="btn-secondary" href={LIEN_KET.fanpage} style={{ width: '100%' }}>
+        <a className="btn-secondary" href={LIEN_KET.fanpage} style={{ width: '100%', minHeight: 48 }}>
           Follow fanpage Lều báo Happy
         </a>
         <Link
           className="btn-secondary"
           to="/lam-thiep"
-          style={{ width: '100%', marginTop: 8, display: 'flex' }}
+          style={{ width: '100%', marginTop: 8, display: 'flex', minHeight: 48 }}
         >
           Làm thêm thiệp cho người khác
         </Link>

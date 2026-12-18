@@ -3,24 +3,79 @@ import { Link, useNavigate } from 'react-router-dom'
 import { RIG_IDS, CON_GIAP_TEN, type RigId } from '../lib/rig'
 import { cauChucData, cauChucTheoConGiap, locCauChuc } from '../lib/cau-chuc'
 import { MAU_THIEP_V1, type KhoThiep, type MauThiepId } from '../thiep/types'
-import { saveThiepDraft } from '../thiep/thiep-state'
+import { loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
 import { canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
+import {
+  CANH_BAO_LOI_DAI,
+  MAX_LOI,
+  MAX_TEN,
+  loiChucCoVua,
+  uocLuongTextW,
+} from '../thiep/thiep-chu-layout'
+
+/** Đo giả lập cho cảnh báo lời dài (không cần canvas). */
+function measureApprox(text: string, fontPx: number, _w: 400 | 700): number {
+  let w = 0
+  for (const ch of [...text]) {
+    const code = ch.codePointAt(0) ?? 0
+    if (code > 0xffff) w += fontPx * 1.15
+    else if (ch === 'W' || ch === 'M') w += fontPx * 0.82
+    else if (code > 127) w += fontPx * 0.62
+    else w += fontPx * 0.55
+  }
+  return w
+}
+
+function khoiPhucTuDraft() {
+  const d = loadThiepDraft()
+  if (!d) {
+    return {
+      mau: 'troi-xanh-mai-vang' as MauThiepId,
+      kho: 'story' as KhoThiep,
+      rigId: 'mui' as RigId,
+      gui: 'Bố mẹ',
+      tu: '',
+      loiChuc: '',
+      tuViet: false,
+      cauDoiIdx: 0,
+    }
+  }
+  let cauDoiIdx = 0
+  if (d.mau === 'cau-doi' && d.ve1) {
+    const i = cauChucData.cau_doi.findIndex((c) => c.ve_1 === d.ve1 && c.ve_2 === d.ve2)
+    if (i >= 0) cauDoiIdx = i
+  }
+  const trongKho = cauChucData.cau_chuc.some((c) => c.noi_dung === d.loiChuc)
+  const theoGiap = cauChucData.theo_con_giap.some((c) => c.noi_dung === d.loiChuc)
+  return {
+    mau: d.mau,
+    kho: d.kho,
+    rigId: d.rigId,
+    gui: d.gui.slice(0, MAX_TEN),
+    tu: d.tu.slice(0, MAX_TEN),
+    loiChuc: d.loiChuc.slice(0, MAX_LOI),
+    tuViet: !!(d.loiChuc && !trongKho && !theoGiap),
+    cauDoiIdx,
+  }
+}
 
 /** M4 — pattern: multi-step form on one scroll page (forms). */
 export function ManLamThiep() {
   const navigate = useNavigate()
-  const [mau, setMau] = useState<MauThiepId>('troi-xanh-mai-vang')
-  const [kho, setKho] = useState<KhoThiep>('story')
-  const [rigId, setRigId] = useState<RigId>('mui')
-  const [gui, setGui] = useState('Bố mẹ')
-  const [tu, setTu] = useState('')
+  const init = useMemo(() => khoiPhucTuDraft(), [])
+  const [mau, setMau] = useState<MauThiepId>(init.mau)
+  const [kho, setKho] = useState<KhoThiep>(init.kho)
+  const [rigId, setRigId] = useState<RigId>(init.rigId)
+  const [gui, setGui] = useState(init.gui)
+  const [tu, setTu] = useState(init.tu)
   const [nhomId, setNhomId] = useState(cauChucData.nhom[0]?.id ?? '')
   const [danhCho, setDanhCho] = useState('tat-ca')
-  const [loiChuc, setLoiChuc] = useState('')
-  const [tuViet, setTuViet] = useState(false)
-  const [cauDoiIdx, setCauDoiIdx] = useState(0)
+  const [loiChuc, setLoiChuc] = useState(init.loiChuc)
+  const [tuViet, setTuViet] = useState(init.tuViet)
+  const [cauDoiIdx, setCauDoiIdx] = useState(init.cauDoiIdx)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [xemTo, setXemTo] = useState(false)
+  const [hienThemCau, setHienThemCau] = useState(false)
   const previewCanvasRef = useRef<HTMLCanvasElement>(null)
 
   const danhChoTrongNhom = useMemo(() => {
@@ -58,7 +113,15 @@ export function ManLamThiep() {
 
   const cauDoi = cauChucData.cau_doi[cauDoiIdx]
 
-  // Preview sticky — debounce 200 ms khi đổi mẫu / con giáp / tên / câu
+  const textW = uocLuongTextW(kho, mau)
+  const loiQuaDai =
+    mau !== 'cau-doi' &&
+    tuViet &&
+    !!loiChuc.trim() &&
+    !loiChucCoVua(loiChuc, textW, measureApprox)
+
+  const cauHienThi = hienThemCau ? danhSachCau.slice(0, 12) : danhSachCau.slice(0, 3)
+
   useEffect(() => {
     const canvas = previewCanvasRef.current
     if (!canvas) return
@@ -102,11 +165,12 @@ export function ManLamThiep() {
   }
 
   function suaCauNay(noiDung: string) {
-    setLoiChuc(noiDung.slice(0, 120))
+    setLoiChuc(noiDung.slice(0, MAX_LOI))
     setTuViet(true)
   }
 
   function xemThiep() {
+    if (loiQuaDai) return
     saveThiepDraft({
       mau,
       kho,
@@ -121,77 +185,12 @@ export function ManLamThiep() {
   }
 
   return (
-    <main>
+    <main style={{ paddingBottom: 100 }}>
       <canvas ref={previewCanvasRef} hidden aria-hidden="true" />
 
       <Link className="btn-secondary" to="/nam-sinh">
         Quay lại
       </Link>
-
-      {/* Preview nhỏ dưới Quay lại — sticky ≤ 25% màn hình, cao tối đa 180 px */}
-      <div
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 20,
-          background: 'var(--sky)',
-          padding: '8px 0',
-          marginTop: 8,
-          marginBottom: 8,
-          borderBottom: '2px solid var(--teal)',
-          maxHeight: '25vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 12,
-        }}
-      >
-        <div
-          style={{
-            height: 'min(180px, 22vh)',
-            maxHeight: 180,
-            width: 'auto',
-            aspectRatio: kho === 'story' ? '9 / 16' : '4 / 5',
-            borderRadius: 10,
-            overflow: 'hidden',
-            border: '2px solid var(--navy)',
-            background: 'var(--cream)',
-            flexShrink: 0,
-          }}
-        >
-          {previewUrl ? (
-            <img
-              src={previewUrl}
-              alt="Xem trước thiệp"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-            />
-          ) : (
-            <div
-              style={{
-                height: '100%',
-                minWidth: 80,
-                display: 'grid',
-                placeItems: 'center',
-                color: 'var(--navy)',
-                fontSize: 12,
-                padding: 6,
-                textAlign: 'center',
-              }}
-            >
-              …
-            </div>
-          )}
-        </div>
-        <button
-          type="button"
-          className="btn-secondary"
-          style={{ minHeight: 44, fontSize: 14 }}
-          onClick={() => setXemTo(true)}
-          disabled={!previewUrl}
-        >
-          Xem to
-        </button>
-      </div>
 
       {xemTo && previewUrl ? (
         <div
@@ -213,7 +212,7 @@ export function ManLamThiep() {
             alt="Thiệp xem to"
             style={{
               maxWidth: 'min(100%, 420px)',
-              maxHeight: '90vh',
+              maxHeight: '85vh',
               borderRadius: 12,
               border: '3px solid var(--cream)',
             }}
@@ -222,7 +221,7 @@ export function ManLamThiep() {
           <button
             type="button"
             className="btn-primary"
-            style={{ marginTop: 12 }}
+            style={{ marginTop: 12, maxWidth: 280 }}
             onClick={() => setXemTo(false)}
           >
             Đóng
@@ -230,7 +229,7 @@ export function ManLamThiep() {
         </div>
       ) : null}
 
-      <div className="card" style={{ marginTop: 8 }}>
+      <div className="card" style={{ marginTop: 16 }}>
         <h1>Làm thiệp Tết</h1>
         <p className="muted">Bước 1/4 — Chọn mẫu thiệp</p>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
@@ -241,6 +240,7 @@ export function ManLamThiep() {
               className="btn-secondary"
               aria-pressed={mau === m.id}
               style={{
+                minHeight: 48,
                 background: mau === m.id ? 'var(--cream)' : 'var(--white)',
                 borderColor: mau === m.id ? 'var(--navy)' : 'var(--teal)',
                 textAlign: 'left',
@@ -260,6 +260,7 @@ export function ManLamThiep() {
             className="btn-secondary"
             aria-pressed={kho === 'story'}
             style={{
+              minHeight: 48,
               background: kho === 'story' ? 'var(--cream)' : 'var(--white)',
               borderColor: kho === 'story' ? 'var(--navy)' : 'var(--teal)',
             }}
@@ -272,6 +273,7 @@ export function ManLamThiep() {
             className="btn-secondary"
             aria-pressed={kho === 'feed'}
             style={{
+              minHeight: 48,
               background: kho === 'feed' ? 'var(--cream)' : 'var(--white)',
               borderColor: kho === 'feed' ? 'var(--navy)' : 'var(--teal)',
             }}
@@ -292,9 +294,11 @@ export function ManLamThiep() {
               className="zodiac-placeholder"
               aria-pressed={rigId === id}
               style={{
+                minHeight: 48,
                 borderColor: rigId === id ? 'var(--navy)' : 'var(--teal)',
                 cursor: 'pointer',
                 font: 'inherit',
+                fontSize: 16,
               }}
               onClick={() => setRigId(id)}
             >
@@ -312,18 +316,26 @@ export function ManLamThiep() {
         <input
           id="gui"
           value={gui}
-          onChange={(e) => setGui(e.target.value.slice(0, 40))}
+          maxLength={MAX_TEN}
+          onChange={(e) => setGui(e.target.value.slice(0, MAX_TEN))}
           style={inputStyle}
         />
+        <p className="muted">
+          {gui.length}/{MAX_TEN}
+        </p>
         <label htmlFor="tu" style={{ fontWeight: 600, display: 'block', marginTop: 12 }}>
           Từ
         </label>
         <input
           id="tu"
           value={tu}
-          onChange={(e) => setTu(e.target.value.slice(0, 40))}
+          maxLength={MAX_TEN}
+          onChange={(e) => setTu(e.target.value.slice(0, MAX_TEN))}
           style={inputStyle}
         />
+        <p className="muted">
+          {tu.length}/{MAX_TEN}
+        </p>
       </div>
 
       <div className="card" style={{ marginTop: 12 }}>
@@ -348,12 +360,14 @@ export function ManLamThiep() {
                   type="button"
                   className="btn-secondary"
                   style={{
-                    minHeight: 44,
+                    minHeight: 48,
+                    fontSize: 16,
                     background: nhomId === n.id ? 'var(--cream)' : 'var(--white)',
                   }}
                   onClick={() => {
                     setNhomId(n.id)
                     setDanhCho('tat-ca')
+                    setHienThemCau(false)
                   }}
                 >
                   {n.ten}
@@ -364,7 +378,7 @@ export function ManLamThiep() {
               <button
                 type="button"
                 className="btn-secondary"
-                style={{ minHeight: 40 }}
+                style={{ minHeight: 48, fontSize: 16 }}
                 onClick={() => setDanhCho('tat-ca')}
               >
                 Tất cả
@@ -375,7 +389,8 @@ export function ManLamThiep() {
                   type="button"
                   className="btn-secondary"
                   style={{
-                    minHeight: 40,
+                    minHeight: 48,
+                    fontSize: 16,
                     background: danhCho === id ? 'var(--cream)' : 'var(--white)',
                   }}
                   onClick={() => setDanhCho(id)}
@@ -385,81 +400,126 @@ export function ManLamThiep() {
               ))}
             </div>
             {!tuViet ? (
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
-                {danhSachCau.slice(0, 8).map((c) => (
-                  <li key={c.id}>
-                    <div
-                      style={{
-                        width: '100%',
-                        borderRadius: 12,
-                        border: `2px solid ${
-                          loiHienThi === c.noi_dung ? 'var(--navy)' : 'var(--teal)'
-                        }`,
-                        background: loiHienThi === c.noi_dung ? 'var(--cream)' : 'var(--white)',
-                        overflow: 'hidden',
-                      }}
-                    >
-                      {'_rieng' in c ? (
+              <>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
+                  {cauHienThi.map((c) => {
+                    const chon = loiHienThi === c.noi_dung
+                    return (
+                      <li key={c.id}>
                         <div
                           style={{
                             width: '100%',
-                            padding: '8px 12px 0',
-                            color: 'var(--navy)',
-                            fontWeight: 700,
-                            fontSize: 15,
+                            borderRadius: 12,
+                            border: `2px solid ${chon ? 'var(--navy)' : 'var(--teal)'}`,
+                            background: chon ? 'var(--cream)' : 'var(--white)',
+                            overflow: 'hidden',
                           }}
                         >
-                          Câu chúc riêng tuổi {CON_GIAP_TEN[rigId]}
+                          {'_rieng' in c ? (
+                            <div
+                              style={{
+                                width: '100%',
+                                padding: '8px 12px 0',
+                                color: 'var(--navy)',
+                                fontWeight: 700,
+                                fontSize: 16,
+                              }}
+                            >
+                              Câu chúc riêng tuổi {CON_GIAP_TEN[rigId]}
+                            </div>
+                          ) : null}
+                          <button
+                            type="button"
+                            className="btn-secondary"
+                            style={{
+                              width: '100%',
+                              textAlign: 'left',
+                              whiteSpace: 'normal',
+                              height: 'auto',
+                              minHeight: 48,
+                              border: 'none',
+                              borderRadius: 0,
+                              background: 'transparent',
+                              boxShadow: 'none',
+                              fontSize: 18,
+                              display: 'flex',
+                              gap: 8,
+                              alignItems: 'flex-start',
+                            }}
+                            onClick={() => {
+                              setLoiChuc(c.noi_dung)
+                              setTuViet(false)
+                            }}
+                          >
+                            <span
+                              aria-hidden="true"
+                              style={{
+                                flexShrink: 0,
+                                width: 24,
+                                height: 24,
+                                marginTop: 2,
+                                borderRadius: '50%',
+                                border: `2px solid ${chon ? 'var(--blue)' : 'var(--teal)'}`,
+                                background: chon ? 'var(--blue)' : 'transparent',
+                                color: 'var(--white)',
+                                fontSize: 16,
+                                lineHeight: '20px',
+                                textAlign: 'center',
+                              }}
+                            >
+                              {chon ? '✓' : ''}
+                            </span>
+                            <span>{c.noi_dung}</span>
+                          </button>
+                          {chon ? (
+                            <div style={{ padding: '0 8px 8px' }}>
+                              <button
+                                type="button"
+                                className="btn-secondary"
+                                style={{ minHeight: 48, fontSize: 16 }}
+                                onClick={() => suaCauNay(c.noi_dung)}
+                              >
+                                Sửa câu này
+                              </button>
+                            </div>
+                          ) : null}
                         </div>
-                      ) : null}
-                      <button
-                        type="button"
-                        className="btn-secondary"
-                        style={{
-                          width: '100%',
-                          textAlign: 'left',
-                          whiteSpace: 'normal',
-                          height: 'auto',
-                          border: 'none',
-                          borderRadius: 0,
-                          background: 'transparent',
-                          boxShadow: 'none',
-                        }}
-                        onClick={() => {
-                          setLoiChuc(c.noi_dung)
-                          setTuViet(false)
-                        }}
-                      >
-                        {c.noi_dung}
-                      </button>
-                      <div style={{ padding: '0 8px 8px', display: 'flex', gap: 8 }}>
-                        <button
-                          type="button"
-                          className="btn-secondary"
-                          style={{ minHeight: 40, fontSize: 14 }}
-                          onClick={() => suaCauNay(c.noi_dung)}
-                        >
-                          Sửa câu này
-                        </button>
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+                      </li>
+                    )
+                  })}
+                </ul>
+                {!hienThemCau && danhSachCau.length > 3 ? (
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    style={{ width: '100%', marginTop: 8, minHeight: 48 }}
+                    onClick={() => setHienThemCau(true)}
+                  >
+                    Xem thêm câu
+                  </button>
+                ) : null}
+              </>
             ) : (
               <>
                 <label htmlFor="tu-viet" style={{ fontWeight: 600 }}>
-                  Tự viết (tối đa 120 ký tự)
+                  Tự viết (tối đa {MAX_LOI} ký tự)
                 </label>
                 <textarea
                   id="tu-viet"
                   value={loiChuc}
-                  maxLength={120}
+                  maxLength={MAX_LOI}
                   rows={4}
-                  onChange={(e) => setLoiChuc(e.target.value.slice(0, 120))}
+                  onChange={(e) => setLoiChuc(e.target.value.slice(0, MAX_LOI))}
                   style={{ ...inputStyle, minHeight: 120, resize: 'vertical' }}
                 />
-                <p className="muted">{loiChuc.length}/120</p>
+                <p className="muted">
+                  {loiChuc.length}/{MAX_LOI}
+                </p>
+                {loiQuaDai ? (
+                  <p role="alert" style={{ color: 'var(--red)', fontSize: 16 }}>
+                    {CANH_BAO_LOI_DAI}
+                  </p>
+                ) : null}
               </>
             )}
             <div style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
@@ -471,7 +531,7 @@ export function ManLamThiep() {
                 className="btn-secondary"
                 onClick={() => {
                   setTuViet(true)
-                  if (!loiChuc) setLoiChuc(loiHienThi.slice(0, 120))
+                  if (!loiChuc) setLoiChuc(loiHienThi.slice(0, MAX_LOI))
                 }}
               >
                 Tự viết
@@ -481,9 +541,64 @@ export function ManLamThiep() {
         )}
       </div>
 
-      <button type="button" className="btn-primary" onClick={xemThiep}>
-        Xem thiệp
-      </button>
+      {/* Thanh dưới: ảnh nhỏ + Xem thiệp; chạm ảnh → xem to */}
+      <div
+        style={{
+          position: 'fixed',
+          left: 0,
+          right: 0,
+          bottom: 0,
+          zIndex: 30,
+          background: 'var(--white)',
+          borderTop: '2px solid var(--teal)',
+          padding: '10px 16px calc(10px + env(safe-area-inset-bottom, 0px))',
+          display: 'flex',
+          alignItems: 'center',
+          gap: 12,
+          maxWidth: 480,
+          margin: '0 auto',
+          boxShadow: '0 -4px 12px rgba(31, 58, 104, 0.12)',
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => previewUrl && setXemTo(true)}
+          aria-label="Xem thiệp to"
+          style={{
+            height: 64,
+            width: 'auto',
+            aspectRatio: kho === 'story' ? '9 / 16' : '4 / 5',
+            borderRadius: 8,
+            overflow: 'hidden',
+            border: '2px solid var(--navy)',
+            background: 'var(--cream)',
+            padding: 0,
+            cursor: previewUrl ? 'pointer' : 'default',
+            flexShrink: 0,
+            minHeight: 48,
+          }}
+        >
+          {previewUrl ? (
+            <img
+              src={previewUrl}
+              alt=""
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
+          ) : (
+            <span style={{ fontSize: 16, color: 'var(--navy)' }}>…</span>
+          )}
+        </button>
+        <button
+          type="button"
+          className="btn-primary"
+          style={{ marginTop: 0, flex: 1 }}
+          onClick={xemThiep}
+          disabled={loiQuaDai}
+          aria-disabled={loiQuaDai}
+        >
+          Xem thiệp
+        </button>
+      </div>
     </main>
   )
 }

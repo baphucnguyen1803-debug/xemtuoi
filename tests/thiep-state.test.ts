@@ -40,4 +40,24 @@ describe('thiep draft không dùng URL', () => {
     clearThiepDraft()
     expect(loadThiepDraft()).toBeNull()
   })
+
+  it('M5 → M4: đọc lại draft giữ mẫu, khổ, con giáp, tên, lời', () => {
+    saveThiepDraft({
+      mau: 'bao-li-xi',
+      kho: 'story',
+      rigId: 'ngo',
+      gui: 'Ông bà nội ngoại và cả đại gia'.slice(0, 25),
+      tu: 'Con cháu',
+      loiChuc: 'Chúc ông bà năm mới an khang',
+    })
+    const d = loadThiepDraft()
+    expect(d).toMatchObject({
+      mau: 'bao-li-xi',
+      kho: 'story',
+      rigId: 'ngo',
+      tu: 'Con cháu',
+      loiChuc: 'Chúc ông bà năm mới an khang',
+    })
+    expect(d?.gui.length).toBeLessThanOrEqual(25)
+  })
 })

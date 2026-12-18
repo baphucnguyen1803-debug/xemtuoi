@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { canChiNam, lunarYearFromBirth, rigIdFromLunarYear } from '../lib/amlich'
 import { daiSao, type GioiTinh } from '../lib/sao-chieu-menh'
 import {
@@ -35,11 +35,16 @@ const HANH_NHAN: Record<NguHanh, string> = {
   tho: 'Đất',
 }
 
+function parseGioi(raw: string | null): GioiTinh | null {
+  if (raw === 'nam' || raw === 'nu') return raw
+  return null
+}
+
 /** M3 lớp 2 — pattern: accordion detail cards (surfaces/page-patterns). */
 export function ManXemThem() {
   const [params] = useSearchParams()
   const nam = Number(params.get('nam'))
-  const gioi = (params.get('gioi') as GioiTinh) || 'nam'
+  const gioi = parseGioi(params.get('gioi'))
   const truocTet = params.get('truocTet')
   const thang3 = params.get('thang3') === '1'
   const khongNho = params.get('khongNho') === '1'
@@ -53,6 +58,10 @@ export function ManXemThem() {
       beforeTet: thang3 || khongNho ? false : truocTet === '1',
     })
   }, [nam, truocTet, thang3, khongNho])
+
+  if (!gioi) {
+    return <Navigate to="/nam-sinh" replace />
+  }
 
   if (lunarYear == null || !Number.isInteger(nam)) {
     return (

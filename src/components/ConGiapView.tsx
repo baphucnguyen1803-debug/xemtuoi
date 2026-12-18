@@ -83,9 +83,8 @@ export function ConGiapView({ id, size = 160, className }: Props) {
         const box2 = new THREE.Box3().setFromObject(root)
         const extent = box2.getSize(new THREE.Vector3())
         const fitHeight = extent.y || 1
-        const fitWidth = Math.max(extent.x, extent.z) || 1
 
-        // Mục tiêu: chiều cao chiếm 84% khung nhìn (lề 8% mỗi phía)
+        // Fit theo CHIỀU CAO (lề 8%) — mọi con cùng tỉ lệ chiều cao (kể cả Ngọ rộng)
         const MARGIN = 0.08
         const targetFrac = 1 - MARGIN * 2
         const fovRad = (camera.fov * Math.PI) / 180
@@ -93,9 +92,7 @@ export function ConGiapView({ id, size = 160, className }: Props) {
         camera.position.set(0, 0, dist)
         camera.lookAt(0, 0, 0)
         const visibleH = 2 * dist * Math.tan(fovRad / 2)
-        const scaleH = (targetFrac * visibleH) / fitHeight
-        const scaleW = (targetFrac * visibleH) / fitWidth
-        const scale = Math.min(scaleH, scaleW)
+        const scale = (targetFrac * visibleH) / fitHeight
         root.scale.setScalar(scale)
 
         // Căn giữa lại sau scale (bbox quanh origin)
@@ -176,7 +173,7 @@ export function ConGiapView({ id, size = 160, className }: Props) {
             display: 'grid',
             placeItems: 'center',
             textAlign: 'center',
-            fontSize: 14,
+            fontSize: 16,
             color: 'var(--navy)',
           }}
         >

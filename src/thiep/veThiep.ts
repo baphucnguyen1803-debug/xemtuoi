@@ -253,29 +253,33 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
     ctx.fillText('2027', w - SAFE - 120, SAFE + 140)
   }
 
-  // --- Gửi / Từ / lời chúc (đã đo fit) ---
-  // Với cau-doi: dùng guiTuTop từ layout dải
-  const guiY =
-    input.mau === 'cau-doi' && cauDoiLayout
-      ? cauDoiLayout.guiTuTop
-      : chu.guiY
-  const tuY =
-    input.mau === 'cau-doi' && cauDoiLayout
-      ? cauDoiLayout.guiTuTop + chu.guiTuSize + 16
-      : chu.tuY
+  // --- Gửi / Từ / lời chúc (đã đo fit; tên có thể 2 dòng) ---
+  let guiY = chu.guiY
+  let tuY = chu.tuY
+  let loiY = chu.loiY
+  if (input.mau === 'cau-doi' && cauDoiLayout) {
+    guiY = cauDoiLayout.guiTuTop
+    tuY = guiY + chu.guiLayout.height + 16
+    loiY = tuY + chu.tuLayout.height + 24
+  }
 
   ctx.fillStyle = dem || input.mau === 'bao-li-xi' ? HAPPY.white : HAPPY.navy
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
-  ctx.font = `700 ${chu.guiTuSize}px ${FONT}`
-  ctx.fillText(`Gửi: ${input.gui || '…'}`, chu.textX, guiY)
-  ctx.fillText(`Từ: ${input.tu || '…'}`, chu.textX, tuY)
+  ctx.font = `700 ${chu.guiLayout.fontSize}px ${FONT}`
+  chu.guiLayout.lines.forEach((line, i) => {
+    ctx.fillText(line, chu.textX, guiY + i * (chu.guiLayout.fontSize + 8))
+  })
+  ctx.font = `700 ${chu.tuLayout.fontSize}px ${FONT}`
+  chu.tuLayout.lines.forEach((line, i) => {
+    ctx.fillText(line, chu.textX, tuY + i * (chu.tuLayout.fontSize + 8))
+  })
 
   if (input.mau !== 'cau-doi' && chu.loiLines.length > 0) {
     ctx.font = `400 ${chu.loiSize}px ${FONT}`
     const lineH = chu.loiSize + 12
     chu.loiLines.forEach((line, i) => {
-      ctx.fillText(line, chu.textX, chu.loiY + i * lineH)
+      ctx.fillText(line, chu.textX, loiY + i * lineH)
     })
   }
 

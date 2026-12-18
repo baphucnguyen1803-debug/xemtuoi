@@ -3,25 +3,23 @@
 ## Đã làm
 
 - [x] Docs + scaffold + vendor (font/logo/GLB nén ≤ 1,5 MB) + lớp 2
-- [x] Sửa theo review Claude lần 1 (commit f0e5d38)
-- [x] Sửa theo review Claude lần 2 (commit cfefc5e):
-  1. ManXemThem: nhãn quan hệ tiếng Việt; test không có `_`
-  2. `bao-li-xi`: tiêu đề trong hộp navy
-  3. `cau-doi` feed: fit lề 12 px
-  4. Chữ thiệp to hơn; story dời khối chữ
-  5. M4 preview sticky debounce 200 ms
-  6. Nhãn "Câu chúc riêng tuổi …" full width
-  7. Nút **Sửa câu này**
-  8. `ConGiapView` dùng `makeInstFrom` / `RIGS`
-- [x] Sửa theo review Claude lần 3:
-  1. `layoutThiepChu`: fit khối chữ theo chiều cao khổ (thu giáp → giảm font ≥ 42 → giảm dòng); test mọi mẫu × 2 khổ
-  2. `cau-doi`: dải đỏ cách Gửi ≥ 32 px; story strip ≥ 200 px; ưu tiên nới dải để font ≥ 44
-  3. M4 preview: cao ≤ 180 px / ≤ 25vh, dưới Quay lại, nút **Xem to**
-  4. `ConGiapView`: fit bbox cả con theo chiều cao, căn giữa, lề 8%
+- [x] Review Claude lần 1 (f0e5d38) · lần 2 (cfefc5e) · lần 3 (48999a8)
+- [x] Sửa theo Claude test diện rộng (sau 48999a8):
+  1. Gửi/Từ: tối đa 25 ký tự + đếm; veThiep giảm font ≥ 32 rồi 2 dòng
+  2. `wrapLines` cắt từ dài theo ký tự; cảnh báo lời quá dài + chặn Xem thiệp
+  3. M5→M4 giữ draft sessionStorage
+  4. `gioi` ≠ nam/nu → `/nam-sinh`
+  5. M4: 3 câu + Xem thêm; dấu tích; Sửa chỉ câu đang chọn
+  6. Thanh dưới: ảnh nhỏ + Xem thiệp; chạm ảnh → xem to
+  7. Story: căn khối chữ giữa đáy giáp và vùng logo
+  8. Zalo/FB: hình hướng dẫn ⋯ → trình duyệt; ưu tiên lưu ảnh; ẩn Gửi thiệp
+  9. AAA: nút ≥ 48 px; chữ ≥ 16 / thân 18
+  10. M2: "Sinh năm YYYY (dương lịch)"
+  11. Câu đối feed: giáp to hơn; ConGiapView fit theo chiều cao (Ngọ cùng tỉ lệ)
 
 ## Test / build
 
-- `npm test`: **75/75 pass**
+- `npm test`: **81/81 pass**
 - `vite build`: OK
 - `npm run build` (kèm check-lien-ket): vẫn **fail có chủ đích** khi link `#`
 

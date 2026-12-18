@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import {
   canChiNam,
   lunarYearFromBirth,
@@ -16,14 +16,23 @@ import { NguonButton } from '../components/NguonButton'
 const DISCLAIMER =
   'Nội dung theo quan niệm dân gian, chỉ nhằm mục đích tham khảo thông tin, không phải lời khuyên.'
 
+function parseGioi(raw: string | null): GioiTinh | null {
+  if (raw === 'nam' || raw === 'nu') return raw
+  return null
+}
+
 /** M2 lớp 1 — pattern: result summary (page-patterns). */
 export function ManKetQua() {
   const [params] = useSearchParams()
   const nam = Number(params.get('nam'))
-  const gioi = (params.get('gioi') as GioiTinh) || 'nam'
+  const gioi = parseGioi(params.get('gioi'))
   const truocTet = params.get('truocTet')
   const thang3 = params.get('thang3') === '1'
   const khongNho = params.get('khongNho') === '1'
+
+  if (!gioi) {
+    return <Navigate to="/nam-sinh" replace />
+  }
 
   if (!Number.isInteger(nam) || nam < 1930 || nam > 2026) {
     return (
@@ -57,7 +66,7 @@ export function ManKetQua() {
         <h1 style={{ marginTop: 12 }}>
           Tuổi {tenConGiap(lunarYear)} · {canChi} {lunarYear}
         </h1>
-        <p className="muted">Năm dương lịch khai báo: {nam}</p>
+        <p className="muted">Sinh năm {nam} (dương lịch)</p>
         {khongNho ? (
           <p className="muted" role="note">
             Bạn chọn &quot;Tôi không nhớ&quot; ngày Tết — kết quả lấy theo năm dương lịch {nam}. Nếu

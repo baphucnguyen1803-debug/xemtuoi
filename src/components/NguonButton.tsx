@@ -14,7 +14,7 @@ export function NguonButton({ muc }: Props) {
       <button
         type="button"
         className="btn-secondary"
-        style={{ minHeight: 40, fontSize: 16 }}
+        style={{ minHeight: 48, fontSize: 16 }}
         aria-expanded={mo}
         aria-controls={panelId}
         onClick={() => setMo((v) => !v)}
