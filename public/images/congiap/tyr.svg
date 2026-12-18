@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF8EE"/>
+      <stop offset="100%" stop-color="#8FD0F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="20" fill="url(#g)"/>
+  <circle cx="80" cy="68" r="36" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="80" cy="68" r="28" fill="#2EC4B6" opacity="0.25"/>
+  <text x="80" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="#1F3A68">Tỵ</text>
+  <text x="80" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#1F3A68" opacity="0.8">2027</text>
+</svg>

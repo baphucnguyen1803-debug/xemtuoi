@@ -1,6 +1,26 @@
 import { Link } from 'react-router-dom'
+import { Sparkles, Shield, Palette, Gift, BadgeCheck } from 'lucide-react'
 import { RIG_IDS, CON_GIAP_TEN } from '../lib/rig'
 import { LogoPlaceholder } from '../components/LogoPlaceholder'
+
+const LOI_ICH = [
+  {
+    icon: Sparkles,
+    text: 'Sao chiếu mệnh 2027',
+  },
+  {
+    icon: Shield,
+    text: 'Thái Tuế, Tam Tai',
+  },
+  {
+    icon: Palette,
+    text: 'Màu hợp mệnh',
+  },
+  {
+    icon: Gift,
+    text: 'Thiệp Tết có tên người nhận',
+  },
+] as const
 
 /** M0 — pattern: single-focus welcome (page-patterns). */
 export function ManChao() {
@@ -12,13 +32,80 @@ export function ManChao() {
         <p className="muted">
           Chọn năm sinh, xem mình đứng đâu trong năm Đinh Mùi, rồi làm thiệp gửi Zalo.
         </p>
-        <div className="zodiac-grid" aria-hidden="true">
+        <div className="zodiac-grid" aria-label="12 con giáp">
           {RIG_IDS.map((id) => (
-            <div key={id} className="zodiac-placeholder">
-              {CON_GIAP_TEN[id]}
-            </div>
+            <figure key={id} className="zodiac-tile">
+              <img
+                src={`/images/congiap/${id}.svg`}
+                alt=""
+                width={80}
+                height={80}
+                draggable={false}
+              />
+              <figcaption>{CON_GIAP_TEN[id]}</figcaption>
+            </figure>
           ))}
         </div>
+
+        <ul
+          style={{
+            listStyle: 'none',
+            padding: 0,
+            margin: '16px 0 0',
+            display: 'grid',
+            gap: 12,
+          }}
+        >
+          {LOI_ICH.map(({ icon: Icon, text }) => (
+            <li
+              key={text}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 12,
+                fontSize: 18,
+                color: 'var(--navy)',
+              }}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  width: 40,
+                  height: 40,
+                  minWidth: 40,
+                  borderRadius: 12,
+                  background: 'var(--cream)',
+                  border: '2px solid var(--teal)',
+                  display: 'grid',
+                  placeItems: 'center',
+                  color: 'var(--navy)',
+                }}
+              >
+                <Icon size={22} strokeWidth={2.4} />
+              </span>
+              {text}
+            </li>
+          ))}
+        </ul>
+
+        <p
+          className="muted"
+          style={{
+            marginTop: 16,
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: 8,
+            fontSize: 16,
+          }}
+        >
+          <BadgeCheck
+            size={22}
+            strokeWidth={2.4}
+            aria-hidden="true"
+            style={{ flexShrink: 0, marginTop: 2, color: 'var(--green)' }}
+          />
+          <span>Miễn phí, không cần đăng ký, không lưu thông tin của bạn.</span>
+        </p>
       </div>
       <Link className="btn-primary" to="/nam-sinh" style={{ textDecoration: 'none' }}>
         Bắt đầu

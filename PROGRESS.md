@@ -2,24 +2,23 @@
 
 ## Đã làm
 
-- [x] Docs + scaffold + vendor + lớp 2
-- [x] Review Claude lần 1–3 + test diện rộng (d4c8e53)
-- [x] Sửa theo Claude retest d4c8e53:
-  1. `loiQuaDai` tính **sau fit** (wrap đủ ở `loiSize` cuối > `maxLoiLines`); M4 dùng `layoutThiepChu`
-  2. `MAX_TEN` = 30 + `maxLength`; dán quá dài → "Tên dài quá 30 ký tự"
-  3. Hình Zalo: chữ không lẹm ở 360 px
-  4. Thanh dưới: ảnh ≥ 48 px rộng
-  5. `giao-thua` story: pháo hoa trên khung con giáp
-  6. Link kết quả sai: `LinkKetQuaSai` → `/nam-sinh` + câu báo thống nhất
+- [x] Docs + scaffold + vendor + lớp 2 + review kỹ thuật (591185f)
+- [x] UX/nội dung (sau 591185f):
+  1. `ConGiapView`: đèn Tuoi12Kit.Lights + ACES / SRGB
+  2. M0: ảnh con giáp tĩnh (không giống nút) + 4 lợi ích Lucide + dòng tin cậy
+  3. M2: màu hợp (swatch) + **Là gì?** từ `giai_thich` + Tam Tai tiếp theo
+  4. M3: vòng 5 hành SVG sinh/khắc + câu quan hệ thường + swatch; bỏ 3D cuối thẻ
+  5. Cách tính: bỏ dòng MẪU trên UI; mục Tam Tai / nạp âm / màu; Nguồn có ngày
+  6. M1: Nam/Nữ Lucide (Mars/Venus), cao ≥ 56 px
 
 ## Test / build
 
-- `npm test`: **83/83 pass**
+- `npm test`: **87/87 pass**
 - `vite build`: OK
 - `npm run build` (kèm check-lien-ket): vẫn **fail có chủ đích** khi link `#`
 
 ## Đang chờ
 
-- [ ] `tuoi-2027.json` thật (còn MẪU)
+- [ ] `tuoi-2027.json` thật (còn MẪU; `giai_thich` tạm)
 - [ ] Link fanpage / Messenger / playlist
-- [ ] 36 ảnh WebP thiệp (22/12)
+- [ ] 36 ảnh WebP thiệp (22/12); ảnh con giáp trang đầu thay SVG tạm

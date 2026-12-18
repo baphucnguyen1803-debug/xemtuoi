@@ -50,7 +50,8 @@
       "ten": "xemlicham.com (đối chiếu ngaydep.com)",
       "link": "https://xemlicham.com",
       "ngay_truy_cap": "2026-12-18"
-    }
+    },
+    "giai_thich": "MẪU — Sao chiếu mệnh: theo dân gian, mỗi năm một trong chín sao được cho là chiếu vào tuổi của bạn (tính theo tuổi mụ và giới tính)."
   },
   "thai_tue_2027": {
     "pho_bien": ["mui", "suu", "tys", "tuat"],
@@ -76,7 +77,8 @@
       "ten": "VTC News",
       "link": "https://vtc.vn",
       "ngay_truy_cap": "2026-12-18"
-    }
+    },
+    "giai_thich": "MẪU — Thái Tuế: theo dân gian, năm trùng hoặc xung với tuổi của bạn được gọi là phạm Thái Tuế, nên cẩn trọng hơn trong việc lớn."
   },
   "tam_tai": {
     "nhom": [
@@ -93,7 +95,8 @@
       "ten": "chogia.vn",
       "link": "https://chogia.vn",
       "ngay_truy_cap": "2026-12-18"
-    }
+    },
+    "giai_thich": "MẪU — Tam Tai: theo dân gian, là ba năm liền nhau được cho là nên cẩn trọng hơn, theo nhóm tuổi tam hợp."
   },
   "quan_he_mui": {
     "nhi_hop": ["ngo"],

@@ -5,15 +5,14 @@ import { CON_GIAP_TEN, modelUrl } from '../lib/rig'
 type Props = {
   id: RigId
   size?: number
-  /** V1: tư thế tĩnh; V1.1 sẽ thêm động tác */
   className?: string
 }
 
 /**
  * Hiển thị mô hình con giáp (GLB đã nén meshopt).
- * Chuẩn hoá hướng mặt + vật liệu qua makeInstFrom của rigCore
- * (bỏ normal map, metallic = 0, xoay theo faceAng/bodyAng).
- * Fit theo bounding box cả con (chiều cao), căn giữa, lề 8%.
+ * Đèn theo Tuoi12Kit.Lights (remotion-econ): Ambient 0.95,
+ * Hemisphere (#FFF,#8FD0F2,0.6), Directional 1.35@(5,12,8) + 0.35@(-6,5,6);
+ * ACESFilmicToneMapping + SRGBColorSpace.
  */
 export function ConGiapView({ id, size = 160, className }: Props) {
   const hostRef = useRef<HTMLDivElement>(null)
@@ -42,7 +41,6 @@ export function ConGiapView({ id, size = 160, className }: Props) {
         if (disposed) return
 
         const scene = new THREE.Scene()
-        // FOV hẹp + camera xa hơn để dễ fit chiều cao đồng đều
         const camera = new THREE.PerspectiveCamera(28, 1, 0.05, 100)
 
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
@@ -50,13 +48,19 @@ export function ConGiapView({ id, size = 160, className }: Props) {
         renderer.setPixelRatio(dpr)
         renderer.setSize(size, size)
         renderer.setClearColor(0x000000, 0)
+        renderer.toneMapping = THREE.ACESFilmicToneMapping
+        renderer.outputColorSpace = THREE.SRGBColorSpace
         host.replaceChildren(renderer.domElement)
 
-        const hemi = new THREE.HemisphereLight(0xffffff, 0x8fd0f2, 1.15)
-        scene.add(hemi)
-        const dir = new THREE.DirectionalLight(0xffffff, 0.95)
-        dir.position.set(2, 4, 3)
-        scene.add(dir)
+        // Tuoi12Kit.Lights
+        scene.add(new THREE.AmbientLight(0xffffff, 0.95))
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x8fd0f2, 0.6))
+        const key = new THREE.DirectionalLight(0xffffff, 1.35)
+        key.position.set(5, 12, 8)
+        scene.add(key)
+        const fill = new THREE.DirectionalLight(0xffffff, 0.35)
+        fill.position.set(-6, 5, 6)
+        scene.add(fill)
 
         const loader = new GLTFLoader()
         loader.setMeshoptDecoder(MeshoptDecoder)
@@ -67,12 +71,10 @@ export function ConGiapView({ id, size = 160, className }: Props) {
         const inst = makeInstFrom(gltf, def)
         const root = inst.root
 
-        // Đặt chân xuống sàn, tâm ngang; xoay để mặt nhìn thẳng ra camera (+Z)
         root.position.set(inst.off[0], inst.off[1], inst.off[2])
         root.rotation.y = -inst.yaw0
         root.updateMatrixWorld(true)
 
-        // Fit theo bbox CẢ con (ưu tiên chiều cao), lề 8%, căn giữa dọc
         const box = new THREE.Box3().setFromObject(root)
         const center = box.getCenter(new THREE.Vector3())
         root.position.x -= center.x
@@ -83,8 +85,6 @@ export function ConGiapView({ id, size = 160, className }: Props) {
         const box2 = new THREE.Box3().setFromObject(root)
         const extent = box2.getSize(new THREE.Vector3())
         const fitHeight = extent.y || 1
-
-        // Fit theo CHIỀU CAO (lề 8%) — mọi con cùng tỉ lệ chiều cao (kể cả Ngọ rộng)
         const MARGIN = 0.08
         const targetFrac = 1 - MARGIN * 2
         const fovRad = (camera.fov * Math.PI) / 180
@@ -92,10 +92,8 @@ export function ConGiapView({ id, size = 160, className }: Props) {
         camera.position.set(0, 0, dist)
         camera.lookAt(0, 0, 0)
         const visibleH = 2 * dist * Math.tan(fovRad / 2)
-        const scale = (targetFrac * visibleH) / fitHeight
-        root.scale.setScalar(scale)
+        root.scale.setScalar((targetFrac * visibleH) / fitHeight)
 
-        // Căn giữa lại sau scale (bbox quanh origin)
         root.updateMatrixWorld(true)
         const box3 = new THREE.Box3().setFromObject(root)
         const c3 = box3.getCenter(new THREE.Vector3())

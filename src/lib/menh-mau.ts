@@ -181,4 +181,23 @@ export function nhanQuanHeNam(qh: QuanHeNam): string {
   return NHAN_QUAN_HE_NAM[qh]
 }
 
+/** Câu quan hệ viết thường, ví dụ: "Thổ khắc Thuỷ: theo dân gian, …" */
+export function cauQuanHeNamThuong(hanhNguoi: NguHanh): string {
+  const a = NGU_HANH_TEN[hanhNguoi]
+  const b = NGU_HANH_TEN[NAM_2027_MENH.hanh]
+  const qh = quanHeVoiNam2027(hanhNguoi)
+  switch (qh) {
+    case 'khac':
+      return `${a} khắc ${b}: theo dân gian, mệnh của bạn khắc mệnh năm 2027.`
+    case 'bi_khac':
+      return `${b} khắc ${a}: theo dân gian, mệnh năm 2027 khắc mệnh của bạn.`
+    case 'sinh':
+      return `${a} sinh ${b}: theo dân gian, mệnh của bạn sinh mệnh năm 2027.`
+    case 'sinh_ra':
+      return `${b} sinh ${a}: theo dân gian, mệnh năm 2027 sinh mệnh của bạn.`
+    default:
+      return `${a} cùng hành ${b}: theo dân gian, mệnh của bạn cùng hành với năm 2027.`
+  }
+}
+
 export { SINH, KHAC, SINH_RA, KHAC_MENH }

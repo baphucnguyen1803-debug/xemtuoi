@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { Mars, Venus } from 'lucide-react'
 import { tetSolarDate } from '../lib/amlich'
 import type { GioiTinh } from '../lib/sao-chieu-menh'
 
@@ -162,11 +163,15 @@ export function ManNamSinh() {
             className="btn-secondary"
             aria-pressed={gioiTinh === 'nam'}
             style={{
+              minHeight: 56,
+              fontSize: 18,
+              gap: 8,
               background: gioiTinh === 'nam' ? 'var(--cream)' : 'var(--white)',
               borderColor: gioiTinh === 'nam' ? 'var(--navy)' : 'var(--teal)',
             }}
             onClick={() => setGioiTinh('nam')}
           >
+            <Mars size={24} strokeWidth={2.4} aria-hidden="true" />
             Nam
           </button>
           <button
@@ -174,11 +179,15 @@ export function ManNamSinh() {
             className="btn-secondary"
             aria-pressed={gioiTinh === 'nu'}
             style={{
+              minHeight: 56,
+              fontSize: 18,
+              gap: 8,
               background: gioiTinh === 'nu' ? 'var(--cream)' : 'var(--white)',
               borderColor: gioiTinh === 'nu' ? 'var(--navy)' : 'var(--teal)',
             }}
             onClick={() => setGioiTinh('nu')}
           >
+            <Venus size={24} strokeWidth={2.4} aria-hidden="true" />
             Nữ
           </button>
         </div>

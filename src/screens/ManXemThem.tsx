@@ -7,9 +7,7 @@ import {
   napAmTuNamAm,
   NAM_2027_MENH,
   NGU_HANH_TEN,
-  quanHeVoiNam2027,
-  nhanQuanHeNam,
-  type NguHanh,
+  cauQuanHeNamThuong,
 } from '../lib/menh-mau'
 import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { CON_GIAP_TEN, RIG_IDS } from '../lib/rig'
@@ -22,19 +20,12 @@ import {
   XUNG_MUI,
 } from '../lib/quan-he-mui'
 import { MucDoBadge } from '../components/MucDoBadge'
-import { ConGiapView } from '../components/ConGiapView'
 import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
+import { VongNguHanh } from '../components/VongNguHanh'
+import { MauSwatch } from '../components/MauSwatch'
 
 const DISCLAIMER =
   'Nội dung theo quan niệm dân gian, chỉ nhằm mục đích tham khảo thông tin, không phải lời khuyên.'
-
-const HANH_NHAN: Record<NguHanh, string> = {
-  kim: 'Đồng xu',
-  moc: 'Cây',
-  thuy: 'Nước',
-  hoa: 'Lửa',
-  tho: 'Đất',
-}
 
 function parseGioi(raw: string | null): GioiTinh | null {
   if (raw === 'nam' || raw === 'nu') return raw
@@ -69,7 +60,6 @@ export function ManXemThem() {
   const saoDai = daiSao(lunarYear, gioi, 2027, 2034)
   const nap = napAmTuNamAm(lunarYear)
   const mau = mauHopTheoNamAm(lunarYear)
-  const qhNam = quanHeVoiNam2027(nap.hanh)
   const thaiTue = danhGiaThaiTue2027(rigId)
   const q = 140
   const cx = q
@@ -263,36 +253,15 @@ export function ManXemThem() {
               Con giáp tính theo năm sinh ({CON_GIAP_TEN[rigId]}), mệnh tính theo can chi năm sinh (
               {canChi} → {nap.ten}). Hai người cùng tuổi {CON_GIAP_TEN[rigId]} có thể khác mệnh.
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '12px 0' }}>
-              {(['kim', 'moc', 'thuy', 'hoa', 'tho'] as NguHanh[]).map((h) => (
-                <div
-                  key={h}
-                  style={{
-                    padding: '8px 12px',
-                    borderRadius: 12,
-                    background: h === nap.hanh || h === NAM_2027_MENH.hanh ? 'var(--cream)' : 'var(--white)',
-                    border:
-                      h === nap.hanh
-                        ? '3px solid var(--orange)'
-                        : h === NAM_2027_MENH.hanh
-                          ? '3px solid var(--blue)'
-                          : '2px solid var(--teal)',
-                    minWidth: 72,
-                    textAlign: 'center',
-                  }}
-                >
-                  <div className="muted" aria-hidden="true">
-                    {HANH_NHAN[h]}
-                  </div>
-                  <strong>{NGU_HANH_TEN[h]}</strong>
-                  {h === nap.hanh ? <div className="muted">Bạn</div> : null}
-                  {h === NAM_2027_MENH.hanh ? <div className="muted">2027</div> : null}
-                </div>
-              ))}
+            <p className="muted" style={{ marginTop: 8 }}>
+              Cam = mệnh của bạn ({NGU_HANH_TEN[nap.hanh]}). Xanh dương = năm 2027 (
+              {NAM_2027_MENH.ten}).
+            </p>
+            <div style={{ margin: '12px 0' }}>
+              <VongNguHanh hanhBan={nap.hanh} hanhNam={NAM_2027_MENH.hanh} />
             </div>
-            <p className="muted">
-              Mệnh của bạn ({NGU_HANH_TEN[nap.hanh]}) và năm 2027 ({NAM_2027_MENH.ten}): quan hệ{' '}
-              <strong>{nhanQuanHeNam(qhNam)}</strong> (theo vòng ngũ hành dân gian).
+            <p style={{ fontSize: 18 }}>
+              {cauQuanHeNamThuong(nap.hanh)}
             </p>
             <MauHang tieuDe="Màu bản mệnh" mau={mau.banMenh} lyDo="Cùng hành với mệnh của bạn." />
             <MauHang
@@ -305,9 +274,6 @@ export function ManXemThem() {
               mau={mau.hanChe}
               lyDo="Hành khắc mệnh của bạn."
             />
-            <div style={{ marginTop: 12 }}>
-              <ConGiapView id={rigId} size={180} />
-            </div>
             <p className="disclaimer">{DISCLAIMER}</p>
             <Link className="btn-secondary" to="/cach-tinh">
               Cách tính
@@ -342,18 +308,7 @@ function MauHang({
       <p className="muted">{lyDo}</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         {mau.map((m) => (
-          <span
-            key={m}
-            style={{
-              padding: '8px 12px',
-              borderRadius: 12,
-              background: 'var(--white)',
-              border: '2px solid var(--teal)',
-              color: 'var(--navy)',
-            }}
-          >
-            {m}
-          </span>
+          <MauSwatch key={m} ten={m} size={32} />
         ))}
       </div>
     </div>

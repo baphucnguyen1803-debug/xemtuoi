@@ -9,10 +9,14 @@ import {
 import { saoChieuMenh, type GioiTinh } from '../lib/sao-chieu-menh'
 import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { danhGiaTamTai } from '../lib/tam-tai'
+import { mauHopTheoNamAm } from '../lib/menh-mau'
+import { layGiaiThich } from '../lib/nguon-tuoi'
 import { MucDoBadge } from '../components/MucDoBadge'
 import { ConGiapView } from '../components/ConGiapView'
 import { NguonButton } from '../components/NguonButton'
 import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
+import { LaGiButton } from '../components/LaGiButton'
+import { MauSwatch } from '../components/MauSwatch'
 
 const DISCLAIMER =
   'Nội dung theo quan niệm dân gian, chỉ nhằm mục đích tham khảo thông tin, không phải lời khuyên.'
@@ -45,6 +49,8 @@ export function ManKetQua() {
   const sao = saoChieuMenh(tMu, gioi)
   const thaiTue = danhGiaThaiTue2027(rigId)
   const tamTai = danhGiaTamTai(rigId, 2027)
+  const mau = mauHopTheoNamAm(lunarYear)
+  const mauHien = [...mau.banMenh, ...mau.tuongSinh].slice(0, 4)
 
   return (
     <main>
@@ -72,6 +78,7 @@ export function ManKetQua() {
             <span>{sao.ten}</span>
             <MucDoBadge nhan={sao.nhan} mucDo={sao.mucDo} />
           </div>
+          <LaGiButton tieuDe="Sao chiếu mệnh" giaiThich={layGiaiThich('sao_chieu_menh')} />
           <NguonButton muc="sao_chieu_menh" />
         </li>
         <li className="card">
@@ -83,6 +90,7 @@ export function ManKetQua() {
           <p className="muted" style={{ marginTop: 8 }}>
             {thaiTue.giaiThich}
           </p>
+          <LaGiButton tieuDe="Thái Tuế" giaiThich={layGiaiThich('thai_tue')} />
           <NguonButton muc="thai_tue" />
         </li>
         <li className="card">
@@ -91,7 +99,33 @@ export function ManKetQua() {
             <span>{tamTai.gapTamTai ? 'Đang trong chu kỳ' : 'Không gặp năm này'}</span>
             <MucDoBadge nhan={tamTai.nhan} mucDo={tamTai.mucDo} />
           </div>
+          {!tamTai.gapTamTai && tamTai.namTamTai ? (
+            <p className="muted" style={{ marginTop: 8 }}>
+              Tam Tai tiếp theo: {tamTai.namTamTai[0]}–{tamTai.namTamTai[2]}
+            </p>
+          ) : null}
+          <LaGiButton tieuDe="Tam Tai" giaiThich={layGiaiThich('tam_tai')} />
           <NguonButton muc="tam_tai" />
+        </li>
+        <li className="card">
+          <strong>Màu hợp mệnh</strong>
+          <p className="muted" style={{ marginTop: 4 }}>
+            Theo mệnh {mau.menhTen}
+          </p>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 8,
+              marginTop: 8,
+              justifyContent: 'flex-start',
+            }}
+          >
+            {mauHien.map((m) => (
+              <MauSwatch key={m} ten={m} size={32} />
+            ))}
+          </div>
+          <NguonButton muc="mau_hop" />
         </li>
       </ul>
 
