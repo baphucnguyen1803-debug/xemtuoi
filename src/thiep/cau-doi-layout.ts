@@ -1,6 +1,12 @@
 import { KICH_THUOC, LOGO_W, SAFE, type KhoThiep } from './types'
 
 const MARGIN_TRONG_DAI = 12
+/** Dải đỏ kết thúc trên dòng Gửi ít nhất 32 px */
+export const GAP_STRIP_GUI = 32
+/** Font chữ trong dải tối thiểu (ưu tiên nới dải thay vì thu chữ) */
+export const MIN_STRIP_FONT = 44
+/** Chiều rộng dải tối thiểu khổ story */
+export const MIN_STRIP_WIDTH_STORY = 200
 
 /** Tách vế câu đối thành từng chữ (theo khoảng trắng). */
 export function tachChu(ve: string): string[] {
@@ -11,7 +17,7 @@ export type MeasureFn = (text: string, fontSize: number) => number
 
 /**
  * Bố cục dải câu đối: 7 chữ xếp dọc, không chạm dòng Gửi/Từ và vùng logo.
- * Tự giảm cỡ chữ hoặc nới dải để chữ rộng nhất vừa (chừa lề 12 px).
+ * Ưu tiên nới dải rộng (story ≥ 200 px) để giữ cỡ chữ ≥ 44; chỉ giảm font khi hết chỗ.
  */
 export function layoutCauDoi(
   kho: KhoThiep,
@@ -24,38 +30,45 @@ export function layoutCauDoi(
   const guiTuTop = logoZoneTop - guiTuBlockH
   const titleBottom = SAFE + 80
   const stripTop = titleBottom + 24
-  const stripBottom = guiTuTop - 24
+  const stripBottom = guiTuTop - GAP_STRIP_GUI
   const stripHeight = Math.max(200, stripBottom - stripTop)
   const maxWords = 7
   const lineHeight = stripHeight / maxWords
 
-  let stripWidth = 160
-  let fontSize = Math.floor(Math.min(stripWidth * 0.42, lineHeight * 0.72))
+  // Chừa chỗ giữa cho con giáp (~280–320)
+  const maxStrip = Math.floor((w - SAFE * 2 - (kho === 'story' ? 280 : 240)) / 2)
+  let stripWidth = kho === 'story' ? MIN_STRIP_WIDTH_STORY : 180
+  stripWidth = Math.min(stripWidth, maxStrip)
+
+  let fontSize = Math.floor(Math.min(stripWidth * 0.42, lineHeight * 0.72, 56))
+  // Ưu tiên giữ ≥ 44
+  fontSize = Math.max(fontSize, Math.min(MIN_STRIP_FONT, Math.floor(lineHeight * 0.72)))
 
   const words = [...tachChu(opts?.ve1 ?? ''), ...tachChu(opts?.ve2 ?? '')]
   const widest = words.reduce((a, b) => (a.length >= b.length ? a : b), '')
 
   if (opts?.measure && widest) {
-    const maxStrip = Math.floor((w - SAFE * 2 - 320) / 2) // chừa chỗ giữa cho con giáp
-    // Giảm font trước
-    while (fontSize > 18) {
-      const ww = opts.measure(widest, fontSize)
-      if (ww <= stripWidth - MARGIN_TRONG_DAI * 2) break
-      fontSize -= 1
-    }
-    // Nếu vẫn rộng: nới dải
+    // 1) Nới dải trước để giữ font ≥ 44
     let ww = opts.measure(widest, fontSize)
     while (ww > stripWidth - MARGIN_TRONG_DAI * 2 && stripWidth < maxStrip) {
       stripWidth = Math.min(maxStrip, stripWidth + 8)
       ww = opts.measure(widest, fontSize)
     }
-    // Vẫn rộng: giảm font thêm
-    while (ww > stripWidth - MARGIN_TRONG_DAI * 2 && fontSize > 14) {
+    // 2) Nếu đã max strip mà vẫn rộng: giảm font (không xuống dưới 44 nếu còn chỗ theo chiều cao)
+    while (ww > stripWidth - MARGIN_TRONG_DAI * 2 && fontSize > MIN_STRIP_FONT) {
+      fontSize -= 1
+      ww = opts.measure(widest, fontSize)
+    }
+    // 3) Vẫn rộng: buộc giảm dưới 44
+    while (ww > stripWidth - MARGIN_TRONG_DAI * 2 && fontSize > 28) {
       fontSize -= 1
       ww = opts.measure(widest, fontSize)
     }
   } else {
-    fontSize = Math.floor(Math.min(stripWidth * 0.42, lineHeight * 0.72))
+    fontSize = Math.max(
+      MIN_STRIP_FONT,
+      Math.floor(Math.min(stripWidth * 0.42, lineHeight * 0.72)),
+    )
   }
 
   const textStartY = stripTop + lineHeight / 2
@@ -70,6 +83,7 @@ export function layoutCauDoi(
     stripLeftX: SAFE,
     stripRightX: w - SAFE - stripWidth,
     guiTuTop,
+    gapStripGui: GAP_STRIP_GUI,
     maxWords,
     lineHeight,
     fontSize,
@@ -94,6 +108,7 @@ export function chuDaiNhatTrongDai(
   usedHeight: number
   stripHeight: number
   fontFitsWidth: boolean
+  gapToGui: number
 } {
   const words = tachChu(ve)
   const layout = layoutCauDoi(kho, { ve1: ve, ve2: ve, measure })
@@ -109,5 +124,6 @@ export function chuDaiNhatTrongDai(
     usedHeight,
     stripHeight: layout.stripHeight,
     fontFitsWidth,
+    gapToGui: layout.guiTuTop - layout.stripBottom,
   }
 }

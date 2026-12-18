@@ -3,6 +3,7 @@ import { CON_GIAP_TEN } from '../lib/rig'
 import { KICH_THUOC, LOGO_W, SAFE, type ThiepInput } from './types'
 import { LIEN_KET } from '../config/lien-ket'
 import { layoutCauDoi, tachChu } from './cau-doi-layout'
+import { layoutThiepChu } from './thiep-chu-layout'
 
 const FONT = '"Be Vietnam Pro", system-ui, sans-serif'
 
@@ -22,35 +23,6 @@ function roundRect(
   ctx.arcTo(x, y + h, x, y, rr)
   ctx.arcTo(x, y, x + w, y, rr)
   ctx.closePath()
-}
-
-function wrapText(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  x: number,
-  y: number,
-  maxWidth: number,
-  lineHeight: number,
-  maxLines = 5,
-) {
-  const words = text.trim().split(/\s+/).filter(Boolean)
-  const lines: string[] = []
-  let line = ''
-  for (const word of words) {
-    const test = line ? `${line} ${word}` : word
-    if (ctx.measureText(test).width > maxWidth && line) {
-      lines.push(line)
-      line = word
-    } else {
-      line = test
-    }
-  }
-  if (line) lines.push(line)
-  const shown = lines.slice(0, maxLines)
-  shown.forEach((l, i) => {
-    ctx.fillText(l, x, y + i * lineHeight)
-  })
-  return shown.length * lineHeight
 }
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -101,7 +73,7 @@ function veConGiapPlaceholder(
   ctx.lineWidth = 6
   ctx.stroke()
   ctx.fillStyle = HAPPY.navy
-  ctx.font = `700 48px ${FONT}`
+  ctx.font = `700 ${Math.max(28, Math.floor(size * 0.18))}px ${FONT}`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillText(ten, cx, cy)
@@ -136,17 +108,33 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
 
   const dem = input.mau === 'giao-thua' || !!input.nenDem
   const tenGiap = CON_GIAP_TEN[input.rigId]
-  const measure = (text: string, fontSize: number) => {
+  const measureBold = (text: string, fontSize: number) => {
     ctx.font = `700 ${fontSize}px ${FONT}`
     return ctx.measureText(text).width
   }
+  const measureAny = (text: string, fontPx: number, weight: 400 | 700) => {
+    ctx.font = `${weight} ${fontPx}px ${FONT}`
+    return ctx.measureText(text).width
+  }
+
+  const chu = layoutThiepChu({
+    kho: input.kho,
+    mau: input.mau,
+    gui: input.gui,
+    tu: input.tu,
+    loiChuc: input.loiChuc,
+    measure: measureAny,
+  })
+
   const cauDoiLayout =
     input.mau === 'cau-doi'
-      ? layoutCauDoi(input.kho, { ve1: input.ve1, ve2: input.ve2, measure })
+      ? layoutCauDoi(input.kho, {
+          ve1: input.ve1,
+          ve2: input.ve2,
+          measure: measureBold,
+          // đồng bộ guiTuTop với layout chữ
+        })
       : null
-
-  const logoH = Math.round((LOGO_W * 365) / 1011)
-  const logoZoneTop = h - SAFE - logoH - 16
 
   // --- Nền ---
   if (input.mau === 'giao-thua') {
@@ -168,7 +156,6 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
       }
     }
   } else if (input.mau === 'bao-li-xi') {
-    // Hạ hộp navy; tiêu đề nằm trong hộp, cách viền cam
     ctx.fillStyle = HAPPY.red
     ctx.fillRect(0, 0, w, h)
     const boxX = 80
@@ -209,23 +196,22 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
     }
   }
 
-  // --- Tiêu đề + con giáp ---
-  let giapCy: number
-  let giapSize: number
+  // --- Tiêu đề + con giáp (theo layout đã fit chiều cao) ---
+  const giapCy = chu.giapCy
+  const giapSize = chu.giapSize
+
   if (input.mau === 'kinh-lup') {
     ctx.fillStyle = dem ? HAPPY.white : HAPPY.navy
     ctx.textAlign = 'center'
     ctx.textBaseline = 'top'
     ctx.font = `700 52px ${FONT}`
     ctx.fillText('Soi vận may 2027', w / 2, SAFE + 20)
-    giapCy = input.kho === 'story' ? 520 : 420
-    giapSize = input.kho === 'story' ? 420 : 320
     ctx.strokeStyle = HAPPY.navy
     ctx.lineWidth = 12
     ctx.beginPath()
-    ctx.arc(w / 2, giapCy, giapSize / 2 - 20, 0, Math.PI * 2)
+    ctx.arc(w / 2, giapCy, Math.max(40, giapSize / 2 - 20), 0, Math.PI * 2)
     ctx.stroke()
-    veConGiapPlaceholder(ctx, w / 2, giapCy, giapSize - 80, tenGiap)
+    veConGiapPlaceholder(ctx, w / 2, giapCy, Math.max(80, giapSize - 80), tenGiap)
   } else if (input.mau === 'cau-doi' && cauDoiLayout) {
     ctx.fillStyle = dem ? HAPPY.white : HAPPY.navy
     ctx.textAlign = 'center'
@@ -240,15 +226,10 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
     ctx.fill()
     veCauDoiDoc(ctx, input.ve1 ?? '', cauDoiLayout.stripLeftX, cauDoiLayout)
     veCauDoiDoc(ctx, input.ve2 ?? '', cauDoiLayout.stripRightX, cauDoiLayout)
-    giapCy = Math.min(
-      (cauDoiLayout.stripTop + cauDoiLayout.stripBottom) / 2,
-      cauDoiLayout.guiTuTop - 180,
-    )
-    giapSize = Math.min(input.kho === 'story' ? 360 : 260, cauDoiLayout.stripHeight * 0.5)
-    veConGiapPlaceholder(ctx, w / 2, giapCy, giapSize, tenGiap)
+    const midY = (cauDoiLayout.stripTop + cauDoiLayout.stripBottom) / 2
+    const cauGiap = Math.min(giapSize, cauDoiLayout.stripHeight * 0.45)
+    veConGiapPlaceholder(ctx, w / 2, midY, cauGiap, tenGiap)
   } else if (input.mau === 'bao-li-xi') {
-    giapCy = input.kho === 'story' ? 560 : 480
-    giapSize = input.kho === 'story' ? 400 : 300
     veConGiapPlaceholder(ctx, w / 2, giapCy, giapSize, tenGiap)
   } else {
     ctx.fillStyle = dem ? HAPPY.white : HAPPY.navy
@@ -256,8 +237,6 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
     ctx.textBaseline = 'top'
     ctx.font = `700 52px ${FONT}`
     ctx.fillText('Chúc mừng năm mới', w / 2, SAFE + 20)
-    giapCy = input.kho === 'story' ? 560 : 450
-    giapSize = input.kho === 'story' ? 440 : 340
     veConGiapPlaceholder(ctx, w / 2, giapCy, giapSize, tenGiap)
   }
 
@@ -274,31 +253,30 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
     ctx.fillText('2027', w - SAFE - 120, SAFE + 140)
   }
 
-  // --- Gửi / Từ / lời chúc (48 / 52–56 px, tối đa 5 dòng) ---
-  const guiTuTop =
+  // --- Gửi / Từ / lời chúc (đã đo fit) ---
+  // Với cau-doi: dùng guiTuTop từ layout dải
+  const guiY =
     input.mau === 'cau-doi' && cauDoiLayout
       ? cauDoiLayout.guiTuTop
-      : input.kho === 'story'
-        ? Math.max(giapCy! + giapSize! / 2 + 40, (giapCy! + logoZoneTop) / 2 - 80)
-        : logoZoneTop - 280
-
-  // Không đè logo
-  const y = Math.min(guiTuTop, logoZoneTop - 220)
+      : chu.guiY
+  const tuY =
+    input.mau === 'cau-doi' && cauDoiLayout
+      ? cauDoiLayout.guiTuTop + chu.guiTuSize + 16
+      : chu.tuY
 
   ctx.fillStyle = dem || input.mau === 'bao-li-xi' ? HAPPY.white : HAPPY.navy
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
-  ctx.font = `700 48px ${FONT}`
-  const boxX = SAFE + 24
-  const boxW = w - SAFE * 2 - LOGO_W - 48
+  ctx.font = `700 ${chu.guiTuSize}px ${FONT}`
+  ctx.fillText(`Gửi: ${input.gui || '…'}`, chu.textX, guiY)
+  ctx.fillText(`Từ: ${input.tu || '…'}`, chu.textX, tuY)
 
-  ctx.fillText(`Gửi: ${input.gui || '…'}`, boxX, y)
-  ctx.fillText(`Từ: ${input.tu || '…'}`, boxX, y + 64)
-
-  if (input.mau !== 'cau-doi') {
-    const loiSize = input.kho === 'story' ? 56 : 52
-    ctx.font = `400 ${loiSize}px ${FONT}`
-    wrapText(ctx, input.loiChuc, boxX, y + 150, boxW, loiSize + 12, 5)
+  if (input.mau !== 'cau-doi' && chu.loiLines.length > 0) {
+    ctx.font = `400 ${chu.loiSize}px ${FONT}`
+    const lineH = chu.loiSize + 12
+    chu.loiLines.forEach((line, i) => {
+      ctx.fillText(line, chu.textX, chu.loiY + i * lineH)
+    })
   }
 
   await veLogoVaDomain(ctx, w, h, dem || input.mau === 'bao-li-xi')

@@ -13,6 +13,7 @@ type Props = {
  * Hiển thị mô hình con giáp (GLB đã nén meshopt).
  * Chuẩn hoá hướng mặt + vật liệu qua makeInstFrom của rigCore
  * (bỏ normal map, metallic = 0, xoay theo faceAng/bodyAng).
+ * Fit theo bounding box cả con (chiều cao), căn giữa, lề 8%.
  */
 export function ConGiapView({ id, size = 160, className }: Props) {
   const hostRef = useRef<HTMLDivElement>(null)
@@ -41,9 +42,8 @@ export function ConGiapView({ id, size = 160, className }: Props) {
         if (disposed) return
 
         const scene = new THREE.Scene()
-        const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100)
-        camera.position.set(0, 1.1, 3.2)
-        camera.lookAt(0, 0.7, 0)
+        // FOV hẹp + camera xa hơn để dễ fit chiều cao đồng đều
+        const camera = new THREE.PerspectiveCamera(28, 1, 0.05, 100)
 
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
         const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -52,9 +52,9 @@ export function ConGiapView({ id, size = 160, className }: Props) {
         renderer.setClearColor(0x000000, 0)
         host.replaceChildren(renderer.domElement)
 
-        const hemi = new THREE.HemisphereLight(0xffffff, 0x8fd0f2, 1.1)
+        const hemi = new THREE.HemisphereLight(0xffffff, 0x8fd0f2, 1.15)
         scene.add(hemi)
-        const dir = new THREE.DirectionalLight(0xffffff, 0.9)
+        const dir = new THREE.DirectionalLight(0xffffff, 0.95)
         dir.position.set(2, 4, 3)
         scene.add(dir)
 
@@ -70,30 +70,52 @@ export function ConGiapView({ id, size = 160, className }: Props) {
         // Đặt chân xuống sàn, tâm ngang; xoay để mặt nhìn thẳng ra camera (+Z)
         root.position.set(inst.off[0], inst.off[1], inst.off[2])
         root.rotation.y = -inst.yaw0
-
-        // Fit vào khung nhìn
         root.updateMatrixWorld(true)
+
+        // Fit theo bbox CẢ con (ưu tiên chiều cao), lề 8%, căn giữa dọc
         const box = new THREE.Box3().setFromObject(root)
-        const extent = box.getSize(new THREE.Vector3())
-        const maxDim = Math.max(extent.x, extent.y, extent.z) || 1
-        const scale = 1.6 / maxDim
-        root.scale.setScalar(scale)
-        root.position.multiplyScalar(scale)
-        // Căn lại sau scale
+        const center = box.getCenter(new THREE.Vector3())
+        root.position.x -= center.x
+        root.position.y -= center.y
+        root.position.z -= center.z
+        root.updateMatrixWorld(true)
+
         const box2 = new THREE.Box3().setFromObject(root)
-        const c2 = box2.getCenter(new THREE.Vector3())
-        root.position.x -= c2.x
-        root.position.y -= c2.y - 0.15
-        root.position.z -= c2.z
+        const extent = box2.getSize(new THREE.Vector3())
+        const fitHeight = extent.y || 1
+        const fitWidth = Math.max(extent.x, extent.z) || 1
+
+        // Mục tiêu: chiều cao chiếm 84% khung nhìn (lề 8% mỗi phía)
+        const MARGIN = 0.08
+        const targetFrac = 1 - MARGIN * 2
+        const fovRad = (camera.fov * Math.PI) / 180
+        const dist = 4
+        camera.position.set(0, 0, dist)
+        camera.lookAt(0, 0, 0)
+        const visibleH = 2 * dist * Math.tan(fovRad / 2)
+        const scaleH = (targetFrac * visibleH) / fitHeight
+        const scaleW = (targetFrac * visibleH) / fitWidth
+        const scale = Math.min(scaleH, scaleW)
+        root.scale.setScalar(scale)
+
+        // Căn giữa lại sau scale (bbox quanh origin)
+        root.updateMatrixWorld(true)
+        const box3 = new THREE.Box3().setFromObject(root)
+        const c3 = box3.getCenter(new THREE.Vector3())
+        root.position.x -= c3.x
+        root.position.y -= c3.y
+        root.position.z -= c3.z
 
         scene.add(root)
         setLoading(false)
 
+        const baseYaw = -inst.yaw0
         const tick = (t: number) => {
           if (disposed || !renderer) return
           if (!reduceMotion) {
-            // Lắc nhẹ quanh hướng đã chuẩn hoá (vẫn nhìn ra trước)
-            root.rotation.y = -inst.yaw0 + Math.sin(t / 1000) * 0.15
+            root.rotation.y = baseYaw + Math.sin(t / 1000) * 0.12
+          } else {
+            root.rotation.y = baseYaw
           }
           renderer.render(scene, camera)
           frame = requestAnimationFrame(tick)

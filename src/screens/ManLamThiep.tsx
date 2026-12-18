@@ -20,6 +20,7 @@ export function ManLamThiep() {
   const [tuViet, setTuViet] = useState(false)
   const [cauDoiIdx, setCauDoiIdx] = useState(0)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [xemTo, setXemTo] = useState(false)
   const previewCanvasRef = useRef<HTMLCanvasElement>(null)
 
   const danhChoTrongNhom = useMemo(() => {
@@ -123,27 +124,39 @@ export function ManLamThiep() {
     <main>
       <canvas ref={previewCanvasRef} hidden aria-hidden="true" />
 
-      {/* Ảnh thiệp xem trước — sticky trên đầu */}
+      <Link className="btn-secondary" to="/nam-sinh">
+        Quay lại
+      </Link>
+
+      {/* Preview nhỏ dưới Quay lại — sticky ≤ 25% màn hình, cao tối đa 180 px */}
       <div
         style={{
           position: 'sticky',
           top: 0,
           zIndex: 20,
           background: 'var(--sky)',
-          padding: '8px 0 12px',
-          marginBottom: 4,
+          padding: '8px 0',
+          marginTop: 8,
+          marginBottom: 8,
           borderBottom: '2px solid var(--teal)',
+          maxHeight: '25vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 12,
         }}
       >
         <div
           style={{
-            maxWidth: 200,
-            margin: '0 auto',
-            borderRadius: 12,
+            height: 'min(180px, 22vh)',
+            maxHeight: 180,
+            width: 'auto',
+            aspectRatio: kho === 'story' ? '9 / 16' : '4 / 5',
+            borderRadius: 10,
             overflow: 'hidden',
             border: '2px solid var(--navy)',
             background: 'var(--cream)',
-            aspectRatio: kho === 'story' ? '9 / 16' : '4 / 5',
+            flexShrink: 0,
           }}
         >
           {previewUrl ? (
@@ -156,25 +169,68 @@ export function ManLamThiep() {
             <div
               style={{
                 height: '100%',
-                minHeight: 120,
+                minWidth: 80,
                 display: 'grid',
                 placeItems: 'center',
                 color: 'var(--navy)',
-                fontSize: 14,
-                padding: 8,
+                fontSize: 12,
+                padding: 6,
                 textAlign: 'center',
               }}
             >
-              Đang vẽ…
+              …
             </div>
           )}
         </div>
+        <button
+          type="button"
+          className="btn-secondary"
+          style={{ minHeight: 44, fontSize: 14 }}
+          onClick={() => setXemTo(true)}
+          disabled={!previewUrl}
+        >
+          Xem to
+        </button>
       </div>
 
-      <Link className="btn-secondary" to="/nam-sinh">
-        Quay lại
-      </Link>
-      <div className="card" style={{ marginTop: 16 }}>
+      {xemTo && previewUrl ? (
+        <div
+          role="dialog"
+          aria-label="Xem thiệp to"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 100,
+            background: 'rgba(31, 58, 104, 0.88)',
+            display: 'grid',
+            placeItems: 'center',
+            padding: 16,
+          }}
+          onClick={() => setXemTo(false)}
+        >
+          <img
+            src={previewUrl}
+            alt="Thiệp xem to"
+            style={{
+              maxWidth: 'min(100%, 420px)',
+              maxHeight: '90vh',
+              borderRadius: 12,
+              border: '3px solid var(--cream)',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          />
+          <button
+            type="button"
+            className="btn-primary"
+            style={{ marginTop: 12 }}
+            onClick={() => setXemTo(false)}
+          >
+            Đóng
+          </button>
+        </div>
+      ) : null}
+
+      <div className="card" style={{ marginTop: 8 }}>
         <h1>Làm thiệp Tết</h1>
         <p className="muted">Bước 1/4 — Chọn mẫu thiệp</p>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>

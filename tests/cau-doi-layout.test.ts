@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
-import { chuDaiNhatTrongDai, layoutCauDoi, tachChu } from '../src/thiep/cau-doi-layout'
+import {
+  chuDaiNhatTrongDai,
+  GAP_STRIP_GUI,
+  layoutCauDoi,
+  MIN_STRIP_FONT,
+  MIN_STRIP_WIDTH_STORY,
+  tachChu,
+} from '../src/thiep/cau-doi-layout'
 
 type CauDoi = { ve_1: string; ve_2: string }
 
@@ -47,16 +54,29 @@ describe('câu đối vẽ dọc theo chữ', () => {
     }
   })
 
-  it('tự giảm cỡ chữ / nới dải để chữ rộng nhất chừa lề 12 px (feed)', () => {
+  it('tự nới dải (ưu tiên) để chữ rộng nhất chừa lề 12 px', () => {
     const ve1 = 'Xuân về phúc lộc đầy nhà ấm'
     const ve2 = 'Xuân sang tài lộc đến muôn nhà'
-    // Giả lập chữ rất rộng → layout phải nới strip hoặc giảm font
-    const measure = (text: string, fontSize: number) => text.length * fontSize * 0.72
-    const layout = layoutCauDoi('feed', { ve1, ve2, measure })
-    const widest = layout.widestWord
-    const ww = measure(widest, layout.fontSize)
-    expect(ww).toBeLessThanOrEqual(layout.stripWidth - layout.marginTrongDai * 2 + 0.5)
-    const check = chuDaiNhatTrongDai(ve1, 'feed', measure)
-    expect(check.fontFitsWidth).toBe(true)
+    // Chữ hơi rộng → phải nới strip, giữ font ≥ 44 nếu còn chỗ
+    const measure = (text: string, fontSize: number) => text.length * fontSize * 0.55
+    for (const kho of ['story', 'feed'] as const) {
+      const layout = layoutCauDoi(kho, { ve1, ve2, measure })
+      const ww = measure(layout.widestWord, layout.fontSize)
+      expect(ww).toBeLessThanOrEqual(layout.stripWidth - layout.marginTrongDai * 2 + 0.5)
+      expect(layout.fontSize).toBeGreaterThanOrEqual(MIN_STRIP_FONT)
+      const check = chuDaiNhatTrongDai(ve1, kho, measure)
+      expect(check.fontFitsWidth).toBe(true)
+    }
+  })
+
+  it('dải đỏ cách dòng Gửi ≥ 32 px; story stripWidth ≥ 200', () => {
+    for (const kho of ['story', 'feed'] as const) {
+      const layout = layoutCauDoi(kho)
+      expect(layout.guiTuTop - layout.stripBottom).toBeGreaterThanOrEqual(GAP_STRIP_GUI)
+      expect(layout.gapStripGui).toBe(GAP_STRIP_GUI)
+    }
+    const story = layoutCauDoi('story')
+    expect(story.stripWidth).toBeGreaterThanOrEqual(MIN_STRIP_WIDTH_STORY)
+    expect(story.fontSize).toBeGreaterThanOrEqual(MIN_STRIP_FONT)
   })
 })
