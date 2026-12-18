@@ -117,15 +117,31 @@ p {
   margin: 16px 0;
 }
 
-/* Ô con giáp trang đầu: ảnh trang trí, không giống nút */
+/* Ô con giáp trang đầu: ảnh + tên, không giống nút */
 .zodiac-tile {
   margin: 0;
   padding: 0;
   border: none;
   background: transparent;
   text-align: center;
-  pointer-events: none;
   user-select: none;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.zodiac-tile:active,
+.zodiac-tile:focus,
+.zodiac-tile:hover {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  transform: none;
+  filter: none;
+  opacity: 1;
 }
 
 .zodiac-tile img {
@@ -134,10 +150,13 @@ p {
   aspect-ratio: 1;
   display: block;
   border-radius: 16px;
-  object-fit: cover;
+  object-fit: contain;
+  background: transparent;
+  pointer-events: none;
 }
 
-.zodiac-tile figcaption {
+.zodiac-tile__ten {
+  display: block;
   margin-top: 4px;
   font-size: 16px;
   font-weight: 600;

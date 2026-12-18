@@ -1,17 +1,16 @@
 /**
- * Thái Tuế 2027 — nguồn không thống nhất (SPEC mục 0 nguyên tắc 2, mục 4).
- * Phần lớn: Mùi, Sửu, Tý, Tuất. VTC News ghi thêm Thìn.
+ * Thái Tuế 2027 — đọc pho_bien / vtc_them / quan_he từ data (SPEC mục 0, 4).
  */
 
 import type { RigId } from './rig'
 import { CON_GIAP_TEN } from './rig'
-
-export const THAI_TUE_2027_PHO_BIEN: RigId[] = ['mui', 'suu', 'tys', 'tuat']
-export const THAI_TUE_2027_VTC_THEM: RigId[] = ['thin']
+import { tuoiData } from './tuoi-data'
 
 export type ThaiTueKetQua = {
   phamPhoBien: boolean
   phamTheoVtc: boolean
+  /** Kiểu quan hệ từ data, hoặc "Không phạm" */
+  quanHe: string | null
   /** Dòng tóm tắt trên M2 */
   tomTat: string
   nhan: 'Tốt' | 'Trung bình' | 'Xấu'
@@ -20,35 +19,43 @@ export type ThaiTueKetQua = {
 }
 
 export function danhGiaThaiTue2027(rigId: RigId): ThaiTueKetQua {
-  const phamPhoBien = THAI_TUE_2027_PHO_BIEN.includes(rigId)
+  const { pho_bien, vtc_them, quan_he, khac_biet_nguon } = tuoiData.thai_tue_2027
+  const phamPhoBien = pho_bien.includes(rigId)
+  const quanHe = quan_he[rigId] ?? null
   const ten = CON_GIAP_TEN[rigId]
 
   if (phamPhoBien) {
     return {
       phamPhoBien: true,
       phamTheoVtc: true,
-      tomTat: 'Phạm Thái Tuế (đa số nguồn)',
+      quanHe,
+      tomTat: quanHe ?? 'Phạm Thái Tuế (đa số nguồn)',
       nhan: 'Xấu',
       mucDo: 'xau',
-      giaiThich: `Tuổi ${ten} nằm trong danh sách phạm Thái Tuế 2027 theo phần lớn nguồn (CafeF, Znews, Thế Giới Di Động): Mùi, Sửu, Tý, Tuất.`,
+      giaiThich: quanHe
+        ? `Tuổi ${ten}: ${quanHe}. Theo phần lớn nguồn (CafeF, Znews, Thế Giới Di Động).`
+        : `Tuổi ${ten} nằm trong danh sách phạm Thái Tuế 2027 theo phần lớn nguồn.`,
     }
   }
 
-  if (rigId === 'thin') {
+  if (vtc_them.includes(rigId)) {
     return {
       phamPhoBien: false,
       phamTheoVtc: true,
-      tomTat: 'Nguồn khác nhau',
+      quanHe,
+      tomTat: quanHe ?? 'Nguồn khác nhau',
       nhan: 'Trung bình',
       mucDo: 'trung_binh',
       giaiThich:
-        'VTC News ghi tuổi Thìn phạm Thái Tuế 2027; CafeF, Znews và Thế Giới Di Động không ghi Thìn. Web nêu cả hai phía, không chọn một bên.',
+        khac_biet_nguon ??
+        'Một số nguồn ghi tuổi này phạm Thái Tuế; nguồn khác không ghi. Web nêu cả hai phía.',
     }
   }
 
   return {
     phamPhoBien: false,
     phamTheoVtc: false,
+    quanHe: null,
     tomTat: 'Không phạm',
     nhan: 'Tốt',
     mucDo: 'tot',

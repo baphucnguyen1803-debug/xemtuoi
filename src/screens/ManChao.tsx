@@ -1,25 +1,14 @@
 import { Link } from 'react-router-dom'
 import { Sparkles, Shield, Palette, Gift, BadgeCheck } from 'lucide-react'
 import { RIG_IDS, CON_GIAP_TEN } from '../lib/rig'
+import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { LogoPlaceholder } from '../components/LogoPlaceholder'
 
 const LOI_ICH = [
-  {
-    icon: Sparkles,
-    text: 'Sao chiếu mệnh 2027',
-  },
-  {
-    icon: Shield,
-    text: 'Thái Tuế, Tam Tai',
-  },
-  {
-    icon: Palette,
-    text: 'Màu hợp mệnh',
-  },
-  {
-    icon: Gift,
-    text: 'Thiệp Tết có tên người nhận',
-  },
+  { icon: Sparkles, text: 'Sao chiếu mệnh 2027' },
+  { icon: Shield, text: 'Thái Tuế, Tam Tai' },
+  { icon: Palette, text: 'Màu hợp mệnh' },
+  { icon: Gift, text: 'Thiệp Tết có tên người nhận' },
 ] as const
 
 /** M0 — pattern: single-focus welcome (page-patterns). */
@@ -34,16 +23,16 @@ export function ManChao() {
         </p>
         <div className="zodiac-grid" aria-label="12 con giáp">
           {RIG_IDS.map((id) => (
-            <figure key={id} className="zodiac-tile">
+            <Link key={id} to="/nam-sinh" className="zodiac-tile zodiac-tile--link">
               <img
-                src={`/images/congiap/${id}.svg`}
+                src={urlConGiapAnh(id, 'nhun_mung')}
                 alt=""
-                width={80}
-                height={80}
+                width={160}
+                height={160}
                 draggable={false}
               />
-              <figcaption>{CON_GIAP_TEN[id]}</figcaption>
-            </figure>
+              <span className="zodiac-tile__ten">{CON_GIAP_TEN[id]}</span>
+            </Link>
           ))}
         </div>
 

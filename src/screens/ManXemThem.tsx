@@ -251,7 +251,9 @@ export function ManXemThem() {
           <div style={{ marginTop: 16 }}>
             <p>
               Con giáp tính theo năm sinh ({CON_GIAP_TEN[rigId]}), mệnh tính theo can chi năm sinh (
-              {canChi} → {nap.ten}). Hai người cùng tuổi {CON_GIAP_TEN[rigId]} có thể khác mệnh.
+              {canChi} → {nap.ten}
+              {nap.nghia ? `, ${nap.nghia.toLowerCase()}` : ''}). Hai người cùng tuổi{' '}
+              {CON_GIAP_TEN[rigId]} có thể khác mệnh.
             </p>
             <p className="muted" style={{ marginTop: 8 }}>
               Cam = mệnh của bạn ({NGU_HANH_TEN[nap.hanh]}). Xanh dương = năm 2027 (

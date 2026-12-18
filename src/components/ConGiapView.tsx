@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { RigId } from '../lib/rig'
 import { CON_GIAP_TEN, modelUrl } from '../lib/rig'
+import { urlConGiapAnh } from '../lib/con-giap-anh'
 
 type Props = {
   id: RigId
@@ -148,34 +149,29 @@ export function ConGiapView({ id, size = 160, className }: Props) {
       aria-label={`Con giáp ${CON_GIAP_TEN[id]}`}
     >
       <div ref={hostRef} style={{ width: '100%', height: '100%' }} />
-      {loading ? (
-        <span
+      {loading || loi ? (
+        <img
+          src={urlConGiapAnh(id, 'nhun_mung')}
+          alt=""
+          width={size}
+          height={size}
           style={{
             position: 'absolute',
             inset: 0,
-            display: 'grid',
-            placeItems: 'center',
-            color: 'var(--navy)',
-            fontSize: 16,
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+            pointerEvents: 'none',
           }}
-        >
-          {CON_GIAP_TEN[id]}…
-        </span>
+          aria-hidden={loading && !loi ? true : undefined}
+        />
       ) : null}
       {loi ? (
         <span
           role="alert"
-          style={{
-            position: 'absolute',
-            inset: 8,
-            display: 'grid',
-            placeItems: 'center',
-            textAlign: 'center',
-            fontSize: 16,
-            color: 'var(--navy)',
-          }}
+          className="visually-hidden"
         >
-          {CON_GIAP_TEN[id]}
+          Không tải được mô hình {CON_GIAP_TEN[id]}
         </span>
       ) : null}
     </div>

@@ -1,3 +1,4 @@
+import { type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
   canChiNam,
@@ -10,7 +11,6 @@ import { saoChieuMenh, type GioiTinh } from '../lib/sao-chieu-menh'
 import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { danhGiaTamTai } from '../lib/tam-tai'
 import { mauHopTheoNamAm } from '../lib/menh-mau'
-import { layGiaiThich } from '../lib/nguon-tuoi'
 import { MucDoBadge } from '../components/MucDoBadge'
 import { ConGiapView } from '../components/ConGiapView'
 import { NguonButton } from '../components/NguonButton'
@@ -24,6 +24,29 @@ const DISCLAIMER =
 function parseGioi(raw: string | null): GioiTinh | null {
   if (raw === 'nam' || raw === 'nu') return raw
   return null
+}
+
+function HangLaGiNguon({
+  laGi,
+  nguon,
+}: {
+  laGi: ReactNode
+  nguon: ReactNode
+}) {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: 8,
+        marginTop: 8,
+        alignItems: 'flex-start',
+      }}
+    >
+      {laGi}
+      {nguon}
+    </div>
+  )
 }
 
 /** M2 lớp 1 — pattern: result summary (page-patterns). */
@@ -78,8 +101,10 @@ export function ManKetQua() {
             <span>{sao.ten}</span>
             <MucDoBadge nhan={sao.nhan} mucDo={sao.mucDo} />
           </div>
-          <LaGiButton tieuDe="Sao chiếu mệnh" giaiThich={layGiaiThich('sao_chieu_menh')} />
-          <NguonButton muc="sao_chieu_menh" />
+          <HangLaGiNguon
+            laGi={<LaGiButton muc="sao_chieu_menh" />}
+            nguon={<NguonButton muc="sao_chieu_menh" />}
+          />
         </li>
         <li className="card">
           <strong>Thái Tuế 2027</strong>
@@ -90,8 +115,10 @@ export function ManKetQua() {
           <p className="muted" style={{ marginTop: 8 }}>
             {thaiTue.giaiThich}
           </p>
-          <LaGiButton tieuDe="Thái Tuế" giaiThich={layGiaiThich('thai_tue')} />
-          <NguonButton muc="thai_tue" />
+          <HangLaGiNguon
+            laGi={<LaGiButton muc="thai_tue" />}
+            nguon={<NguonButton muc="thai_tue" />}
+          />
         </li>
         <li className="card">
           <strong>Tam Tai</strong>
@@ -104,13 +131,16 @@ export function ManKetQua() {
               Tam Tai tiếp theo: {tamTai.namTamTai[0]}–{tamTai.namTamTai[2]}
             </p>
           ) : null}
-          <LaGiButton tieuDe="Tam Tai" giaiThich={layGiaiThich('tam_tai')} />
-          <NguonButton muc="tam_tai" />
+          <HangLaGiNguon
+            laGi={<LaGiButton muc="tam_tai" />}
+            nguon={<NguonButton muc="tam_tai" />}
+          />
         </li>
         <li className="card">
           <strong>Màu hợp mệnh</strong>
           <p className="muted" style={{ marginTop: 4 }}>
             Theo mệnh {mau.menhTen}
+            {mau.menhNghia ? `, ${mau.menhNghia.toLowerCase()}` : ''}
           </p>
           <div
             style={{
@@ -125,7 +155,9 @@ export function ManKetQua() {
               <MauSwatch key={m} ten={m} size={32} />
             ))}
           </div>
-          <NguonButton muc="mau_hop" />
+          <div style={{ marginTop: 8 }}>
+            <NguonButton muc="mau_hop" />
+          </div>
         </li>
       </ul>
 

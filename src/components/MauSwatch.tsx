@@ -1,14 +1,14 @@
-import { hexMau } from '../lib/mau-swatch'
+import { canVienXam, hexMau } from '../lib/mau-swatch'
 
 type Props = {
   ten: string
   size?: number
 }
 
-/** Ô màu tròn ≥ 32 px + tên màu (navy). */
+/** Ô màu tròn ≥ 32 px + tên màu; trắng có viền xám. */
 export function MauSwatch({ ten, size = 32 }: Props) {
   const hex = hexMau(ten)
-  const border = hex === '#F5F5F5' || hex === '#C0C0C0' ? '2px solid #1F3A68' : '2px solid transparent'
+  const border = canVienXam(hex) ? '2px solid #9AA0A6' : '2px solid transparent'
   return (
     <span
       style={{

@@ -197,11 +197,15 @@ function contentInsetFor(mau: MauThiepId, w: number, h: number) {
   }
 }
 
+/** Con giáp rộng khoảng 50% bề ngang thiệp (SPEC / review). */
 function defaultGiapSize(kho: KhoThiep, mau: MauThiepId): number {
-  if (mau === 'cau-doi') return kho === 'story' ? 360 : 320
-  if (mau === 'kinh-lup') return kho === 'story' ? 420 : 280
-  if (mau === 'bao-li-xi') return kho === 'story' ? 400 : 260
-  return kho === 'story' ? 440 : 300
+  const { w } = KICH_THUOC[kho]
+  const half = Math.round(w * 0.5)
+  if (mau === 'cau-doi') return Math.min(half, kho === 'story' ? 400 : 340)
+  if (mau === 'kinh-lup') return Math.min(half, kho === 'story' ? 480 : 360)
+  if (mau === 'bao-li-xi') return Math.min(half, kho === 'story' ? 480 : 340)
+  if (mau === 'giao-thua') return Math.min(half, kho === 'story' ? 480 : 360)
+  return half
 }
 
 /**
@@ -261,7 +265,13 @@ export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
   let textBlockTop = 0
 
   for (let attempt = 0; attempt < 80; attempt++) {
-    giapCy = titleBottom + giapSize / 2 + (input.kho === 'feed' ? 24 : 40)
+    // Giao thừa: đặt thấp hơn để tránh chùm pháo hoa trên nền (đỉnh ≥ 30% H)
+    if (input.mau === 'giao-thua') {
+      const minTop = h * 0.3
+      giapCy = minTop + giapSize / 2
+    } else {
+      giapCy = titleBottom + giapSize / 2 + (input.kho === 'feed' ? 24 : 40)
+    }
     const maxGiapCy = textBottomLimit - GAP_GIAP_TEXT - 80 - giapSize / 2
     if (giapCy > maxGiapCy) giapCy = Math.max(titleBottom + giapSize / 2, maxGiapCy)
 

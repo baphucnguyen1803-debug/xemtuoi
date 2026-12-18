@@ -8,6 +8,7 @@ import {
 } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { RIG_IDS, CON_GIAP_TEN, type RigId } from '../lib/rig'
+import { urlConGiapAnh, urlNenThiep } from '../lib/con-giap-anh'
 import { cauChucData, cauChucTheoConGiap, locCauChuc } from '../lib/cau-chuc'
 import { MAU_THIEP_V1, type KhoThiep, type MauThiepId } from '../thiep/types'
 import { loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
@@ -267,14 +268,34 @@ export function ManLamThiep() {
               className="btn-secondary"
               aria-pressed={mau === m.id}
               style={{
-                minHeight: 48,
+                minHeight: 96,
+                padding: 8,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 6,
+                alignItems: 'stretch',
                 background: mau === m.id ? 'var(--cream)' : 'var(--white)',
                 borderColor: mau === m.id ? 'var(--navy)' : 'var(--teal)',
                 textAlign: 'left',
+                overflow: 'hidden',
               }}
               onClick={() => setMau(m.id)}
             >
-              {m.ten}
+              <img
+                src={urlNenThiep(m.id)}
+                alt=""
+                width={200}
+                height={120}
+                style={{
+                  width: '100%',
+                  height: 72,
+                  objectFit: 'cover',
+                  borderRadius: 8,
+                  display: 'block',
+                }}
+                draggable={false}
+              />
+              <span style={{ fontSize: 16, fontWeight: 700 }}>{m.ten}</span>
             </button>
           ))}
         </div>
@@ -318,17 +339,33 @@ export function ManLamThiep() {
             <button
               key={id}
               type="button"
-              className="zodiac-placeholder"
               aria-pressed={rigId === id}
               style={{
-                minHeight: 48,
-                borderColor: rigId === id ? 'var(--navy)' : 'var(--teal)',
+                minHeight: 88,
+                padding: 6,
+                borderRadius: 12,
+                border: `2px solid ${rigId === id ? 'var(--navy)' : 'var(--teal)'}`,
+                background: rigId === id ? 'var(--cream)' : 'var(--white)',
                 cursor: 'pointer',
                 font: 'inherit',
                 fontSize: 16,
+                fontWeight: 600,
+                color: 'var(--navy)',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 4,
               }}
               onClick={() => setRigId(id)}
             >
+              <img
+                src={urlConGiapAnh(id, 'nhun_mung')}
+                alt=""
+                width={72}
+                height={72}
+                style={{ width: 64, height: 64, objectFit: 'contain' }}
+                draggable={false}
+              />
               {CON_GIAP_TEN[id]}
             </button>
           ))}

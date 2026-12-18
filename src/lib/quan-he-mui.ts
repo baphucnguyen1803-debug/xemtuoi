@@ -1,6 +1,6 @@
 /**
  * Quan hệ địa chi với năm Mùi 2027 (SPEC mục 4–5).
- * Nguồn đầy đủ trong data/tuoi-2027.json (hiện MẪU).
+ * Nguồn đầy đủ trong data/tuoi-2027.json.
  */
 
 import type { RigId } from './rig'

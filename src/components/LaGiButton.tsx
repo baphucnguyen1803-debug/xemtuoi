@@ -1,16 +1,17 @@
 import { useId, useState } from 'react'
+import { layLaGi, type MucLaGi } from '../lib/nguon-tuoi'
 
 type Props = {
-  tieuDe: string
-  giaiThich: string
+  muc: MucLaGi
 }
 
-/** Nút "Là gì?" mở 1–2 câu giải nghĩa (SPEC mục UX). */
-export function LaGiButton({ tieuDe, giaiThich }: Props) {
+/** Nút "Là gì?" — đọc tieu_de / noi_dung từ la_gi trong data. */
+export function LaGiButton({ muc }: Props) {
   const [mo, setMo] = useState(false)
   const panelId = useId()
+  const { tieu_de, noi_dung } = layLaGi(muc)
   return (
-    <div style={{ marginTop: 8 }}>
+    <div>
       <button
         type="button"
         className="btn-secondary"
@@ -23,7 +24,7 @@ export function LaGiButton({ tieuDe, giaiThich }: Props) {
       </button>
       {mo ? (
         <p id={panelId} className="muted" style={{ marginTop: 8 }} role="note">
-          <strong>{tieuDe}:</strong> {giaiThich}
+          <strong>{tieu_de}</strong> {noi_dung}
         </p>
       ) : null}
     </div>

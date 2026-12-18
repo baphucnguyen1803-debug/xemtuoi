@@ -1,31 +1,12 @@
 /**
- * Tam Tai theo nhóm tam hợp (SPEC mục 12).
- * Chu kỳ lặp mỗi 12 năm — không cố định một bộ năm.
- * Epoch (năm đầu chu kỳ đã biết):
- *   Thân–Tý–Thìn: 2022 → tiếp theo 2034–2036
- *   Hợi–Mão–Mùi: 2025–2027
- *   Dần–Ngọ–Tuất: 2028–2030
- *   Tỵ–Dậu–Sửu: 2031–2033
+ * Tam Tai theo nhóm trong data/tuoi-2027.json (tam_tai.nhom).
  */
 
 import type { RigId } from './rig'
 import { CON_GIAP_TEN } from './rig'
+import { tuoiData } from './tuoi-data'
 
-export type TamHopGroup = {
-  id: string
-  members: RigId[]
-  /** Năm bắt đầu một chu kỳ đã đối chiếu (epoch) */
-  epochStart: number
-}
-
-export const TAM_HOP_GROUPS: TamHopGroup[] = [
-  { id: 'than-ty-thin', members: ['than', 'tys', 'thin'], epochStart: 2022 },
-  { id: 'hoi-mao-mui', members: ['hoi', 'mao', 'mui'], epochStart: 2025 },
-  { id: 'dan-ngo-tuat', members: ['dan', 'ngo', 'tuat'], epochStart: 2028 },
-  { id: 'tyr-dau-suu', members: ['tyr', 'dau', 'suu'], epochStart: 2031 },
-]
-
-/** Chu kỳ 3 năm chứa hoặc sắp tới so với namXem (lặp 12 năm). */
+/** Chu kỳ 3 năm hiện hoặc sắp tới so với namXem (lặp 12 năm từ epoch). */
 export function chuKyTamTai(
   epochStart: number,
   namXem: number,
@@ -46,8 +27,15 @@ export type TamTaiKetQua = {
   giaiThich: string
 }
 
+function epochTuNhom(nam: number[]): number {
+  // Năm đầu trong mảng data là epoch của chu kỳ đã ghi
+  return nam[0]
+}
+
 export function danhGiaTamTai(rigId: RigId, namXem: number = 2027): TamTaiKetQua {
-  const group = TAM_HOP_GROUPS.find((g) => g.members.includes(rigId))
+  const group = tuoiData.tam_tai.nhom.find((g) =>
+    (g.members as string[]).includes(rigId),
+  )
   if (!group) {
     return {
       gapTamTai: false,
@@ -58,7 +46,8 @@ export function danhGiaTamTai(rigId: RigId, namXem: number = 2027): TamTaiKetQua
     }
   }
 
-  const namTamTai = chuKyTamTai(group.epochStart, namXem)
+  const epoch = epochTuNhom(group.nam)
+  const namTamTai = chuKyTamTai(epoch, namXem)
   const gapTamTai = namXem >= namTamTai[0] && namXem <= namTamTai[2]
   const ten = CON_GIAP_TEN[rigId]
   const [y1, , y3] = namTamTai

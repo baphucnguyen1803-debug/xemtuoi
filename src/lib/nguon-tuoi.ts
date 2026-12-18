@@ -1,25 +1,6 @@
-import raw from '../../data/tuoi-2027.json' with { type: 'json' }
+import { tuoiData, type LaGiMuc, type NguonMot } from './tuoi-data'
 
-export type NguonMot = {
-  ten: string
-  link: string
-  ngay_truy_cap?: string
-}
-
-type TuoiData = {
-  sao_chieu_menh: { nguon: NguonMot; giai_thich?: string }
-  thai_tue_2027: {
-    nguon_pho_bien: NguonMot[]
-    nguon_vtc: NguonMot
-    giai_thich?: string
-  }
-  tam_tai: { nguon: NguonMot; giai_thich?: string }
-  mau_hop: { nguon: NguonMot[] }
-  menh_nam: { nguon: NguonMot }
-  tet: { nguon: NguonMot }
-}
-
-const data = raw as TuoiData
+export type { NguonMot }
 
 export type MucNguon =
   | 'sao_chieu_menh'
@@ -29,31 +10,88 @@ export type MucNguon =
   | 'menh_nap_am'
   | 'am_lich'
 
-export function layNguon(muc: MucNguon): NguonMot[] {
-  if (muc === 'sao_chieu_menh') return [data.sao_chieu_menh.nguon]
-  if (muc === 'tam_tai') return [data.tam_tai.nguon]
-  if (muc === 'mau_hop') return data.mau_hop.nguon
-  if (muc === 'menh_nap_am') return [data.menh_nam.nguon]
-  if (muc === 'am_lich') return [data.tet.nguon]
-  return [...data.thai_tue_2027.nguon_pho_bien, data.thai_tue_2027.nguon_vtc]
+export type NguonGoi = {
+  chinh: NguonMot[]
+  doiChieu: NguonMot[]
+  khacBiet?: string
 }
 
+function asList(n: NguonMot | NguonMot[] | undefined): NguonMot[] {
+  if (!n) return []
+  return Array.isArray(n) ? n : [n]
+}
+
+export function layNguonGoi(muc: MucNguon): NguonGoi {
+  if (muc === 'sao_chieu_menh') {
+    return {
+      chinh: [tuoiData.sao_chieu_menh.nguon],
+      doiChieu: asList(tuoiData.sao_chieu_menh.nguon_doi_chieu),
+      khacBiet: tuoiData.sao_chieu_menh.khac_biet_nguon,
+    }
+  }
+  if (muc === 'thai_tue') {
+    return {
+      chinh: [
+        ...tuoiData.thai_tue_2027.nguon_pho_bien,
+        tuoiData.thai_tue_2027.nguon_vtc,
+      ],
+      doiChieu: [],
+      khacBiet: tuoiData.thai_tue_2027.khac_biet_nguon,
+    }
+  }
+  if (muc === 'tam_tai') {
+    return {
+      chinh: [tuoiData.tam_tai.nguon],
+      doiChieu: asList(tuoiData.tam_tai.nguon_doi_chieu),
+      khacBiet: tuoiData.tam_tai.khac_biet_nguon,
+    }
+  }
+  if (muc === 'mau_hop') {
+    return {
+      chinh: tuoiData.mau_hop.nguon,
+      doiChieu: asList(tuoiData.mau_hop.nguon_doi_chieu),
+      khacBiet: tuoiData.mau_hop.khac_biet_nguon,
+    }
+  }
+  if (muc === 'menh_nap_am') {
+    return {
+      chinh: [tuoiData.nap_am_60.nguon],
+      doiChieu: asList(tuoiData.nap_am_60.nguon_doi_chieu),
+    }
+  }
+  return {
+    chinh: [tuoiData.tet.nguon],
+    doiChieu: asList(tuoiData.tet.nguon_doi_chieu),
+  }
+}
+
+/** Gộp nguồn chính + đối chiếu (tương thích test cũ). */
+export function layNguon(muc: MucNguon): NguonMot[] {
+  const g = layNguonGoi(muc)
+  return [...g.chinh, ...g.doiChieu]
+}
+
+export type MucLaGi = keyof typeof tuoiData.la_gi
+
+export function layLaGi(muc: MucLaGi): LaGiMuc {
+  const item = tuoiData.la_gi[muc]
+  if (!item) {
+    throw new Error(`Thiếu la_gi.${String(muc)} trong data/tuoi-2027.json`)
+  }
+  return item
+}
+
+/** @deprecated dùng layLaGi — giữ alias cho chỗ gọi cũ */
 export type MucGiaiThich = 'sao_chieu_menh' | 'thai_tue' | 'tam_tai'
 
 export function layGiaiThich(muc: MucGiaiThich): string {
-  if (muc === 'sao_chieu_menh') {
-    return (
-      data.sao_chieu_menh.giai_thich ??
-      'MẪU — Sao chiếu mệnh theo quan niệm dân gian.'
-    )
-  }
-  if (muc === 'thai_tue') {
-    return (
-      data.thai_tue_2027.giai_thich ??
-      'MẪU — Thái Tuế theo quan niệm dân gian.'
-    )
-  }
-  return (
-    data.tam_tai.giai_thich ?? 'MẪU — Tam Tai theo quan niệm dân gian.'
-  )
+  return layLaGi(muc).noi_dung
+}
+
+/** Đổi YYYY-MM-DD → DD/MM/YYYY */
+export function dinhDangNgayTruyCap(iso?: string): string {
+  if (!iso) return ''
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso)
+  if (!m) return iso
+  return `${m[3]}/${m[2]}/${m[1]}`
 }

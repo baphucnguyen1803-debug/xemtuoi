@@ -1,4 +1,4 @@
-import { NGU_HANH_TEN, type NguHanh } from '../lib/menh-mau'
+import { NGU_HANH_TEN, SINH, KHAC, type NguHanh } from '../lib/menh-mau'
 
 const ORDER: NguHanh[] = ['kim', 'thuy', 'moc', 'hoa', 'tho']
 const FILL: Record<NguHanh, string> = {
@@ -56,9 +56,11 @@ type Props = {
   hanhNam: NguHanh
 }
 
+type Pair = { from: NguHanh; to: NguHanh; loai: 'sinh' | 'khac' }
+
 /**
- * Vòng 5 hành: mũi tên tương sinh (liền, xanh lá, "sinh")
- * và tương khắc (nét đứt, đỏ, "khắc") — SPEC mục 5.
+ * Vòng 5 hành: chỉ tô đậm mũi tên giữa hành người xem và hành năm 2027;
+ * 8 mũi tên còn lại mờ 20%, không chữ — SPEC + review UX.
  */
 export function VongNguHanh({ hanhBan, hanhNam }: Props) {
   const cx = 160
@@ -73,7 +75,6 @@ export function VongNguHanh({ hanhBan, hanhNam }: Props) {
     { h: NguHanh; x: number; y: number }
   >
 
-  // Sinh: Kim→Thuỷ→Mộc→Hoả→Thổ→Kim
   const sinhPairs: Array<[NguHanh, NguHanh]> = [
     ['kim', 'thuy'],
     ['thuy', 'moc'],
@@ -81,7 +82,6 @@ export function VongNguHanh({ hanhBan, hanhNam }: Props) {
     ['hoa', 'tho'],
     ['tho', 'kim'],
   ]
-  // Khắc: Kim→Mộc, Mộc→Thổ, Thổ→Thuỷ, Thuỷ→Hoả, Hoả→Kim
   const khacPairs: Array<[NguHanh, NguHanh]> = [
     ['kim', 'moc'],
     ['moc', 'tho'],
@@ -90,11 +90,23 @@ export function VongNguHanh({ hanhBan, hanhNam }: Props) {
     ['hoa', 'kim'],
   ]
 
+  const highlight: Pair | null = (() => {
+    if (hanhBan === hanhNam) return null
+    if (SINH[hanhBan] === hanhNam) return { from: hanhBan, to: hanhNam, loai: 'sinh' }
+    if (SINH[hanhNam] === hanhBan) return { from: hanhNam, to: hanhBan, loai: 'sinh' }
+    if (KHAC[hanhBan] === hanhNam) return { from: hanhBan, to: hanhNam, loai: 'khac' }
+    if (KHAC[hanhNam] === hanhBan) return { from: hanhNam, to: hanhBan, loai: 'khac' }
+    return null
+  })()
+
+  function isHighlight(from: NguHanh, to: NguHanh, loai: 'sinh' | 'khac') {
+    return highlight?.from === from && highlight?.to === to && highlight.loai === loai
+  }
+
   function midLabel(a: { x: number; y: number }, b: { x: number; y: number }, pull = 0.35) {
     const mx = (a.x + b.x) / 2
     const my = (a.y + b.y) / 2
-    // kéo nhẹ về tâm để chữ không đè node
-    return { x: mx + (cx - mx) * pull * 0.15, y: my + (cy - my) * pull * 0.15 }
+    return { x: mx + (cx - mx) * pull * 0.2, y: my + (cy - my) * pull * 0.2 }
   }
 
   function edge(a: { x: number; y: number }, b: { x: number; y: number }, inset = 28) {
@@ -126,35 +138,58 @@ export function VongNguHanh({ hanhBan, hanhNam }: Props) {
         <marker id="arrow-khac" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
           <path d="M0,0 L6,3 L0,6 Z" fill="#E5483B" />
         </marker>
+        <marker
+          id="arrow-sinh-dim"
+          markerWidth="8"
+          markerHeight="8"
+          refX="6"
+          refY="3"
+          orient="auto"
+        >
+          <path d="M0,0 L6,3 L0,6 Z" fill="#2E9E5B" opacity="0.2" />
+        </marker>
+        <marker
+          id="arrow-khac-dim"
+          markerWidth="8"
+          markerHeight="8"
+          refX="6"
+          refY="3"
+          orient="auto"
+        >
+          <path d="M0,0 L6,3 L0,6 Z" fill="#E5483B" opacity="0.2" />
+        </marker>
       </defs>
 
       {sinhPairs.map(([from, to]) => {
         const a = byH[from]
         const b = byH[to]
         const e = edge(a, b)
+        const on = isHighlight(from, to, 'sinh')
         const m = midLabel(a, b)
         return (
-          <g key={`s-${from}-${to}`}>
+          <g key={`s-${from}-${to}`} opacity={on ? 1 : 0.2}>
             <line
               x1={e.x1}
               y1={e.y1}
               x2={e.x2}
               y2={e.y2}
               stroke="#2E9E5B"
-              strokeWidth="3"
-              markerEnd="url(#arrow-sinh)"
+              strokeWidth={on ? 3.5 : 2.5}
+              markerEnd={on ? 'url(#arrow-sinh)' : 'url(#arrow-sinh-dim)'}
             />
-            <text
-              x={m.x}
-              y={m.y}
-              textAnchor="middle"
-              fill="#2E9E5B"
-              fontSize="12"
-              fontWeight="700"
-              fontFamily="system-ui,sans-serif"
-            >
-              sinh
-            </text>
+            {on ? (
+              <text
+                x={m.x}
+                y={m.y}
+                textAnchor="middle"
+                fill="#2E9E5B"
+                fontSize="13"
+                fontWeight="700"
+                fontFamily="system-ui,sans-serif"
+              >
+                sinh
+              </text>
+            ) : null}
           </g>
         )
       })}
@@ -163,33 +198,35 @@ export function VongNguHanh({ hanhBan, hanhNam }: Props) {
         const a = byH[from]
         const b = byH[to]
         const e = edge(a, b, 36)
-        const m = midLabel(a, b, 0.5)
-        // lệch chữ khắc ra ngoài một chút
-        const ox = (m.x - cx) * 0.08
-        const oy = (m.y - cy) * 0.08
+        const on = isHighlight(from, to, 'khac')
+        const m = midLabel(a, b, 0.55)
+        const ox = (m.x - cx) * 0.12
+        const oy = (m.y - cy) * 0.12
         return (
-          <g key={`k-${from}-${to}`}>
+          <g key={`k-${from}-${to}`} opacity={on ? 1 : 0.2}>
             <line
               x1={e.x1}
               y1={e.y1}
               x2={e.x2}
               y2={e.y2}
               stroke="#E5483B"
-              strokeWidth="2.5"
+              strokeWidth={on ? 3 : 2}
               strokeDasharray="6 4"
-              markerEnd="url(#arrow-khac)"
+              markerEnd={on ? 'url(#arrow-khac)' : 'url(#arrow-khac-dim)'}
             />
-            <text
-              x={m.x + ox}
-              y={m.y + oy}
-              textAnchor="middle"
-              fill="#E5483B"
-              fontSize="12"
-              fontWeight="700"
-              fontFamily="system-ui,sans-serif"
-            >
-              khắc
-            </text>
+            {on ? (
+              <text
+                x={m.x + ox}
+                y={m.y + oy}
+                textAnchor="middle"
+                fill="#E5483B"
+                fontSize="13"
+                fontWeight="700"
+                fontFamily="system-ui,sans-serif"
+              >
+                khắc
+              </text>
+            ) : null}
           </g>
         )
       })}

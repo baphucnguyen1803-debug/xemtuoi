@@ -2,23 +2,23 @@
 
 ## Đã làm
 
-- [x] Docs + scaffold + vendor + lớp 2 + review kỹ thuật (591185f)
-- [x] UX/nội dung (sau 591185f):
-  1. `ConGiapView`: đèn Tuoi12Kit.Lights + ACES / SRGB
-  2. M0: ảnh con giáp tĩnh (không giống nút) + 4 lợi ích Lucide + dòng tin cậy
-  3. M2: màu hợp (swatch) + **Là gì?** từ `giai_thich` + Tam Tai tiếp theo
-  4. M3: vòng 5 hành SVG sinh/khắc + câu quan hệ thường + swatch; bỏ 3D cuối thẻ
-  5. Cách tính: bỏ dòng MẪU trên UI; mục Tam Tai / nạp âm / màu; Nguồn có ngày
-  6. M1: Nam/Nữ Lucide (Mars/Venus), cao ≥ 56 px
+- [x] Docs + scaffold + vendor + lớp 2 + review kỹ thuật
+- [x] UX nội dung (32c7fad)
+- [x] Tài sản thật (07280ed): `data/tuoi-2027.json` (`mau=false`), 36 webp con giáp, 6 nền thiệp
+- [x] B–E sau review tổng:
+  1. Sao / Thái Tuế / Tam Tai / nạp âm / màu / `la_gi` / Nguồn đọc từ data (bỏ bảng SAO viết cứng, bỏ MẪU UI)
+  2. Trang đầu + placeholder 3D + thiệp + lưới M4 dùng ảnh `nhun_mung` / pose theo mẫu
+  3. `veThiep`: nền cover/stretch, chờ fonts + ảnh; bỏ vẽ tay trùng nền; giữ câu đối / kính lúp / tem
+  4. Vòng ngũ hành chỉ tô đậm mũi tên liên quan; **Là gì?** + **Nguồn** cùng hàng ≥ 48 px
+  5. Build: `check-data-mau.mjs` lỗi nếu `mau=true`
 
 ## Test / build
 
-- `npm test`: **87/87 pass**
-- `vite build`: OK
+- `npm test`: **97/97 pass**
+- `vite build` + `check-data-mau`: OK
 - `npm run build` (kèm check-lien-ket): vẫn **fail có chủ đích** khi link `#`
 
 ## Đang chờ
 
-- [ ] `tuoi-2027.json` thật (còn MẪU; `giai_thich` tạm)
-- [ ] Link fanpage / Messenger / playlist
-- [ ] 36 ảnh WebP thiệp (22/12); ảnh con giáp trang đầu thay SVG tạm
+- [ ] Link fanpage / Messenger / playlist trong `lien-ket.ts`
+- [ ] Chủ kênh duyệt nội dung `tuoi-2027.json` (phien_ban 1.0)
