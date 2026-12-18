@@ -34,19 +34,32 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   })
 }
 
-/** Cover: cắt giữa, phủ kín canvas. */
+/** Nguồn 1024×1536 — vòng đỏ tem-thu (đo từ nền). */
+const TEM_STAMP_SRC = { cx: 881.5, cy: 142.6, r: 74.5, imgW: 1024, imgH: 1536 }
+/** Khung vàng bao-li-xi trên nền 1024×1536. */
+const BAO_KHUNG_SRC = { left: 82, right: 940, top: 104, bottom: 1425, imgW: 1024, imgH: 1536 }
+
+type CoverMap = { scale: number; dx: number; dy: number }
+
+function coverMap(imgW: number, imgH: number, w: number, h: number, alignRight = false): CoverMap {
+  const scale = Math.max(w / imgW, h / imgH)
+  const dw = imgW * scale
+  const dh = imgH * scale
+  const dy = (h - dh) / 2
+  const dx = alignRight ? w - dw : (w - dw) / 2
+  return { scale, dx, dy }
+}
+
+/** Cover: cắt giữa (hoặc căn phải), phủ kín canvas. */
 function drawCover(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,
   w: number,
   h: number,
+  alignRight = false,
 ) {
-  const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight)
-  const dw = img.naturalWidth * scale
-  const dh = img.naturalHeight * scale
-  const dx = (w - dw) / 2
-  const dy = (h - dh) / 2
-  ctx.drawImage(img, dx, dy, dw, dh)
+  const { scale, dx, dy } = coverMap(img.naturalWidth, img.naturalHeight, w, h, alignRight)
+  ctx.drawImage(img, dx, dy, img.naturalWidth * scale, img.naturalHeight * scale)
 }
 
 /**
@@ -72,7 +85,28 @@ function veNenMau(
 ) {
   const stretchFeed = kho === 'feed' && (mau === 'tem-thu' || mau === 'bao-li-xi')
   if (stretchFeed) drawStretch(ctx, img, w, h)
-  else drawCover(ctx, img, w, h)
+  else if (mau === 'tem-thu' && kho === 'story') {
+    // Căn phải để vòng đỏ tem không bị cắt khỏi vùng an toàn
+    drawCover(ctx, img, w, h, true)
+  } else drawCover(ctx, img, w, h)
+}
+
+/** Tâm / bán kính vòng tem trên canvas (sau cover hoặc stretch). */
+export function temStampTrenCanvas(
+  kho: ThiepInput['kho'],
+  w: number,
+  h: number,
+): { cx: number; cy: number; r: number } {
+  const { cx, cy, r, imgW, imgH } = TEM_STAMP_SRC
+  if (kho === 'feed') {
+    return { cx: (cx / imgW) * w, cy: (cy / imgH) * h, r: (r / imgW) * w }
+  }
+  const map = coverMap(imgW, imgH, w, h, true)
+  return {
+    cx: map.dx + cx * map.scale,
+    cy: map.dy + cy * map.scale,
+    r: r * map.scale,
+  }
 }
 
 async function veLogoVaDomain(
@@ -80,10 +114,21 @@ async function veLogoVaDomain(
   w: number,
   h: number,
   dem: boolean,
+  opts?: { mau: MauThiepId; kho: ThiepInput['kho'] },
 ) {
   const logoH = Math.round((LOGO_W * 365) / 1011)
-  const logoX = w - SAFE - LOGO_W
-  const logoY = h - SAFE - logoH
+  let logoX = w - SAFE - LOGO_W
+  let logoY = h - SAFE - logoH
+
+  // Bao lì xì feed: logo + tên miền trong khung vàng, cách viền ≥ 16 px
+  if (opts?.mau === 'bao-li-xi' && opts.kho === 'feed') {
+    const inset = 16
+    const frameRight = (BAO_KHUNG_SRC.right / BAO_KHUNG_SRC.imgW) * w
+    const frameBottom = (BAO_KHUNG_SRC.bottom / BAO_KHUNG_SRC.imgH) * h
+    logoX = frameRight - inset - LOGO_W
+    logoY = frameBottom - inset - logoH
+  }
+
   roundRect(ctx, logoX - 8, logoY - 8, LOGO_W + 16, logoH + 16, 12)
   ctx.fillStyle = HAPPY.cream
   ctx.fill()
@@ -199,11 +244,28 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
 
   // --- Họa tiết app tự vẽ (giữ) ---
   if (input.mau === 'kinh-lup') {
-    ctx.fillStyle = dem ? HAPPY.white : HAPPY.navy
+    // Tiêu đề dưới dải hoạ tiết + nền trắng 85% bo góc (không đè hoa/đồng xu)
+    const title = 'Soi vận may 2027'
+    ctx.font = `700 48px ${FONT}`
+    const tw = ctx.measureText(title).width
+    const titleY = Math.max(SAFE + 200, Math.round(h * 0.22))
+    const padX = 28
+    const padY = 16
+    const boxW = tw + padX * 2
+    const boxH = 48 + padY * 2
+    const boxX = (w - boxW) / 2
+    const boxY = titleY
+    ctx.save()
+    ctx.globalAlpha = 0.85
+    ctx.fillStyle = HAPPY.white
+    roundRect(ctx, boxX, boxY, boxW, boxH, 16)
+    ctx.fill()
+    ctx.restore()
+    ctx.fillStyle = HAPPY.navy
     ctx.textAlign = 'center'
-    ctx.textBaseline = 'top'
-    ctx.font = `700 52px ${FONT}`
-    ctx.fillText('Soi vận may 2027', w / 2, SAFE + 20)
+    ctx.textBaseline = 'middle'
+    ctx.fillText(title, w / 2, boxY + boxH / 2)
+
     ctx.strokeStyle = HAPPY.navy
     ctx.lineWidth = 12
     ctx.beginPath()
@@ -240,16 +302,18 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
     veConGiapAnh(ctx, giapImg, w / 2, giapCy, giapSize)
   }
 
-  // Tem thư: dấu bưu điện trong vòng đỏ sẵn trên nền (góc trên phải)
+  // Tem thư: dấu bưu điện căn giữa vòng đỏ nền; chữ ≥ 28 px
   if (input.mau === 'tem-thu') {
-    const stampCx = w - SAFE - 120
-    const stampCy = SAFE + 120
+    const stamp = temStampTrenCanvas(input.kho, w, h)
+    // Story: đảm bảo vòng nằm trong vùng an toàn
+    const cx = Math.min(stamp.cx, w - SAFE - stamp.r)
+    const cy = Math.max(stamp.cy, SAFE + stamp.r)
     ctx.fillStyle = HAPPY.red
-    ctx.font = `600 22px ${FONT}`
+    ctx.font = `700 28px ${FONT}`
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.fillText('Xuân Đinh Mùi', stampCx, stampCy - 12)
-    ctx.fillText('2027', stampCx, stampCy + 16)
+    ctx.fillText('Xuân Đinh Mùi', cx, cy - 16)
+    ctx.fillText('2027', cx, cy + 18)
   }
 
   // --- Gửi / Từ / lời chúc ---
@@ -309,7 +373,10 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
     })
   }
 
-  await veLogoVaDomain(ctx, w, h, dem || input.mau === 'bao-li-xi')
+  await veLogoVaDomain(ctx, w, h, dem || input.mau === 'bao-li-xi', {
+    mau: input.mau,
+    kho: input.kho,
+  })
 }
 
 export function canvasToJpegBlob(canvas: HTMLCanvasElement, quality = 0.9): Promise<Blob> {

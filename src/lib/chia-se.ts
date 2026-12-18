@@ -1,0 +1,45 @@
+import { LIEN_KET } from '../config/lien-ket'
+
+/** Link chia sẻ thiệp có UTM (SPEC mục 9). */
+export function urlChiaSeThiep(): string {
+  return `https://${LIEN_KET.domainThiep}/?utm_source=thiep&utm_medium=share`
+}
+
+export function textChiaSeThiep(): string {
+  return `Làm thiệp Tết con giáp tặng người thân: ${urlChiaSeThiep()}`
+}
+
+export function isInAppBrowser(ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''): boolean {
+  return /FBAN|FBAV|FB_IAB|Messenger|Zalo|ZALO|Line\//i.test(ua)
+}
+
+/** iPhone/iPad Safari (không in-app) — ưu tiên share để Lưu hình ảnh. */
+export function isIosSafari(
+  ua = typeof navigator !== 'undefined' ? navigator.userAgent : '',
+): boolean {
+  if (isInAppBrowser(ua)) return false
+  const iOS = /iPad|iPhone|iPod/.test(ua) || (ua.includes('Mac') && 'ontouchend' in (globalThis as object))
+  return iOS
+}
+
+export function isAbortError(e: unknown): boolean {
+  return (
+    (e instanceof DOMException && e.name === 'AbortError') ||
+    (typeof e === 'object' &&
+      e !== null &&
+      'name' in e &&
+      (e as { name: string }).name === 'AbortError')
+  )
+}
+
+export async function shareThiepFile(file: File): Promise<'shared' | 'unsupported'> {
+  if (navigator.canShare?.({ files: [file] })) {
+    await navigator.share({
+      files: [file],
+      title: 'Thiệp Tết Đinh Mùi 2027',
+      text: textChiaSeThiep(),
+    })
+    return 'shared'
+  }
+  return 'unsupported'
+}

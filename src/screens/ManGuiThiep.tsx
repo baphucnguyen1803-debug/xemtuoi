@@ -1,25 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { LIEN_KET } from '../config/lien-ket'
+import {
+  isAbortError,
+  isInAppBrowser,
+  isIosSafari,
+  shareThiepFile,
+  textChiaSeThiep,
+} from '../lib/chia-se'
 import { canvasToJpegBlob, canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
 import { loadThiepDraft } from '../thiep/thiep-state'
 
-function isInAppBrowser(): boolean {
-  const ua = navigator.userAgent || ''
-  return /FBAN|FBAV|Zalo|ZALO|Line\//i.test(ua)
-}
-
-function isAbortError(e: unknown): boolean {
-  return (
-    (e instanceof DOMException && e.name === 'AbortError') ||
-    (typeof e === 'object' &&
-      e !== null &&
-      'name' in e &&
-      (e as { name: string }).name === 'AbortError')
-  )
-}
-
-/** Hình hướng dẫn: Bấm ⋯ góc trên phải → Mở bằng trình duyệt (không lẹm ở 360 px). */
+/** Hình hướng dẫn: Bấm ⋯ góc trên phải → Mở bằng trình duyệt. */
 function HuongDanMoTrinhDuyet() {
   return (
     <svg
@@ -30,17 +22,14 @@ function HuongDanMoTrinhDuyet() {
       style={{ display: 'block', borderRadius: 12, background: 'var(--cream)', maxWidth: '100%' }}
     >
       <rect x="8" y="8" width="324" height="184" rx="12" fill="#FFF8EE" stroke="#1F3A68" strokeWidth="3" />
-      {/* thanh app */}
       <rect x="24" y="24" width="292" height="40" rx="8" fill="#1F3A68" />
       <text x="40" y="50" fill="#FFF8EE" fontSize="16" fontFamily="system-ui,sans-serif" fontWeight="700">
         Zalo / Facebook
       </text>
-      {/* nút ⋯ — chừa lề phải */}
       <circle cx="288" cy="44" r="14" fill="#F5A332" />
       <text x="288" y="50" textAnchor="middle" fill="#1F3A68" fontSize="18" fontWeight="700">
         ⋯
       </text>
-      {/* nhãn căn giữa dưới nút, không sát mép */}
       <text
         x="170"
         y="88"
@@ -52,9 +41,7 @@ function HuongDanMoTrinhDuyet() {
       >
         Bấm ⋯ góc trên phải
       </text>
-      {/* mũi tên */}
       <path d="M170 96 L158 118 L182 118 Z" fill="#2EC4B6" />
-      {/* menu */}
       <rect x="50" y="128" width="240" height="44" rx="8" fill="#FFFFFF" stroke="#2EC4B6" strokeWidth="3" />
       <text
         x="170"
@@ -71,18 +58,57 @@ function HuongDanMoTrinhDuyet() {
   )
 }
 
+/** Hình hướng dẫn: Chọn Lưu hình ảnh trong sheet chia sẻ iPhone. */
+function HuongDanLuuHinhAnh() {
+  return (
+    <svg
+      viewBox="0 0 340 120"
+      width="100%"
+      role="img"
+      aria-label="Chọn Lưu hình ảnh để lưu vào album Ảnh"
+      style={{ display: 'block', borderRadius: 12, background: 'var(--cream)', maxWidth: '100%' }}
+    >
+      <rect x="8" y="8" width="324" height="104" rx="12" fill="#FFF8EE" stroke="#1F3A68" strokeWidth="3" />
+      <rect x="28" y="28" width="284" height="56" rx="12" fill="#FFFFFF" stroke="#2EC4B6" strokeWidth="3" />
+      <circle cx="64" cy="56" r="16" fill="#2EC4B6" />
+      <path
+        d="M64 48 v16 M56 56 h16"
+        stroke="#1F3A68"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <text
+        x="92"
+        y="52"
+        fill="#1F3A68"
+        fontSize="16"
+        fontFamily="system-ui,sans-serif"
+        fontWeight="700"
+      >
+        Lưu hình ảnh
+      </text>
+      <text x="92" y="72" fill="#1F3A68" fontSize="14" fontFamily="system-ui,sans-serif">
+        vào album Ảnh
+      </text>
+    </svg>
+  )
+}
+
 /** M5 — pattern: share / download result (page-patterns). */
 export function ManGuiThiep() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [previewIsBlob, setPreviewIsBlob] = useState(false)
   const [loi, setLoi] = useState('')
   const inApp = isInAppBrowser()
+  const iosSafari = isIosSafari()
   const [draft] = useState(() => loadThiepDraft())
 
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas || !draft) return
     let cancelled = false
+    let objectUrl: string | null = null
     ;(async () => {
       try {
         await veThiep(canvas, {
@@ -96,13 +122,22 @@ export function ManGuiThiep() {
           ve2: draft.ve2,
         })
         if (cancelled) return
-        setPreviewUrl(canvasToJpegDataUrl(canvas, 0.9))
+        try {
+          const blob = await canvasToJpegBlob(canvas, 0.9)
+          objectUrl = URL.createObjectURL(blob)
+          setPreviewUrl(objectUrl)
+          setPreviewIsBlob(true)
+        } catch {
+          setPreviewUrl(canvasToJpegDataUrl(canvas, 0.9))
+          setPreviewIsBlob(false)
+        }
       } catch (e) {
         setLoi(e instanceof Error ? e.message : 'Không vẽ được thiệp.')
       }
     })()
     return () => {
       cancelled = true
+      if (objectUrl) URL.revokeObjectURL(objectUrl)
     }
   }, [draft])
 
@@ -112,22 +147,38 @@ export function ManGuiThiep() {
     try {
       const blob = await canvasToJpegBlob(canvas, 0.9)
       const file = new File([blob], 'thiep-tet-2027.jpg', { type: 'image/jpeg' })
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: 'Thiệp Tết Đinh Mùi 2027',
-          text: 'Thiệp từ Lều báo Happy',
-        })
-        return
-      }
-      await taiVe(blob)
+      const ket = await shareThiepFile(file)
+      if (ket === 'shared') return
+      await taiVeFile(blob)
     } catch (e) {
       if (isAbortError(e)) return
-      await taiVe()
+      await taiVeFile()
     }
   }
 
-  async function taiVe(blob?: Blob) {
+  /** Tải ảnh: trên iPhone ưu tiên share → Lưu hình ảnh; không hỗ trợ thì tải file. */
+  async function taiAnhVe() {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    try {
+      const blob = await canvasToJpegBlob(canvas, 0.9)
+      const file = new File([blob], 'thiep-tet-2027.jpg', { type: 'image/jpeg' })
+      if (iosSafari || navigator.canShare?.({ files: [file] })) {
+        try {
+          const ket = await shareThiepFile(file)
+          if (ket === 'shared') return
+        } catch (e) {
+          if (isAbortError(e)) return
+        }
+      }
+      await taiVeFile(blob)
+    } catch (e) {
+      if (isAbortError(e)) return
+      setLoi(e instanceof Error ? e.message : 'Không tải được ảnh.')
+    }
+  }
+
+  async function taiVeFile(blob?: Blob) {
     const canvas = canvasRef.current
     const b = blob ?? (canvas ? await canvasToJpegBlob(canvas) : null)
     if (!b) return
@@ -158,6 +209,19 @@ export function ManGuiThiep() {
       <div className="card" style={{ marginTop: 16 }}>
         <h1>Gửi thiệp</h1>
         {loi ? <p role="alert">{loi}</p> : null}
+
+        {inApp ? (
+          <div style={{ marginBottom: 12 }}>
+            <p style={{ fontSize: 18, fontWeight: 700, margin: '0 0 8px' }}>
+              Nhấn giữ ảnh → Lưu ảnh
+            </p>
+            <p className="muted" style={{ margin: '0 0 8px' }}>
+              ⋯ → Mở bằng trình duyệt
+            </p>
+            <HuongDanMoTrinhDuyet />
+          </div>
+        ) : null}
+
         {previewUrl ? (
           <img
             src={previewUrl}
@@ -167,35 +231,35 @@ export function ManGuiThiep() {
         ) : (
           <p className="muted">Đang vẽ thiệp…</p>
         )}
-        <canvas ref={canvasRef} style={{ display: 'none' }} />
+        <canvas ref={canvasRef} style={{ display: 'none' }} aria-hidden={!previewIsBlob} />
       </div>
 
-      {inApp ? (
-        <div className="card" style={{ marginTop: 12 }}>
-          <p style={{ fontSize: 18, fontWeight: 700 }}>
-            Nhấn giữ vào ảnh thiệp, rồi chọn &quot;Lưu ảnh&quot;.
-          </p>
-          <p className="muted">Hoặc mở trang này bằng trình duyệt để tải ảnh dễ hơn:</p>
-          <HuongDanMoTrinhDuyet />
-          <p className="muted" style={{ marginTop: 8 }}>
-            Bấm ⋯ góc trên phải → Mở bằng trình duyệt
-          </p>
-        </div>
-      ) : null}
-
       {!inApp ? (
-        <button type="button" className="btn-primary" onClick={() => void chiaSe()}>
-          Gửi thiệp
-        </button>
+        <>
+          <button type="button" className="btn-primary" onClick={() => void chiaSe()}>
+            Gửi thiệp
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ width: '100%', marginTop: 8, minHeight: 56 }}
+            onClick={() => void taiAnhVe()}
+          >
+            Tải ảnh về
+          </button>
+          {iosSafari ? (
+            <div className="card" style={{ marginTop: 12 }}>
+              <p style={{ fontSize: 16, fontWeight: 600, marginTop: 0 }}>
+                Chọn &quot;Lưu hình ảnh&quot; để lưu vào album Ảnh
+              </p>
+              <HuongDanLuuHinhAnh />
+            </div>
+          ) : null}
+          <p className="muted" style={{ marginTop: 8, fontSize: 14 }}>
+            {textChiaSeThiep()}
+          </p>
+        </>
       ) : null}
-      <button
-        type="button"
-        className={inApp ? 'btn-primary' : 'btn-secondary'}
-        style={{ width: '100%', marginTop: inApp ? 16 : 8, minHeight: 56 }}
-        onClick={() => void taiVe()}
-      >
-        Tải ảnh về
-      </button>
 
       <div className="card" style={{ marginTop: 16 }}>
         <p>Follow để xem tử vi tháng của tuổi bạn</p>

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p tsconfig.app.json --noEmit && vite build && node scripts/check-data-mau.mjs && node scripts/check-lien-ket.mjs",
+    "gen:og": "node scripts/gen-og-and-tuoi-pages.mjs",
+    "build": "npm run gen:og && tsc -p tsconfig.app.json --noEmit && vite build && node scripts/check-data-mau.mjs && node scripts/check-lien-ket.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"
