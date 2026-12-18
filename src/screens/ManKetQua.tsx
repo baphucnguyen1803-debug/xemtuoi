@@ -1,4 +1,4 @@
-import { Link, Navigate, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import {
   canChiNam,
   lunarYearFromBirth,
@@ -12,6 +12,7 @@ import { danhGiaTamTai } from '../lib/tam-tai'
 import { MucDoBadge } from '../components/MucDoBadge'
 import { ConGiapView } from '../components/ConGiapView'
 import { NguonButton } from '../components/NguonButton'
+import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
 
 const DISCLAIMER =
   'Nội dung theo quan niệm dân gian, chỉ nhằm mục đích tham khảo thông tin, không phải lời khuyên.'
@@ -30,19 +31,8 @@ export function ManKetQua() {
   const thang3 = params.get('thang3') === '1'
   const khongNho = params.get('khongNho') === '1'
 
-  if (!gioi) {
-    return <Navigate to="/nam-sinh" replace />
-  }
-
-  if (!Number.isInteger(nam) || nam < 1930 || nam > 2026) {
-    return (
-      <main className="card">
-        <p>Thiếu năm sinh hợp lệ.</p>
-        <Link className="btn-primary" to="/nam-sinh" style={{ textDecoration: 'none' }}>
-          Nhập lại năm sinh
-        </Link>
-      </main>
-    )
+  if (!gioi || !Number.isInteger(nam) || nam < 1930 || nam > 2026) {
+    return <LinkKetQuaSai />
   }
 
   const lunarYear = lunarYearFromBirth({

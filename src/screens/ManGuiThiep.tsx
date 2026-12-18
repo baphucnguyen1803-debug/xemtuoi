@@ -19,37 +19,46 @@ function isAbortError(e: unknown): boolean {
   )
 }
 
-/** Hình hướng dẫn: Bấm ⋯ góc trên phải → Mở bằng trình duyệt */
+/** Hình hướng dẫn: Bấm ⋯ góc trên phải → Mở bằng trình duyệt (không lẹm ở 360 px). */
 function HuongDanMoTrinhDuyet() {
   return (
     <svg
-      viewBox="0 0 320 160"
+      viewBox="0 0 340 200"
       width="100%"
       role="img"
       aria-label="Bấm ba chấm góc trên phải, rồi chọn Mở bằng trình duyệt"
-      style={{ display: 'block', borderRadius: 12, background: 'var(--cream)' }}
+      style={{ display: 'block', borderRadius: 12, background: 'var(--cream)', maxWidth: '100%' }}
     >
-      <rect x="8" y="8" width="304" height="144" rx="12" fill="#FFF8EE" stroke="#1F3A68" strokeWidth="3" />
+      <rect x="8" y="8" width="324" height="184" rx="12" fill="#FFF8EE" stroke="#1F3A68" strokeWidth="3" />
       {/* thanh app */}
-      <rect x="20" y="20" width="280" height="36" rx="8" fill="#1F3A68" />
-      <text x="36" y="44" fill="#FFF8EE" fontSize="16" fontFamily="system-ui,sans-serif" fontWeight="700">
+      <rect x="24" y="24" width="292" height="40" rx="8" fill="#1F3A68" />
+      <text x="40" y="50" fill="#FFF8EE" fontSize="16" fontFamily="system-ui,sans-serif" fontWeight="700">
         Zalo / Facebook
       </text>
-      {/* nút ⋯ */}
-      <circle cx="276" cy="38" r="14" fill="#F5A332" />
-      <text x="276" y="44" textAnchor="middle" fill="#1F3A68" fontSize="18" fontWeight="700">
+      {/* nút ⋯ — chừa lề phải */}
+      <circle cx="288" cy="44" r="14" fill="#F5A332" />
+      <text x="288" y="50" textAnchor="middle" fill="#1F3A68" fontSize="18" fontWeight="700">
         ⋯
       </text>
-      <text x="276" y="72" textAnchor="middle" fill="#1F3A68" fontSize="16" fontFamily="system-ui,sans-serif">
-        góc trên phải
+      {/* nhãn căn giữa dưới nút, không sát mép */}
+      <text
+        x="170"
+        y="88"
+        textAnchor="middle"
+        fill="#1F3A68"
+        fontSize="16"
+        fontFamily="system-ui,sans-serif"
+        fontWeight="600"
+      >
+        Bấm ⋯ góc trên phải
       </text>
       {/* mũi tên */}
-      <path d="M260 82 L248 104 L272 104 Z" fill="#2EC4B6" />
+      <path d="M170 96 L158 118 L182 118 Z" fill="#2EC4B6" />
       {/* menu */}
-      <rect x="120" y="108" width="180" height="40" rx="8" fill="#FFFFFF" stroke="#2EC4B6" strokeWidth="3" />
+      <rect x="50" y="128" width="240" height="44" rx="8" fill="#FFFFFF" stroke="#2EC4B6" strokeWidth="3" />
       <text
-        x="210"
-        y="134"
+        x="170"
+        y="156"
         textAnchor="middle"
         fill="#1F3A68"
         fontSize="16"

@@ -140,21 +140,7 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
   if (input.mau === 'giao-thua') {
     ctx.fillStyle = HAPPY.navy
     ctx.fillRect(0, 0, w, h)
-    for (const [x, y, c] of [
-      [200, 280, HAPPY.orange],
-      [800, 220, HAPPY.teal],
-      [540, 160, HAPPY.red],
-    ] as const) {
-      ctx.strokeStyle = c
-      ctx.lineWidth = 3
-      for (let a = 0; a < 8; a++) {
-        const ang = (a * Math.PI) / 4
-        ctx.beginPath()
-        ctx.moveTo(x, y)
-        ctx.lineTo(x + Math.cos(ang) * 40, y + Math.sin(ang) * 40)
-        ctx.stroke()
-      }
-    }
+    // Pháo hoa vẽ sau khi biết giapCy — tạm bỏ, vẽ bên dưới sau layout
   } else if (input.mau === 'bao-li-xi') {
     ctx.fillStyle = HAPPY.red
     ctx.fillRect(0, 0, w, h)
@@ -199,6 +185,29 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
   // --- Tiêu đề + con giáp (theo layout đã fit chiều cao) ---
   const giapCy = chu.giapCy
   const giapSize = chu.giapSize
+  const giapTop = giapCy - giapSize / 2
+
+  // Pháo hoa giao thừa: dời lên trên, không chạm khung con giáp (story)
+  if (input.mau === 'giao-thua') {
+    const burstR = 36
+    const maxY = Math.max(SAFE + 50, giapTop - burstR - 24)
+    const bursts: Array<[number, number, string]> = [
+      [180, Math.min(110, maxY), HAPPY.orange],
+      [900, Math.min(90, maxY - 10), HAPPY.teal],
+      [540, Math.min(70, maxY - 20), HAPPY.red],
+    ]
+    for (const [x, y, c] of bursts) {
+      ctx.strokeStyle = c
+      ctx.lineWidth = 3
+      for (let a = 0; a < 8; a++) {
+        const ang = (a * Math.PI) / 4
+        ctx.beginPath()
+        ctx.moveTo(x, y)
+        ctx.lineTo(x + Math.cos(ang) * burstR, y + Math.sin(ang) * burstR)
+        ctx.stroke()
+      }
+    }
+  }
 
   if (input.mau === 'kinh-lup') {
     ctx.fillStyle = dem ? HAPPY.white : HAPPY.navy

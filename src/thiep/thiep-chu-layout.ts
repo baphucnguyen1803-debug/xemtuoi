@@ -2,12 +2,15 @@ import { KICH_THUOC, LOGO_W, SAFE, type KhoThiep, type MauThiepId } from './type
 
 export type MeasureFn = (text: string, fontPx: number, weight: 400 | 700) => number
 
-export const MAX_TEN = 25
+export const MAX_TEN = 30
 export const MAX_LOI = 120
 export const MIN_GUI_FONT = 32
 export const MIN_LOI_FONT = 42
 export const LOGO_ZONE_H = 140
 export const CANH_BAO_LOI_DAI = 'Lời chúc dài quá, bạn rút gọn giúp nhé'
+export const CANH_BAO_TEN_DAI = 'Tên dài quá 30 ký tự'
+export const CANH_BAO_LINK_SAI =
+  'Link không hợp lệ. Bạn nhập lại năm sinh và giới tính nhé.'
 
 export type ThiepChuInput = {
   kho: KhoThiep
@@ -47,9 +50,14 @@ export type ThiepChuLayout = {
   textBlockBottom: number
   textBlockH: number
   loiLines: string[]
+  /** Số dòng nếu wrap đủ (maxLines = 0) ở loiSize cuối */
+  loiLinesFull: number
   guiLayout: NameLayout
   tuLayout: NameLayout
-  /** true nếu lời cần nhiều dòng hơn max ở cỡ tối thiểu — không cắt âm thầm */
+  /**
+   * true nếu sau khi fit, wrap đủ ở loiSize cuối cần nhiều dòng hơn maxLoiLines cuối.
+   * Không cắt âm thầm — UI cảnh báo / chặn xuất.
+   */
   loiQuaDai: boolean
   contentInset: { top: number; bottom: number; left: number; right: number }
 }
@@ -86,8 +94,7 @@ export function catTuDai(
 
 /**
  * Wrap theo từ; từ dài hơn textW thì cắt theo ký tự.
- * Nếu maxLines > 0 thì cắt sau maxLines (dùng khi đã chắc vừa).
- * Trả về đủ dòng nếu maxLines = 0.
+ * maxLines = 0 → trả về đủ dòng; > 0 → cắt sau maxLines.
  */
 export function wrapLines(
   text: string,
@@ -123,7 +130,7 @@ export function layoutTenDong(
   startSize: number,
   measure: MeasureFn,
 ): NameLayout {
-  const name = (ten || '…').slice(0, MAX_TEN)
+  const name = ten || '…'
   let fontSize = startSize
   while (fontSize > MIN_GUI_FONT) {
     const full = `${prefix}${name}`
@@ -133,22 +140,21 @@ export function layoutTenDong(
     fontSize -= 2
   }
   fontSize = MIN_GUI_FONT
-  // 2 dòng: dòng 1 = prefix + phần đầu; dòng 2 = phần còn
   const full = `${prefix}${name}`
   if (measure(full, fontSize, 700) <= textW) {
     return { fontSize, lines: [full], height: fontSize }
   }
-  // Dòng 1: "Gửi: " + càng nhiều ký tự vừa
   let line1 = prefix
   let rest = name
+  let taken = 0
   for (const ch of name) {
     const t = line1 + ch
     if (measure(t, fontSize, 700) > textW) break
     line1 = t
-    rest = name.slice([...line1].length - [...prefix].length)
+    taken += 1
+    rest = [...name].slice(taken).join('')
   }
   if (line1 === prefix) {
-    // prefix alone too? unlikely; put first chars of name
     const chunks = catTuDai(name, textW, fontSize, measure, 700)
     const lines = [`${prefix}${chunks[0] ?? ''}`, ...(chunks.slice(1, 2))]
     return { fontSize, lines: lines.slice(0, 2), height: fontSize * 2 + 8 }
@@ -192,39 +198,15 @@ function contentInsetFor(mau: MauThiepId, w: number, h: number) {
 }
 
 function defaultGiapSize(kho: KhoThiep, mau: MauThiepId): number {
-  if (mau === 'cau-doi') return kho === 'story' ? 360 : 320 // feed to hơn
+  if (mau === 'cau-doi') return kho === 'story' ? 360 : 320
   if (mau === 'kinh-lup') return kho === 'story' ? 420 : 280
   if (mau === 'bao-li-xi') return kho === 'story' ? 400 : 260
   return kho === 'story' ? 440 : 300
 }
 
 /**
- * Kiểm tra lời chúc có vừa số dòng tối đa ở cỡ chữ tối thiểu không.
- * Dùng để cảnh báo UI — không cắt âm thầm.
- */
-export function loiChucCoVua(
-  loiChuc: string,
-  textW: number,
-  measure: MeasureFn,
-  maxLines = 5,
-  minFont = MIN_LOI_FONT,
-): boolean {
-  if (!loiChuc.trim()) return true
-  const lines = wrapLines(loiChuc, textW, minFont, measure, 0, 400)
-  return lines.length <= maxLines
-}
-
-/** textW ước lượng theo khổ (không cần canvas) — dùng cho cảnh báo M4. */
-export function uocLuongTextW(kho: KhoThiep, mau: MauThiepId): number {
-  const { w, h } = KICH_THUOC[kho]
-  const inset = contentInsetFor(mau, w, h)
-  const textX = Math.max(SAFE + 24, inset.left)
-  const textRight = Math.min(w - SAFE - LOGO_W - 24, inset.right)
-  return Math.max(200, textRight - textX)
-}
-
-/**
  * Tính layout khối chữ + con giáp theo chiều cao thật của khổ.
+ * loiQuaDai tính SAU khi fit: wrap đủ ở loiSize cuối > maxLoiLines cuối.
  */
 export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
   const { w, h } = KICH_THUOC[input.kho]
@@ -241,14 +223,10 @@ export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
   let maxLoiLines = input.mau === 'cau-doi' ? 0 : 5
 
   const hasLoi = input.mau !== 'cau-doi' && !!input.loiChuc.trim()
-  const loiQuaDai = hasLoi
-    ? !loiChucCoVua(input.loiChuc, textW, input.measure, 5, MIN_LOI_FONT)
-    : false
 
-  const measureBlock = (gSize: number, lSize: number, maxLines: number) => {
+  const measureNames = (gSize: number) => {
     const guiLayout = layoutTenDong('Gửi: ', input.gui, textW, gSize, input.measure)
     const tuLayout = layoutTenDong('Từ: ', input.tu, textW, gSize, input.measure)
-    // Dùng font nhỏ hơn giữa hai tên
     const nameFont = Math.min(guiLayout.fontSize, tuLayout.fontSize)
     const guiL =
       nameFont < guiLayout.fontSize
@@ -258,68 +236,48 @@ export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
       nameFont < tuLayout.fontSize
         ? layoutTenDong('Từ: ', input.tu, textW, nameFont, input.measure)
         : tuLayout
+    return { guiL, tuL, nameFont }
+  }
 
-    let loiLines: string[] = []
+  /** Ước chiều cao khối với số dòng lời = min(full, maxLines) — dùng khi fit. */
+  const estimateBlockH = (gSize: number, lSize: number, maxLines: number) => {
+    const { guiL, tuL, nameFont } = measureNames(gSize)
     let loiH = 0
-    if (hasLoi && maxLines > 0 && !loiQuaDai) {
-      loiLines = wrapLines(input.loiChuc, textW, lSize, input.measure, maxLines, 400)
-      loiH = loiLines.length * (lSize + 12)
-    } else if (hasLoi && maxLines > 0 && loiQuaDai) {
-      // Vẫn layout để preview, nhưng cờ loiQuaDai = true → UI chặn xuất
-      loiLines = wrapLines(input.loiChuc, textW, lSize, input.measure, maxLines, 400)
-      loiH = loiLines.length * (lSize + 12)
+    let loiLinesFull = 0
+    if (hasLoi && maxLines > 0) {
+      const full = wrapLines(input.loiChuc, textW, lSize, input.measure, 0, 400)
+      loiLinesFull = full.length
+      const shown = Math.min(full.length, maxLines)
+      loiH = shown * (lSize + 12)
     }
     const blockH =
       guiL.height + GUI_TU_GAP + tuL.height + (hasLoi && loiH > 0 ? GUI_LOI_GAP + loiH : 0)
-    return { guiL, tuL, loiLines, loiH, blockH, nameFont }
+    return { guiL, tuL, nameFont, blockH, loiLinesFull }
   }
 
   let giapCy = titleBottom + giapSize / 2 + 40
+  let fitted: ReturnType<typeof estimateBlockH> | null = null
+  let textTopMin = 0
+  let textBlockTop = 0
+
   for (let attempt = 0; attempt < 80; attempt++) {
     giapCy = titleBottom + giapSize / 2 + (input.kho === 'feed' ? 24 : 40)
     const maxGiapCy = textBottomLimit - GAP_GIAP_TEXT - 80 - giapSize / 2
     if (giapCy > maxGiapCy) giapCy = Math.max(titleBottom + giapSize / 2, maxGiapCy)
 
     const giapBottom = giapCy + giapSize / 2
-    const textTopMin = giapBottom + GAP_GIAP_TEXT
+    textTopMin = giapBottom + GAP_GIAP_TEXT
     const available = textBottomLimit - textTopMin
 
-    const m = measureBlock(guiTuSize, loiSize, maxLoiLines)
+    const m = estimateBlockH(guiTuSize, loiSize, maxLoiLines)
     if (m.blockH <= available + 0.5) {
-      // Story: căn khối chữ vào giữa khoảng trống
-      let textBlockTop = textTopMin
+      fitted = m
+      textBlockTop = textTopMin
       if (input.kho === 'story') {
         const slack = available - m.blockH
         textBlockTop = textTopMin + Math.max(0, slack / 2)
       }
-      return {
-        w,
-        h,
-        textBottomLimit,
-        textTopMin,
-        titleBottom,
-        giapCy,
-        giapSize,
-        giapBottom,
-        boxX: textX,
-        boxW: textW,
-        textX,
-        textW,
-        guiTuSize: m.nameFont,
-        loiSize,
-        maxLoiLines,
-        guiY: textBlockTop,
-        tuY: textBlockTop + m.guiL.height + GUI_TU_GAP,
-        loiY: textBlockTop + m.guiL.height + GUI_TU_GAP + m.tuL.height + GUI_LOI_GAP,
-        textBlockTop,
-        textBlockBottom: textBlockTop + m.blockH,
-        textBlockH: m.blockH,
-        loiLines: m.loiLines,
-        guiLayout: m.guiL,
-        tuLayout: m.tuL,
-        loiQuaDai,
-        contentInset: inset,
-      }
+      break
     }
 
     if (giapSize > MIN_GIAP) {
@@ -335,19 +293,43 @@ export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
       maxLoiLines -= 1
       continue
     }
+    fitted = m
+    textBlockTop = textTopMin
     break
   }
 
-  const giapBottom = giapCy + giapSize / 2
-  const textTopMin = Math.min(giapBottom + GAP_GIAP_TEXT, textBottomLimit - 80)
-  const m = measureBlock(guiTuSize, loiSize, maxLoiLines)
-  let textBlockTop = textTopMin
+  if (!fitted) {
+    fitted = estimateBlockH(guiTuSize, loiSize, maxLoiLines)
+    const giapBottom = giapCy + giapSize / 2
+    textTopMin = Math.min(giapBottom + GAP_GIAP_TEXT, textBottomLimit - 80)
+    textBlockTop = textTopMin
+  }
+
+  // --- loiQuaDai SAU khi fit ---
+  const fullLoi =
+    hasLoi && maxLoiLines > 0
+      ? wrapLines(input.loiChuc, textW, loiSize, input.measure, 0, 400)
+      : []
+  const loiQuaDai = hasLoi && maxLoiLines > 0 && fullLoi.length > maxLoiLines
+  // Hiện đủ nếu vừa; nếu quá dài vẫn cắt để preview nhưng cờ = true
+  const loiLines = loiQuaDai ? fullLoi.slice(0, maxLoiLines) : fullLoi
+  const loiH = loiLines.length > 0 ? loiLines.length * (loiSize + 12) : 0
+  const blockH =
+    fitted.guiL.height +
+    GUI_TU_GAP +
+    fitted.tuL.height +
+    (loiH > 0 ? GUI_LOI_GAP + loiH : 0)
+
+  // Căn lại story với chiều cao thật
   if (input.kho === 'story') {
     const available = textBottomLimit - textTopMin
-    const slack = available - m.blockH
+    const slack = available - blockH
     textBlockTop = textTopMin + Math.max(0, slack / 2)
   }
-  const textBlockBottom = Math.min(textBlockTop + m.blockH, textBottomLimit)
+
+  const giapBottom = giapCy + giapSize / 2
+  const textBlockBottom = Math.min(textBlockTop + blockH, textBottomLimit)
+
   return {
     w,
     h,
@@ -361,18 +343,19 @@ export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
     boxW: textW,
     textX,
     textW,
-    guiTuSize: m.nameFont,
+    guiTuSize: fitted.nameFont,
     loiSize,
     maxLoiLines,
     guiY: textBlockTop,
-    tuY: textBlockTop + m.guiL.height + GUI_TU_GAP,
-    loiY: textBlockTop + m.guiL.height + GUI_TU_GAP + m.tuL.height + GUI_LOI_GAP,
+    tuY: textBlockTop + fitted.guiL.height + GUI_TU_GAP,
+    loiY: textBlockTop + fitted.guiL.height + GUI_TU_GAP + fitted.tuL.height + GUI_LOI_GAP,
     textBlockTop,
     textBlockBottom,
     textBlockH: textBlockBottom - textBlockTop,
-    loiLines: m.loiLines,
-    guiLayout: m.guiL,
-    tuLayout: m.tuL,
+    loiLines,
+    loiLinesFull: fullLoi.length,
+    guiLayout: fitted.guiL,
+    tuLayout: fitted.tuL,
     loiQuaDai,
     contentInset: inset,
   }

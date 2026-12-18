@@ -1,4 +1,11 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ClipboardEvent,
+  type CSSProperties,
+} from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { RIG_IDS, CON_GIAP_TEN, type RigId } from '../lib/rig'
 import { cauChucData, cauChucTheoConGiap, locCauChuc } from '../lib/cau-chuc'
@@ -7,13 +14,13 @@ import { loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
 import { canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
 import {
   CANH_BAO_LOI_DAI,
+  CANH_BAO_TEN_DAI,
   MAX_LOI,
   MAX_TEN,
-  loiChucCoVua,
-  uocLuongTextW,
+  layoutThiepChu,
 } from '../thiep/thiep-chu-layout'
 
-/** Đo giả lập cho cảnh báo lời dài (không cần canvas). */
+/** Đo giả lập — cùng quy ước với test layout (M4 dùng layoutThiepChu). */
 function measureApprox(text: string, fontPx: number, _w: 400 | 700): number {
   let w = 0
   for (const ch of [...text]) {
@@ -51,8 +58,8 @@ function khoiPhucTuDraft() {
     mau: d.mau,
     kho: d.kho,
     rigId: d.rigId,
-    gui: d.gui.slice(0, MAX_TEN),
-    tu: d.tu.slice(0, MAX_TEN),
+    gui: [...d.gui].slice(0, MAX_TEN).join(''),
+    tu: [...d.tu].slice(0, MAX_TEN).join(''),
     loiChuc: d.loiChuc.slice(0, MAX_LOI),
     tuViet: !!(d.loiChuc && !trongKho && !theoGiap),
     cauDoiIdx,
@@ -76,6 +83,7 @@ export function ManLamThiep() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [xemTo, setXemTo] = useState(false)
   const [hienThemCau, setHienThemCau] = useState(false)
+  const [canhBaoTen, setCanhBaoTen] = useState('')
   const previewCanvasRef = useRef<HTMLCanvasElement>(null)
 
   const danhChoTrongNhom = useMemo(() => {
@@ -113,14 +121,33 @@ export function ManLamThiep() {
 
   const cauDoi = cauChucData.cau_doi[cauDoiIdx]
 
-  const textW = uocLuongTextW(kho, mau)
-  const loiQuaDai =
-    mau !== 'cau-doi' &&
-    tuViet &&
-    !!loiChuc.trim() &&
-    !loiChucCoVua(loiChuc, textW, measureApprox)
+  // Cảnh báo / chặn theo chính layoutThiepChu (sau fit)
+  const layoutChu = useMemo(
+    () =>
+      layoutThiepChu({
+        kho,
+        mau,
+        gui,
+        tu,
+        loiChuc: mau === 'cau-doi' ? '' : tuViet ? loiChuc : loiHienThi,
+        measure: measureApprox,
+      }),
+    [kho, mau, gui, tu, tuViet, loiChuc, loiHienThi],
+  )
+  const loiQuaDai = mau !== 'cau-doi' && tuViet && layoutChu.loiQuaDai
 
   const cauHienThi = hienThemCau ? danhSachCau.slice(0, 12) : danhSachCau.slice(0, 3)
+
+  function onTenPaste(e: ClipboardEvent<HTMLInputElement>, setter: (v: string) => void) {
+    const pasted = e.clipboardData.getData('text')
+    if ([...pasted].length > MAX_TEN) {
+      e.preventDefault()
+      setCanhBaoTen(CANH_BAO_TEN_DAI)
+      setter([...pasted].slice(0, MAX_TEN).join(''))
+    } else {
+      setCanhBaoTen('')
+    }
+  }
 
   useEffect(() => {
     const canvas = previewCanvasRef.current
@@ -317,11 +344,15 @@ export function ManLamThiep() {
           id="gui"
           value={gui}
           maxLength={MAX_TEN}
-          onChange={(e) => setGui(e.target.value.slice(0, MAX_TEN))}
+          onChange={(e) => {
+            setGui(e.target.value)
+            setCanhBaoTen('')
+          }}
+          onPaste={(e) => onTenPaste(e, setGui)}
           style={inputStyle}
         />
         <p className="muted">
-          {gui.length}/{MAX_TEN}
+          {[...gui].length}/{MAX_TEN}
         </p>
         <label htmlFor="tu" style={{ fontWeight: 600, display: 'block', marginTop: 12 }}>
           Từ
@@ -330,12 +361,21 @@ export function ManLamThiep() {
           id="tu"
           value={tu}
           maxLength={MAX_TEN}
-          onChange={(e) => setTu(e.target.value.slice(0, MAX_TEN))}
+          onChange={(e) => {
+            setTu(e.target.value)
+            setCanhBaoTen('')
+          }}
+          onPaste={(e) => onTenPaste(e, setTu)}
           style={inputStyle}
         />
         <p className="muted">
-          {tu.length}/{MAX_TEN}
+          {[...tu].length}/{MAX_TEN}
         </p>
+        {canhBaoTen ? (
+          <p role="alert" style={{ color: 'var(--red)', fontSize: 16 }}>
+            {canhBaoTen}
+          </p>
+        ) : null}
       </div>
 
       <div className="card" style={{ marginTop: 12 }}>
@@ -565,8 +605,9 @@ export function ManLamThiep() {
           onClick={() => previewUrl && setXemTo(true)}
           aria-label="Xem thiệp to"
           style={{
-            height: 64,
-            width: 'auto',
+            height: 72,
+            minWidth: 48,
+            width: kho === 'story' ? 48 : Math.round(72 * (4 / 5)),
             aspectRatio: kho === 'story' ? '9 / 16' : '4 / 5',
             borderRadius: 8,
             overflow: 'hidden',
