@@ -1,0 +1,129 @@
+{
+  "phien_ban": "MẪU 0.1 (18/12/2026) — Claude giao file thật ngày 21/12",
+  "mau": true,
+  "ghi_chu": "MẪU: cấu trúc đúng SPEC mục 4. Không lên mạng khi còn mau=true.",
+  "nam_xem": 2027,
+  "can_chi_nam": "Đinh Mùi",
+  "menh_nam": {
+    "ten": "Thiên Hà Thuỷ",
+    "hanh": "thuy",
+    "nguon": {
+      "ten": "luatminhkhue.vn",
+      "link": "https://luatminhkhue.vn",
+      "ngay_truy_cap": "2026-12-18"
+    }
+  },
+  "tet": {
+    "bat_dau_duong": "2027-02-06",
+    "ket_thuc_duong": "2028-01-25",
+    "nguon": {
+      "ten": "Thuật toán Hồ Ngọc Đức (amlich, TZ+7)",
+      "link": "https://www.informatik.uni-leipzig.de/~duc/amlich/",
+      "ngay_truy_cap": "2026-12-18"
+    }
+  },
+  "sao_chieu_menh": {
+    "cong_thuc": "tuoi_mu = nam_xem - nam_am + 1; du = tuoi_mu % 9",
+    "bang_nam": {
+      "1": "La Hầu",
+      "2": "Thổ Tú",
+      "3": "Thuỷ Diệu",
+      "4": "Thái Bạch",
+      "5": "Thái Dương",
+      "6": "Vân Hớn",
+      "7": "Kế Đô",
+      "8": "Thái Âm",
+      "0": "Mộc Đức"
+    },
+    "bang_nu": {
+      "1": "Kế Đô",
+      "2": "Vân Hớn",
+      "3": "Mộc Đức",
+      "4": "Thái Âm",
+      "5": "Thổ Tú",
+      "6": "La Hầu",
+      "7": "Thái Dương",
+      "8": "Thái Bạch",
+      "0": "Thuỷ Diệu"
+    },
+    "nguon": {
+      "ten": "xemlicham.com (đối chiếu ngaydep.com)",
+      "link": "https://xemlicham.com",
+      "ngay_truy_cap": "2026-12-18"
+    }
+  },
+  "thai_tue_2027": {
+    "pho_bien": ["mui", "suu", "tys", "tuat"],
+    "vtc_them": ["thin"],
+    "nguon_pho_bien": [
+      {
+        "ten": "CafeF",
+        "link": "https://cafef.vn",
+        "ngay_truy_cap": "2026-12-18"
+      },
+      {
+        "ten": "Znews",
+        "link": "https://znews.vn",
+        "ngay_truy_cap": "2026-12-18"
+      },
+      {
+        "ten": "Thế Giới Di Động",
+        "link": "https://www.thegioididong.com",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    ],
+    "nguon_vtc": {
+      "ten": "VTC News",
+      "link": "https://vtc.vn",
+      "ngay_truy_cap": "2026-12-18"
+    }
+  },
+  "tam_tai": {
+    "nhom": [
+      {
+        "members": ["hoi", "mao", "mui"],
+        "nam": [2025, 2026, 2027]
+      },
+      {
+        "members": ["dan", "ngo", "tuat"],
+        "nam": [2028, 2029, 2030]
+      }
+    ],
+    "nguon": {
+      "ten": "chogia.vn",
+      "link": "https://chogia.vn",
+      "ngay_truy_cap": "2026-12-18"
+    }
+  },
+  "quan_he_mui": {
+    "nhi_hop": ["ngo"],
+    "tam_hop": ["mao", "hoi"],
+    "xung": ["suu"],
+    "nguon": {
+      "ten": "Việt Báo",
+      "link": "https://vietbao.vn",
+      "ngay_truy_cap": "2026-12-18"
+    }
+  },
+  "mau_hop": {
+    "theo_hanh": {
+      "kim": { "ban_menh": ["trắng", "xám", "ghi", "bạc"], "tuong_sinh": ["vàng", "nâu đất"], "han_che": ["đỏ", "cam", "hồng", "tím"] },
+      "moc": { "ban_menh": ["xanh lá"], "tuong_sinh": ["đen", "xanh dương"], "han_che": ["trắng", "xám", "ghi", "bạc"] },
+      "thuy": { "ban_menh": ["đen", "xanh dương"], "tuong_sinh": ["trắng", "xám", "ghi", "bạc"], "han_che": ["vàng", "nâu đất"] },
+      "hoa": { "ban_menh": ["đỏ", "cam", "hồng", "tím"], "tuong_sinh": ["xanh lá"], "han_che": ["đen", "xanh dương"] },
+      "tho": { "ban_menh": ["vàng", "nâu đất"], "tuong_sinh": ["đỏ", "cam", "hồng", "tím"], "han_che": ["xanh lá"] }
+    },
+    "nguon": [
+      {
+        "ten": "Bách Hoá Xanh",
+        "link": "https://www.bachhoaxanh.com",
+        "ngay_truy_cap": "2026-12-18"
+      },
+      {
+        "ten": "Thế Giới Di Động",
+        "link": "https://www.thegioididong.com",
+        "ngay_truy_cap": "2026-12-18"
+      }
+    ]
+  }
+}

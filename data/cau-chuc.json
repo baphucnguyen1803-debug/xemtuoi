@@ -1,0 +1,937 @@
+{
+  "phien_ban": "1.0 (18/12/2026, chờ chủ kênh duyệt)",
+  "nguon": "Claude viết mới cho kênh Lều báo Happy, không chép từ nguồn khác",
+  "ghi_chu": "Id con giáp cần khớp RIG_IDS trong repo remotion-econ (src/custom/tuoi12/rigCore.ts); Tỵ tạm đặt \"ti\".",
+  "chu_de": {
+    "an_nhien": "Cuộc sống an nhiên",
+    "cong_viec": "Công việc thuận lợi",
+    "suc_khoe": "Sức khỏe đầy đủ",
+    "gia_dinh": "Gia đình hạnh phúc",
+    "thang_tien": "Sự nghiệp thăng tiến"
+  },
+  "nhom": [
+    {
+      "id": "ong-ba-bo-me",
+      "ten": "Ông bà, bố mẹ"
+    },
+    {
+      "id": "vo-chong-nguoi-yeu",
+      "ten": "Vợ chồng, người yêu"
+    },
+    {
+      "id": "anh-chi-em-ban-be",
+      "ten": "Anh chị em, bạn bè"
+    },
+    {
+      "id": "sep-dong-nghiep",
+      "ten": "Sếp, đồng nghiệp"
+    },
+    {
+      "id": "khach-hang-doi-tac",
+      "ten": "Khách hàng, đối tác"
+    },
+    {
+      "id": "con-chau",
+      "ten": "Con cháu"
+    }
+  ],
+  "danh_cho": {
+    "ong-ba": "Ông bà",
+    "bo-me": "Bố mẹ",
+    "vo-chong": "Vợ chồng",
+    "nguoi-yeu": "Người yêu",
+    "ban-be": "Bạn bè",
+    "anh-chi-em": "Anh chị em",
+    "sep": "Sếp",
+    "dong-nghiep": "Đồng nghiệp",
+    "khach-hang": "Khách hàng",
+    "doi-tac": "Đối tác",
+    "con-chau-nho": "Con cháu nhỏ",
+    "con-chau-lon": "Con cháu đã lớn"
+  },
+  "cau_chuc": [
+    {
+      "id": "n1-01",
+      "nhom": "ong-ba-bo-me",
+      "danh_cho": "ong-ba",
+      "chu_de": [
+        "suc_khoe",
+        "gia_dinh"
+      ],
+      "noi_dung": "Cháu chúc ông bà năm mới thật nhiều sức khỏe, ăn ngon ngủ yên, sống vui sống khỏe bên con cháu."
+    },
+    {
+      "id": "n1-02",
+      "nhom": "ong-ba-bo-me",
+      "danh_cho": "ong-ba",
+      "chu_de": [
+        "an_nhien",
+        "suc_khoe"
+      ],
+      "noi_dung": "Xuân Đinh Mùi về, cháu chúc ông bà tuổi mới an nhiên, tinh thần minh mẫn, ngày nào cũng là một ngày vui."
+    },
+    {
+      "id": "n1-03",
+      "nhom": "ong-ba-bo-me",
+      "danh_cho": "ong-ba",
+      "chu_de": [
+        "suc_khoe",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc ông bà sống lâu trăm tuổi, thân thể khỏe mạnh, để con cháu còn được về nghe ông bà kể chuyện ngày xưa."
+    },
+    {
+      "id": "n1-04",
+      "nhom": "ong-ba-bo-me",
+      "danh_cho": "ong-ba",
+      "chu_de": [
+        "an_nhien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Năm mới, cháu mong ông bà luôn bình an, nụ cười luôn trên môi và nhà mình lúc nào cũng rộn tiếng cháu con."
+    },
+    {
+      "id": "n1-05",
+      "nhom": "ong-ba-bo-me",
+      "danh_cho": "ong-ba",
+      "chu_de": [
+        "suc_khoe",
+        "an_nhien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc ông bà năm mới mạnh chân khỏe tay, lòng thanh thản, con cháu sum vầy, phúc lộc đầy nhà."
+    },
+    {
+      "id": "n1-06",
+      "nhom": "ong-ba-bo-me",
+      "danh_cho": "ong-ba",
+      "chu_de": [
+        "suc_khoe",
+        "an_nhien"
+      ],
+      "noi_dung": "Cháu chúc ông bà xuân này ấm áp, bệnh tật tránh xa, mỗi sáng thức dậy đều thấy lòng nhẹ nhõm, bình yên."
+    },
+    {
+      "id": "n1-07",
+      "nhom": "ong-ba-bo-me",
+      "danh_cho": "bo-me",
+      "chu_de": [
+        "suc_khoe",
+        "an_nhien"
+      ],
+      "noi_dung": "Con chúc bố mẹ năm mới mạnh khỏe, bớt lo toan, dành nhiều thời gian hơn cho những niềm vui của riêng mình."
+    },
+    {
+      "id": "n1-08",
+      "nhom": "ong-ba-bo-me",
+      "danh_cho": "bo-me",
+      "chu_de": [
+        "gia_dinh",
+        "suc_khoe"
+      ],
+      "noi_dung": "Cảm ơn bố mẹ một năm vất vả vì con. Năm mới con chúc bố mẹ luôn an vui, khỏe mạnh và thật hạnh phúc."
+    },
+    {
+      "id": "n1-09",
+      "nhom": "ong-ba-bo-me",
+      "danh_cho": "bo-me",
+      "chu_de": [
+        "an_nhien",
+        "cong_viec",
+        "thang_tien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Xuân về, con chúc bố mẹ thân tâm an lạc, công việc thuận lợi, làm ăn ngày càng phát đạt, nhà mình ấm êm."
+    },
+    {
+      "id": "n1-10",
+      "nhom": "ong-ba-bo-me",
+      "danh_cho": "bo-me",
+      "chu_de": [
+        "suc_khoe",
+        "cong_viec",
+        "gia_dinh"
+      ],
+      "noi_dung": "Con chúc bố mẹ năm mới đầy đủ sức khỏe, mọi việc hanh thông, nhà mình năm nào cũng đông đủ quây quần."
+    },
+    {
+      "id": "n1-11",
+      "nhom": "ong-ba-bo-me",
+      "danh_cho": "bo-me",
+      "chu_de": [
+        "suc_khoe",
+        "gia_dinh"
+      ],
+      "noi_dung": "Năm mới con chỉ mong bố mẹ luôn khỏe, luôn cười, và cho con được báo hiếu nhiều hơn năm cũ."
+    },
+    {
+      "id": "n1-12",
+      "nhom": "ong-ba-bo-me",
+      "danh_cho": "bo-me",
+      "chu_de": [
+        "an_nhien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc bố mẹ năm Đinh Mùi bình an như ý, sống chậm và vui, con cháu thảo hiền, phúc lộc vẹn toàn."
+    },
+    {
+      "id": "n2-01",
+      "nhom": "vo-chong-nguoi-yeu",
+      "danh_cho": "vo-chong",
+      "chu_de": [
+        "suc_khoe",
+        "gia_dinh",
+        "an_nhien"
+      ],
+      "noi_dung": "Năm mới chúc mình luôn khỏe, luôn cười, cùng nhau giữ cho tổ ấm nhỏ này mãi ấm áp và bình yên."
+    },
+    {
+      "id": "n2-02",
+      "nhom": "vo-chong-nguoi-yeu",
+      "danh_cho": "vo-chong",
+      "chu_de": [
+        "cong_viec",
+        "gia_dinh"
+      ],
+      "noi_dung": "Cảm ơn mình đã cùng đi qua một năm nhiều vất vả. Năm mới mong mình công việc thuận lợi, nhà mình đủ đầy."
+    },
+    {
+      "id": "n2-03",
+      "nhom": "vo-chong-nguoi-yeu",
+      "danh_cho": "vo-chong",
+      "chu_de": [
+        "suc_khoe",
+        "thang_tien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc người bạn đời năm mới sức khỏe dồi dào, sự nghiệp vững vàng, mãi là chỗ dựa bình yên của cả nhà."
+    },
+    {
+      "id": "n2-04",
+      "nhom": "vo-chong-nguoi-yeu",
+      "danh_cho": "vo-chong",
+      "chu_de": [
+        "an_nhien",
+        "suc_khoe",
+        "gia_dinh"
+      ],
+      "noi_dung": "Xuân này mình cùng nhau sống chậm hơn, thương nhau nhiều hơn. Chúc mình an nhiên, khỏe mạnh, mọi việc như ý."
+    },
+    {
+      "id": "n2-05",
+      "nhom": "vo-chong-nguoi-yeu",
+      "danh_cho": "vo-chong",
+      "chu_de": [
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc vợ chồng mình năm mới thuận vợ thuận chồng, nhà cửa ấm êm, con cái ngoan hiền, phúc lộc đầy nhà."
+    },
+    {
+      "id": "n2-06",
+      "nhom": "vo-chong-nguoi-yeu",
+      "danh_cho": "vo-chong",
+      "chu_de": [
+        "an_nhien",
+        "cong_viec"
+      ],
+      "noi_dung": "Năm mới chúc mình bớt lo, bớt mệt, công việc hanh thông, và tối nào về nhà cũng thấy lòng nhẹ tênh."
+    },
+    {
+      "id": "n2-07",
+      "nhom": "vo-chong-nguoi-yeu",
+      "danh_cho": "nguoi-yeu",
+      "chu_de": [
+        "suc_khoe",
+        "cong_viec"
+      ],
+      "noi_dung": "Năm mới, chúc người thương luôn khỏe mạnh, làm việc gì cũng suôn sẻ, và năm nào cũng có nhau đón Tết."
+    },
+    {
+      "id": "n2-08",
+      "nhom": "vo-chong-nguoi-yeu",
+      "danh_cho": "nguoi-yeu",
+      "chu_de": [
+        "an_nhien",
+        "thang_tien"
+      ],
+      "noi_dung": "Chúc người mình thương năm mới an nhiên, nụ cười luôn rạng rỡ và mọi ước mơ đều từng bước thành hiện thực."
+    },
+    {
+      "id": "n2-09",
+      "nhom": "vo-chong-nguoi-yeu",
+      "danh_cho": "nguoi-yeu",
+      "chu_de": [
+        "thang_tien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Xuân Đinh Mùi, mong hai đứa mình cùng cố gắng, cùng thành công, và giữ mãi sự ấm áp như những ngày đầu."
+    },
+    {
+      "id": "n2-10",
+      "nhom": "vo-chong-nguoi-yeu",
+      "danh_cho": "nguoi-yeu",
+      "chu_de": [
+        "thang_tien",
+        "suc_khoe",
+        "an_nhien"
+      ],
+      "noi_dung": "Chúc người thương năm mới công việc thăng tiến, sức khỏe đầy đủ, còn phần bình yên cứ để mình lo."
+    },
+    {
+      "id": "n2-11",
+      "nhom": "vo-chong-nguoi-yeu",
+      "danh_cho": "nguoi-yeu",
+      "chu_de": [
+        "suc_khoe",
+        "an_nhien"
+      ],
+      "noi_dung": "Năm mới mình chỉ mong người thương luôn vui, luôn khỏe, và mình vẫn được nắm tay người thật lâu."
+    },
+    {
+      "id": "n2-12",
+      "nhom": "vo-chong-nguoi-yeu",
+      "danh_cho": "nguoi-yeu",
+      "chu_de": [
+        "an_nhien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc người thương năm mới thật nhiều may mắn, tối nào cũng ngủ ngon, và có một cái Tết trọn vẹn bên gia đình."
+    },
+    {
+      "id": "n3-01",
+      "nhom": "anh-chi-em-ban-be",
+      "danh_cho": "ban-be",
+      "chu_de": [
+        "suc_khoe",
+        "cong_viec",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc bạn năm mới sức khỏe dồi dào, công việc thuận buồm xuôi gió, gia đình hạnh phúc, tiền vào đều tay."
+    },
+    {
+      "id": "n3-02",
+      "nhom": "anh-chi-em-ban-be",
+      "danh_cho": "ban-be",
+      "chu_de": [
+        "an_nhien",
+        "suc_khoe",
+        "thang_tien"
+      ],
+      "noi_dung": "Một năm qua cảm ơn bạn đã luôn ở đó. Năm mới chúc bạn an nhiên, vui khỏe và gặt hái thật nhiều thành công."
+    },
+    {
+      "id": "n3-03",
+      "nhom": "anh-chi-em-ban-be",
+      "danh_cho": "anh-chi-em",
+      "chu_de": [
+        "suc_khoe",
+        "cong_viec",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc anh chị em nhà mình năm mới đều khỏe, đều vui, làm ăn thuận lợi, Tết nào cũng đông đủ quây quần."
+    },
+    {
+      "id": "n3-04",
+      "nhom": "anh-chi-em-ban-be",
+      "danh_cho": "ban-be",
+      "chu_de": [
+        "cong_viec",
+        "an_nhien"
+      ],
+      "noi_dung": "Năm mới chúc bạn đi đâu cũng gặp người tốt, làm gì cũng thuận, và ngày nào cũng có một lý do để mỉm cười."
+    },
+    {
+      "id": "n3-05",
+      "nhom": "anh-chi-em-ban-be",
+      "danh_cho": "ban-be",
+      "chu_de": [
+        "thang_tien",
+        "suc_khoe",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc bạn xuân Đinh Mùi sự nghiệp thăng tiến, sức khỏe bền bỉ, và gia đình nhỏ luôn đầy ắp tiếng cười."
+    },
+    {
+      "id": "n3-06",
+      "nhom": "anh-chi-em-ban-be",
+      "danh_cho": "anh-chi-em",
+      "chu_de": [
+        "cong_viec",
+        "gia_dinh",
+        "suc_khoe"
+      ],
+      "noi_dung": "Chúc anh chị năm mới vạn sự như ý, công việc hanh thông, các cháu chăm ngoan, cả nhà bình an mạnh khỏe."
+    },
+    {
+      "id": "n3-07",
+      "nhom": "anh-chi-em-ban-be",
+      "danh_cho": "anh-chi-em",
+      "chu_de": [
+        "suc_khoe",
+        "cong_viec",
+        "thang_tien"
+      ],
+      "noi_dung": "Chúc em năm mới thật nhiều sức khỏe, làm gì cũng suôn sẻ và luôn vững vàng trên con đường em đã chọn."
+    },
+    {
+      "id": "n3-08",
+      "nhom": "anh-chi-em-ban-be",
+      "danh_cho": "ban-be",
+      "chu_de": [
+        "an_nhien",
+        "suc_khoe",
+        "gia_dinh"
+      ],
+      "noi_dung": "Năm mới chúc bạn bớt bận rộn, thêm thảnh thơi, túi tiền rủng rỉnh và những người bạn thương đều khỏe mạnh."
+    },
+    {
+      "id": "n3-09",
+      "nhom": "anh-chi-em-ban-be",
+      "danh_cho": "ban-be",
+      "chu_de": [
+        "an_nhien",
+        "gia_dinh",
+        "cong_viec",
+        "suc_khoe"
+      ],
+      "noi_dung": "Chúc bạn một năm mới bình yên mà rực rỡ: việc nhà êm ấm, việc công thuận lợi, sức khỏe luôn đầy đủ."
+    },
+    {
+      "id": "n3-10",
+      "nhom": "anh-chi-em-ban-be",
+      "danh_cho": "ban-be",
+      "chu_de": [
+        "an_nhien"
+      ],
+      "noi_dung": "Xuân này chúc tình bạn của chúng mình vẫn bền như cũ, và bạn có một năm thật nhiều niềm vui, thật ít muộn phiền."
+    },
+    {
+      "id": "n3-11",
+      "nhom": "anh-chi-em-ban-be",
+      "danh_cho": "anh-chi-em",
+      "chu_de": [
+        "suc_khoe",
+        "an_nhien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc anh chị em mình năm mới sức khỏe như ý, tài lộc dồi dào, ai cũng có một bến bình yên để trở về."
+    },
+    {
+      "id": "n3-12",
+      "nhom": "anh-chi-em-ban-be",
+      "danh_cho": "ban-be",
+      "chu_de": [
+        "thang_tien",
+        "cong_viec"
+      ],
+      "noi_dung": "Năm mới chúc bạn mạnh dạn bước tới những điều mới, gặp nhiều cơ hội tốt và thăng tiến thật vững vàng."
+    },
+    {
+      "id": "n4-01",
+      "nhom": "sep-dong-nghiep",
+      "danh_cho": "sep",
+      "chu_de": [
+        "suc_khoe",
+        "gia_dinh",
+        "thang_tien"
+      ],
+      "noi_dung": "Kính chúc năm mới dồi dào sức khỏe, gia đình hạnh phúc, tiếp tục dẫn dắt cả tập thể đến nhiều thành công mới."
+    },
+    {
+      "id": "n4-02",
+      "nhom": "sep-dong-nghiep",
+      "danh_cho": "sep",
+      "chu_de": [
+        "cong_viec",
+        "an_nhien"
+      ],
+      "noi_dung": "Cảm ơn sự tin tưởng và chỉ dẫn suốt một năm qua. Kính chúc năm mới an khang, công việc hanh thông, vạn sự như ý."
+    },
+    {
+      "id": "n4-03",
+      "nhom": "sep-dong-nghiep",
+      "danh_cho": "sep",
+      "chu_de": [
+        "suc_khoe",
+        "thang_tien"
+      ],
+      "noi_dung": "Kính chúc năm Đinh Mùi sức khỏe bền bỉ, tinh thần luôn vững vàng, sự nghiệp ngày càng thăng tiến."
+    },
+    {
+      "id": "n4-04",
+      "nhom": "sep-dong-nghiep",
+      "danh_cho": "sep",
+      "chu_de": [
+        "gia_dinh",
+        "cong_viec"
+      ],
+      "noi_dung": "Kính chúc năm mới thật nhiều niềm vui, gia đình êm ấm, mọi kế hoạch trong năm đều về đích thuận lợi."
+    },
+    {
+      "id": "n4-05",
+      "nhom": "sep-dong-nghiep",
+      "danh_cho": "sep",
+      "chu_de": [
+        "an_nhien",
+        "cong_viec"
+      ],
+      "noi_dung": "Kính chúc năm mới bình an, thân tâm thư thái, tập thể mình đoàn kết một lòng và phát triển bền vững."
+    },
+    {
+      "id": "n4-06",
+      "nhom": "sep-dong-nghiep",
+      "danh_cho": "sep",
+      "chu_de": [
+        "suc_khoe",
+        "gia_dinh"
+      ],
+      "noi_dung": "Năm mới kính chúc thật nhiều sức khỏe để tiếp tục truyền lửa cho mọi người, và luôn có thời gian bên gia đình."
+    },
+    {
+      "id": "n4-07",
+      "nhom": "sep-dong-nghiep",
+      "danh_cho": "dong-nghiep",
+      "chu_de": [
+        "cong_viec"
+      ],
+      "noi_dung": "Chúc bạn năm mới công việc suôn sẻ, lương thưởng đủ đầy, và ngày nào đi làm cũng thấy vui."
+    },
+    {
+      "id": "n4-08",
+      "nhom": "sep-dong-nghiep",
+      "danh_cho": "dong-nghiep",
+      "chu_de": [
+        "suc_khoe",
+        "thang_tien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Cảm ơn bạn đã luôn sát cánh cùng cả nhóm. Năm mới chúc bạn khỏe mạnh, thăng tiến và gia đình luôn an vui."
+    },
+    {
+      "id": "n4-09",
+      "nhom": "sep-dong-nghiep",
+      "danh_cho": "dong-nghiep",
+      "chu_de": [
+        "cong_viec",
+        "an_nhien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Năm mới chúc bạn làm việc hiệu quả, nghỉ ngơi trọn vẹn, cân bằng được cả công việc lẫn gia đình."
+    },
+    {
+      "id": "n4-10",
+      "nhom": "sep-dong-nghiep",
+      "danh_cho": "dong-nghiep",
+      "chu_de": [
+        "thang_tien",
+        "suc_khoe",
+        "an_nhien"
+      ],
+      "noi_dung": "Chúc bạn xuân Đinh Mùi sự nghiệp vững bước đi lên, sức khỏe dồi dào, nhà cửa bình an."
+    },
+    {
+      "id": "n4-11",
+      "nhom": "sep-dong-nghiep",
+      "danh_cho": "dong-nghiep",
+      "chu_de": [
+        "cong_viec"
+      ],
+      "noi_dung": "Chúc anh chị em cùng phòng năm mới đồng lòng, việc gì cũng trôi chảy, cuối năm cùng nhau ăn mừng thành quả."
+    },
+    {
+      "id": "n4-12",
+      "nhom": "sep-dong-nghiep",
+      "danh_cho": "dong-nghiep",
+      "chu_de": [
+        "thang_tien",
+        "cong_viec",
+        "an_nhien"
+      ],
+      "noi_dung": "Năm mới chúc bạn gặp nhiều cơ hội mới, được ghi nhận xứng đáng và luôn giữ niềm vui với công việc mình làm."
+    },
+    {
+      "id": "n5-01",
+      "nhom": "khach-hang-doi-tac",
+      "danh_cho": "khach-hang",
+      "chu_de": [
+        "suc_khoe",
+        "gia_dinh"
+      ],
+      "noi_dung": "Kính chúc Quý khách năm mới an khang thịnh vượng, sức khỏe dồi dào, gia đình hạnh phúc, vạn sự như ý."
+    },
+    {
+      "id": "n5-02",
+      "nhom": "khach-hang-doi-tac",
+      "danh_cho": "khach-hang",
+      "chu_de": [
+        "cong_viec",
+        "an_nhien"
+      ],
+      "noi_dung": "Cảm ơn Quý khách đã tin tưởng đồng hành trong năm qua. Kính chúc năm mới bình an, kinh doanh hanh thông."
+    },
+    {
+      "id": "n5-03",
+      "nhom": "khach-hang-doi-tac",
+      "danh_cho": "doi-tac",
+      "chu_de": [
+        "cong_viec",
+        "thang_tien"
+      ],
+      "noi_dung": "Kính chúc Quý đối tác năm Đinh Mùi phát triển bền vững, hợp tác thuận lợi, cùng vươn tới những thành công mới."
+    },
+    {
+      "id": "n5-04",
+      "nhom": "khach-hang-doi-tac",
+      "danh_cho": "khach-hang",
+      "chu_de": [
+        "suc_khoe",
+        "gia_dinh",
+        "cong_viec"
+      ],
+      "noi_dung": "Năm mới kính chúc Quý khách và gia đình mạnh khỏe, an vui, công việc thuận buồm xuôi gió."
+    },
+    {
+      "id": "n5-05",
+      "nhom": "khach-hang-doi-tac",
+      "danh_cho": "doi-tac",
+      "chu_de": [
+        "thang_tien",
+        "cong_viec"
+      ],
+      "noi_dung": "Kính chúc Quý đối tác năm mới nhiều cơ hội, nhiều thành công, và tình hợp tác hai bên ngày càng gắn bó."
+    },
+    {
+      "id": "n5-06",
+      "nhom": "khach-hang-doi-tac",
+      "danh_cho": "khach-hang",
+      "chu_de": [
+        "cong_viec",
+        "thang_tien"
+      ],
+      "noi_dung": "Kính chúc Quý khách xuân mới vững vàng, tài lộc dồi dào, mọi dự định trong năm 2027 đều thành công tốt đẹp."
+    },
+    {
+      "id": "n5-07",
+      "nhom": "khach-hang-doi-tac",
+      "danh_cho": "khach-hang",
+      "chu_de": [
+        "an_nhien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Kính chúc Quý khách năm mới thân tâm an lạc, mọi việc như ý, gia đình sum vầy, ấm áp."
+    },
+    {
+      "id": "n5-08",
+      "nhom": "khach-hang-doi-tac",
+      "danh_cho": "doi-tac",
+      "chu_de": [
+        "suc_khoe",
+        "cong_viec"
+      ],
+      "noi_dung": "Trân trọng cảm ơn sự đồng hành của Quý đối tác. Kính chúc năm mới sức khỏe, thịnh vượng và hợp tác dài lâu."
+    },
+    {
+      "id": "n5-09",
+      "nhom": "khach-hang-doi-tac",
+      "danh_cho": "khach-hang",
+      "chu_de": [
+        "cong_viec",
+        "thang_tien",
+        "an_nhien"
+      ],
+      "noi_dung": "Kính chúc Quý khách năm mới thuận lợi trên mọi lĩnh vực, sự nghiệp thăng tiến, gia đạo bình an."
+    },
+    {
+      "id": "n5-10",
+      "nhom": "khach-hang-doi-tac",
+      "danh_cho": "doi-tac",
+      "chu_de": [
+        "thang_tien",
+        "cong_viec"
+      ],
+      "noi_dung": "Năm mới kính chúc Quý đối tác luôn vững bước, đội ngũ đoàn kết, mỗi chặng đường đều gặt hái thành quả xứng đáng."
+    },
+    {
+      "id": "n5-11",
+      "nhom": "khach-hang-doi-tac",
+      "danh_cho": "khach-hang",
+      "chu_de": [
+        "gia_dinh",
+        "suc_khoe",
+        "an_nhien"
+      ],
+      "noi_dung": "Kính chúc Quý khách một mùa xuân ấm áp bên gia đình, một năm mới khỏe mạnh và nhiều niềm vui."
+    },
+    {
+      "id": "n5-12",
+      "nhom": "khach-hang-doi-tac",
+      "danh_cho": "doi-tac",
+      "chu_de": [
+        "cong_viec",
+        "thang_tien"
+      ],
+      "noi_dung": "Kính chúc Quý khách, Quý đối tác năm Đinh Mùi an khang, thịnh vượng, mọi kế hoạch đều thành công mỹ mãn."
+    },
+    {
+      "id": "n6-01",
+      "nhom": "con-chau",
+      "danh_cho": "con-chau-nho",
+      "chu_de": [
+        "suc_khoe"
+      ],
+      "noi_dung": "Chúc con năm mới hay ăn chóng lớn, chăm ngoan học giỏi, lúc nào cũng vui tươi, khỏe mạnh."
+    },
+    {
+      "id": "n6-02",
+      "nhom": "con-chau",
+      "danh_cho": "con-chau-nho",
+      "chu_de": [
+        "suc_khoe",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc cháu năm mới thật khỏe, học hành tiến bộ, biết thương ông bà, cha mẹ và luôn giữ nụ cười hồn nhiên."
+    },
+    {
+      "id": "n6-03",
+      "nhom": "con-chau",
+      "danh_cho": "con-chau-nho",
+      "chu_de": [
+        "an_nhien"
+      ],
+      "noi_dung": "Năm mới chúc con lớn thêm một tuổi, khôn thêm một chút, và ngày nào đến trường cũng là một ngày vui."
+    },
+    {
+      "id": "n6-04",
+      "nhom": "con-chau",
+      "danh_cho": "con-chau-nho",
+      "chu_de": [
+        "suc_khoe"
+      ],
+      "noi_dung": "Chúc cháu xuân Đinh Mùi ngoan ngoãn, mạnh khỏe, chăm chỉ như chú dê nhỏ chăm đi tìm cỏ non."
+    },
+    {
+      "id": "n6-05",
+      "nhom": "con-chau",
+      "danh_cho": "con-chau-nho",
+      "chu_de": [
+        "suc_khoe",
+        "an_nhien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc con năm mới bình an, ít ốm vặt, nhiều bạn tốt và luôn biết mình được cả nhà yêu thương."
+    },
+    {
+      "id": "n6-06",
+      "nhom": "con-chau",
+      "danh_cho": "con-chau-nho",
+      "chu_de": [
+        "suc_khoe",
+        "thang_tien"
+      ],
+      "noi_dung": "Chúc cháu năm mới học giỏi, sống tử tế, lớn lên khỏe mạnh và thành người có ích."
+    },
+    {
+      "id": "n6-07",
+      "nhom": "con-chau",
+      "danh_cho": "con-chau-lon",
+      "chu_de": [
+        "cong_viec",
+        "suc_khoe",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc con năm mới công việc thuận lợi, sức khỏe đầy đủ, bận đến đâu cũng nhớ về nhà ăn bữa cơm với bố mẹ."
+    },
+    {
+      "id": "n6-08",
+      "nhom": "con-chau",
+      "danh_cho": "con-chau-lon",
+      "chu_de": [
+        "thang_tien"
+      ],
+      "noi_dung": "Năm mới chúc con vững vàng trên con đường mình chọn, gặp nhiều người tốt và sự nghiệp từng bước đi lên."
+    },
+    {
+      "id": "n6-09",
+      "nhom": "con-chau",
+      "danh_cho": "con-chau-lon",
+      "chu_de": [
+        "an_nhien",
+        "gia_dinh",
+        "cong_viec",
+        "suc_khoe"
+      ],
+      "noi_dung": "Chúc các con, các cháu năm mới bình an, gia đình nhỏ êm ấm, làm ăn thuận lợi, sức khỏe dồi dào."
+    },
+    {
+      "id": "n6-10",
+      "nhom": "con-chau",
+      "danh_cho": "con-chau-lon",
+      "chu_de": [
+        "an_nhien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc con xuân này bớt áp lực, sống an nhiên hơn, và nhớ rằng nhà mình luôn là nơi bình yên để con trở về."
+    },
+    {
+      "id": "n6-11",
+      "nhom": "con-chau",
+      "danh_cho": "con-chau-lon",
+      "chu_de": [
+        "cong_viec",
+        "thang_tien"
+      ],
+      "noi_dung": "Chúc cháu năm mới công việc hanh thông, thăng tiến xứng đáng, sớm thực hiện được những dự định ấp ủ."
+    },
+    {
+      "id": "n6-12",
+      "nhom": "con-chau",
+      "danh_cho": "con-chau-lon",
+      "chu_de": [
+        "suc_khoe",
+        "gia_dinh"
+      ],
+      "noi_dung": "Năm mới chỉ mong con khỏe mạnh, vui vẻ, và cả nhà mình năm nào cũng đông đủ bên mâm cơm ngày Tết."
+    }
+  ],
+  "theo_con_giap": [
+    {
+      "id": "ty",
+      "con_giap": "Tý",
+      "chu_de": [
+        "cong_viec",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc người tuổi Tý năm mới nhanh nhẹn, khéo léo, chăm chút từng việc nhỏ để nhà cửa ngày càng đủ đầy."
+    },
+    {
+      "id": "suu",
+      "con_giap": "Sửu",
+      "chu_de": [
+        "suc_khoe",
+        "cong_viec"
+      ],
+      "noi_dung": "Chúc người tuổi Sửu năm mới bền bỉ, chăm chỉ, làm đâu được đó, sức khỏe luôn vững vàng."
+    },
+    {
+      "id": "dan",
+      "con_giap": "Dần",
+      "chu_de": [
+        "thang_tien"
+      ],
+      "noi_dung": "Chúc người tuổi Dần năm mới mạnh mẽ, tự tin như chúa sơn lâm, dám nghĩ dám làm, sự nghiệp ngày càng vững vàng."
+    },
+    {
+      "id": "mao",
+      "con_giap": "Mão",
+      "chu_de": [
+        "an_nhien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Chúc người tuổi Mão năm mới êm ả, thong thả như chú mèo sưởi nắng hiên nhà, gia đình ấm áp, an yên."
+    },
+    {
+      "id": "thin",
+      "con_giap": "Thìn",
+      "chu_de": [
+        "thang_tien",
+        "cong_viec"
+      ],
+      "noi_dung": "Chúc người tuổi Thìn năm mới vươn cao như rồng gặp mây, sự nghiệp thăng tiến, mọi việc hanh thông."
+    },
+    {
+      "id": "ti",
+      "con_giap": "Tỵ",
+      "chu_de": [
+        "cong_viec",
+        "an_nhien"
+      ],
+      "noi_dung": "Chúc người tuổi Tỵ năm mới khôn khéo, mềm mỏng mà bền bỉ, gặp việc gì cũng có cách lo liệu vẹn toàn."
+    },
+    {
+      "id": "ngo",
+      "con_giap": "Ngọ",
+      "chu_de": [
+        "cong_viec",
+        "suc_khoe"
+      ],
+      "noi_dung": "Chúc người tuổi Ngọ năm mới mã đáo thành công, đi đến đâu cũng thuận lợi, sức khỏe dẻo dai bền bỉ."
+    },
+    {
+      "id": "mui",
+      "con_giap": "Mùi",
+      "chu_de": [
+        "an_nhien",
+        "gia_dinh"
+      ],
+      "noi_dung": "Năm Mùi chúc người tuổi Mùi hiền hòa, an nhiên như đàn dê trên đồng cỏ xanh, gia đình sum vầy, ấm áp."
+    },
+    {
+      "id": "than",
+      "con_giap": "Thân",
+      "chu_de": [
+        "cong_viec",
+        "an_nhien"
+      ],
+      "noi_dung": "Chúc người tuổi Thân năm mới lanh lợi, vui tươi, học gì cũng nhanh, làm gì cũng khéo, đi đâu cũng được quý mến."
+    },
+    {
+      "id": "dau",
+      "con_giap": "Dậu",
+      "chu_de": [
+        "cong_viec",
+        "an_nhien"
+      ],
+      "noi_dung": "Chúc người tuổi Dậu năm mới siêng năng như tiếng gà gáy sớm, ngày nào cũng mở đầu bằng niềm vui và may mắn."
+    },
+    {
+      "id": "tuat",
+      "con_giap": "Tuất",
+      "chu_de": [
+        "gia_dinh",
+        "an_nhien"
+      ],
+      "noi_dung": "Chúc người tuổi Tuất năm mới bình an, sống chân thành, tận tâm, luôn được mọi người quý mến, gia đình đầm ấm."
+    },
+    {
+      "id": "hoi",
+      "con_giap": "Hợi",
+      "chu_de": [
+        "gia_dinh",
+        "an_nhien"
+      ],
+      "noi_dung": "Chúc người tuổi Hợi năm mới phúc hậu, sung túc, nhà cửa đủ đầy, lúc nào cũng vui vẻ, an nhiên."
+    }
+  ],
+  "cau_doi": [
+    {
+      "id": "cd-01",
+      "ve_1": "Xuân về phúc lộc đầy nhà ấm",
+      "ve_2": "Tết đến an khang khắp chốn vui"
+    },
+    {
+      "id": "cd-02",
+      "ve_1": "Gia đình hòa thuận xuân thêm thắm",
+      "ve_2": "Công việc hanh thông Tết thêm vui"
+    },
+    {
+      "id": "cd-03",
+      "ve_1": "Sự nghiệp thăng tiến từng bước vững",
+      "ve_2": "Cuộc sống an nhiên mỗi ngày vui"
+    },
+    {
+      "id": "cd-04",
+      "ve_1": "Cha mẹ an khang con cháu thảo",
+      "ve_2": "Cửa nhà sung túc phúc lộc đầy"
+    },
+    {
+      "id": "cd-05",
+      "ve_1": "Năm mới thân an như núi vững",
+      "ve_2": "Xuân sang lộc đến tựa sông dài"
+    },
+    {
+      "id": "cd-06",
+      "ve_1": "Dê vàng dẫn lộc về muôn ngõ",
+      "ve_2": "Mai thắm đón xuân đến mọi nhà"
+    }
+  ]
+}
