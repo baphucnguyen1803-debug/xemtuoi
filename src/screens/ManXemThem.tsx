@@ -8,13 +8,14 @@ import {
   NAM_2027_MENH,
   NGU_HANH_TEN,
   quanHeVoiNam2027,
+  nhanQuanHeNam,
   type NguHanh,
 } from '../lib/menh-mau'
 import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { CON_GIAP_TEN, RIG_IDS } from '../lib/rig'
 import {
   gocTrenVong,
-  quanHeVoiMui,
+  nhanQuanHe,
   giaiThichQuanHe,
   NHI_HOP_MUI,
   TAM_HOP_MUI,
@@ -191,7 +192,7 @@ export function ManXemThem() {
             </p>
             {giaiThich ? <p className="card" style={{ marginTop: 8 }}>{giaiThich}</p> : null}
             <p className="muted">
-              Quan hệ của bạn: <strong>{quanHeVoiMui(rigId)}</strong> — {giaiThichQuanHe(rigId)}
+              Quan hệ của bạn: <strong>{nhanQuanHe(rigId)}</strong> — {giaiThichQuanHe(rigId)}
             </p>
             <p className="muted">{thaiTue.giaiThich}</p>
             <p className="disclaimer">{DISCLAIMER}</p>
@@ -292,7 +293,7 @@ export function ManXemThem() {
             </div>
             <p className="muted">
               Mệnh của bạn ({NGU_HANH_TEN[nap.hanh]}) và năm 2027 ({NAM_2027_MENH.ten}): quan hệ{' '}
-              <strong>{qhNam}</strong> (sinh / khắc / cùng hành — theo vòng ngũ hành dân gian).
+              <strong>{nhanQuanHeNam(qhNam)}</strong> (theo vòng ngũ hành dân gian).
             </p>
             <MauHang tieuDe="Màu bản mệnh" mau={mau.banMenh} lyDo="Cùng hành với mệnh của bạn." />
             <MauHang

@@ -157,7 +157,9 @@ export function mauHopTheoNamAm(lunarYear: number): MauHopMenh {
 /** Năm Đinh Mùi 2027 → Thiên Hà Thuỷ (SPEC). */
 export const NAM_2027_MENH = { ten: 'Thiên Hà Thuỷ', hanh: 'thuy' as NguHanh }
 
-export function quanHeVoiNam2027(hanhNguoi: NguHanh): 'sinh' | 'khac' | 'cung' | 'bi_khac' | 'sinh_ra' {
+export type QuanHeNam = 'sinh' | 'khac' | 'cung' | 'bi_khac' | 'sinh_ra'
+
+export function quanHeVoiNam2027(hanhNguoi: NguHanh): QuanHeNam {
   const hanhNam = NAM_2027_MENH.hanh
   if (hanhNguoi === hanhNam) return 'cung'
   if (SINH[hanhNguoi] === hanhNam) return 'sinh'
@@ -165,6 +167,18 @@ export function quanHeVoiNam2027(hanhNguoi: NguHanh): 'sinh' | 'khac' | 'cung' |
   if (KHAC[hanhNguoi] === hanhNam) return 'khac'
   if (KHAC[hanhNam] === hanhNguoi) return 'bi_khac'
   return 'cung'
+}
+
+export const NHAN_QUAN_HE_NAM: Record<QuanHeNam, string> = {
+  sinh: 'Sinh (bạn sinh năm)',
+  sinh_ra: 'Được năm sinh',
+  khac: 'Khắc (bạn khắc năm)',
+  bi_khac: 'Bị năm khắc',
+  cung: 'Cùng hành',
+}
+
+export function nhanQuanHeNam(qh: QuanHeNam): string {
+  return NHAN_QUAN_HE_NAM[qh]
 }
 
 export { SINH, KHAC, SINH_RA, KHAC_MENH }

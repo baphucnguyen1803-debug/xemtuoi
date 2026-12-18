@@ -15,12 +15,24 @@ export const XUNG_MUI: RigId[] = ['suu']
 
 export type LoaiQuanHe = 'ban_than' | 'nhi_hop' | 'tam_hop' | 'xung' | 'khac'
 
+export const NHAN_QUAN_HE: Record<LoaiQuanHe, string> = {
+  ban_than: 'Tuổi của năm',
+  nhi_hop: 'Nhị hợp',
+  tam_hop: 'Tam hợp',
+  xung: 'Xung',
+  khac: 'Không xung hợp trực tiếp',
+}
+
 export function quanHeVoiMui(rigId: RigId): LoaiQuanHe {
   if (rigId === 'mui') return 'ban_than'
   if (NHI_HOP_MUI.includes(rigId)) return 'nhi_hop'
   if (TAM_HOP_MUI.includes(rigId)) return 'tam_hop'
   if (XUNG_MUI.includes(rigId)) return 'xung'
   return 'khac'
+}
+
+export function nhanQuanHe(rigId: RigId): string {
+  return NHAN_QUAN_HE[quanHeVoiMui(rigId)]
 }
 
 export function giaiThichQuanHe(rigId: RigId): string {

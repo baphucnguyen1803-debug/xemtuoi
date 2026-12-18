@@ -1,9 +1,10 @@
-import { useMemo, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { RIG_IDS, CON_GIAP_TEN, type RigId } from '../lib/rig'
 import { cauChucData, cauChucTheoConGiap, locCauChuc } from '../lib/cau-chuc'
 import { MAU_THIEP_V1, type KhoThiep, type MauThiepId } from '../thiep/types'
 import { saveThiepDraft } from '../thiep/thiep-state'
+import { canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
 
 /** M4 — pattern: multi-step form on one scroll page (forms). */
 export function ManLamThiep() {
@@ -18,6 +19,8 @@ export function ManLamThiep() {
   const [loiChuc, setLoiChuc] = useState('')
   const [tuViet, setTuViet] = useState(false)
   const [cauDoiIdx, setCauDoiIdx] = useState(0)
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const previewCanvasRef = useRef<HTMLCanvasElement>(null)
 
   const danhChoTrongNhom = useMemo(() => {
     const set = new Set(
@@ -33,7 +36,6 @@ export function ManLamThiep() {
     })
     const rieng = cauChucTheoConGiap(rigId)
     if (!rieng) return base
-    // Đưa câu theo con giáp lên đầu (không sửa file)
     return [
       {
         id: `giap-${rieng.id}`,
@@ -55,6 +57,37 @@ export function ManLamThiep() {
 
   const cauDoi = cauChucData.cau_doi[cauDoiIdx]
 
+  // Preview sticky — debounce 200 ms khi đổi mẫu / con giáp / tên / câu
+  useEffect(() => {
+    const canvas = previewCanvasRef.current
+    if (!canvas) return
+    let cancelled = false
+    const timer = window.setTimeout(() => {
+      ;(async () => {
+        try {
+          await veThiep(canvas, {
+            mau,
+            kho,
+            rigId,
+            gui,
+            tu,
+            loiChuc: mau === 'cau-doi' ? '' : loiHienThi,
+            ve1: mau === 'cau-doi' ? cauDoi?.ve_1 : undefined,
+            ve2: mau === 'cau-doi' ? cauDoi?.ve_2 : undefined,
+          })
+          if (cancelled) return
+          setPreviewUrl(canvasToJpegDataUrl(canvas, 0.85))
+        } catch {
+          if (!cancelled) setPreviewUrl(null)
+        }
+      })()
+    }, 200)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
+  }, [mau, kho, rigId, gui, tu, loiHienThi, cauDoi, cauDoiIdx])
+
   function doiCauKhac() {
     if (mau === 'cau-doi') {
       setCauDoiIdx((i) => (i + 1) % cauChucData.cau_doi.length)
@@ -65,6 +98,11 @@ export function ManLamThiep() {
     const pick = pool[Math.floor(Math.random() * pool.length)]
     setLoiChuc(pick.noi_dung)
     setTuViet(false)
+  }
+
+  function suaCauNay(noiDung: string) {
+    setLoiChuc(noiDung.slice(0, 120))
+    setTuViet(true)
   }
 
   function xemThiep() {
@@ -83,6 +121,56 @@ export function ManLamThiep() {
 
   return (
     <main>
+      <canvas ref={previewCanvasRef} hidden aria-hidden="true" />
+
+      {/* Ảnh thiệp xem trước — sticky trên đầu */}
+      <div
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 20,
+          background: 'var(--sky)',
+          padding: '8px 0 12px',
+          marginBottom: 4,
+          borderBottom: '2px solid var(--teal)',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: 200,
+            margin: '0 auto',
+            borderRadius: 12,
+            overflow: 'hidden',
+            border: '2px solid var(--navy)',
+            background: 'var(--cream)',
+            aspectRatio: kho === 'story' ? '9 / 16' : '4 / 5',
+          }}
+        >
+          {previewUrl ? (
+            <img
+              src={previewUrl}
+              alt="Xem trước thiệp"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
+          ) : (
+            <div
+              style={{
+                height: '100%',
+                minHeight: 120,
+                display: 'grid',
+                placeItems: 'center',
+                color: 'var(--navy)',
+                fontSize: 14,
+                padding: 8,
+                textAlign: 'center',
+              }}
+            >
+              Đang vẽ…
+            </div>
+          )}
+        </div>
+      </div>
+
       <Link className="btn-secondary" to="/nam-sinh">
         Quay lại
       </Link>
@@ -244,29 +332,61 @@ export function ManLamThiep() {
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
                 {danhSachCau.slice(0, 8).map((c) => (
                   <li key={c.id}>
-                    <button
-                      type="button"
-                      className="btn-secondary"
+                    <div
                       style={{
                         width: '100%',
-                        textAlign: 'left',
-                        whiteSpace: 'normal',
-                        height: 'auto',
-                        background:
-                          loiHienThi === c.noi_dung ? 'var(--cream)' : 'var(--white)',
-                      }}
-                      onClick={() => {
-                        setLoiChuc(c.noi_dung)
-                        setTuViet(false)
+                        borderRadius: 12,
+                        border: `2px solid ${
+                          loiHienThi === c.noi_dung ? 'var(--navy)' : 'var(--teal)'
+                        }`,
+                        background: loiHienThi === c.noi_dung ? 'var(--cream)' : 'var(--white)',
+                        overflow: 'hidden',
                       }}
                     >
                       {'_rieng' in c ? (
-                        <span style={{ color: 'var(--navy)', fontWeight: 700 }}>
-                          Câu chúc riêng tuổi {CON_GIAP_TEN[rigId]} ·{' '}
-                        </span>
+                        <div
+                          style={{
+                            width: '100%',
+                            padding: '8px 12px 0',
+                            color: 'var(--navy)',
+                            fontWeight: 700,
+                            fontSize: 15,
+                          }}
+                        >
+                          Câu chúc riêng tuổi {CON_GIAP_TEN[rigId]}
+                        </div>
                       ) : null}
-                      {c.noi_dung}
-                    </button>
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        style={{
+                          width: '100%',
+                          textAlign: 'left',
+                          whiteSpace: 'normal',
+                          height: 'auto',
+                          border: 'none',
+                          borderRadius: 0,
+                          background: 'transparent',
+                          boxShadow: 'none',
+                        }}
+                        onClick={() => {
+                          setLoiChuc(c.noi_dung)
+                          setTuViet(false)
+                        }}
+                      >
+                        {c.noi_dung}
+                      </button>
+                      <div style={{ padding: '0 8px 8px', display: 'flex', gap: 8 }}>
+                        <button
+                          type="button"
+                          className="btn-secondary"
+                          style={{ minHeight: 40, fontSize: 14 }}
+                          onClick={() => suaCauNay(c.noi_dung)}
+                        >
+                          Sửa câu này
+                        </button>
+                      </div>
+                    </div>
                   </li>
                 ))}
               </ul>

@@ -46,4 +46,17 @@ describe('câu đối vẽ dọc theo chữ', () => {
       )
     }
   })
+
+  it('tự giảm cỡ chữ / nới dải để chữ rộng nhất chừa lề 12 px (feed)', () => {
+    const ve1 = 'Xuân về phúc lộc đầy nhà ấm'
+    const ve2 = 'Xuân sang tài lộc đến muôn nhà'
+    // Giả lập chữ rất rộng → layout phải nới strip hoặc giảm font
+    const measure = (text: string, fontSize: number) => text.length * fontSize * 0.72
+    const layout = layoutCauDoi('feed', { ve1, ve2, measure })
+    const widest = layout.widestWord
+    const ww = measure(widest, layout.fontSize)
+    expect(ww).toBeLessThanOrEqual(layout.stripWidth - layout.marginTrongDai * 2 + 0.5)
+    const check = chuDaiNhatTrongDai(ve1, 'feed', measure)
+    expect(check.fontFitsWidth).toBe(true)
+  })
 })

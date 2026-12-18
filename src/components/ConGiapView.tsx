@@ -11,7 +11,8 @@ type Props = {
 
 /**
  * Hiển thị mô hình con giáp (GLB đã nén meshopt).
- * three.js + loader chỉ tải khi component mount (lazy import).
+ * Chuẩn hoá hướng mặt + vật liệu qua makeInstFrom của rigCore
+ * (bỏ normal map, metallic = 0, xoay theo faceAng/bodyAng).
  */
 export function ConGiapView({ id, size = 160, className }: Props) {
   const hostRef = useRef<HTMLDivElement>(null)
@@ -35,6 +36,7 @@ export function ConGiapView({ id, size = 160, className }: Props) {
         const { MeshoptDecoder } = await import(
           'three/examples/jsm/libs/meshopt_decoder.module.js'
         )
+        const { makeInstFrom, RIGS } = await import('../../vendor/remotion-econ/src/rigCore')
 
         if (disposed) return
 
@@ -61,28 +63,37 @@ export function ConGiapView({ id, size = 160, className }: Props) {
         const gltf = await loader.loadAsync(modelUrl(id))
         if (disposed) return
 
-        const root = gltf.scene
+        const def = RIGS[id]
+        const inst = makeInstFrom(gltf, def)
+        const root = inst.root
+
+        // Đặt chân xuống sàn, tâm ngang; xoay để mặt nhìn thẳng ra camera (+Z)
+        root.position.set(inst.off[0], inst.off[1], inst.off[2])
+        root.rotation.y = -inst.yaw0
+
+        // Fit vào khung nhìn
+        root.updateMatrixWorld(true)
         const box = new THREE.Box3().setFromObject(root)
-        const center = box.getCenter(new THREE.Vector3())
         const extent = box.getSize(new THREE.Vector3())
         const maxDim = Math.max(extent.x, extent.y, extent.z) || 1
         const scale = 1.6 / maxDim
-        root.position.sub(center.multiplyScalar(scale))
         root.scale.setScalar(scale)
-        // chỉnh lại sau scale
+        root.position.multiplyScalar(scale)
+        // Căn lại sau scale
         const box2 = new THREE.Box3().setFromObject(root)
         const c2 = box2.getCenter(new THREE.Vector3())
         root.position.x -= c2.x
         root.position.y -= c2.y - 0.15
         root.position.z -= c2.z
-        scene.add(root)
 
+        scene.add(root)
         setLoading(false)
 
         const tick = (t: number) => {
           if (disposed || !renderer) return
           if (!reduceMotion) {
-            root.rotation.y = Math.sin(t / 1000) * 0.25
+            // Lắc nhẹ quanh hướng đã chuẩn hoá (vẫn nhìn ra trước)
+            root.rotation.y = -inst.yaw0 + Math.sin(t / 1000) * 0.15
           }
           renderer.render(scene, camera)
           frame = requestAnimationFrame(tick)
