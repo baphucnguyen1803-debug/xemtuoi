@@ -1,0 +1,155 @@
+import { useEffect, useRef, useState } from 'react'
+import type { RigId } from '../lib/rig'
+import { CON_GIAP_TEN, modelUrl } from '../lib/rig'
+
+type Props = {
+  id: RigId
+  size?: number
+  /** V1: tư thế tĩnh; V1.1 sẽ thêm động tác */
+  className?: string
+}
+
+/**
+ * Hiển thị mô hình con giáp (GLB đã nén meshopt).
+ * three.js + loader chỉ tải khi component mount (lazy import).
+ */
+export function ConGiapView({ id, size = 160, className }: Props) {
+  const hostRef = useRef<HTMLDivElement>(null)
+  const [loi, setLoi] = useState('')
+  const [loading, setLoading] = useState(true)
+  const reduceMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+  useEffect(() => {
+    const host = hostRef.current
+    if (!host) return
+    let disposed = false
+    let renderer: import('three').WebGLRenderer | null = null
+    let frame = 0
+
+    ;(async () => {
+      try {
+        const THREE = await import('three')
+        const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js')
+        const { MeshoptDecoder } = await import(
+          'three/examples/jsm/libs/meshopt_decoder.module.js'
+        )
+
+        if (disposed) return
+
+        const scene = new THREE.Scene()
+        const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100)
+        camera.position.set(0, 1.1, 3.2)
+        camera.lookAt(0, 0.7, 0)
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+        const dpr = Math.min(window.devicePixelRatio || 1, 2)
+        renderer.setPixelRatio(dpr)
+        renderer.setSize(size, size)
+        renderer.setClearColor(0x000000, 0)
+        host.replaceChildren(renderer.domElement)
+
+        const hemi = new THREE.HemisphereLight(0xffffff, 0x8fd0f2, 1.1)
+        scene.add(hemi)
+        const dir = new THREE.DirectionalLight(0xffffff, 0.9)
+        dir.position.set(2, 4, 3)
+        scene.add(dir)
+
+        const loader = new GLTFLoader()
+        loader.setMeshoptDecoder(MeshoptDecoder)
+        const gltf = await loader.loadAsync(modelUrl(id))
+        if (disposed) return
+
+        const root = gltf.scene
+        const box = new THREE.Box3().setFromObject(root)
+        const center = box.getCenter(new THREE.Vector3())
+        const extent = box.getSize(new THREE.Vector3())
+        const maxDim = Math.max(extent.x, extent.y, extent.z) || 1
+        const scale = 1.6 / maxDim
+        root.position.sub(center.multiplyScalar(scale))
+        root.scale.setScalar(scale)
+        // chỉnh lại sau scale
+        const box2 = new THREE.Box3().setFromObject(root)
+        const c2 = box2.getCenter(new THREE.Vector3())
+        root.position.x -= c2.x
+        root.position.y -= c2.y - 0.15
+        root.position.z -= c2.z
+        scene.add(root)
+
+        setLoading(false)
+
+        const tick = (t: number) => {
+          if (disposed || !renderer) return
+          if (!reduceMotion) {
+            root.rotation.y = Math.sin(t / 1000) * 0.25
+          }
+          renderer.render(scene, camera)
+          frame = requestAnimationFrame(tick)
+        }
+        frame = requestAnimationFrame(tick)
+      } catch (e) {
+        if (!disposed) {
+          setLoi(e instanceof Error ? e.message : 'Không tải được mô hình')
+          setLoading(false)
+        }
+      }
+    })()
+
+    return () => {
+      disposed = true
+      cancelAnimationFrame(frame)
+      renderer?.dispose()
+      host.replaceChildren()
+    }
+  }, [id, size, reduceMotion])
+
+  return (
+    <div
+      className={className}
+      style={{
+        width: size,
+        height: size,
+        margin: '0 auto',
+        position: 'relative',
+        borderRadius: 16,
+        background: 'var(--cream)',
+        border: '2px solid var(--teal)',
+        overflow: 'hidden',
+      }}
+      aria-label={`Con giáp ${CON_GIAP_TEN[id]}`}
+    >
+      <div ref={hostRef} style={{ width: '100%', height: '100%' }} />
+      {loading ? (
+        <span
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'grid',
+            placeItems: 'center',
+            color: 'var(--navy)',
+            fontSize: 16,
+          }}
+        >
+          {CON_GIAP_TEN[id]}…
+        </span>
+      ) : null}
+      {loi ? (
+        <span
+          role="alert"
+          style={{
+            position: 'absolute',
+            inset: 8,
+            display: 'grid',
+            placeItems: 'center',
+            textAlign: 'center',
+            fontSize: 14,
+            color: 'var(--navy)',
+          }}
+        >
+          {CON_GIAP_TEN[id]}
+        </span>
+      ) : null}
+    </div>
+  )
+}

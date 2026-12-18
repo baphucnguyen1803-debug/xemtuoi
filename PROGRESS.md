@@ -2,26 +2,22 @@
 
 ## Đã làm
 
-- [x] Docs: `AGENTS.md`, `SPEC-xem-tuoi-2027.md`, `.ux-profile.md`
-- [x] Scaffold Vite + React + TypeScript + Vitest; `three@0.186.1`
-- [x] `vendor/remotion-econ/src/rigCore.ts` RIG_IDS (`tys`/`tyr`) — chờ copy đủ từ xemtuoi-assets
-- [x] `data/cau-chuc.json` thật; `data/tuoi-2027.json` **MẪU**
-- [x] Âm lịch Hồ Ngọc Đức + sao / Thái Tuế / Tam Tai / mệnh-màu + test mục 12
-- [x] `lien-ket.ts` (`#`) + `scripts/check-lien-ket.mjs` chặn build lên mạng
-- [x] M0, M1/M1b, M2 lớp 1; trang Cách tính
-- [x] M4 làm thiệp (6 mẫu ★ chọn được) + M5 vẽ canvas / chia sẻ / tải
-- [x] `TODO-THAY.md`
+- [x] Docs + scaffold Vite/React/TS/Vitest; `three@0.186.1`
+- [x] Pull vendor (font, logo, brand, rigCore, 12 GLB) + cau-chuc id `tys`/`tyr`
+- [x] Nén 12 GLB meshopt+webp → `public/models/congiap-rig/` (mỗi con ≤ 1,5 MB)
+- [x] Font Be Vietnam Pro; logo SVG; brand từ vendor
+- [x] Âm lịch + sao / Thái Tuế / Tam Tai / mệnh-màu
+- [x] M0–M2, M4–M5 thiệp canvas
+- [x] **Lớp 2** (`/xem-them`): vòng 12 con giáp, dải sao 2027–2034, ngũ hành/màu hợp
+- [x] `ConGiapView` lazy-load GLB trên kết quả
 
-## Đang dở / chờ
+## Đang chờ
 
-- [ ] Chép `~/Projects/xemtuoi-assets` (không có trên máy cloud) — HUONG-DAN + vendor đủ
-- [ ] Sửa id Tý/Tỵ trong cau-chuc: `ty`→`tys`, `ti`→`tyr` (Claude/chủ kênh)
-- [ ] Lớp 2 (3 thẻ) + hình Cách tính 16.3
-- [ ] Hoàn thiện bố cục 6 mẫu thiệp theo bản thiết kế Claude (22/12)
-- [ ] 12 trang `/tuoi/<id>/` + OG
-- [ ] Điền link fanpage / Messenger / playlist
-- [ ] Thay data MẪU khi Claude giao (21/12)
+- [ ] `data/tuoi-2027.json` thật (còn MẪU)
+- [ ] 36 ảnh WebP thiệp (22/12)
+- [ ] Link fanpage / Messenger / playlist trong `lien-ket.ts`
+- [ ] Tinh chỉnh thiệp theo bản thiết kế Claude
 
 ## Test
 
-`npm test`: 49 pass / 1 fail cố ý (RIG_IDS vs cau-chuc).
+`npm test` — kỳ vọng pass toàn bộ sau khi id cau-chuc đã sửa.

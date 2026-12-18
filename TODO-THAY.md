@@ -1,33 +1,21 @@
 # TODO-THAY — chỗ cần thay khi có tài sản thật
 
-Cập nhật khi chép `~/Projects/xemtuoi-assets` hoặc khi Claude giao file.
+## Đã xong (vendor đã có)
 
-## Vendor remotion-econ
-
-- [ ] Chép đủ `vendor/remotion-econ/` từ `~/Projects/xemtuoi-assets/vendor/` (máy này chưa có thư mục assets).
-- [ ] Thay `vendor/remotion-econ/src/rigCore.ts` bằng bản đầy đủ (động tác + three 0.186.1). **Giữ RIG_IDS: Tý=`tys`, Tỵ=`tyr`.**
-- [ ] Chép `public/fonts/` từ remotion-econ; bỏ font hệ thống trong CSS.
-- [ ] Chép `public/models/congiap-rig/*.glb` (12 file).
-- [ ] Đồng bộ màu từ `brand.ts` HAPPY nếu khác `src/brand/happy.ts` (hiện khớp SPEC mục 3).
+- [x] `vendor/remotion-econ/src/rigCore.ts` đầy đủ + RIG_IDS `tys`/`tyr`
+- [x] `vendor/remotion-econ/src/brand.ts` → `src/brand/happy.ts`
+- [x] Font Be Vietnam Pro / Oswald → `public/fonts/`
+- [x] Logo SVG → `public/images/logo/logo-leu-bao-happy.svg`
+- [x] 12 GLB nén meshopt+webp ≤ 1,5 MB → `public/models/congiap-rig/`
+- [x] `data/cau-chuc.json` id khớp RIG_IDS (`tys`/`tyr`)
 
 ## Claude giao (lịch)
 
-- [ ] `data/tuoi-2027.json` thật (21/12) — xoá `"mau": true`.
-- [ ] Logo SVG + PNG 2x (22/12) → `public/images/logo/`.
-- [ ] 36 ảnh con giáp WebP (22/12) → `public/images/congiap/`.
-- [ ] Bản thiết kế 6 mẫu thiệp V1 (22/12).
+- [ ] `data/tuoi-2027.json` thật (21/12) — xoá `"mau": true`
+- [ ] 36 ảnh con giáp WebP (22/12) → `public/images/congiap/` (thiệp V1 dùng ảnh tĩnh; hiện canvas vẫn placeholder chữ tên)
+- [ ] Bản thiết kế 6 mẫu thiệp V1 (22/12)
+- [ ] PNG 2x logo dự phòng (nếu cần)
 
 ## Chủ kênh điền
 
-- [ ] `src/config/lien-ket.ts`: fanpage, Messenger Báo sai, playlist 12 con giáp (hiện `#` — `npm run build` sẽ lỗi có chủ đích).
-
-## Lệch id câu chúc (không tự sửa)
-
-File `data/cau-chuc.json` đang lệch RIG_IDS:
-
-| Con giáp | Trong cau-chuc.json | RIG_IDS đúng |
-|---|---|---|
-| Tý | `ty` | `tys` |
-| Tỵ | `ti` | `tyr` |
-
-→ Báo chủ kênh / Claude sửa file câu chúc. Test `tests/cau-chuc.test.ts` sẽ fail cho đến khi khớp.
+- [ ] `src/config/lien-ket.ts`: fanpage, Messenger Báo sai, playlist 12 con giáp (hiện `#` — `npm run build` lỗi có chủ đích)

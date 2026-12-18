@@ -1,3 +1,5 @@
+@import './fonts.css';
+
 :root {
   --navy: #1f3a68;
   --white: #ffffff;
@@ -10,12 +12,13 @@
   --cream: #fff8ee;
   --radius-card: 16px;
   --radius-btn: 12px;
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--navy);
   background: var(--sky);
   font-family: var(--font);
   font-size: 18px;
   line-height: 1.45;
+  font-weight: 700;
 }
 
 * {

@@ -1,14 +1,24 @@
-/** Bộ màu Lều báo Happy — SPEC mục 3. Thay bằng brand.ts từ remotion-econ khi có. */
+import { HAPPY as VENDOR } from '../../vendor/remotion-econ/src/brand'
+
+/**
+ * Bộ màu kênh — lấy từ vendor/remotion-econ/src/brand.ts (HAPPY).
+ * Alias giữ tên ngắn dùng trong CSS/UI (teal = turquoise, blue = check).
+ */
 export const HAPPY = {
-  navy: '#1F3A68',
-  white: '#FFFFFF',
-  teal: '#2EC4B6',
-  orange: '#F5A332',
-  sky: '#8FD0F2',
-  red: '#E5483B',
-  green: '#2E9E5B',
-  blue: '#2F6FD6',
+  navy: VENDOR.navy,
+  white: VENDOR.white,
+  teal: VENDOR.turquoise,
+  orange: VENDOR.orange,
+  sky: VENDOR.sky,
+  red: VENDOR.red,
+  green: VENDOR.green,
+  blue: VENDOR.check,
+  /** Trắng ngà cho đế logo thiệp (SPEC mục 8) */
   cream: '#FFF8EE',
+  paper: VENDOR.paper,
+  turquoise: VENDOR.turquoise,
+  check: VENDOR.check,
 } as const
 
 export type HappyColor = (typeof HAPPY)[keyof typeof HAPPY]
+export { VENDOR as HAPPY_VENDOR }

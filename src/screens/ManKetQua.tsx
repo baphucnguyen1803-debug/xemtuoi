@@ -9,8 +9,8 @@ import {
 import { saoChieuMenh, type GioiTinh } from '../lib/sao-chieu-menh'
 import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { danhGiaTamTai } from '../lib/tam-tai'
-import { CON_GIAP_TEN } from '../lib/rig'
 import { MucDoBadge } from '../components/MucDoBadge'
+import { ConGiapView } from '../components/ConGiapView'
 
 const DISCLAIMER =
   'Nội dung theo quan niệm dân gian, chỉ nhằm mục đích tham khảo thông tin, không phải lời khuyên.'
@@ -51,10 +51,8 @@ export function ManKetQua() {
         Quay lại
       </Link>
       <div className="card" style={{ marginTop: 16, textAlign: 'center' }}>
-        <div className="zodiac-placeholder" style={{ width: 120, margin: '0 auto 12px' }}>
-          {CON_GIAP_TEN[rigId]}
-        </div>
-        <h1>
+        <ConGiapView id={rigId} size={180} />
+        <h1 style={{ marginTop: 12 }}>
           Tuổi {tenConGiap(lunarYear)} · {canChi} {lunarYear}
         </h1>
         <p className="muted">Năm dương lịch khai báo: {nam}</p>
@@ -88,6 +86,13 @@ export function ManKetQua() {
 
       <Link className="btn-primary" to="/lam-thiep" style={{ textDecoration: 'none' }}>
         Làm thiệp Tết
+      </Link>
+      <Link
+        className="btn-secondary"
+        to={`/xem-them?${params.toString()}`}
+        style={{ width: '100%', marginTop: 8, display: 'flex', justifyContent: 'center' }}
+      >
+        Xem thêm về tuổi của bạn
       </Link>
       <Link
         className="btn-secondary"

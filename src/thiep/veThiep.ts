@@ -50,29 +50,38 @@ function wrapText(
   return shown.length * lineHeight
 }
 
-function veLogoVaDomain(ctx: CanvasRenderingContext2D, w: number, h: number, dem: boolean) {
-  const logoH = 56
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => resolve(img)
+    img.onerror = () => reject(new Error(`Không tải được ảnh: ${src}`))
+    img.src = src
+  })
+}
+
+async function veLogoVaDomain(ctx: CanvasRenderingContext2D, w: number, h: number, dem: boolean) {
+  const logoH = Math.round((LOGO_W * 365) / 1011)
   const logoX = w - SAFE - LOGO_W
   const logoY = h - SAFE - logoH
   // vùng cấm logo: nền trắng ngà
   roundRect(ctx, logoX - 8, logoY - 8, LOGO_W + 16, logoH + 16, 12)
   ctx.fillStyle = HAPPY.cream
   ctx.fill()
-  ctx.fillStyle = HAPPY.navy
-  ctx.font = '700 28px system-ui, sans-serif'
-  ctx.textAlign = 'left'
-  ctx.textBaseline = 'middle'
-  ctx.fillText('Happy', logoX + 16, logoY + logoH / 2)
-  // chấm cam thay bong bóng chữ p
-  ctx.fillStyle = HAPPY.orange
-  ctx.beginPath()
-  ctx.arc(logoX + 98, logoY + logoH / 2 - 4, 5, 0, Math.PI * 2)
-  ctx.arc(logoX + 112, logoY + logoH / 2 - 4, 5, 0, Math.PI * 2)
-  ctx.fill()
+  try {
+    const logo = await loadImage('/images/logo/logo-leu-bao-happy.svg')
+    ctx.drawImage(logo, logoX, logoY, LOGO_W, logoH)
+  } catch {
+    ctx.fillStyle = HAPPY.navy
+    ctx.font = '700 28px "Be Vietnam Pro", system-ui, sans-serif'
+    ctx.textAlign = 'left'
+    ctx.textBaseline = 'middle'
+    ctx.fillText('Happy', logoX + 16, logoY + logoH / 2)
+  }
 
   ctx.fillStyle = dem ? HAPPY.white : HAPPY.navy
-  ctx.font = '400 28px system-ui, sans-serif'
+  ctx.font = '700 28px "Be Vietnam Pro", system-ui, sans-serif'
   ctx.textAlign = 'right'
+  ctx.textBaseline = 'middle'
   ctx.fillText(LIEN_KET.domainThiep, logoX - 16, logoY + logoH / 2)
 }
 
@@ -90,7 +99,7 @@ function veConGiapPlaceholder(
   ctx.lineWidth = 6
   ctx.stroke()
   ctx.fillStyle = HAPPY.navy
-  ctx.font = '700 48px system-ui, sans-serif'
+  ctx.font = '700 48px "Be Vietnam Pro", system-ui, sans-serif'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillText(ten, cx, cy)
@@ -234,7 +243,7 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
     wrapText(ctx, input.loiChuc, boxX, y + 130, boxW, 48, 5)
   }
 
-  veLogoVaDomain(ctx, w, h, dem || input.mau === 'bao-li-xi')
+  await veLogoVaDomain(ctx, w, h, dem || input.mau === 'bao-li-xi')
 }
 
 export function canvasToJpegBlob(canvas: HTMLCanvasElement, quality = 0.9): Promise<Blob> {

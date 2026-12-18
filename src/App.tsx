@@ -4,6 +4,7 @@ import { ManNamSinh } from './screens/ManNamSinh'
 import { ManKetQua } from './screens/ManKetQua'
 import { ManLamThiep } from './screens/ManLamThiep'
 import { ManGuiThiep } from './screens/ManGuiThiep'
+import { ManXemThem } from './screens/ManXemThem'
 import { CachTinhPage } from './pages/CachTinhPage'
 
 export default function App() {
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="/" element={<ManChao />} />
         <Route path="/nam-sinh" element={<ManNamSinh />} />
         <Route path="/ket-qua" element={<ManKetQua />} />
+        <Route path="/xem-them" element={<ManXemThem />} />
         <Route path="/lam-thiep" element={<ManLamThiep />} />
         <Route path="/gui-thiep" element={<ManGuiThiep />} />
         <Route path="/cach-tinh" element={<CachTinhPage />} />

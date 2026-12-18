@@ -1,0 +1,61 @@
+/* Be Vietnam Pro — từ vendor remotion-econ (OFL). Ưu tiên vietnamese + latin. */
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src:
+    url('/fonts/be-vietnam-pro-vietnamese-700-normal.woff2') format('woff2'),
+    url('/fonts/be-vietnam-pro-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src:
+    url('/fonts/be-vietnam-pro-vietnamese-800-normal.woff2') format('woff2'),
+    url('/fonts/be-vietnam-pro-latin-800-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src:
+    url('/fonts/be-vietnam-pro-vietnamese-800-italic.woff2') format('woff2'),
+    url('/fonts/be-vietnam-pro-latin-800-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src:
+    url('/fonts/be-vietnam-pro-vietnamese-900-normal.woff2') format('woff2'),
+    url('/fonts/be-vietnam-pro-latin-900-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src:
+    url('/fonts/oswald-vietnamese-500-normal.woff2') format('woff2'),
+    url('/fonts/oswald-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src:
+    url('/fonts/oswald-vietnamese-700-normal.woff2') format('woff2'),
+    url('/fonts/oswald-latin-700-normal.woff2') format('woff2');
+}

@@ -32,18 +32,8 @@ export type CauChucData = {
 
 export const cauChucData = raw as CauChucData
 
-/** Map tạm: id trong file câu chúc → RIG_IDS (chỉ dùng để đọc, không sửa file). */
-const LEGACY_ID: Record<string, RigId> = {
-  ty: 'tys',
-  ti: 'tyr',
-}
-
 export function cauChucTheoConGiap(rigId: RigId): CauTheoConGiap | undefined {
-  const direct = cauChucData.theo_con_giap.find((c) => c.id === rigId)
-  if (direct) return direct
-  const legacy = Object.entries(LEGACY_ID).find(([, v]) => v === rigId)?.[0]
-  if (!legacy) return undefined
-  return cauChucData.theo_con_giap.find((c) => c.id === legacy)
+  return cauChucData.theo_con_giap.find((c) => c.id === rigId)
 }
 
 export function locCauChuc(opts: {
@@ -52,7 +42,9 @@ export function locCauChuc(opts: {
 }): CauChuc[] {
   return cauChucData.cau_chuc.filter((c) => {
     if (opts.nhomId && c.nhom !== opts.nhomId) return false
-    if (opts.danhCho && opts.danhCho !== 'tat-ca' && c.danh_cho !== opts.danhCho) return false
+    if (opts.danhCho && opts.danhCho !== 'tat-ca' && c.danh_cho !== opts.danhCho) {
+      return false
+    }
     return true
   })
 }
