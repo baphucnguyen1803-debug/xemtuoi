@@ -189,6 +189,15 @@ function contentInsetFor(mau: MauThiepId, w: number, h: number) {
       right: w - SAFE - pad,
     }
   }
+  if (mau === 'kinh-lup') {
+    // Chừa chỗ tiêu đề dưới dải hoạ tiết, phía trên vòng kính
+    return {
+      top: Math.round(h * 0.28) + 72,
+      bottom: h - SAFE - LOGO_ZONE_H,
+      left: SAFE + 24,
+      right: w - SAFE - LOGO_W - 24,
+    }
+  }
   return {
     top: SAFE + 80,
     bottom: h - SAFE - LOGO_ZONE_H,

@@ -1,0 +1,54 @@
+import type { GioiTinh } from './sao-chieu-menh'
+
+export function parseGioi(raw: string | null): GioiTinh | null {
+  if (raw === 'nam' || raw === 'nu') return raw
+  return null
+}
+
+export function parseNamSinh(raw: string | null): number | null {
+  if (!raw || !/^\d{4}$/.test(raw)) return null
+  const n = Number(raw)
+  if (!Number.isInteger(n) || n < 1930 || n > 2026) return null
+  return n
+}
+
+/** URL M1 điền sẵn năm + giới tính. */
+export function urlNamSinh(nam?: number | string | null, gioi?: GioiTinh | null): string {
+  const p = new URLSearchParams()
+  if (nam != null && String(nam).length > 0) p.set('nam', String(nam))
+  if (gioi) p.set('gioi', gioi)
+  const q = p.toString()
+  return q ? `/nam-sinh?${q}` : '/nam-sinh'
+}
+
+/** Route bước hỏi trước/sau Tết. */
+export function urlNamSinhThang(nam: number, gioi: GioiTinh): string {
+  const p = new URLSearchParams({ nam: String(nam), gioi })
+  return `/nam-sinh/thang?${p.toString()}`
+}
+
+export function urlSuaNamSinh(nam: number, gioi: GioiTinh): string {
+  return urlNamSinh(nam, gioi)
+}
+
+/**
+ * Có trang trước trong web này hay không.
+ * React Router gắn `idx` vào history.state; idx > 0 nghĩa là đã đi trong app.
+ */
+export function coTrangTruocTrongWeb(
+  historyState: unknown = typeof window !== 'undefined' ? window.history.state : null,
+): boolean {
+  if (!historyState || typeof historyState !== 'object') return false
+  const idx = (historyState as { idx?: unknown }).idx
+  return typeof idx === 'number' && idx > 0
+}
+
+export function dichQuayLai(historyState?: unknown): string | 'back' {
+  return coTrangTruocTrongWeb(historyState) ? 'back' : '/'
+}
+
+export type MucCachTinh = 'sao' | 'thai-tue' | 'tam-tai' | 'menh'
+
+export function urlCachTinh(muc?: MucCachTinh): string {
+  return muc ? `/cach-tinh#${muc}` : '/cach-tinh'
+}

@@ -3,19 +3,15 @@
 ## Đã làm
 
 - [x] Docs + scaffold + vendor + lớp 2 + UX + data/ảnh thật (B–E)
-- [x] Review `ca78858` — sửa tiếp:
-  1. Data: đổi link Hồ Ngọc Đức chết (`calrules_en.html` → `/amlich/`)
-  2. iPhone: "Tải ảnh về" → `navigator.share({files})` + hướng dẫn "Lưu hình ảnh"
-  3. In-app Zalo/FB/Messenger: ẩn tải; hướng dẫn trên ảnh; preview blob URL
-  4. Share text + UTM `utm_source=thiep&utm_medium=share`
-  5. Tem-thu: chữ ≥28px, căn vòng đỏ; story căn phải không cắt vòng
-  6. Kinh-lup: tiêu đề dưới hoạ tiết + nền trắng 85%
-  7. Bao-li-xi feed: logo + tên miền trong khung vàng ≥16px
-  8. Favicon + og tags; 12 trang `/tuoi/<id>/` + og:image riêng
+- [x] Review `ca78858` — share iPhone/in-app, tem/kinh/bao, og + `/tuoi/<id>/`
+- [x] Review UI `beb5726`:
+  - A. Bỏ nút Nguồn lẻ; dòng tổng hợp cuối kết quả / Xem thêm; `/cach-tinh` tiêu đề + danh sách nguồn theo mục; hash `#sao` `#thai-tue` `#tam-tai` `#menh`
+  - B. Sửa năm sinh → M1 có query; bước Tết `/nam-sinh/thang`; history back; logo header; sticky Làm thiệp Tết
+  - C. Quan hệ Hại / Hình / Phá đủ 12 tuổi; kính lúp tiêu đề ngoài vòng; tem 2 dòng vừa vòng, story tự vẽ vòng cách mép phải ≥ 80 px; màu Bản mệnh / Tương sinh đủ data; `tuoi-2027.json` đã có link Hồ Ngọc Đức còn sống
 
 ## Test / build
 
-- `npm test`: **106/106 pass**
+- `npm test`: **119/119 pass**
 - `vite build` + `check-data-mau`: OK
 - `npm run build` (kèm check-lien-ket): vẫn **fail có chủ đích** khi link `#`
 

@@ -1,26 +1,28 @@
-import { useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Mars, Venus } from 'lucide-react'
-import { tetSolarDate } from '../lib/amlich'
+import { parseGioi, parseNamSinh, urlNamSinh, urlNamSinhThang } from '../lib/dieu-huong'
 import type { GioiTinh } from '../lib/sao-chieu-menh'
 
-/** M1 / M1b — pattern: form wizard step (forms). */
+/** M1 — pattern: form wizard step (forms). Query ?nam=&gioi= điền sẵn. */
 export function ManNamSinh() {
   const navigate = useNavigate()
-  const [namSinh, setNamSinh] = useState('')
-  const [gioiTinh, setGioiTinh] = useState<GioiTinh | null>(null)
+  const [params] = useSearchParams()
+  const [namSinh, setNamSinh] = useState(() => {
+    const n = parseNamSinh(params.get('nam'))
+    return n != null ? String(n) : (params.get('nam') ?? '')
+  })
+  const [gioiTinh, setGioiTinh] = useState<GioiTinh | null>(() => parseGioi(params.get('gioi')))
   const [loi, setLoi] = useState('')
-  const [buocTet, setBuocTet] = useState(false)
+
+  useEffect(() => {
+    const n = parseNamSinh(params.get('nam'))
+    const g = parseGioi(params.get('gioi'))
+    if (n != null) setNamSinh(String(n))
+    if (g) setGioiTinh(g)
+  }, [params])
 
   const nam = Number(namSinh)
-  const tet = useMemo(() => {
-    if (!Number.isInteger(nam) || nam < 1930 || nam > 2026) return null
-    try {
-      return tetSolarDate(nam)
-    } catch {
-      return null
-    }
-  }, [nam])
 
   function validateNam(): boolean {
     if (!/^\d{4}$/.test(namSinh)) {
@@ -40,90 +42,12 @@ export function ManNamSinh() {
   }
 
   function onXemTuoi() {
-    if (!validateNam()) return
-    setBuocTet(true)
-  }
-
-  function goKetQua(opts: {
-    beforeTet?: boolean
-    /** Sinh từ tháng 3 → lấy theo năm dương */
-    thang3TroDi?: boolean
-    khongNho?: boolean
-  }) {
-    if (!gioiTinh) return
-    const params = new URLSearchParams({
-      nam: String(nam),
-      gioi: gioiTinh,
-    })
-    if (opts.thang3TroDi) {
-      params.set('thang3', '1')
-    } else if (opts.khongNho) {
-      params.set('khongNho', '1')
-    } else if (opts.beforeTet != null) {
-      params.set('truocTet', opts.beforeTet ? '1' : '0')
-    }
-    navigate(`/ket-qua?${params.toString()}`)
-  }
-
-  if (buocTet && tet) {
-    return (
-      <main>
-        <Link
-          className="btn-secondary"
-          to="/nam-sinh"
-          onClick={(e) => {
-            e.preventDefault()
-            setBuocTet(false)
-          }}
-        >
-          Quay lại
-        </Link>
-        <div className="card" style={{ marginTop: 16 }}>
-          <h1>Bạn sinh tháng nào năm {nam}?</h1>
-          <p className="muted">
-            Chỉ người sinh tháng 1–2 cần chọn trước hay sau Tết ({tet.day}/{tet.month}/{tet.year}).
-          </p>
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={() => goKetQua({ thang3TroDi: true })}
-          >
-            Tôi sinh từ tháng 3 trở đi
-          </button>
-        </div>
-
-        <div className="card" style={{ marginTop: 12 }}>
-          <h2 style={{ fontSize: 20, margin: '0 0 8px' }}>Sinh tháng 1 hoặc tháng 2</h2>
-          <p className="muted">
-            Mùng 1 Tết năm {nam} là {tet.day}/{tet.month}/{tet.year}. Sinh trước ngày này vẫn thuộc
-            con giáp năm trước.
-          </p>
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={() => goKetQua({ beforeTet: true })}
-          >
-            Sinh trước Tết
-          </button>
-          <button
-            type="button"
-            className="btn-primary"
-            style={{ background: 'var(--teal)', color: 'var(--navy)' }}
-            onClick={() => goKetQua({ beforeTet: false })}
-          >
-            Sinh từ mùng 1 Tết trở đi
-          </button>
-          <button
-            type="button"
-            className="btn-secondary"
-            style={{ width: '100%', marginTop: 12 }}
-            onClick={() => goKetQua({ khongNho: true })}
-          >
-            Tôi không nhớ
-          </button>
-        </div>
-      </main>
-    )
+    if (!validateNam() || !gioiTinh) return
+    // Gắn năm + giới tính lên URL M1 trước khi sang bước Tết,
+    // để nút Back của điện thoại quay về form còn nguyên dữ liệu.
+    const m1 = urlNamSinh(nam, gioiTinh)
+    window.history.replaceState(window.history.state, '', m1)
+    navigate(urlNamSinhThang(nam, gioiTinh))
   }
 
   return (

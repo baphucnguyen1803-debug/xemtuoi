@@ -1,4 +1,3 @@
-import { type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
   canChiNam,
@@ -11,12 +10,13 @@ import { saoChieuMenh, type GioiTinh } from '../lib/sao-chieu-menh'
 import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { danhGiaTamTai } from '../lib/tam-tai'
 import { mauHopTheoNamAm } from '../lib/menh-mau'
+import { urlSuaNamSinh } from '../lib/dieu-huong'
 import { MucDoBadge } from '../components/MucDoBadge'
 import { ConGiapView } from '../components/ConGiapView'
-import { NguonButton } from '../components/NguonButton'
 import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
 import { LaGiButton } from '../components/LaGiButton'
 import { MauSwatch } from '../components/MauSwatch'
+import { DongNguonTongHop } from '../components/DongNguonTongHop'
 
 const DISCLAIMER =
   'Nội dung theo quan niệm dân gian, chỉ nhằm mục đích tham khảo thông tin, không phải lời khuyên.'
@@ -24,29 +24,6 @@ const DISCLAIMER =
 function parseGioi(raw: string | null): GioiTinh | null {
   if (raw === 'nam' || raw === 'nu') return raw
   return null
-}
-
-function HangLaGiNguon({
-  laGi,
-  nguon,
-}: {
-  laGi: ReactNode
-  nguon: ReactNode
-}) {
-  return (
-    <div
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: 8,
-        marginTop: 8,
-        alignItems: 'flex-start',
-      }}
-    >
-      {laGi}
-      {nguon}
-    </div>
-  )
 }
 
 /** M2 lớp 1 — pattern: result summary (page-patterns). */
@@ -73,12 +50,11 @@ export function ManKetQua() {
   const thaiTue = danhGiaThaiTue2027(rigId)
   const tamTai = danhGiaTamTai(rigId, 2027)
   const mau = mauHopTheoNamAm(lunarYear)
-  const mauHien = [...mau.banMenh, ...mau.tuongSinh].slice(0, 4)
 
   return (
-    <main>
-      <Link className="btn-secondary" to="/nam-sinh">
-        Quay lại
+    <main className="page-with-sticky">
+      <Link className="btn-secondary" to={urlSuaNamSinh(nam, gioi)}>
+        Sửa năm sinh
       </Link>
       <div className="card" style={{ marginTop: 16, textAlign: 'center' }}>
         <ConGiapView id={rigId} size={180} />
@@ -101,10 +77,9 @@ export function ManKetQua() {
             <span>{sao.ten}</span>
             <MucDoBadge nhan={sao.nhan} mucDo={sao.mucDo} />
           </div>
-          <HangLaGiNguon
-            laGi={<LaGiButton muc="sao_chieu_menh" />}
-            nguon={<NguonButton muc="sao_chieu_menh" />}
-          />
+          <div style={{ marginTop: 8 }}>
+            <LaGiButton muc="sao_chieu_menh" />
+          </div>
         </li>
         <li className="card">
           <strong>Thái Tuế 2027</strong>
@@ -115,10 +90,9 @@ export function ManKetQua() {
           <p className="muted" style={{ marginTop: 8 }}>
             {thaiTue.giaiThich}
           </p>
-          <HangLaGiNguon
-            laGi={<LaGiButton muc="thai_tue" />}
-            nguon={<NguonButton muc="thai_tue" />}
-          />
+          <div style={{ marginTop: 8 }}>
+            <LaGiButton muc="thai_tue" />
+          </div>
         </li>
         <li className="card">
           <strong>Tam Tai</strong>
@@ -131,10 +105,9 @@ export function ManKetQua() {
               Tam Tai tiếp theo: {tamTai.namTamTai[0]}–{tamTai.namTamTai[2]}
             </p>
           ) : null}
-          <HangLaGiNguon
-            laGi={<LaGiButton muc="tam_tai" />}
-            nguon={<NguonButton muc="tam_tai" />}
-          />
+          <div style={{ marginTop: 8 }}>
+            <LaGiButton muc="tam_tai" />
+          </div>
         </li>
         <li className="card">
           <strong>Màu hợp mệnh</strong>
@@ -142,30 +115,25 @@ export function ManKetQua() {
             Theo mệnh {mau.menhTen}
             {mau.menhNghia ? `, ${mau.menhNghia.toLowerCase()}` : ''}
           </p>
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: 8,
-              marginTop: 8,
-              justifyContent: 'flex-start',
-            }}
-          >
-            {mauHien.map((m) => (
-              <MauSwatch key={m} ten={m} size={32} />
+          <p style={{ margin: '12px 0 4px', fontWeight: 700 }}>Bản mệnh</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {mau.banMenh.map((m) => (
+              <MauSwatch key={`bm-${m}`} ten={m} size={32} />
             ))}
           </div>
-          <div style={{ marginTop: 8 }}>
-            <NguonButton muc="mau_hop" />
+          <p style={{ margin: '12px 0 4px', fontWeight: 700 }}>Tương sinh</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {mau.tuongSinh.map((m) => (
+              <MauSwatch key={`ts-${m}`} ten={m} size={32} />
+            ))}
           </div>
         </li>
       </ul>
 
       <p className="disclaimer card">{DISCLAIMER}</p>
 
-      <Link className="btn-primary" to="/lam-thiep" style={{ textDecoration: 'none' }}>
-        Làm thiệp Tết
-      </Link>
+      <DongNguonTongHop />
+
       <Link
         className="btn-secondary"
         to={`/xem-them?${params.toString()}`}
@@ -178,8 +146,14 @@ export function ManKetQua() {
         to="/cach-tinh"
         style={{ width: '100%', marginTop: 8, display: 'flex', justifyContent: 'center' }}
       >
-        Cách tính và nguồn
+        Cách tính và nguồn tham khảo
       </Link>
+
+      <div className="sticky-cta">
+        <Link className="btn-primary" to="/lam-thiep" style={{ textDecoration: 'none', marginTop: 0 }}>
+          Làm thiệp Tết
+        </Link>
+      </div>
     </main>
   )
 }

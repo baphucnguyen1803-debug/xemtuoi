@@ -82,6 +82,7 @@ export type Tuoi2027Data = {
     nhi_hop: RigId[]
     tam_hop: RigId[]
     xung: RigId[]
+    hai: RigId[]
     nguon: NguonMot
     nguon_doi_chieu?: NguonMot[]
   }

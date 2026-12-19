@@ -6,7 +6,8 @@ import {
   type ClipboardEvent,
   type CSSProperties,
 } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { NutQuayLai } from '../components/NutQuayLai'
 import { RIG_IDS, CON_GIAP_TEN, type RigId } from '../lib/rig'
 import { urlConGiapAnh, urlNenThiep } from '../lib/con-giap-anh'
 import { cauChucData, cauChucTheoConGiap, locCauChuc } from '../lib/cau-chuc'
@@ -216,9 +217,7 @@ export function ManLamThiep() {
     <main style={{ paddingBottom: 100 }}>
       <canvas ref={previewCanvasRef} hidden aria-hidden="true" />
 
-      <Link className="btn-secondary" to="/nam-sinh">
-        Quay lại
-      </Link>
+      <NutQuayLai />
 
       {xemTo && previewUrl ? (
         <div

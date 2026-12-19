@@ -1,6 +1,8 @@
 import { Route, Routes } from 'react-router-dom'
+import { HeaderLogo } from './components/HeaderLogo'
 import { ManChao } from './screens/ManChao'
 import { ManNamSinh } from './screens/ManNamSinh'
+import { ManNamSinhThang } from './screens/ManNamSinhThang'
 import { ManKetQua } from './screens/ManKetQua'
 import { ManLamThiep } from './screens/ManLamThiep'
 import { ManGuiThiep } from './screens/ManGuiThiep'
@@ -10,9 +12,11 @@ import { CachTinhPage } from './pages/CachTinhPage'
 export default function App() {
   return (
     <div className="app-shell">
+      <HeaderLogo />
       <Routes>
         <Route path="/" element={<ManChao />} />
         <Route path="/nam-sinh" element={<ManNamSinh />} />
+        <Route path="/nam-sinh/thang" element={<ManNamSinhThang />} />
         <Route path="/ket-qua" element={<ManKetQua />} />
         <Route path="/xem-them" element={<ManXemThem />} />
         <Route path="/lam-thiep" element={<ManLamThiep />} />

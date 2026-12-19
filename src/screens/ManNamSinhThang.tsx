@@ -1,0 +1,90 @@
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { tetSolarDate } from '../lib/amlich'
+import { parseGioi, parseNamSinh, urlNamSinh } from '../lib/dieu-huong'
+import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
+
+/** M1b — hỏi tháng / trước sau Tết. Route riêng để Back về M1 còn năm + giới tính. */
+export function ManNamSinhThang() {
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const nam = parseNamSinh(params.get('nam'))
+  const gioi = parseGioi(params.get('gioi'))
+
+  if (nam == null || !gioi) {
+    return <LinkKetQuaSai />
+  }
+
+  let tet: { day: number; month: number; year: number }
+  try {
+    tet = tetSolarDate(nam)
+  } catch {
+    return <LinkKetQuaSai />
+  }
+
+  function goKetQua(opts: {
+    beforeTet?: boolean
+    thang3TroDi?: boolean
+    khongNho?: boolean
+  }) {
+    const q = new URLSearchParams({
+      nam: String(nam),
+      gioi: gioi!,
+    })
+    if (opts.thang3TroDi) q.set('thang3', '1')
+    else if (opts.khongNho) q.set('khongNho', '1')
+    else if (opts.beforeTet != null) q.set('truocTet', opts.beforeTet ? '1' : '0')
+    navigate(`/ket-qua?${q.toString()}`)
+  }
+
+  return (
+    <main>
+      <Link className="btn-secondary" to={urlNamSinh(nam, gioi)}>
+        Quay lại
+      </Link>
+      <div className="card" style={{ marginTop: 16 }}>
+        <h1>Bạn sinh tháng nào năm {nam}?</h1>
+        <p className="muted">
+          Chỉ người sinh tháng 1–2 cần chọn trước hay sau Tết ({tet.day}/{tet.month}/{tet.year}).
+        </p>
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={() => goKetQua({ thang3TroDi: true })}
+        >
+          Tôi sinh từ tháng 3 trở đi
+        </button>
+      </div>
+
+      <div className="card" style={{ marginTop: 12 }}>
+        <h2 style={{ fontSize: 20, margin: '0 0 8px' }}>Sinh tháng 1 hoặc tháng 2</h2>
+        <p className="muted">
+          Mùng 1 Tết năm {nam} là {tet.day}/{tet.month}/{tet.year}. Sinh trước ngày này vẫn thuộc
+          con giáp năm trước.
+        </p>
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={() => goKetQua({ beforeTet: true })}
+        >
+          Sinh trước Tết
+        </button>
+        <button
+          type="button"
+          className="btn-primary"
+          style={{ background: 'var(--teal)', color: 'var(--navy)' }}
+          onClick={() => goKetQua({ beforeTet: false })}
+        >
+          Sinh từ mùng 1 Tết trở đi
+        </button>
+        <button
+          type="button"
+          className="btn-secondary"
+          style={{ width: '100%', marginTop: 12 }}
+          onClick={() => goKetQua({ khongNho: true })}
+        >
+          Tôi không nhớ
+        </button>
+      </div>
+    </main>
+  )
+}
