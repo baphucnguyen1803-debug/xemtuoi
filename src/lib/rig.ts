@@ -3,6 +3,8 @@
  * (Tý=tys, Tỵ=tyr). Không import rigCore ở đây để tránh kéo three.js vào gói đầu trang.
  */
 
+import { assetUrl } from './duong-dan'
+
 export type RigId =
   | 'tys'
   | 'suu'
@@ -68,5 +70,5 @@ export function isRigId(value: string): value is RigId {
 }
 
 export function modelUrl(id: RigId): string {
-  return `/models/congiap-rig/${id}.glb`
+  return assetUrl(`models/congiap-rig/${id}.glb`)
 }

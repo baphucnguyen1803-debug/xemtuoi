@@ -1,6 +1,6 @@
 import { HAPPY } from '../brand/happy'
 import { poseThiep, urlConGiapAnh, urlNenThiep } from '../lib/con-giap-anh'
-import { LIEN_KET } from '../config/lien-ket'
+import { assetUrl, tenMienTrenThiep } from '../lib/duong-dan'
 import { layoutCauDoi, tachChu } from './cau-doi-layout'
 import { layoutThiepChu } from './thiep-chu-layout'
 import { KICH_THUOC, LOGO_W, SAFE, type MauThiepId, type ThiepInput } from './types'
@@ -271,7 +271,7 @@ async function veLogoVaDomain(
   ctx.fillStyle = HAPPY.cream
   ctx.fill()
   try {
-    const logo = await loadImage('/images/logo/logo-leu-bao-happy.svg')
+    const logo = await loadImage(assetUrl('images/logo/logo-leu-bao-happy.svg'))
     ctx.drawImage(logo, logoX, logoY, LOGO_W, logoH)
   } catch {
     ctx.fillStyle = HAPPY.navy
@@ -285,7 +285,7 @@ async function veLogoVaDomain(
   ctx.font = `700 28px ${FONT}`
   ctx.textAlign = 'right'
   ctx.textBaseline = 'middle'
-  ctx.fillText(LIEN_KET.domainThiep, logoX - 16, logoY + logoH / 2)
+  ctx.fillText(tenMienTrenThiep(), logoX - 16, logoY + logoH / 2)
 }
 
 function veCauDoiDoc(

@@ -1,0 +1,41 @@
+/**
+ * Build bản thử GitHub Pages tại /xemtuoi/.
+ * Không chạy check-lien-ket (link kênh còn "#").
+ */
+import { spawnSync } from 'node:child_process'
+import { copyFileSync, existsSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+
+process.env.VITE_BASE = '/xemtuoi/'
+process.env.VITE_SITE_URL = 'https://baphucnguyen1803-debug.github.io/xemtuoi'
+
+function run(cmd, args) {
+  const r = spawnSync(cmd, args, {
+    cwd: root,
+    stdio: 'inherit',
+    env: process.env,
+    shell: false,
+  })
+  if (r.status !== 0) {
+    process.exit(r.status ?? 1)
+  }
+}
+
+run('npm', ['run', 'gen:og'])
+run('npx', ['tsc', '-p', 'tsconfig.app.json', '--noEmit'])
+run('npx', ['vite', 'build'])
+run('node', ['scripts/check-data-mau.mjs'])
+
+const dist = path.join(root, 'dist')
+if (!existsSync(path.join(dist, 'index.html'))) {
+  console.error('[build:pages] Thiếu dist/index.html')
+  process.exit(1)
+}
+copyFileSync(path.join(dist, 'index.html'), path.join(dist, '404.html'))
+writeFileSync(path.join(dist, '.nojekyll'), '')
+
+run('node', ['scripts/check-pages-base.mjs'])
+console.log('[build:pages] Xong — dist sẵn sàng cho GitHub Pages /xemtuoi/')

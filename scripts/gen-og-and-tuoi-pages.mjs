@@ -1,7 +1,7 @@
 /**
  * Tạo favicon, og:image 1200×630 (trang chủ + 12 tuổi), và 12 trang tĩnh /tuoi/<id>/.
  */
-import { mkdirSync, writeFileSync, copyFileSync, existsSync, readFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync, copyFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -28,7 +28,30 @@ const H = 630
 const NAVY = '#1F3A68'
 const CREAM = '#FFF8EE'
 const TEAL = '#2EC4B6'
-const DOMAIN = 'tuoi.tripleb.blog'
+function chuanBase(raw) {
+  const value = (raw && String(raw).trim()) || '/'
+  if (value === '/') return '/'
+  const withLead = value.startsWith('/') ? value : `/${value}`
+  return withLead.endsWith('/') ? withLead : `${withLead}/`
+}
+
+function siteUrlTuEnv() {
+  const raw = (process.env.VITE_SITE_URL || 'https://tuoi.tripleb.blog').trim()
+  return raw.replace(/\/$/, '')
+}
+
+function tenMienHienThi(site) {
+  try {
+    const u = new URL(site)
+    return `${u.host}${u.pathname.replace(/\/$/, '')}`
+  } catch {
+    return 'tuoi.tripleb.blog'
+  }
+}
+
+const BASE = chuanBase(process.env.VITE_BASE)
+const SITE = siteUrlTuEnv()
+const DOMAIN = tenMienHienThi(SITE)
 
 async function loadConGiap(id) {
   const p = path.join(root, 'public/con-giap', `${id}_nhun_mung.webp`)
@@ -62,8 +85,8 @@ function htmlTuoi(id) {
   const ten = TEN[id]
   const title = `Tuổi ${ten} · Xem tuổi 2027 · Lều báo Happy`
   const desc = `Xem tuổi ${ten} năm 2027 và làm thiệp Tết con giáp — Lều báo Happy`
-  const og = `https://${DOMAIN}/og/og-${id}.jpg`
-  const canonical = `https://${DOMAIN}/tuoi/${id}/`
+  const og = `${SITE}/og/og-${id}.jpg`
+  const canonical = `${SITE}/tuoi/${id}/`
   return `<!doctype html>
 <html lang="vi">
   <head>
@@ -72,8 +95,8 @@ function htmlTuoi(id) {
     <title>${title}</title>
     <meta name="description" content="${desc}" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="${BASE}apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:site_name" content="Lều báo Happy" />
@@ -87,7 +110,7 @@ function htmlTuoi(id) {
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${desc}" />
     <meta name="twitter:image" content="${og}" />
-    <meta http-equiv="refresh" content="0;url=/?utm_source=tuoi_${id}&utm_medium=og" />
+    <meta http-equiv="refresh" content="0;url=${BASE}?utm_source=tuoi_${id}&utm_medium=og" />
     <style>
       body{font-family:system-ui,sans-serif;background:#FFF8EE;color:#1F3A68;margin:0;padding:24px;text-align:center}
       a{color:#1F3A68;font-weight:700}
@@ -95,9 +118,9 @@ function htmlTuoi(id) {
     </style>
   </head>
   <body>
-    <p><img src="/con-giap/${id}_nhun_mung.webp" width="240" height="240" alt="Tuổi ${ten}" /></p>
+    <p><img src="${BASE}con-giap/${id}_nhun_mung.webp" width="240" height="240" alt="Tuổi ${ten}" /></p>
     <h1>Tuổi ${ten} · Xem tuổi 2027</h1>
-    <p>Đang mở trang xem tuổi… <a href="/?utm_source=tuoi_${id}&utm_medium=og">Bấm vào đây nếu không tự chuyển</a>.</p>
+    <p>Đang mở trang xem tuổi… <a href="${BASE}?utm_source=tuoi_${id}&utm_medium=og">Bấm vào đây nếu không tự chuyển</a>.</p>
   </body>
 </html>
 `

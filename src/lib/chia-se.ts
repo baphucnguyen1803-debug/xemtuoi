@@ -1,8 +1,8 @@
-import { LIEN_KET } from '../config/lien-ket'
+import { siteUrl } from './duong-dan'
 
 /** Link chia sẻ thiệp có UTM (SPEC mục 9). */
 export function urlChiaSeThiep(): string {
-  return `https://${LIEN_KET.domainThiep}/?utm_source=thiep&utm_medium=share`
+  return `${siteUrl()}/?utm_source=thiep&utm_medium=share`
 }
 
 export function textChiaSeThiep(): string {

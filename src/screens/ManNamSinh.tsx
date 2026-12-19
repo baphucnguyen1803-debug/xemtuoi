@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Mars, Venus } from 'lucide-react'
 import { parseGioi, parseNamSinh, urlNamSinh, urlNamSinhThang } from '../lib/dieu-huong'
+import { duongDanTrongApp } from '../lib/duong-dan'
 import type { GioiTinh } from '../lib/sao-chieu-menh'
 
 /** M1 — pattern: form wizard step (forms). Query ?nam=&gioi= điền sẵn. */
@@ -46,7 +47,7 @@ export function ManNamSinh() {
     // Gắn năm + giới tính lên URL M1 trước khi sang bước Tết,
     // để nút Back của điện thoại quay về form còn nguyên dữ liệu.
     const m1 = urlNamSinh(nam, gioiTinh)
-    window.history.replaceState(window.history.state, '', m1)
+    window.history.replaceState(window.history.state, '', duongDanTrongApp(m1))
     navigate(urlNamSinhThang(nam, gioiTinh))
   }
 

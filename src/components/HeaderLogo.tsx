@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
+import { assetUrl } from '../lib/duong-dan'
 
 /** Logo nhỏ góc trên phải — mọi trang bên trong, vùng bấm ≥ 48 px. */
 export function HeaderLogo() {
@@ -12,7 +13,7 @@ export function HeaderLogo() {
       className="header-logo"
     >
       <img
-        src="/images/logo/logo-leu-bao-happy.svg"
+        src={assetUrl('images/logo/logo-leu-bao-happy.svg')}
         alt=""
         width={96}
         height={Math.round((96 * 365) / 1011)}

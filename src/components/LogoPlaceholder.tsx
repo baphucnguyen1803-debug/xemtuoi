@@ -1,3 +1,5 @@
+import { assetUrl } from '../lib/duong-dan'
+
 /** Logo Lều báo Happy từ vendor (SVG). */
 export function LogoPlaceholder({ width = 160 }: { width?: number }) {
   return (
@@ -12,7 +14,7 @@ export function LogoPlaceholder({ width = 160 }: { width?: number }) {
       }}
     >
       <img
-        src="/images/logo/logo-leu-bao-happy.svg"
+        src={assetUrl('images/logo/logo-leu-bao-happy.svg')}
         alt=""
         width={width}
         height={Math.round((width * 365) / 1011)}

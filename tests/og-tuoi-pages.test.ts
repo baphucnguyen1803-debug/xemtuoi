@@ -28,7 +28,8 @@ describe('og + trang /tuoi/<id>/', () => {
     const index = readFileSync(path.join(root, 'index.html'), 'utf8')
     expect(index).toContain('og:image')
     expect(index).toContain('og-home.jpg')
-    expect(index).toContain('favicon')
+    expect(index).toContain('%SITE_URL%/og/og-home.jpg')
+    expect(index).toContain('%BASE_URL%favicon')
   })
 
   it('đủ 12 thư mục tuoi', () => {
