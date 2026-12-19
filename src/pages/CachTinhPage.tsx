@@ -82,17 +82,6 @@ export function CachTinhPage() {
         <p className="disclaimer" style={{ marginTop: 20 }}>
           {DISCLAIMER}
         </p>
-        <p className="muted" style={{ marginTop: 12 }}>
-          Thuật toán âm lịch:{' '}
-          <a
-            href="https://www.informatik.uni-leipzig.de/~duc/amlich/"
-            rel="noreferrer"
-            target="_blank"
-            className="nguon-link"
-          >
-            Hồ Ngọc Đức (amlich)
-          </a>
-        </p>
       </div>
     </main>
   )

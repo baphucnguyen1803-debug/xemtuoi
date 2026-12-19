@@ -141,13 +141,6 @@ export function ManKetQua() {
       >
         Xem thêm về tuổi của bạn
       </Link>
-      <Link
-        className="btn-secondary"
-        to="/cach-tinh"
-        style={{ width: '100%', marginTop: 8, display: 'flex', justifyContent: 'center' }}
-      >
-        Cách tính và nguồn tham khảo
-      </Link>
 
       <div className="sticky-cta">
         <Link className="btn-primary" to="/lam-thiep" style={{ textDecoration: 'none', marginTop: 0 }}>

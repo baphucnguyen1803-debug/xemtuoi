@@ -99,6 +99,27 @@ export const TEM_MAU_GIAY = '#FBEDDB'
 
 export const TEM_CHU_DONG = ['Xuân Đinh Mùi', '2027'] as const
 
+/** Bán kính vòng story trước khi phóng chữ dấu bưu điện. */
+export const TEM_R_STORY_CU = 88
+
+/** Phóng chữ dấu bưu điện gấp rưỡi so với vòng cũ. */
+export const TEM_PHONG_CHU = 1.5
+
+const TEM_STROKE_NUA = 3
+
+/** Đo bề ngang gần canvas — dùng khi chưa có context (test / layout). */
+export function doRongChuTem(text: string, fontPx: number): number {
+  let w = 0
+  for (const ch of [...text]) {
+    const code = ch.codePointAt(0) ?? 0
+    if (code > 0xffff) w += fontPx * 1.15
+    else if (ch === 'W' || ch === 'M') w += fontPx * 0.82
+    else if (code > 127) w += fontPx * 0.62
+    else w += fontPx * 0.55
+  }
+  return w
+}
+
 /** Vòng đỏ có sẵn trên ảnh nền, sau cover / stretch. */
 export function temStampNenTrenCanvas(
   kho: ThiepInput['kho'],
@@ -117,35 +138,17 @@ export function temStampNenTrenCanvas(
   }
 }
 
-/** Tâm / bán kính vòng tem trên canvas. Story: tự vẽ vòng, cách mép phải ≥ 80 px. */
-export function temStampTrenCanvas(
-  kho: ThiepInput['kho'],
-  w: number,
-  h: number,
-): { cx: number; cy: number; r: number } {
-  if (kho === 'story') {
-    const r = 88
-    const strokeNua = 3 // lineWidth 5, nửa nét nằm ngoài bán kính
-    return {
-      cx: w - TEM_LE_PHAI_STORY - r - strokeNua,
-      cy: SAFE + r + strokeNua,
-      r,
-    }
-  }
-  return temStampNenTrenCanvas(kho, w, h)
-}
-
 /**
- * Cỡ chữ dấu bưu điện 2 dòng, đo để cả hai dòng nằm trong dây cung của vòng.
- * Ưu tiên ≥ 28 px; nếu vòng hẹp thì giảm tiếp cho vừa.
+ * Cỡ chữ dấu bưu điện 2 dòng vừa vòng bán kính `r`.
+ * Dùng để lấy cỡ chữ gốc trước khi phóng 1,5 lần.
  */
 export function temChuNamTrongVong(
   r: number,
-  measure: (text: string, fontPx: number) => number,
+  measure: (text: string, fontPx: number) => number = doRongChuTem,
 ): { font: number; lines: readonly string[]; lineGap: number } {
   const lines = TEM_CHU_DONG
   const strokePad = 8
-  for (let font = 34; font >= 14; font -= 1) {
+  for (let font = 48; font >= 14; font -= 1) {
     const lineGap = font + 4
     const d = lineGap / 2 + font * 0.55
     const inner = Math.max(0, r - strokePad)
@@ -155,6 +158,80 @@ export function temChuNamTrongVong(
     }
   }
   return { font: 14, lines, lineGap: 18 }
+}
+
+/** Bán kính tối thiểu để chữ `font` nằm trọn trong vòng. */
+export function temBanKinhChoChu(
+  font: number,
+  measure: (text: string, fontPx: number) => number = doRongChuTem,
+): number {
+  const lineGap = font + 4
+  const d = lineGap / 2 + font * 0.55
+  const need = Math.max(...TEM_CHU_DONG.map((line) => measure(line, font)))
+  const inner = Math.sqrt((need / 2) ** 2 + d ** 2)
+  return inner + 8
+}
+
+export type TemDauLayout = {
+  cx: number
+  cy: number
+  r: number
+  font: number
+  lines: readonly string[]
+  lineGap: number
+  fontGoc: number
+}
+
+/**
+ * Dấu bưu điện: chữ gấp rưỡi cỡ vừa vòng cũ, vòng to theo, chữ vẫn nằm trong vòng.
+ * Story: cách mép phải ≥ 80 px.
+ */
+export function temDauBuuDienLayout(
+  kho: ThiepInput['kho'],
+  w: number,
+  h: number,
+  measure: (text: string, fontPx: number) => number = doRongChuTem,
+): TemDauLayout {
+  const nen = temStampNenTrenCanvas(kho, w, h)
+  const rCu = kho === 'story' ? TEM_R_STORY_CU : nen.r
+  const fontGoc = temChuNamTrongVong(rCu, measure).font
+  const font = Math.round(fontGoc * TEM_PHONG_CHU)
+  const r = Math.ceil(temBanKinhChoChu(font, measure))
+  const lineGap = font + 4
+  if (kho === 'story') {
+    return {
+      cx: w - TEM_LE_PHAI_STORY - r - TEM_STROKE_NUA,
+      cy: SAFE + r + TEM_STROKE_NUA,
+      r,
+      font,
+      lines: TEM_CHU_DONG,
+      lineGap,
+      fontGoc,
+    }
+  }
+  const rightGap = Math.max(64, w - (nen.cx + nen.r))
+  // Giữ mép trên vòng gần vị trí cũ (~52 px) để không đè viền sóng khổ feed.
+  const topMin = 52
+  return {
+    cx: w - rightGap - r - TEM_STROKE_NUA,
+    cy: Math.max(nen.cy, topMin + r + TEM_STROKE_NUA),
+    r,
+    font,
+    lines: TEM_CHU_DONG,
+    lineGap,
+    fontGoc,
+  }
+}
+
+/** Tâm / bán kính vòng tem trên canvas. Story: tự vẽ vòng, cách mép phải ≥ 80 px. */
+export function temStampTrenCanvas(
+  kho: ThiepInput['kho'],
+  w: number,
+  h: number,
+  measure: (text: string, fontPx: number) => number = doRongChuTem,
+): { cx: number; cy: number; r: number } {
+  const { cx, cy, r } = temDauBuuDienLayout(kho, w, h, measure)
+  return { cx, cy, r }
 }
 
 /** Tiêu đề kính lúp: dưới hoạ tiết, phía trên vòng. */
@@ -289,8 +366,8 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
   // --- Nền ảnh (chỉ mẫu đang chọn) ---
   veNenMau(ctx, input.mau, input.kho, nenImg, w, h)
 
-  // Story tem-thu: che vòng đỏ trên nền (dễ bị cắt / lệch), rồi tự vẽ vòng mới.
-  if (input.mau === 'tem-thu' && input.kho === 'story') {
+  // Tem-thu: che vòng đỏ trên nền, rồi tự vẽ vòng mới (to theo chữ phóng 1,5 lần).
+  if (input.mau === 'tem-thu') {
     const goc = temStampNenTrenCanvas(input.kho, w, h)
     ctx.fillStyle = TEM_MAU_GIAY
     ctx.beginPath()
@@ -369,26 +446,24 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
     veConGiapAnh(ctx, giapImg, w / 2, giapCy, giapSize)
   }
 
-  // Tem thư: chữ 2 dòng nằm trọn trong vòng; story tự vẽ vòng đỏ
+  // Tem thư: chữ gấp rưỡi, vòng to theo, 2 dòng nằm trọn trong vòng
   if (input.mau === 'tem-thu') {
-    const stamp = temStampTrenCanvas(input.kho, w, h)
-    if (input.kho === 'story') {
-      ctx.strokeStyle = HAPPY.red
-      ctx.lineWidth = 5
-      ctx.beginPath()
-      ctx.arc(stamp.cx, stamp.cy, stamp.r, 0, Math.PI * 2)
-      ctx.stroke()
-    }
-    const chuTem = temChuNamTrongVong(stamp.r, (text, fontPx) => {
+    const measureTem = (text: string, fontPx: number) => {
       ctx.font = `700 ${fontPx}px ${FONT}`
       return ctx.measureText(text).width
-    })
+    }
+    const stamp = temDauBuuDienLayout(input.kho, w, h, measureTem)
+    ctx.strokeStyle = HAPPY.red
+    ctx.lineWidth = 5
+    ctx.beginPath()
+    ctx.arc(stamp.cx, stamp.cy, stamp.r, 0, Math.PI * 2)
+    ctx.stroke()
     ctx.fillStyle = HAPPY.red
-    ctx.font = `700 ${chuTem.font}px ${FONT}`
+    ctx.font = `700 ${stamp.font}px ${FONT}`
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.fillText(chuTem.lines[0], stamp.cx, stamp.cy - chuTem.lineGap / 2)
-    ctx.fillText(chuTem.lines[1], stamp.cx, stamp.cy + chuTem.lineGap / 2)
+    ctx.fillText(stamp.lines[0], stamp.cx, stamp.cy - stamp.lineGap / 2)
+    ctx.fillText(stamp.lines[1], stamp.cx, stamp.cy + stamp.lineGap / 2)
   }
 
   // --- Gửi / Từ / lời chúc ---

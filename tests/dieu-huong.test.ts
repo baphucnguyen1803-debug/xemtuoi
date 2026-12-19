@@ -67,7 +67,7 @@ describe('điều hướng 5–9', () => {
     expect(kq).toContain('Làm thiệp Tết')
     const matches = kq.match(/Làm thiệp Tết/g) ?? []
     expect(matches.length).toBe(1)
-    expect(kq).toContain('Cách tính và nguồn tham khảo')
+    expect(kq.includes('Cách tính và nguồn tham khảo')).toBe(false)
     expect(kq.includes('NguonButton')).toBe(false)
     expect(kq).toContain('DongNguonTongHop')
     expect(kq).toContain('Bản mệnh')
@@ -103,5 +103,7 @@ describe('điều hướng 5–9', () => {
     expect(ct).toContain('id="thai-tue"')
     expect(ct).toContain('id="tam-tai"')
     expect(ct).toContain('id="menh"')
+    expect(ct.includes('Hồ Ngọc Đức (amlich)')).toBe(false)
+    expect(ct.includes('Thuật toán âm lịch:')).toBe(false)
   })
 })
