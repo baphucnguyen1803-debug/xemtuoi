@@ -86,7 +86,22 @@ export function ManLamThiep() {
   const [xemTo, setXemTo] = useState(false)
   const [hienThemCau, setHienThemCau] = useState(false)
   const [canhBaoTen, setCanhBaoTen] = useState('')
+  const [toast, setToast] = useState('')
   const previewCanvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    if (sessionStorage.getItem('xemtuoi-lam-them') !== '1') return
+    sessionStorage.removeItem('xemtuoi-lam-them')
+    setToast('Thiệp mới — nhập tên người nhận')
+    const oGui = document.getElementById('gui')
+    oGui?.focus()
+  }, [])
+
+  useEffect(() => {
+    if (!toast) return
+    const t = window.setTimeout(() => setToast(''), 2800)
+    return () => window.clearTimeout(t)
+  }, [toast])
 
   const danhChoTrongNhom = useMemo(() => {
     const set = new Set(
@@ -218,6 +233,11 @@ export function ManLamThiep() {
       <canvas ref={previewCanvasRef} hidden aria-hidden="true" />
 
       <NutQuayLai />
+      {toast ? (
+        <p role="status" style={{ marginTop: 12, fontWeight: 700 }}>
+          {toast}
+        </p>
+      ) : null}
 
       {xemTo && previewUrl ? (
         <div

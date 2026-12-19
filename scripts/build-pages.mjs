@@ -1,6 +1,6 @@
 /**
  * Build bản thử GitHub Pages tại /xemtuoi/.
- * Không chạy check-lien-ket (link kênh còn "#").
+ * Không chạy check-lien-ket; bản Pages vẫn dùng cùng cấu hình link kênh.
  */
 import { spawnSync } from 'node:child_process'
 import { copyFileSync, existsSync, writeFileSync } from 'node:fs'

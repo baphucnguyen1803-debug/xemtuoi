@@ -9,6 +9,11 @@ export function textChiaSeThiep(): string {
   return `Làm thiệp Tết con giáp tặng người thân: ${urlChiaSeThiep()}`
 }
 
+/** Chữ hiện trên trang: bỏ phần ?utm_… Link sao chép vẫn giữ UTM. */
+export function textChiaSeHienThi(): string {
+  return `Làm thiệp Tết con giáp tặng người thân: ${siteUrl()}/`
+}
+
 export function isInAppBrowser(ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''): boolean {
   return /FBAN|FBAV|FB_IAB|Messenger|Zalo|ZALO|Line\//i.test(ua)
 }
@@ -20,6 +25,16 @@ export function isIosSafari(
   if (isInAppBrowser(ua)) return false
   const iOS = /iPad|iPhone|iPod/.test(ua) || (ua.includes('Mac') && 'ontouchend' in (globalThis as object))
   return iOS
+}
+
+export function isNotAllowedError(e: unknown): boolean {
+  return (
+    (e instanceof DOMException && e.name === 'NotAllowedError') ||
+    (typeof e === 'object' &&
+      e !== null &&
+      'name' in e &&
+      (e as { name: string }).name === 'NotAllowedError')
+  )
 }
 
 export function isAbortError(e: unknown): boolean {

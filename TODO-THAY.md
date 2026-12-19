@@ -10,5 +10,5 @@
 
 ## Chủ kênh điền
 
-- [ ] `src/config/lien-ket.ts`: fanpage, Messenger Báo sai, playlist 12 con giáp (hiện `#` — `npm run build` lỗi có chủ đích)
+- [x] `src/config/lien-ket.ts`: fanpage đã có URL https. Playlist 12 con giáp để trống thì không hiện nút.
 - [ ] Duyệt nội dung `tuoi-2027.json` (phien_ban 1.0)

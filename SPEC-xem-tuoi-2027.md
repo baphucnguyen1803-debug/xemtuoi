@@ -215,7 +215,7 @@ Cách hoạt động:
 
 ## 9. Kéo người xem về kênh (không thu thập dữ liệu)
 
-- Dưới thiệp: nút Follow fanpage Lều báo Happy, câu mời "Follow để xem tử vi tháng của tuổi bạn", link playlist 12 con giáp và clip của đúng tuổi người xem.
+- Dưới thiệp: nút Follow fanpage Lều báo Happy, câu mời "Follow để xem tử vi tháng của tuổi bạn". Nút "Xem clip 12 con giáp" chỉ hiện khi đã có link playlist; link trống thì không hiện nút.
 - Mỗi con giáp có một trang tĩnh riêng, ví dụ `/tuoi/ngo/`, với ảnh xem trước (og:image) và tiêu đề riêng. Không dùng dạng `/?tuoi=ngo`, vì Facebook và Zalo đọc ảnh xem trước từ HTML tĩnh nên mọi link dạng đó sẽ hiện cùng một ảnh. 12 ảnh xem trước dựng sẵn từ ảnh con giáp 3D.
 - Gắn UTM vào mọi link trong caption, để biết người vào từ fanpage, TikTok hay YouTube.
 
@@ -236,7 +236,6 @@ Cách hoạt động:
 - **Máy cũ:** chạy được trên iOS 14 trở lên và Android Chrome 90 trở lên (đặt mức build tương ứng).
 - **Vẽ thiệp:** chờ font tải xong (`document.fonts.ready`) rồi mới vẽ, nếu không chữ có dấu sẽ ra font khác. Xuất ảnh JPEG chất lượng khoảng 0,9, mục tiêu dưới 1 MB để Zalo không nén mờ. Tên có emoji vẫn vẽ được, kiểm trên cả iPhone và Android.
 - **Không có khoá bí mật nào:** web không gọi API trả phí nên không cần file `.env`.
-- **Nút "Báo sai cho kênh"** ở chân trang: mở Messenger của fanpage. Người xem thấy chỗ tính sai thì báo, kênh sửa trong ngày.
 
 ## 12. Kiểm thử (bắt buộc, chạy bằng `npm test`)
 

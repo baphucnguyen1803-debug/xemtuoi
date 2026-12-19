@@ -3,6 +3,7 @@ import {
   isAbortError,
   isInAppBrowser,
   isIosSafari,
+  textChiaSeHienThi,
   textChiaSeThiep,
   urlChiaSeThiep,
 } from '../src/lib/chia-se'
@@ -19,6 +20,12 @@ describe('chiaSe', () => {
     expect(urlChiaSeThiep()).toContain('utm_medium=share')
     expect(textChiaSeThiep()).toMatch(/Làm thiệp Tết con giáp/)
     expect(textChiaSeThiep()).toContain(urlChiaSeThiep())
+  })
+
+  it('chữ hiển thị bỏ UTM, link sao chép vẫn giữ UTM', () => {
+    expect(textChiaSeHienThi()).not.toContain('utm_')
+    expect(textChiaSeHienThi()).toContain('Làm thiệp Tết con giáp')
+    expect(urlChiaSeThiep()).toContain('utm_source=thiep')
   })
 
   it('nhận diện in-app Zalo/Facebook/Messenger', () => {

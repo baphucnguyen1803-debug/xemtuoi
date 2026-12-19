@@ -1,15 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { LIEN_KET } from '../config/lien-ket'
+import { Link, useNavigate } from 'react-router-dom'
+import { LIEN_KET, laUrlHttps } from '../config/lien-ket'
+import { cauChucData } from '../lib/cau-chuc'
 import {
   isAbortError,
   isInAppBrowser,
   isIosSafari,
-  shareThiepFile,
+  isNotAllowedError,
+  textChiaSeHienThi,
   textChiaSeThiep,
+  urlChiaSeThiep,
 } from '../lib/chia-se'
 import { canvasToJpegBlob, canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
-import { loadThiepDraft } from '../thiep/thiep-state'
+import { loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
+
+const TEN_FILE = 'thiep-tet-2027.jpg'
+const KEY_LAM_THEM = 'xemtuoi-lam-them'
+
+function loiTuViet(loi: string): boolean {
+  if (!loi) return false
+  const trongKho = cauChucData.cau_chuc.some((c) => c.noi_dung === loi)
+  const theoGiap = cauChucData.theo_con_giap.some((c) => c.noi_dung === loi)
+  return !trongKho && !theoGiap
+}
 
 /** Hình hướng dẫn: Bấm ⋯ góc trên phải → Mở bằng trình duyệt. */
 function HuongDanMoTrinhDuyet() {
@@ -96,10 +109,16 @@ function HuongDanLuuHinhAnh() {
 
 /** M5 — pattern: share / download result (page-patterns). */
 export function ManGuiThiep() {
+  const navigate = useNavigate()
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const fileRef = useRef<File | null>(null)
+  const blobUrlRef = useRef<string | null>(null)
+  const taiRef = useRef<HTMLAnchorElement>(null)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
-  const [previewIsBlob, setPreviewIsBlob] = useState(false)
+  const [sanSang, setSanSang] = useState(false)
   const [loi, setLoi] = useState('')
+  const [toast, setToast] = useState('')
+  const [huongDanLuu, setHuongDanLuu] = useState(false)
   const inApp = isInAppBrowser()
   const iosSafari = isIosSafari()
   const [draft] = useState(() => loadThiepDraft())
@@ -109,6 +128,8 @@ export function ManGuiThiep() {
     if (!canvas || !draft) return
     let cancelled = false
     let objectUrl: string | null = null
+    fileRef.current = null
+    setSanSang(false)
     ;(async () => {
       try {
         await veThiep(canvas, {
@@ -124,12 +145,15 @@ export function ManGuiThiep() {
         if (cancelled) return
         try {
           const blob = await canvasToJpegBlob(canvas, 0.9)
+          const file = new File([blob], TEN_FILE, { type: 'image/jpeg' })
           objectUrl = URL.createObjectURL(blob)
+          fileRef.current = file
+          blobUrlRef.current = objectUrl
           setPreviewUrl(objectUrl)
-          setPreviewIsBlob(true)
+          setSanSang(true)
         } catch {
           setPreviewUrl(canvasToJpegDataUrl(canvas, 0.9))
-          setPreviewIsBlob(false)
+          setSanSang(false)
         }
       } catch (e) {
         setLoi(e instanceof Error ? e.message : 'Không vẽ được thiệp.')
@@ -137,57 +161,93 @@ export function ManGuiThiep() {
     })()
     return () => {
       cancelled = true
+      fileRef.current = null
+      blobUrlRef.current = null
       if (objectUrl) URL.revokeObjectURL(objectUrl)
     }
   }, [draft])
 
-  async function chiaSe() {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    try {
-      const blob = await canvasToJpegBlob(canvas, 0.9)
-      const file = new File([blob], 'thiep-tet-2027.jpg', { type: 'image/jpeg' })
-      const ket = await shareThiepFile(file)
-      if (ket === 'shared') return
-      await taiVeFile(blob)
-    } catch (e) {
-      if (isAbortError(e)) return
-      await taiVeFile()
-    }
-  }
+  useEffect(() => {
+    if (!toast) return
+    const t = window.setTimeout(() => setToast(''), 2800)
+    return () => window.clearTimeout(t)
+  }, [toast])
 
-  /** Tải ảnh: trên iPhone ưu tiên share → Lưu hình ảnh; không hỗ trợ thì tải file. */
-  async function taiAnhVe() {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    try {
-      const blob = await canvasToJpegBlob(canvas, 0.9)
-      const file = new File([blob], 'thiep-tet-2027.jpg', { type: 'image/jpeg' })
-      if (iosSafari || navigator.canShare?.({ files: [file] })) {
-        try {
-          const ket = await shareThiepFile(file)
-          if (ket === 'shared') return
-        } catch (e) {
-          if (isAbortError(e)) return
-        }
-      }
-      await taiVeFile(blob)
-    } catch (e) {
-      if (isAbortError(e)) return
-      setLoi(e instanceof Error ? e.message : 'Không tải được ảnh.')
-    }
-  }
-
-  async function taiVeFile(blob?: Blob) {
-    const canvas = canvasRef.current
-    const b = blob ?? (canvas ? await canvasToJpegBlob(canvas) : null)
-    if (!b) return
-    const url = URL.createObjectURL(b)
-    const a = document.createElement('a')
+  function taiFileSan() {
+    const a = taiRef.current
+    const url = blobUrlRef.current
+    if (!a || !url) return
     a.href = url
-    a.download = 'thiep-tet-2027.jpg'
+    a.download = TEN_FILE
     a.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+
+  function baoKhongShareDuoc(e: unknown) {
+    if (isAbortError(e)) return
+    if (isNotAllowedError(e)) {
+      setHuongDanLuu(true)
+      setLoi('Nhấn giữ ảnh → Lưu ảnh')
+      return
+    }
+    setLoi(e instanceof Error ? e.message : 'Không chia sẻ được ảnh.')
+  }
+
+  /** Gửi thiệp: navigator.share là lệnh async đầu tiên khi đã có file. */
+  function chiaSe() {
+    const file = fileRef.current
+    if (!file) return
+    if (typeof navigator.share !== 'function') {
+      taiFileSan()
+      setToast('Đã tải ảnh, gửi qua Zalo/Messenger nhé')
+      return
+    }
+    const dangShare = navigator.share({
+      files: [file],
+      title: 'Thiệp Tết Đinh Mùi 2027',
+      text: textChiaSeThiep(),
+    })
+    void dangShare.catch(baoKhongShareDuoc)
+  }
+
+  /** Tải ảnh: Android/desktop tải file; chỉ iPhone/iPad Safari mở share sheet. */
+  function taiAnhVe() {
+    const file = fileRef.current
+    if (!file) return
+    if (iosSafari && typeof navigator.share === 'function') {
+      const dangShare = navigator.share({
+        files: [file],
+        title: 'Thiệp Tết Đinh Mùi 2027',
+        text: textChiaSeThiep(),
+      })
+      void dangShare.catch(baoKhongShareDuoc)
+      return
+    }
+    taiFileSan()
+  }
+
+  async function saoChepLink() {
+    try {
+      await navigator.clipboard.writeText(urlChiaSeThiep())
+      setToast('Đã sao chép')
+    } catch {
+      setLoi('Không sao chép được link.')
+    }
+  }
+
+  function lamThemThiep() {
+    if (!draft) return
+    saveThiepDraft({
+      mau: draft.mau,
+      kho: draft.kho,
+      rigId: 'mui',
+      gui: '',
+      tu: draft.tu,
+      loiChuc: loiTuViet(draft.loiChuc) ? '' : draft.loiChuc,
+      ve1: draft.ve1,
+      ve2: draft.ve2,
+    })
+    sessionStorage.setItem(KEY_LAM_THEM, '1')
+    navigate('/lam-thiep')
   }
 
   if (!draft) {
@@ -231,48 +291,86 @@ export function ManGuiThiep() {
         ) : (
           <p className="muted">Đang vẽ thiệp…</p>
         )}
-        <canvas ref={canvasRef} style={{ display: 'none' }} aria-hidden={!previewIsBlob} />
+        <canvas ref={canvasRef} style={{ display: 'none' }} aria-hidden="true" />
+        <a ref={taiRef} href={previewUrl ?? undefined} download={TEN_FILE} hidden>
+          Tải ảnh thiệp
+        </a>
       </div>
 
       {!inApp ? (
         <>
-          <button type="button" className="btn-primary" onClick={() => void chiaSe()}>
-            Gửi thiệp
+          <button type="button" className="btn-primary" onClick={chiaSe} disabled={!sanSang}>
+            {sanSang ? 'Gửi thiệp' : 'Đang chuẩn bị ảnh…'}
           </button>
           <button
             type="button"
             className="btn-secondary"
             style={{ width: '100%', marginTop: 8, minHeight: 56 }}
-            onClick={() => void taiAnhVe()}
+            onClick={taiAnhVe}
+            disabled={!sanSang}
           >
-            Tải ảnh về
+            {sanSang ? 'Tải ảnh về' : 'Đang chuẩn bị ảnh…'}
           </button>
-          {iosSafari ? (
+          {iosSafari || huongDanLuu ? (
             <div className="card" style={{ marginTop: 12 }}>
               <p style={{ fontSize: 16, fontWeight: 600, marginTop: 0 }}>
-                Chọn &quot;Lưu hình ảnh&quot; để lưu vào album Ảnh
+                {huongDanLuu ? 'Nhấn giữ ảnh → Lưu ảnh' : 'Chọn "Lưu hình ảnh" để lưu vào album Ảnh'}
               </p>
               <HuongDanLuuHinhAnh />
             </div>
           ) : null}
           <p className="muted" style={{ marginTop: 8, fontSize: 14 }}>
-            {textChiaSeThiep()}
+            {textChiaSeHienThi()}
           </p>
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ width: '100%', marginTop: 8, minHeight: 48 }}
+            onClick={() => void saoChepLink()}
+          >
+            Sao chép link mời làm thiệp
+          </button>
         </>
+      ) : null}
+
+      {toast ? (
+        <p role="status" style={{ marginTop: 12, fontWeight: 700 }}>
+          {toast}
+        </p>
       ) : null}
 
       <div className="card" style={{ marginTop: 16 }}>
         <p>Follow để xem tử vi tháng của tuổi bạn</p>
-        <a className="btn-secondary" href={LIEN_KET.fanpage} style={{ width: '100%', minHeight: 48 }}>
-          Follow fanpage Lều báo Happy
-        </a>
-        <Link
+        {laUrlHttps(LIEN_KET.fanpage) ? (
+          <a
+            className="btn-secondary"
+            href={LIEN_KET.fanpage}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ width: '100%', minHeight: 48 }}
+          >
+            Follow fanpage Lều báo Happy
+          </a>
+        ) : null}
+        {laUrlHttps(LIEN_KET.playlist12ConGiap) ? (
+          <a
+            className="btn-secondary"
+            href={LIEN_KET.playlist12ConGiap}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ width: '100%', marginTop: 8, minHeight: 48 }}
+          >
+            Xem clip 12 con giáp
+          </a>
+        ) : null}
+        <button
+          type="button"
           className="btn-secondary"
-          to="/lam-thiep"
-          style={{ width: '100%', marginTop: 8, display: 'flex', minHeight: 48 }}
+          style={{ width: '100%', marginTop: 8, minHeight: 48 }}
+          onClick={lamThemThiep}
         >
           Làm thêm thiệp cho người khác
-        </Link>
+        </button>
       </div>
     </main>
   )
