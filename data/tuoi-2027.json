@@ -23,6 +23,11 @@
         "ten": "Chợ Giá (chogia.vn) — Sinh năm 2027, tuổi Đinh Mùi",
         "link": "https://chogia.vn/lich-am/sinh-nam/2027/",
         "ngay_truy_cap": "2026-12-18"
+      },
+      {
+        "ten": "Hoàng Hà Mobile — 2027 mệnh gì? Đinh Mùi",
+        "link": "https://hoanghamobile.com/tin-tuc/2027-menh-gi/",
+        "ngay_truy_cap": "2026-12-18"
       }
     ],
     "ghi_chu": "Có trang ghi nhầm năm 2027 mệnh Hỏa (Thiên Thượng Hỏa); theo bảng 60 hoa giáp, Đinh Mùi 1967/2027 là Thiên Hà Thủy."
@@ -32,7 +37,7 @@
     "ket_thuc_duong": "2028-01-25",
     "nguon": {
       "ten": "Hồ Ngọc Đức — Computing the Vietnamese lunar calendar",
-      "link": "https://www.informatik.uni-leipzig.de/~duc/amlich/",
+      "link": "https://www.informatik.uni-leipzig.de/~duc/amlich/calrules_en.html",
       "ngay_truy_cap": "2026-12-18"
     },
     "nguon_doi_chieu": [
@@ -952,14 +957,14 @@
       }
     ],
     "nguon": {
-      "ten": "Chợ Giá — Bảng 60 hoa giáp, nạp âm và ngũ hành",
-      "link": "https://chogia.vn/lich-am/xem-tuoi/",
+      "ten": "Ngày Đẹp — Mệnh ngũ hành và nạp âm theo năm sinh 1930–2050",
+      "link": "https://ngaydep.com/xem-menh-ngu-hanh-tuong-sinh.html",
       "ngay_truy_cap": "2026-12-18"
     },
     "nguon_doi_chieu": [
       {
-        "ten": "Ngày Đẹp — Ngũ hành tương sinh, bảng năm sinh",
-        "link": "https://ngaydep.com/xem-menh-ngu-hanh-tuong-sinh.html",
+        "ten": "Hoàng Hà Mobile — 2027 mệnh gì? Đinh Mùi",
+        "link": "https://hoanghamobile.com/tin-tuc/2027-menh-gi/",
         "ngay_truy_cap": "2026-12-18"
       }
     ]
@@ -1136,8 +1141,8 @@
       "tieu_de": "Mệnh nạp âm là gì?",
       "noi_dung": "Là \"mệnh\" tính theo can chi năm sinh, trong bảng 60 hoa giáp. Hai người cùng con giáp có thể khác mệnh, vì can của năm sinh khác nhau.",
       "nguon": {
-        "ten": "Chợ Giá — Bảng 60 hoa giáp, nạp âm và ngũ hành",
-        "link": "https://chogia.vn/lich-am/xem-tuoi/",
+        "ten": "Ngày Đẹp — Mệnh ngũ hành và nạp âm theo năm sinh 1930–2050",
+        "link": "https://ngaydep.com/xem-menh-ngu-hanh-tuong-sinh.html",
         "ngay_truy_cap": "2026-12-18"
       }
     },
