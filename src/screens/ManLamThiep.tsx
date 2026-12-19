@@ -131,12 +131,12 @@ export function ManLamThiep() {
         mau,
         gui,
         tu,
-        loiChuc: mau === 'cau-doi' ? '' : tuViet ? loiChuc : loiHienThi,
+        loiChuc: tuViet ? loiChuc : loiHienThi,
         measure: measureApprox,
       }),
     [kho, mau, gui, tu, tuViet, loiChuc, loiHienThi],
   )
-  const loiQuaDai = mau !== 'cau-doi' && tuViet && layoutChu.loiQuaDai
+  const loiQuaDai = tuViet && layoutChu.loiQuaDai
 
   const cauHienThi = hienThemCau ? danhSachCau.slice(0, 12) : danhSachCau.slice(0, 3)
 
@@ -164,7 +164,7 @@ export function ManLamThiep() {
             rigId,
             gui,
             tu,
-            loiChuc: mau === 'cau-doi' ? '' : loiHienThi,
+            loiChuc: loiHienThi,
             ve1: mau === 'cau-doi' ? cauDoi?.ve_1 : undefined,
             ve2: mau === 'cau-doi' ? cauDoi?.ve_2 : undefined,
           })
@@ -181,11 +181,11 @@ export function ManLamThiep() {
     }
   }, [mau, kho, rigId, gui, tu, loiHienThi, cauDoi, cauDoiIdx])
 
+  function doiCauDoi() {
+    setCauDoiIdx((i) => (i + 1) % cauChucData.cau_doi.length)
+  }
+
   function doiCauKhac() {
-    if (mau === 'cau-doi') {
-      setCauDoiIdx((i) => (i + 1) % cauChucData.cau_doi.length)
-      return
-    }
     const pool = danhSachCau.filter((c) => !('_rieng' in c))
     if (pool.length === 0) return
     const pick = pool[Math.floor(Math.random() * pool.length)]
@@ -206,7 +206,7 @@ export function ManLamThiep() {
       rigId,
       gui,
       tu,
-      loiChuc: mau === 'cau-doi' ? '' : loiHienThi,
+      loiChuc: loiHienThi,
       ve1: mau === 'cau-doi' ? cauDoi?.ve_1 : undefined,
       ve2: mau === 'cau-doi' ? cauDoi?.ve_2 : undefined,
     })
@@ -417,18 +417,18 @@ export function ManLamThiep() {
       <div className="card" style={{ marginTop: 12 }}>
         <p className="muted">Bước 4/4 — Lời chúc</p>
         {mau === 'cau-doi' ? (
-          <>
+          <div style={{ marginBottom: 12 }}>
             <p>
               <strong>{cauDoi?.ve_1}</strong>
               <br />
               <strong>{cauDoi?.ve_2}</strong>
             </p>
-            <button type="button" className="btn-secondary" onClick={doiCauKhac}>
+            <button type="button" className="btn-secondary" onClick={doiCauDoi}>
               Đổi câu đối
             </button>
-          </>
-        ) : (
-          <>
+          </div>
+        ) : null}
+        <>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
               {cauChucData.nhom.map((n) => (
                 <button
@@ -613,8 +613,7 @@ export function ManLamThiep() {
                 Tự viết
               </button>
             </div>
-          </>
-        )}
+        </>
       </div>
 
       {/* Thanh dưới: ảnh nhỏ + Xem thiệp; chạm ảnh → xem to */}

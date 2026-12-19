@@ -1,6 +1,10 @@
 import { poseThiep, urlConGiapAnh, urlNenThiep } from '../lib/con-giap-anh'
 import { assetUrl, tenMienTrenThiep } from '../lib/duong-dan'
+import { layoutThiepVe, type FontKind, type MeasureVe, type ThiepVeLayout } from './thiep-ve-layout'
 import { KICH_THUOC, type KhoThiep, type MauThiepId, type ThiepInput } from './types'
+
+export { TOP_SAFE_STORY } from './thiep-ve-layout'
+
 
 const BVP = '"Be Vietnam Pro"'
 const PF = '"Playfair Display"'
@@ -26,16 +30,6 @@ export const FONT_THIEP_CHECK = [
   `700 112px ${DS}`,
 ] as const
 
-/** Chữ bắt đầu dưới phần trang trí nền, khổ story 1080×1920. */
-export const TOP_SAFE_STORY: Record<MauThiepId, number> = {
-  'bao-li-xi': 185,
-  'cau-doi': 330,
-  'giao-thua': 478,
-  'kinh-lup': 322,
-  'tem-thu': 230,
-  'troi-xanh-mai-vang': 330,
-}
-
 const GIAP_STORY: Record<MauThiepId, number> = {
   'bao-li-xi': 600,
   'cau-doi': 500,
@@ -45,14 +39,7 @@ const GIAP_STORY: Record<MauThiepId, number> = {
   'troi-xanh-mai-vang': 560,
 }
 
-const GIAP_FEED = 360
-const GIAP_MIN_STORY = 380
-const GIAP_MIN_FEED = 260
-const TITLE_MIN = 100
-const WISH_MIN = 36
-const FOOT_BOTTOM = 54
 const FOOT_H = 76
-const CHU_KY_CACH_DAY = 40
 
 type Ctx = CanvasRenderingContext2D
 
@@ -97,12 +84,6 @@ function veNen(ctx: Ctx, mau: MauThiepId, kho: KhoThiep, img: HTMLImageElement, 
   else drawCover(ctx, img, w, h)
 }
 
-function topSafe(mau: MauThiepId, kho: KhoThiep, h: number): number {
-  const story = TOP_SAFE_STORY[mau]
-  if (kho === 'story') return story
-  return Math.round((story * h) / 1920)
-}
-
 function roundRect(ctx: Ctx, x: number, y: number, w: number, h: number, r: number) {
   const rr = Math.min(r, w / 2, h / 2)
   ctx.beginPath()
@@ -117,41 +98,6 @@ function roundRect(ctx: Ctx, x: number, y: number, w: number, h: number, r: numb
 function setFont(ctx: Ctx, weight: number, size: number, family: string, spacing = '0px') {
   ctx.font = `${weight} ${size}px ${family}`
   ctx.letterSpacing = spacing
-}
-
-function wrapLines(ctx: Ctx, text: string, maxW: number): string[] {
-  const words = nfc(text).trim().split(/\s+/).filter(Boolean)
-  if (words.length === 0) return []
-  const lines: string[] = []
-  let cur = words[0]
-  for (let i = 1; i < words.length; i++) {
-    const thu = `${cur} ${words[i]}`
-    if (ctx.measureText(thu).width <= maxW) cur = thu
-    else {
-      lines.push(cur)
-      cur = words[i]
-    }
-  }
-  lines.push(cur)
-  return lines
-}
-
-function fitSize(
-  ctx: Ctx,
-  text: string,
-  weight: number,
-  family: string,
-  size: number,
-  maxW: number,
-  min: number,
-): number {
-  let s = size
-  while (s > min) {
-    setFont(ctx, weight, s, family)
-    if (ctx.measureText(text).width <= maxW) return s
-    s -= 2
-  }
-  return min
 }
 
 function fillGold(ctx: Ctx, y: number, h: number) {
@@ -256,12 +202,7 @@ function vienNgoai(ctx: Ctx, cx: number, cy: number, r: number, rings: Array<[nu
   }
 }
 
-function dayChanThiep(mau: MauThiepId): number {
-  // Tem thư: chừa mép răng cưa dưới cùng.
-  return mau === 'tem-thu' ? 96 : FOOT_BOTTOM
-}
-
-async function veChanThiep(ctx: Ctx, w: number, h: number, mauChu: string, mau: MauThiepId) {
+async function veChanThiep(ctx: Ctx, w: number, mauChu: string, footerY: number) {
   const domain = nfc(tenMienTrenThiep())
   const nhan = nfc(`Làm thiệp tại ${domain}`)
   const fontPx = 26
@@ -282,7 +223,7 @@ async function veChanThiep(ctx: Ctx, w: number, h: number, mauChu: string, mau: 
   const gap = 20
   const total = textW + gap + boxW
   const x0 = (w - total) / 2
-  const boxY = h - dayChanThiep(mau) - boxH
+  const boxY = footerY
   const midY = boxY + boxH / 2
 
   ctx.save()
@@ -318,6 +259,7 @@ function veLien(
   y: number,
   w: number,
   h: number,
+  fontPx = 44,
 ) {
   const g = ctx.createLinearGradient(x, y, x, y + h)
   g.addColorStop(0, '#D7261C')
@@ -347,20 +289,18 @@ function veLien(
   }
 
   const words = nfc(ve).trim().split(/\s+/).filter(Boolean)
-  const fontPx = Math.max(28, Math.round((40 * w) / 150))
-  setFont(ctx, 900, fontPx, PF)
   ctx.fillStyle = '#FFD86B'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  const pad = Math.round((40 * h) / 880)
+  const pad = 18
   const innerTop = y + pad
   const innerH = h - pad * 2
   words.forEach((word, i) => {
-    const cy = innerTop + ((i + 0.5) * innerH) / words.length
+    const cy = innerTop + ((i + 0.5) * innerH) / Math.max(1, words.length)
     let size = fontPx
-    while (size > 22) {
+    while (size > 18) {
       setFont(ctx, 900, size, PF)
-      if (ctx.measureText(word).width <= w - 16) break
+      if (ctx.measureText(word).width <= w - 20) break
       size -= 1
     }
     ctx.fillText(word, x + w / 2, cy)
@@ -461,15 +401,6 @@ function veMay(ctx: Ctx, x: number, y: number, w: number, h: number) {
     ctx.fill()
   }
   ctx.restore()
-}
-
-type ChuKichThuoc = {
-  eyebrow: number
-  title: number
-  to: number
-  wish: number
-  from: number
-  giap: number
 }
 
 type KhoiChu = {
@@ -575,50 +506,253 @@ function khoiTheoMau(mau: MauThiepId): KhoiChu {
   }
 }
 
-function kichThuocGoc(mau: MauThiepId, kho: KhoThiep): ChuKichThuoc {
-  const feed = kho === 'feed'
-  const title: Record<MauThiepId, number> = {
-    'bao-li-xi': 140,
-    'cau-doi': 108,
-    'giao-thua': 112,
-    'kinh-lup': 120,
-    'tem-thu': 128,
-    'troi-xanh-mai-vang': 124,
-  }
-  const eyebrow = mau === 'cau-doi' ? 28 : mau === 'tem-thu' ? 30 : 32
-  const to = mau === 'bao-li-xi' ? 112 : mau === 'cau-doi' ? 100 : mau === 'tem-thu' ? 96 : 104
-  const wish = mau === 'bao-li-xi' ? 44 : mau === 'cau-doi' || mau === 'tem-thu' ? 40 : 42
-  return {
-    eyebrow: feed ? Math.max(22, Math.round(eyebrow * 0.86)) : eyebrow,
-    title: feed ? Math.max(TITLE_MIN, Math.round(title[mau] * 0.82)) : title[mau],
-    to: feed ? Math.round(to * 0.78) : to,
-    wish: feed ? Math.max(WISH_MIN, Math.round(wish * 0.9)) : wish,
-    from: feed ? 54 : 70,
-    giap: feed ? GIAP_FEED : GIAP_STORY[mau],
+function measureCanvas(ctx: Ctx): MeasureVe {
+  return (text, fontPx, kind: FontKind, spacing = 0) => {
+    const family = kind === 'dancing' ? DS : kind === 'playfair' ? PF : BVP
+    const weight = kind === 'dancing' ? 700 : kind === 'playfair' ? 900 : 600
+    setFont(ctx, weight, fontPx, family, `${spacing}px`)
+    const width = ctx.measureText(text).width
+    ctx.letterSpacing = '0px'
+    return width
   }
 }
 
-function gioiHanDuoi(h: number, mau: MauThiepId): number {
-  // Chữ ký phải cách đáy ≥ 40px và nằm trên chân thiệp.
-  const trenChan = h - dayChanThiep(mau) - FOOT_H - 20
-  return Math.min(h - CHU_KY_CACH_DAY, trenChan)
+function veTheoLayout(
+  ctx: Ctx,
+  layout: ThiepVeLayout,
+  mau: MauThiepId,
+  spec: KhoiChu,
+  giapImg: HTMLImageElement,
+  feed: boolean,
+) {
+  const cx = layout.w / 2
+  if (mau === 'cau-doi') {
+    for (const b of layout.banners) veLien(ctx, b.words.join(' '), b.x, b.y, b.w, b.h, b.font)
+  }
+
+  const align = layout.eyebrow.align
+  const veDong = (text: string, y: number, size: number, opts: Parameters<typeof veChuGiua>[4]) => {
+    if (align === 'center') veChuGiua(ctx, text, cx, y, { ...opts, size })
+    else {
+      setFont(ctx, opts.weight, size, opts.family, opts.spacing ?? '0px')
+      ctx.fillStyle = opts.gold ? '#FFD24D' : (opts.color ?? '#000')
+      ctx.textAlign = align
+      ctx.textBaseline = 'top'
+      const x = align === 'right' ? layout.eyebrow.x + layout.eyebrow.w : layout.eyebrow.x
+      ctx.fillText(text.normalize('NFC'), x, y)
+      ctx.letterSpacing = '0px'
+    }
+  }
+
+  veDong(layout.eyebrow.text ?? '', layout.eyebrow.y, layout.eyebrow.size, {
+    weight: 600,
+    size: layout.eyebrow.size,
+    family: BVP,
+    color: spec.eyebrowColor,
+    spacing: `${layout.eyebrow.size * 0.3}px`,
+  })
+
+  layout.title.lines?.forEach((line, i) => {
+    const color = i === 1 && spec.titleSecond ? spec.titleSecond : spec.titleColor
+    if (feed && spec.titleSecond && layout.title.lines?.length === 1) {
+      const giua = line.split(' ').length > 2 ? 2 : 1
+      const parts = line.split(' ')
+      const trai = parts.slice(0, giua).join(' ')
+      const phai = parts.slice(giua).join(' ')
+      setFont(ctx, 900, layout.title.size, PF)
+      const wTrai = ctx.measureText(trai).width
+      const wPhai = ctx.measureText(phai ? ` ${phai}` : '').width
+      const x0 = cx - (wTrai + wPhai) / 2
+      ctx.textAlign = 'left'
+      ctx.textBaseline = 'top'
+      ctx.fillStyle = spec.titleColor
+      ctx.fillText(trai, x0, layout.title.y)
+      if (phai) {
+        ctx.fillStyle = spec.titleSecond
+        ctx.fillText(` ${phai}`, x0 + wTrai, layout.title.y)
+      }
+      return
+    }
+    veDong(line, layout.title.y + i * layout.title.size * 1.02, layout.title.size, {
+      weight: 900,
+      size: layout.title.size,
+      family: PF,
+      color,
+      gold: spec.gold,
+      spacing: `${-layout.title.size * 0.01}px`,
+      hard: spec.hardShadow,
+      shadow: spec.glow ? { x: 0, y: 0, blur: spec.glow.blur, color: spec.glow.color } : undefined,
+    })
+  })
+
+  veHero(ctx, mau, giapImg, cx, layout.hero.y, layout.giap, GIAP_STORY[mau], layout.hero.h, feed)
+
+  ;(layout.to.lines ?? [layout.to.text ?? '']).forEach((line, i) => {
+    veDong(line, layout.to.y + i * layout.to.size * 1.15, layout.to.size, {
+      weight: 700,
+      size: layout.to.size,
+      family: DS,
+      color: spec.toColor,
+    })
+  })
+
+  setFont(ctx, 500, layout.wish.size, BVP)
+  ctx.fillStyle = spec.wishColor
+  ctx.textAlign = align === 'center' ? 'center' : 'left'
+  ctx.textBaseline = 'top'
+  const lineH = layout.wish.size * (mau === 'tem-thu' ? 1.55 : 1.5)
+  layout.wish.lines?.forEach((line, i) => {
+    const y = layout.wish.y + i * lineH
+    const x = align === 'center' ? cx : layout.wish.x
+    ctx.fillText(line, x, y)
+    if (mau === 'tem-thu') {
+      ctx.strokeStyle = '#E4D0B4'
+      ctx.lineWidth = 2
+      ctx.setLineDash([6, 7])
+      ctx.beginPath()
+      ctx.moveTo(layout.wish.x, y + layout.wish.size + 6)
+      ctx.lineTo(layout.wish.x + layout.wish.w, y + layout.wish.size + 6)
+      ctx.stroke()
+      ctx.setLineDash([])
+    }
+  })
+
+  if (mau === 'tem-thu') {
+    const lineY = layout.to.y + layout.to.h
+    ctx.strokeStyle = '#D9BFA0'
+    ctx.lineWidth = 3
+    ctx.setLineDash([8, 8])
+    ctx.beginPath()
+    ctx.moveTo(layout.to.x, lineY)
+    ctx.lineTo(layout.to.x + layout.to.w, lineY)
+    ctx.stroke()
+    ctx.setLineDash([])
+    const k = layout.giap / 500
+    veDauBuuDien(ctx, feed ? 760 : 720, layout.hero.y + 8, feed ? 0.72 : 1)
+    void k
+  }
+
+  if (layout.from) {
+    ;(layout.from.lines ?? [layout.from.text ?? '']).forEach((line, i) => {
+      veDong(line, layout.from!.y + i * layout.from!.size * 1.15, layout.from!.size, {
+        weight: 700,
+        size: layout.from!.size,
+        family: DS,
+        color: spec.fromColor,
+      })
+    })
+  }
 }
 
-function doCaoHero(mau: MauThiepId, giap: number): number {
-  const k = giap / GIAP_STORY[mau]
-  switch (mau) {
-    case 'bao-li-xi':
-      return Math.round(600 * k)
-    case 'cau-doi':
-      return Math.round(500 * k)
-    case 'giao-thua':
-      return Math.round(440 * k)
-    case 'kinh-lup':
-      return Math.round(610 * k)
-    case 'tem-thu':
-      return Math.round(700 * (giap / 500))
-    default:
-      return Math.round(580 * k)
+function veTemTheoLayout(
+  ctx: Ctx,
+  layout: ThiepVeLayout,
+  giapImg: HTMLImageElement,
+  spec: KhoiChu,
+  feed: boolean,
+) {
+  const left = layout.eyebrow.x
+  setFont(ctx, 600, layout.eyebrow.size, BVP, `${layout.eyebrow.size * 0.3}px`)
+  ctx.fillStyle = spec.eyebrowColor
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'top'
+  ctx.fillText(layout.eyebrow.text ?? '', left, layout.eyebrow.y)
+  ctx.letterSpacing = '0px'
+
+  setFont(ctx, 900, layout.title.size, PF)
+  ctx.fillStyle = spec.titleColor
+  layout.title.lines?.forEach((line, i) => {
+    ctx.fillText(line, left - 6, layout.title.y + i * layout.title.size * 1.02)
+  })
+
+  const stampW = layout.hero.w
+  const stampH = layout.hero.h
+  const stampCx = layout.hero.x + stampW / 2
+  const stampCy = layout.hero.y + stampH / 2
+  const k = stampW / 600
+  ctx.save()
+  ctx.translate(stampCx, stampCy)
+  ctx.rotate((-3 * Math.PI) / 180)
+  veTemRangCua(ctx, -stampW / 2, -stampH / 2, stampW, stampH)
+  const pad = 22 * k
+  const innerX = -stampW / 2 + pad
+  const innerY = -stampH / 2 + pad
+  const innerW = stampW - pad * 2
+  const innerH = stampH - pad * 2
+  const paper = ctx.createLinearGradient(0, innerY, 0, innerY + innerH)
+  paper.addColorStop(0, '#FFE7B8')
+  paper.addColorStop(1, '#FFC86E')
+  ctx.fillStyle = paper
+  ctx.fillRect(innerX, innerY, innerW, innerH)
+
+  setFont(ctx, 800, Math.max(20, Math.round(30 * k)), BVP, `${30 * k * 0.08}px`)
+  ctx.fillStyle = '#B5170F'
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'top'
+  ctx.fillText('VIỆT NAM', innerX + 24 * k, innerY + 22 * k)
+  ctx.letterSpacing = '0px'
+
+  const giapVe = Math.min(layout.giap * 0.92, innerW - 16, innerH - 120 * k)
+  const giapY = innerY + innerH - 78 * k - giapVe
+  veConGiap(ctx, giapImg, -giapVe / 2, giapY, giapVe, {
+    blur: 16,
+    dy: 14,
+    color: 'rgba(120,50,0,0.3)',
+  })
+
+  setFont(ctx, 800, Math.max(26, Math.round(40 * k)), BVP, `${40 * k * 0.06}px`)
+  ctx.fillStyle = '#B5170F'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'bottom'
+  ctx.fillText('TẾT ĐINH MÙI', 0, innerY + innerH - 30 * k)
+  ctx.letterSpacing = '0px'
+  ctx.restore()
+
+  veDauBuuDien(ctx, feed ? 760 : 720, layout.hero.y + 8, feed ? 0.72 : 1)
+
+  setFont(ctx, 700, layout.to.size, DS)
+  ctx.fillStyle = spec.toColor
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'top'
+  const toLines = layout.to.lines ?? [layout.to.text ?? '']
+  toLines.forEach((line, i) => {
+    ctx.fillText(line, left, layout.to.y + i * layout.to.size * 1.15)
+  })
+  const lineY = layout.to.y + layout.to.h + 6
+  ctx.strokeStyle = '#D9BFA0'
+  ctx.lineWidth = 3
+  ctx.setLineDash([8, 8])
+  ctx.beginPath()
+  ctx.moveTo(left, lineY)
+  ctx.lineTo(left + layout.to.w, lineY)
+  ctx.stroke()
+  ctx.setLineDash([])
+
+  setFont(ctx, 500, layout.wish.size, BVP)
+  ctx.fillStyle = spec.wishColor
+  const lineH = layout.wish.size * 1.55
+  layout.wish.lines?.forEach((line, i) => {
+    const y = layout.wish.y + i * lineH
+    ctx.fillText(line, left, y)
+    ctx.strokeStyle = '#E4D0B4'
+    ctx.lineWidth = 2
+    ctx.setLineDash([6, 7])
+    ctx.beginPath()
+    ctx.moveTo(left, y + layout.wish.size + 6)
+    ctx.lineTo(left + layout.wish.w, y + layout.wish.size + 6)
+    ctx.stroke()
+    ctx.setLineDash([])
+  })
+
+  if (layout.from) {
+    setFont(ctx, 700, layout.from.size, DS)
+    ctx.fillStyle = spec.fromColor
+    ctx.textAlign = 'right'
+    ctx.textBaseline = 'top'
+    const fromLines = layout.from.lines ?? [layout.from.text ?? '']
+    fromLines.forEach((line, i) => {
+      ctx.fillText(line, left + layout.from!.w, layout.from!.y + i * layout.from!.size * 1.15)
+    })
   }
 }
 
@@ -647,199 +781,26 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
   veNen(ctx, input.mau, input.kho, nenImg, w, h)
 
   const spec = khoiTheoMau(input.mau)
-  const size = kichThuocGoc(input.mau, input.kho)
   const feed = input.kho === 'feed'
-  const titleLines = feed ? [spec.titleLines.join(' ')] : spec.titleLines
-  const titleMaxW =
-    input.mau === 'cau-doi'
-      ? feed
-        ? 760
-        : 640
-      : input.mau === 'tem-thu'
-        ? w - 240
-        : input.mau === 'bao-li-xi'
-          ? 860
-          : w - 160
-  const y0 = topSafe(input.mau, input.kho, h)
-  const day = gioiHanDuoi(h, input.mau)
-  const canGiua = input.mau !== 'tem-thu'
-  const contentW = input.mau === 'cau-doi' ? (feed ? 740 : 640) : w - 160
-  const giapMin = feed ? GIAP_MIN_FEED : GIAP_MIN_STORY
-
-  const doCao = () => {
-    const titleH = titleLines.length * size.title * 1.02
-    const heroH = doCaoHero(input.mau, size.giap)
-    setFont(ctx, 500, size.wish, BVP)
-    const wishLines = wrapLines(ctx, loi, Math.min(spec.wishMax, contentW))
-    const wishH = wishLines.length * size.wish * (input.mau === 'tem-thu' ? 1.55 : 1.5)
-    const eyebrowH = size.eyebrow
-    const gapTitle = feed ? 12 : input.mau === 'bao-li-xi' ? 22 : 18
-    const gapHero = feed ? 10 : 16
-    const gapTo = feed ? 16 : 34
-    const gapWish = feed ? 8 : 12
-    const gapFrom = feed ? 12 : 22
-    const toH = size.to * 1.15
-    const fromH = size.from
-    let total =
-      eyebrowH +
-      gapTitle +
-      titleH +
-      gapHero +
-      heroH +
-      gapTo +
-      toH +
-      gapWish +
-      wishH +
-      gapFrom +
-      fromH
-    if (input.mau === 'tem-thu') {
-      // Tem nằm giữa tiêu đề và khối chữ; khối chữ căn trái phía dưới tem.
-      total = eyebrowH + 22 + titleH + 24 + heroH + 28 + toH + 18 + wishH + 16 + fromH
-    }
-    return { total, wishLines, titleH, heroH, gapTitle, gapHero, gapTo, gapWish, gapFrom }
-  }
-
-  const vuaTieuDe = () => {
-    const longest = titleLines.reduce((a, b) => (a.length >= b.length ? a : b))
-    size.title = fitSize(ctx, longest, 900, PF, size.title, titleMaxW, 64)
-  }
-  vuaTieuDe()
-
-  let layout = doCao()
-  const tran = () => y0 + layout.total > day
-
-  while (tran() && size.giap > giapMin) {
-    size.giap = Math.max(giapMin, size.giap - 16)
-    layout = doCao()
-  }
-  while (tran() && size.title > TITLE_MIN) {
-    size.title = Math.max(TITLE_MIN, size.title - 4)
-    vuaTieuDe()
-    layout = doCao()
-  }
-  while (tran() && size.wish > WISH_MIN) {
-    size.wish = Math.max(WISH_MIN, size.wish - 2)
-    layout = doCao()
-  }
-
-  if (input.mau === 'cau-doi') {
-    const lienW = feed ? 118 : 150
-    const lienH = feed ? Math.round(880 * (h / 1920)) : 880
-    const lienY = feed ? Math.round(480 * (h / 1920)) : 480
-    veLien(ctx, ve1, feed ? 28 : 40, lienY, lienW, lienH)
-    veLien(ctx, ve2, w - (feed ? 28 : 40) - lienW, lienY, lienW, lienH)
-  }
-
-  let y = y0
-  const cx = w / 2
-
-  if (input.mau === 'tem-thu') {
-    await veTemThu(ctx, {
-      w,
-      h,
-      y0,
-      day,
-      size,
-      titleLines,
+  const layout = layoutThiepVe(
+    {
+      mau: input.mau,
+      kho: input.kho,
       gui,
       tu,
-      loi,
-      giapImg,
-      spec,
-      feed,
-    })
-    await veChanThiep(ctx, w, h, spec.footColor, input.mau)
-    return
+      loiChuc: loi,
+      ve1,
+      ve2,
+    },
+    measureCanvas(ctx),
+  )
+
+  if (input.mau === 'tem-thu') {
+    veTemTheoLayout(ctx, layout, giapImg, spec, feed)
+  } else {
+    veTheoLayout(ctx, layout, input.mau, spec, giapImg, feed)
   }
-
-  const eyebrow = spec.eyebrow.toLocaleUpperCase('vi')
-  veChuGiua(ctx, eyebrow, cx, y, {
-    weight: 600,
-    size: size.eyebrow,
-    family: BVP,
-    color: spec.eyebrowColor,
-    spacing: `${size.eyebrow * 0.3}px`,
-  })
-  y += size.eyebrow + layout.gapTitle
-
-  titleLines.forEach((line, i) => {
-    if (feed && spec.titleSecond) {
-      // Dòng một khổ feed: nửa đầu màu chính, nửa sau màu nhấn.
-      const giua = spec.titleLines[0].split(' ').length
-      const parts = line.split(' ')
-      const trai = parts.slice(0, giua).join(' ')
-      const phai = parts.slice(giua).join(' ')
-      setFont(ctx, 900, size.title, PF, `${-size.title * 0.01}px`)
-      const wTrai = ctx.measureText(trai).width
-      const wPhai = ctx.measureText(phai ? ` ${phai}` : '').width
-      const x0 = cx - (wTrai + wPhai) / 2
-      ctx.textAlign = 'left'
-      ctx.textBaseline = 'top'
-      ctx.fillStyle = spec.titleColor
-      ctx.fillText(trai, x0, y)
-      if (phai) {
-        ctx.fillStyle = spec.titleSecond
-        ctx.fillText(` ${phai}`, x0 + wTrai, y)
-      }
-      ctx.letterSpacing = '0px'
-    } else {
-      const color = i === 1 && spec.titleSecond ? spec.titleSecond : spec.titleColor
-      veChuGiua(ctx, line, cx, y, {
-        weight: 900,
-        size: size.title,
-        family: PF,
-        color,
-        gold: spec.gold,
-        spacing: `${-size.title * 0.01}px`,
-        hard: spec.hardShadow,
-        shadow: spec.glow ? { x: 0, y: 0, blur: spec.glow.blur, color: spec.glow.color } : undefined,
-      })
-    }
-    y += size.title * 1.02
-  })
-  y += layout.gapHero
-
-  const heroH = layout.heroH
-  veHero(ctx, input.mau, giapImg, cx, y, size.giap, GIAP_STORY[input.mau], heroH, feed)
-  y += heroH + layout.gapTo
-
-  const toText = nfc(`Gửi ${gui}`.trim())
-  const toSize = fitSize(ctx, toText, 700, DS, size.to, contentW, feed ? 48 : 56)
-  veChuGiua(ctx, toText, cx, y, {
-    weight: 700,
-    size: toSize,
-    family: DS,
-    color: spec.toColor,
-  })
-  y += toSize * 1.15 + layout.gapWish
-
-  setFont(ctx, 500, size.wish, BVP)
-  ctx.fillStyle = spec.wishColor
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'top'
-  const wishLines = wrapLines(ctx, loi, Math.min(spec.wishMax, contentW))
-  const lineH = size.wish * 1.5
-  for (const line of wishLines) {
-    ctx.fillText(line, cx, y)
-    y += lineH
-  }
-  y += layout.gapFrom
-
-  if (tu) {
-    const fromText = nfc(`— ${tu}`)
-    const fromSize = fitSize(ctx, fromText, 700, DS, size.from, contentW, 40)
-    // Giữ chữ ký cách đáy ít nhất 40px.
-    if (y + fromSize > h - CHU_KY_CACH_DAY) y = h - CHU_KY_CACH_DAY - fromSize
-    veChuGiua(ctx, fromText, cx, y, {
-      weight: 700,
-      size: fromSize,
-      family: DS,
-      color: spec.fromColor,
-    })
-  }
-
-  void canGiua
-  await veChanThiep(ctx, w, h, spec.footColor, input.mau)
+  await veChanThiep(ctx, w, spec.footColor, layout.footer.y)
 }
 
 function veHero(
@@ -1064,164 +1025,6 @@ function veHero(
   const cloudW = 700 * k
   const cloudH = 150 * k
   veMay(ctx, cx - cloudW / 2, heroY + heroH - cloudH, cloudW, cloudH)
-}
-
-async function veTemThu(
-  ctx: Ctx,
-  p: {
-    w: number
-    h: number
-    y0: number
-    day: number
-    size: ChuKichThuoc
-    titleLines: string[]
-    gui: string
-    tu: string
-    loi: string
-    giapImg: HTMLImageElement
-    spec: KhoiChu
-    feed: boolean
-  },
-) {
-  const { w, size, feed } = p
-  const left = feed ? 90 : 110
-  let y = p.y0
-
-  setFont(ctx, 600, size.eyebrow, BVP, `${size.eyebrow * 0.3}px`)
-  ctx.fillStyle = p.spec.eyebrowColor
-  ctx.textAlign = 'left'
-  ctx.textBaseline = 'top'
-  ctx.fillText(p.spec.eyebrow, left, y)
-  ctx.letterSpacing = '0px'
-  y += size.eyebrow + (feed ? 14 : 22)
-
-  setFont(ctx, 900, size.title, PF)
-  ctx.fillStyle = p.spec.titleColor
-  for (const line of p.titleLines) {
-    ctx.fillText(line, left - 6, y)
-    y += size.title * 1.02
-  }
-
-  const k = size.giap / 500
-  const stampW = Math.round(600 * k)
-  const stampH = Math.round(700 * k)
-  const stampTop = y + (feed ? 16 : 28)
-  const stampCx = w / 2
-  const stampCy = stampTop + stampH / 2
-
-  ctx.save()
-  ctx.translate(stampCx, stampCy)
-  ctx.rotate((-3 * Math.PI) / 180)
-  veTemRangCua(ctx, -stampW / 2, -stampH / 2, stampW, stampH)
-  const pad = 22 * k
-  const innerX = -stampW / 2 + pad
-  const innerY = -stampH / 2 + pad
-  const innerW = stampW - pad * 2
-  const innerH = stampH - pad * 2
-  const paper = ctx.createLinearGradient(0, innerY, 0, innerY + innerH)
-  paper.addColorStop(0, '#FFE7B8')
-  paper.addColorStop(1, '#FFC86E')
-  ctx.fillStyle = paper
-  ctx.fillRect(innerX, innerY, innerW, innerH)
-
-  setFont(ctx, 800, Math.max(20, Math.round(30 * k)), BVP, `${30 * k * 0.08}px`)
-  ctx.fillStyle = '#B5170F'
-  ctx.textAlign = 'left'
-  ctx.textBaseline = 'top'
-  ctx.fillText('VIỆT NAM', innerX + 24 * k, innerY + 22 * k)
-  ctx.letterSpacing = '0px'
-
-  const glowR = 210 * k
-  const glow = ctx.createRadialGradient(0, stampH / 2 - 120 * k - glowR, 10, 0, innerY + innerH - 120 * k, glowR)
-  glow.addColorStop(0, '#FFF6E0')
-  glow.addColorStop(0.7, 'rgba(255,246,224,0)')
-  ctx.fillStyle = glow
-  ctx.beginPath()
-  ctx.arc(0, innerY + innerH - 120 * k - size.giap * 0.15, glowR, 0, Math.PI * 2)
-  ctx.fill()
-
-  // Chân con giáp nằm trên dòng "TẾT ĐINH MÙI", không bị cắt mép tem.
-  const giapY = innerY + innerH - 78 * k - size.giap * 0.92
-  const giapVe = size.giap * 0.92
-  veConGiap(ctx, p.giapImg, -giapVe / 2, giapY, giapVe, {
-    blur: 16,
-    dy: 14,
-    color: 'rgba(120,50,0,0.3)',
-  })
-
-  setFont(ctx, 800, Math.max(26, Math.round(40 * k)), BVP, `${40 * k * 0.06}px`)
-  ctx.fillStyle = '#B5170F'
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'bottom'
-  ctx.fillText('TẾT ĐINH MÙI', 0, innerY + innerH - 30 * k)
-  ctx.letterSpacing = '0px'
-  ctx.restore()
-
-  const markScale = feed ? 0.72 : 1
-  veDauBuuDien(ctx, feed ? 700 : 640, stampTop - 40 * markScale, markScale)
-
-  y = stampTop + stampH + (feed ? 18 : 36)
-  const right = w - left
-  const toText = nfc(`Gửi ${p.gui},`)
-  const toSize = fitSize(ctx, toText, 700, DS, size.to, right - left, feed ? 48 : 56)
-  setFont(ctx, 700, toSize, DS)
-  ctx.fillStyle = p.spec.toColor
-  ctx.textAlign = 'left'
-  ctx.textBaseline = 'top'
-  ctx.fillText(toText, left, y)
-  y += toSize * 1.1 + 6
-  ctx.strokeStyle = '#D9BFA0'
-  ctx.lineWidth = 3
-  ctx.setLineDash([8, 8])
-  ctx.beginPath()
-  ctx.moveTo(left, y)
-  ctx.lineTo(right, y)
-  ctx.stroke()
-  ctx.setLineDash([])
-  y += feed ? 12 : 18
-
-  const wishMax = right - left
-  // Chừa chỗ chữ ký và chân thiệp.
-  const fromReserve = p.tu ? size.from + 28 : 8
-  const wishBottom = Math.min(p.day, p.h - CHU_KY_CACH_DAY) - fromReserve
-  setFont(ctx, 500, size.wish, BVP)
-  let wishLines = wrapLines(ctx, p.loi, wishMax)
-  let lineH = size.wish * 1.55
-  while (y + wishLines.length * lineH > wishBottom && size.wish > WISH_MIN) {
-    size.wish -= 2
-    setFont(ctx, 500, size.wish, BVP)
-    wishLines = wrapLines(ctx, p.loi, wishMax)
-    lineH = size.wish * 1.55
-  }
-  ctx.fillStyle = p.spec.wishColor
-  ctx.textAlign = 'left'
-  ctx.textBaseline = 'top'
-  // Dòng kẻ gạch dưới mỗi dòng lời chúc.
-  for (const line of wishLines) {
-    ctx.fillText(line, left, y)
-    const lineY = y + size.wish + 6
-    ctx.strokeStyle = '#E4D0B4'
-    ctx.lineWidth = 2
-    ctx.setLineDash([6, 7])
-    ctx.beginPath()
-    ctx.moveTo(left, lineY)
-    ctx.lineTo(right, lineY)
-    ctx.stroke()
-    ctx.setLineDash([])
-    y += lineH
-  }
-
-  if (p.tu) {
-    y += feed ? 8 : 16
-    const fromText = nfc(`— ${p.tu}`)
-    const fromSize = fitSize(ctx, fromText, 700, DS, size.from, wishMax, 40)
-    if (y + fromSize > p.h - CHU_KY_CACH_DAY) y = p.h - CHU_KY_CACH_DAY - fromSize
-    setFont(ctx, 700, fromSize, DS)
-    ctx.fillStyle = p.spec.fromColor
-    ctx.textAlign = 'right'
-    ctx.textBaseline = 'top'
-    ctx.fillText(fromText, right, y)
-  }
 }
 
 export function canvasToJpegBlob(canvas: HTMLCanvasElement, quality = 0.9): Promise<Blob> {

@@ -11,10 +11,12 @@
 - [x] Review `5ebc992`: chữ dấu tem gấp rưỡi + vòng to theo; kết quả bỏ nút Cách tính (giữ dòng Xem nguồn); `/cach-tinh` bỏ dòng Hồ Ngọc Đức lặp
 - [x] Bản thử GitHub Pages `/xemtuoi/`: `VITE_BASE` + `VITE_SITE_URL`, `build:pages`, workflow deploy khi push `main`
 - [x] Thiệp canvas theo `mau-thiep-v2`: sửa `@font-face` tách subset + unicode-range; thêm Be Vietnam Pro 400/500/600, Playfair 800/900, Dancing Script 700; vẽ lại 6 mẫu, lớp đỡ con giáp, tự co giãn, chân thiệp giữa
+- [x] Review `373ea7b`: snapshot tách khỏi `npm test`; câu đối có lời chúc, tên/chữ ký không đè liễn; bao lì xì chữ trong khung vàng; kính lúp feed không đè trang trí; layout test 6 mẫu × 2 khổ không cần Chrome
 
 ## Test / build
 
-- `npm test`: **125/125 pass**
+- `npm test`: **135/135 pass** (không chạy snapshot)
+- `npm run test:snapshot`: chạy khi `THIEP_SNAPSHOT=1`; thiếu Chrome thì skip
 - `npm run build:pages`: OK — `dist/index.html` tiền tố `/xemtuoi/`, có `404.html` + `.nojekyll`
 - `vite build` + `check-data-mau`: OK
 - `npm run build` (kèm check-lien-ket): vẫn **fail có chủ đích** khi link `#`

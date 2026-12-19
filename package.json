@@ -10,6 +10,7 @@
     "build:pages": "node scripts/build-pages.mjs",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:snapshot": "THIEP_SNAPSHOT=1 vitest run --config vitest.snapshot.config.ts",
     "test:watch": "vitest"
   },
   "dependencies": {
