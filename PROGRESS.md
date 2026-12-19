@@ -10,10 +10,11 @@
   - C. Quan hệ Hại / Hình / Phá đủ 12 tuổi; kính lúp tiêu đề ngoài vòng; tem 2 dòng vừa vòng, story tự vẽ vòng cách mép phải ≥ 80 px; màu Bản mệnh / Tương sinh đủ data; `tuoi-2027.json` đã có link Hồ Ngọc Đức còn sống
 - [x] Review `5ebc992`: chữ dấu tem gấp rưỡi + vòng to theo; kết quả bỏ nút Cách tính (giữ dòng Xem nguồn); `/cach-tinh` bỏ dòng Hồ Ngọc Đức lặp
 - [x] Bản thử GitHub Pages `/xemtuoi/`: `VITE_BASE` + `VITE_SITE_URL`, `build:pages`, workflow deploy khi push `main`
+- [x] Thiệp canvas theo `mau-thiep-v2`: sửa `@font-face` tách subset + unicode-range; thêm Be Vietnam Pro 400/500/600, Playfair 800/900, Dancing Script 700; vẽ lại 6 mẫu, lớp đỡ con giáp, tự co giãn, chân thiệp giữa
 
 ## Test / build
 
-- `npm test`: **122/122 pass**
+- `npm test`: **125/125 pass**
 - `npm run build:pages`: OK — `dist/index.html` tiền tố `/xemtuoi/`, có `404.html` + `.nojekyll`
 - `vite build` + `check-data-mau`: OK
 - `npm run build` (kèm check-lien-ket): vẫn **fail có chủ đích** khi link `#`

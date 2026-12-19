@@ -8,10 +8,8 @@ export function urlConGiapAnh(id: RigId, pose: ConGiapPose = 'nhun_mung'): strin
   return assetUrl(`con-giap/${id}_${pose}.webp`)
 }
 
-/** Pose ảnh trên thiệp theo mẫu. */
-export function poseThiep(mau: MauThiepId): ConGiapPose {
-  if (mau === 'tem-thu') return 'cui_chao'
-  if (mau === 'kinh-lup' || mau === 'giao-thua') return 'ngang_dau'
+/** Mẫu thiết kế dùng pose nhún mừng cho cả 6 thiệp. */
+export function poseThiep(_mau: MauThiepId): ConGiapPose {
   return 'nhun_mung'
 }
 

@@ -32,11 +32,10 @@ describe('tài sản con giáp + nền thiệp', () => {
     }
   })
 
-  it('pose thiệp theo mẫu', () => {
-    expect(poseThiep('tem-thu')).toBe('cui_chao')
-    expect(poseThiep('kinh-lup')).toBe('ngang_dau')
-    expect(poseThiep('giao-thua')).toBe('ngang_dau')
-    expect(poseThiep('troi-xanh-mai-vang')).toBe('nhun_mung')
+  it('pose thiệp theo mẫu thiết kế là nhún mừng', () => {
+    for (const m of MAU_THIEP_V1) {
+      expect(poseThiep(m.id)).toBe('nhun_mung')
+    }
   })
 })
 
