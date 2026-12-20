@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { RIG_IDS } from '../src/lib/rig'
-import { poseThiep, urlConGiapAnh, urlNenThiep } from '../src/lib/con-giap-anh'
+import { poseThiep, urlConGiapAnh, urlNenThiep, urlThumbMau } from '../src/lib/con-giap-anh'
 import { MAU_THIEP_V1 } from '../src/thiep/types'
 import { isDuLieuMau } from '../src/lib/tuoi-data'
 import { napAmTuNamAm } from '../src/lib/menh-mau'
@@ -29,6 +29,17 @@ describe('tài sản con giáp + nền thiệp', () => {
       const file = `nen-${m.id}.webp`
       expect(existsSync(path.join(root, 'public/nen-thiep', file)), file).toBe(true)
       expect(urlNenThiep(m.id)).toBe(`/nen-thiep/${file}`)
+    }
+  })
+
+  it('đủ ảnh thiệp mẫu và thumbnail chọn mẫu', () => {
+    for (const file of ['bao-li-xi-dan.jpg', 'troi-xanh-mai-vang-mui.jpg', 'tem-thu-hoi.jpg']) {
+      expect(existsSync(path.join(root, 'public/thiep-mau', file)), file).toBe(true)
+    }
+    for (const m of MAU_THIEP_V1) {
+      const file = `thumb-${m.id}.webp`
+      expect(existsSync(path.join(root, 'public/thiep-mau', file)), file).toBe(true)
+      expect(urlThumbMau(m.id)).toBe(`/thiep-mau/${file}`)
     }
   })
 

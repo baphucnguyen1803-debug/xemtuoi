@@ -16,3 +16,12 @@ export function poseThiep(_mau: MauThiepId): ConGiapPose {
 export function urlNenThiep(mau: MauThiepId): string {
   return assetUrl(`nen-thiep/nen-${mau}.webp`)
 }
+
+/** Ảnh thiệp mẫu dựng sẵn lúc build. */
+export function urlThiepMau(ten: string): string {
+  return assetUrl(`thiep-mau/${ten}`)
+}
+
+export function urlThumbMau(mau: MauThiepId): string {
+  return assetUrl(`thiep-mau/thumb-${mau}.webp`)
+}

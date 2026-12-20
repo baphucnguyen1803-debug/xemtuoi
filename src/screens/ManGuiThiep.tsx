@@ -182,6 +182,11 @@ export function ManGuiThiep() {
     a.click()
   }
 
+  function taiKhiKhongShareDuoc() {
+    taiFileSan()
+    setToast('Đã tải ảnh, gửi qua Zalo/Messenger nhé')
+  }
+
   function baoKhongShareDuoc(e: unknown) {
     if (isAbortError(e)) return
     if (isNotAllowedError(e)) {
@@ -189,16 +194,20 @@ export function ManGuiThiep() {
       setLoi('Nhấn giữ ảnh → Lưu ảnh')
       return
     }
-    setLoi(e instanceof Error ? e.message : 'Không chia sẻ được ảnh.')
+    // Không hiện message gốc của trình duyệt (thường tiếng Anh).
+    taiKhiKhongShareDuoc()
   }
 
-  /** Gửi thiệp: navigator.share là lệnh async đầu tiên khi đã có file. */
+  function coTheShareFile(file: File): boolean {
+    return typeof navigator.share === 'function' && navigator.canShare?.({ files: [file] }) === true
+  }
+
+  /** Gửi thiệp: navigator.share là lệnh async đầu tiên khi máy share được file. */
   function chiaSe() {
     const file = fileRef.current
     if (!file) return
-    if (typeof navigator.share !== 'function') {
-      taiFileSan()
-      setToast('Đã tải ảnh, gửi qua Zalo/Messenger nhé')
+    if (!coTheShareFile(file)) {
+      taiKhiKhongShareDuoc()
       return
     }
     const dangShare = navigator.share({
@@ -213,13 +222,18 @@ export function ManGuiThiep() {
   function taiAnhVe() {
     const file = fileRef.current
     if (!file) return
-    if (iosSafari && typeof navigator.share === 'function') {
+    if (iosSafari && coTheShareFile(file)) {
       const dangShare = navigator.share({
         files: [file],
         title: 'Thiệp Tết Đinh Mùi 2027',
         text: textChiaSeThiep(),
       })
       void dangShare.catch(baoKhongShareDuoc)
+      return
+    }
+    if (iosSafari) {
+      setHuongDanLuu(true)
+      setLoi('Nhấn giữ ảnh → Lưu ảnh')
       return
     }
     taiFileSan()

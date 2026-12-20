@@ -298,10 +298,11 @@ function veLien(
   words.forEach((word, i) => {
     const cy = innerTop + ((i + 0.5) * innerH) / Math.max(1, words.length)
     let size = fontPx
-    while (size > 18) {
-      setFont(ctx, 900, size, PF)
-      if (ctx.measureText(word).width <= w - 20) break
+    setFont(ctx, 900, size, PF)
+    // Giữ story ~44px và feed ~34px; chỉ co khi một chữ vẫn rộng hơn lòng liễn.
+    while (size > 18 && ctx.measureText(word).width > w - 12) {
       size -= 1
+      setFont(ctx, 900, size, PF)
     }
     ctx.fillText(word, x + w / 2, cy)
   })

@@ -9,7 +9,7 @@ import {
 import { useNavigate } from 'react-router-dom'
 import { NutQuayLai } from '../components/NutQuayLai'
 import { RIG_IDS, CON_GIAP_TEN, type RigId } from '../lib/rig'
-import { urlConGiapAnh, urlNenThiep } from '../lib/con-giap-anh'
+import { urlConGiapAnh, urlThumbMau } from '../lib/con-giap-anh'
 import { cauChucData, cauChucTheoConGiap, locCauChuc } from '../lib/cau-chuc'
 import { MAU_THIEP_V1, type KhoThiep, type MauThiepId } from '../thiep/types'
 import { loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
@@ -276,7 +276,28 @@ export function ManLamThiep() {
         </div>
       ) : null}
 
-      <div className="card" style={{ marginTop: 16 }}>
+      <div className="card" style={{ marginTop: 16, padding: 8 }}>
+        {previewUrl ? (
+          <img
+            src={previewUrl}
+            alt="Ảnh thiệp xem trước"
+            style={{
+              width: '100%',
+              height: '45vh',
+              objectFit: 'contain',
+              display: 'block',
+              borderRadius: 12,
+              background: 'var(--cream)',
+            }}
+          />
+        ) : (
+          <p className="muted" style={{ margin: 0, minHeight: '45vh', display: 'grid', placeItems: 'center' }}>
+            Đang vẽ thiệp…
+          </p>
+        )}
+      </div>
+
+      <div className="card" style={{ marginTop: 12 }}>
         <h1>Làm thiệp Tết</h1>
         <p className="muted">Bước 1/4 — Chọn mẫu thiệp</p>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
@@ -301,16 +322,17 @@ export function ManLamThiep() {
               onClick={() => setMau(m.id)}
             >
               <img
-                src={urlNenThiep(m.id)}
-                alt=""
-                width={200}
-                height={120}
+                src={urlThumbMau(m.id)}
+                alt={`Mẫu ${m.ten}`}
+                width={240}
+                height={427}
                 style={{
                   width: '100%',
-                  height: 72,
-                  objectFit: 'cover',
+                  height: 120,
+                  objectFit: 'contain',
                   borderRadius: 8,
                   display: 'block',
+                  background: 'var(--cream)',
                 }}
                 draggable={false}
               />

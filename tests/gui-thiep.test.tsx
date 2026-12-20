@@ -154,6 +154,7 @@ describe('gửi thiệp và link kênh', () => {
     datUa(UA_IPHONE)
     const share = vi.fn(async () => undefined)
     Object.defineProperty(navigator, 'share', { configurable: true, value: share })
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true })
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined)
     await ve('/gui-thiep')
     const nut = await choNut('Tải ảnh về')
@@ -205,6 +206,25 @@ describe('gửi thiệp và link kênh', () => {
     expect(gui?.value).toBe('')
     expect(tu?.value).toBe('Phúc')
     expect(document.body.textContent).toContain('Thiệp mới — nhập tên người nhận')
+  })
+
+  it('canShare file false thì tải ảnh, không hiện lỗi tiếng Anh', async () => {
+    const share = vi.fn(async () => {
+      throw new Error('files not supported')
+    })
+    Object.defineProperty(navigator, 'share', { configurable: true, value: share })
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => false })
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined)
+    await ve('/gui-thiep')
+    const nut = await choNut('Gửi thiệp')
+    await act(async () => {
+      nut.click()
+    })
+    expect(share).not.toHaveBeenCalled()
+    expect(click).toHaveBeenCalled()
+    expect(document.body.textContent).toContain('Đã tải ảnh, gửi qua Zalo/Messenger nhé')
+    expect(document.body.textContent).not.toContain('files not supported')
+    click.mockRestore()
   })
 
   it('sao chép link giữ UTM và chữ trên trang thì không', async () => {
