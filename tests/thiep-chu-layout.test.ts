@@ -31,24 +31,24 @@ function measure(text: string, fontPx: number, _weight: 400 | 700): number {
 }
 
 const TEN_20 = 'Nguyễn Thị Ánh Tuyết'
-/** 30 ký tự có dấu (kể cả khoảng trắng) */
-const TEN_30 = 'Ông bà nội ngoại và cả đại gia'
-const TEN_DAI = 'Ông bà nội ngoại và cả đại gia đình'
+/** 40 ký tự có dấu (kể cả khoảng trắng) */
+const TEN_40 = 'Ông bà nội ngoại và cả đại gia đình yêu!'
+const TEN_DAI = 'Ông bà nội ngoại và cả đại gia đình yêu thương'
 
 describe('layoutThiepChu — khối chữ không tràn', () => {
-  it('tên 30 ký tự có dấu', () => {
-    expect([...TEN_30].length).toBe(30)
-    expect(MAX_TEN).toBe(30)
+  it('tên 40 ký tự có dấu', () => {
+    expect([...TEN_40].length).toBe(40)
+    expect(MAX_TEN).toBe(40)
   })
 
-  it('tên 30 ký tự có dấu vừa mọi mẫu × 2 khổ', () => {
+  it('tên 40 ký tự có dấu vừa mọi mẫu × 2 khổ', () => {
     for (const mau of MAU_THIEP_V1.map((m) => m.id) as MauThiepId[]) {
       for (const kho of ['story', 'feed'] as const) {
         const layout = layoutThiepChu({
           kho,
           mau,
-          gui: TEN_30,
-          tu: TEN_30,
+          gui: TEN_40,
+          tu: TEN_40,
           loiChuc: mau === 'cau-doi' ? '' : 'Chúc mừng năm mới an khang',
           measure,
         })
@@ -112,12 +112,12 @@ describe('layoutThiepChu — khối chữ không tràn', () => {
 })
 
 describe('tên Gửi/Từ', () => {
-  it('MAX_TEN = 30; tên 30 ký tự giảm cỡ rồi xuống 2 dòng', () => {
-    expect([...TEN_30].length).toBe(MAX_TEN)
-    expect([...TEN_DAI].length).toBeGreaterThan(MAX_TEN) // dán quá → báo, cắt còn 30
+  it('MAX_TEN = 40; tên 40 ký tự giảm cỡ rồi xuống 2 dòng', () => {
+    expect([...TEN_40].length).toBe(MAX_TEN)
+    expect([...TEN_DAI].length).toBeGreaterThan(MAX_TEN) // dán quá → báo, cắt còn 40
     const textW = 400
     const ten = [...TEN_DAI].slice(0, MAX_TEN).join('')
-    for (const t of [ten, TEN_30]) {
+    for (const t of [ten, TEN_40]) {
       const layout = layoutTenDong('Gửi: ', t, textW, 48, measure)
       expect(layout.fontSize).toBeGreaterThanOrEqual(MIN_GUI_FONT)
       expect(layout.lines.length).toBeLessThanOrEqual(2)

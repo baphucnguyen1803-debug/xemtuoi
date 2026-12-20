@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { giaoNhau, layoutThiepVe, trongSafe, type Rect } from '../src/thiep/thiep-ve-layout'
 import { MAU_THIEP_V1, type KhoThiep, type MauThiepId } from '../src/thiep/types'
 
-const TEN_30 = [...'Nguyễn Thị Mai Anh Hương Lan Quỳnh Dao'].slice(0, 30).join('')
+const TEN_40 = [...'Nguyễn Thị Mai Anh Hương Lan Quỳnh Dao thêm chữ'].slice(0, 40).join('')
 const LOI_120 = (() => {
   let s =
     'Con chúc bố mẹ năm mới mạnh khỏe, bớt lo toan, dành nhiều thời gian hơn cho những niềm vui của riêng mình và cả nhà.'
@@ -28,8 +28,8 @@ function khoa(a: string, b: string) {
 }
 
 describe('layout thiệp không chồng khối', () => {
-  it('tên 30 ký tự và lời chúc 120 ký tự nằm đúng độ dài', () => {
-    expect([...TEN_30]).toHaveLength(30)
+  it('tên 40 ký tự và lời chúc 120 ký tự nằm đúng độ dài', () => {
+    expect([...TEN_40]).toHaveLength(40)
     expect([...LOI_120]).toHaveLength(120)
   })
 
@@ -39,8 +39,8 @@ describe('layout thiệp không chồng khối', () => {
         const layout = layoutThiepVe({
           mau: mau.id as MauThiepId,
           kho,
-          gui: TEN_30,
-          tu: TEN_30,
+          gui: TEN_40,
+          tu: TEN_40,
           loiChuc: LOI_120,
           ve1: 'Xuân về phúc lộc đầy nhà ấm',
           ve2: 'Tết đến an khang khắp chốn vui',
@@ -80,8 +80,12 @@ describe('layout thiệp không chồng khối', () => {
           expect(gui.x + gui.w).toBeLessThanOrEqual(lienTrai - 24)
           expect(ky.x).toBeGreaterThanOrEqual(lienPhai + 24)
           expect(ky.x + ky.w).toBeLessThanOrEqual(lienTrai - 24)
-          expect(layout.to.size).toBeGreaterThanOrEqual(56)
-          expect(layout.from?.size ?? 0).toBeGreaterThanOrEqual(56)
+          expect(layout.to.size).toBeGreaterThanOrEqual(40)
+          expect(layout.from?.size ?? 0).toBeGreaterThanOrEqual(40)
+        }
+        if (mau.id === 'tem-thu' && kho === 'feed') {
+          expect(layout.hero.w / layout.w).toBeGreaterThanOrEqual(0.42)
+          expect(layout.hero.w / layout.w).toBeLessThanOrEqual(0.48)
         }
       })
     }

@@ -15,13 +15,13 @@ function measure(text: string, fontPx: number, _w: 400 | 700): number {
   return w
 }
 
-const TEN_30 = 'NguyễnVănAaaaaaaaaaaaaaaaaaaaa' // đúng 30 ký tự
+const TEN_40 = 'NguyễnVănAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' // đúng 40 ký tự
 const LOI_DAI =
   'Chúc năm mới bình an, sức khỏe dồi dào, công việc thuận lợi, gia đình hạnh phúc, vạn sự như ý luôn luôn tươi vui.'
 
 describe('thiệp: khối chữ trong vùng an toàn (mọi mẫu × 2 khổ)', () => {
-  it('tên 30 ký tự + lời dài nhất không vượt SAFE / vùng logo', () => {
-    expect([...TEN_30]).toHaveLength(MAX_TEN)
+  it('tên 40 ký tự + lời dài nhất không vượt SAFE / vùng logo', () => {
+    expect([...TEN_40]).toHaveLength(MAX_TEN)
     expect(LOI_DAI.length).toBeLessThanOrEqual(MAX_LOI)
 
     for (const mau of MAU_THIEP_V1) {
@@ -29,8 +29,8 @@ describe('thiệp: khối chữ trong vùng an toàn (mọi mẫu × 2 khổ)', 
         const layout = layoutThiepChu({
           kho,
           mau: mau.id as MauThiepId,
-          gui: TEN_30,
-          tu: TEN_30,
+          gui: TEN_40,
+          tu: TEN_40,
           loiChuc: mau.id === 'cau-doi' ? '' : LOI_DAI,
           measure,
         })

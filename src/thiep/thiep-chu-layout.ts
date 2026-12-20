@@ -2,13 +2,14 @@ import { KICH_THUOC, LOGO_W, SAFE, type KhoThiep, type MauThiepId } from './type
 
 export type MeasureFn = (text: string, fontPx: number, weight: 400 | 700) => number
 
-export const MAX_TEN = 30
+export const MAX_TEN = 40
 export const MAX_LOI = 120
 export const MIN_GUI_FONT = 32
 export const MIN_LOI_FONT = 42
 export const LOGO_ZONE_H = 140
 export const CANH_BAO_LOI_DAI = 'Lời chúc dài quá, bạn rút gọn giúp nhé'
-export const CANH_BAO_TEN_DAI = 'Tên dài quá 30 ký tự'
+export const CANH_BAO_TEN_DAI = 'Tên dài quá 40 ký tự'
+export const NHAC_TEN_DAI = 'Tên hơi dài, bạn viết gọn lại nhé'
 export const CANH_BAO_LINK_SAI =
   'Link không hợp lệ. Bạn nhập lại năm sinh và giới tính nhé.'
 

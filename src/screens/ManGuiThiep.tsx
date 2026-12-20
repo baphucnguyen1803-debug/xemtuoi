@@ -13,6 +13,7 @@ import {
 } from '../lib/chia-se'
 import { canvasToJpegBlob, canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
 import { guiTrenThiep, loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
+import type { KhoThiep } from '../thiep/types'
 
 const TEN_FILE = 'thiep-tet-2027.jpg'
 const KEY_LAM_THEM = 'xemtuoi-lam-them'
@@ -121,7 +122,7 @@ export function ManGuiThiep() {
   const [huongDanLuu, setHuongDanLuu] = useState(false)
   const inApp = isInAppBrowser()
   const iosSafari = isIosSafari()
-  const [draft] = useState(() => loadThiepDraft())
+  const [draft, setDraft] = useState(() => loadThiepDraft())
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -248,6 +249,13 @@ export function ManGuiThiep() {
     }
   }
 
+  function doiKho(kho: KhoThiep) {
+    if (!draft || draft.kho === kho) return
+    const moi = { ...draft, kho }
+    saveThiepDraft(moi)
+    setDraft(moi)
+  }
+
   function lamThemThiep() {
     if (!draft) return
     saveThiepDraft({
@@ -296,6 +304,36 @@ export function ManGuiThiep() {
           </div>
         ) : null}
 
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 12 }}>
+          <button
+            type="button"
+            className="btn-secondary"
+            aria-pressed={draft.kho === 'story'}
+            style={{
+              minHeight: 48,
+              fontSize: 16,
+              background: draft.kho === 'story' ? 'var(--cream)' : 'var(--white)',
+              borderColor: draft.kho === 'story' ? 'var(--navy)' : 'var(--teal)',
+            }}
+            onClick={() => doiKho('story')}
+          >
+            Dọc (Zalo, story)
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            aria-pressed={draft.kho === 'feed'}
+            style={{
+              minHeight: 48,
+              fontSize: 16,
+              background: draft.kho === 'feed' ? 'var(--cream)' : 'var(--white)',
+              borderColor: draft.kho === 'feed' ? 'var(--navy)' : 'var(--teal)',
+            }}
+            onClick={() => doiKho('feed')}
+          >
+            Vuông (Facebook)
+          </button>
+        </div>
         {previewUrl ? (
           <img
             src={previewUrl}

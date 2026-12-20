@@ -11,6 +11,7 @@ import { NutQuayLai } from '../components/NutQuayLai'
 import { RIG_IDS, CON_GIAP_TEN, type RigId } from '../lib/rig'
 import { urlConGiapAnh, urlThumbMau } from '../lib/con-giap-anh'
 import { cauChucData, cauChucTheoConGiap, locCauChuc } from '../lib/cau-chuc'
+import { nhomTuTenNguoiNhan } from '../lib/nhom-theo-ten'
 import { MAU_THIEP_V1, type KhoThiep, type MauThiepId } from '../thiep/types'
 import { guiTrenThiep, loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
 import { canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
@@ -19,6 +20,7 @@ import {
   CANH_BAO_TEN_DAI,
   MAX_LOI,
   MAX_TEN,
+  NHAC_TEN_DAI,
   layoutThiepChu,
 } from '../thiep/thiep-chu-layout'
 
@@ -78,6 +80,7 @@ export function ManLamThiep() {
   const [gui, setGui] = useState(init.gui)
   const [tu, setTu] = useState(init.tu)
   const [nhomId, setNhomId] = useState(cauChucData.nhom[0]?.id ?? '')
+  const [nguoiChonNhom, setNguoiChonNhom] = useState(false)
   const [danhCho, setDanhCho] = useState('tat-ca')
   const [loiChuc, setLoiChuc] = useState(init.loiChuc)
   const [tuViet, setTuViet] = useState(init.tuViet)
@@ -102,6 +105,18 @@ export function ManLamThiep() {
     const t = window.setTimeout(() => setToast(''), 2800)
     return () => window.clearTimeout(t)
   }, [toast])
+
+  useEffect(() => {
+    if (nguoiChonNhom) return
+    const t = window.setTimeout(() => {
+      const id = nhomTuTenNguoiNhan(gui)
+      if (!id) return
+      setNhomId(id)
+      setDanhCho('tat-ca')
+      setHienThemCau(false)
+    }, 400)
+    return () => window.clearTimeout(t)
+  }, [gui, nguoiChonNhom])
 
   const danhChoTrongNhom = useMemo(() => {
     const set = new Set(
@@ -435,6 +450,11 @@ export function ManLamThiep() {
         <p className="muted">
           {[...gui].length}/{MAX_TEN}
         </p>
+        {MAX_TEN - [...gui].length <= 5 && [...gui].length > 0 ? (
+          <p role="status" className="muted">
+            {NHAC_TEN_DAI}
+          </p>
+        ) : null}
         <label htmlFor="tu" style={{ fontWeight: 600, display: 'block', marginTop: 12 }}>
           Từ
         </label>
@@ -454,6 +474,11 @@ export function ManLamThiep() {
         <p className="muted">
           {[...tu].length}/{MAX_TEN}
         </p>
+        {MAX_TEN - [...tu].length <= 5 && [...tu].length > 0 ? (
+          <p role="status" className="muted">
+            {NHAC_TEN_DAI}
+          </p>
+        ) : null}
         {canhBaoTen ? (
           <p role="alert" style={{ color: 'var(--red)', fontSize: 16 }}>
             {canhBaoTen}
@@ -482,12 +507,14 @@ export function ManLamThiep() {
                   key={n.id}
                   type="button"
                   className="btn-secondary"
+                  aria-pressed={nhomId === n.id}
                   style={{
                     minHeight: 48,
                     fontSize: 16,
                     background: nhomId === n.id ? 'var(--cream)' : 'var(--white)',
                   }}
                   onClick={() => {
+                    setNguoiChonNhom(true)
                     setNhomId(n.id)
                     setDanhCho('tat-ca')
                     setHienThemCau(false)

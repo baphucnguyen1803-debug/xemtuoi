@@ -136,3 +136,62 @@ describe('trang đầu và làm thiệp', () => {
     expect(tu.selectionEnd).toBe(tu.value.length)
   })
 })
+
+function goTen(el: HTMLInputElement, value: string) {
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set
+  setter?.call(el, value)
+  el.dispatchEvent(new Event('input', { bubbles: true }))
+}
+
+async function choNhom() {
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 450))
+  })
+}
+
+function nhomDangChon() {
+  return [...document.querySelectorAll('button[aria-pressed="true"]')]
+    .map((b) => b.textContent)
+    .find((t) =>
+      ['Ông bà, bố mẹ', 'Vợ chồng, người yêu', 'Anh chị em, bạn bè', 'Sếp, đồng nghiệp', 'Khách hàng, đối tác', 'Con cháu'].includes(
+        t ?? '',
+      ),
+    )
+}
+
+describe('tự chọn nhóm lời chúc', () => {
+  it('gõ tên thì chọn đúng nhóm sau 400ms', async () => {
+    const mau = [
+      ['Sếp', 'Sếp, đồng nghiệp'],
+      ['Bố mẹ', 'Ông bà, bố mẹ'],
+      ['Em yêu', 'Vợ chồng, người yêu'],
+      ['Cháu Bin', 'Con cháu'],
+    ] as const
+    for (const [ten, nhom] of mau) {
+      act(() => root?.unmount())
+      host?.remove()
+      sessionStorage.clear()
+      await ve('/lam-thiep')
+      const gui = document.querySelector('#gui') as HTMLInputElement
+      await act(async () => {
+        goTen(gui, ten)
+      })
+      await choNhom()
+      expect(nhomDangChon(), ten).toBe(nhom)
+    }
+  })
+
+  it('đã chọn nhóm tay thì gõ tên không đổi nhóm', async () => {
+    await ve('/lam-thiep')
+    const nut = [...document.querySelectorAll('button')].find((b) => b.textContent === 'Con cháu')
+    await act(async () => {
+      nut!.click()
+    })
+    const gui = document.querySelector('#gui') as HTMLInputElement
+    await act(async () => {
+      goTen(gui, 'Sếp')
+    })
+    await choNhom()
+    expect(nhomDangChon()).toBe('Con cháu')
+  })
+})

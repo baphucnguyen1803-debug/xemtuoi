@@ -12,13 +12,16 @@ import { ManXemThem } from '../src/screens/ManXemThem'
 import { ManLamThiep } from '../src/screens/ManLamThiep'
 import { ManGuiThiep } from '../src/screens/ManGuiThiep'
 import { CachTinhPage } from '../src/pages/CachTinhPage'
-import { saveThiepDraft } from '../src/thiep/thiep-state'
+import { loadThiepDraft, saveThiepDraft } from '../src/thiep/thiep-state'
 import { urlChiaSeThiep } from '../src/lib/chia-se'
 
 const thuTu: string[] = []
 
 vi.mock('../src/thiep/veThiep', () => ({
-  veThiep: async () => undefined,
+  veThiep: async (canvas: HTMLCanvasElement, input: { kho: 'story' | 'feed' }) => {
+    canvas.width = 1080
+    canvas.height = input.kho === 'feed' ? 1350 : 1920
+  },
   canvasToJpegBlob: async () => {
     thuTu.push('blob')
     return new Blob(['jpeg'], { type: 'image/jpeg' })
@@ -225,6 +228,31 @@ describe('gửi thiệp và link kênh', () => {
     expect(document.body.textContent).toContain('Đã tải ảnh, gửi qua Zalo/Messenger nhé')
     expect(document.body.textContent).not.toContain('files not supported')
     click.mockRestore()
+  })
+
+  it('đổi khổ trên trang gửi ra ảnh 1080×1350 và 1080×1920', async () => {
+    await ve('/gui-thiep')
+    await choNut('Gửi thiệp')
+    const canvas = document.querySelector('canvas') as HTMLCanvasElement
+    expect(canvas.width).toBe(1080)
+    expect(canvas.height).toBe(1920)
+    const vuong = [...document.querySelectorAll('button')].find((b) => b.textContent === 'Vuông (Facebook)')
+    expect(vuong).toBeTruthy()
+    await act(async () => {
+      vuong!.click()
+    })
+    await choNut('Gửi thiệp')
+    expect(canvas.width).toBe(1080)
+    expect(canvas.height).toBe(1350)
+    expect(loadThiepDraft()?.kho).toBe('feed')
+    const doc = [...document.querySelectorAll('button')].find((b) => b.textContent === 'Dọc (Zalo, story)')
+    await act(async () => {
+      doc!.click()
+    })
+    await choNut('Gửi thiệp')
+    expect(canvas.width).toBe(1080)
+    expect(canvas.height).toBe(1920)
+    expect(loadThiepDraft()?.kho).toBe('story')
   })
 
   it('sao chép link giữ UTM và chữ trên trang thì không', async () => {

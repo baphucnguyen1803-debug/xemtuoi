@@ -629,7 +629,9 @@ function veTheoLayout(
     ctx.stroke()
     ctx.setLineDash([])
     const k = layout.giap / 500
-    veDauBuuDien(ctx, feed ? 760 : 720, layout.hero.y + 8, feed ? 0.72 : 1)
+    if (layout.dauBuuDien) {
+      veDauBuuDien(ctx, layout.dauBuuDien.x, layout.dauBuuDien.y, layout.dauBuuDien.scale)
+    }
     void k
   }
 
@@ -650,7 +652,6 @@ function veTemTheoLayout(
   layout: ThiepVeLayout,
   giapImg: HTMLImageElement,
   spec: KhoiChu,
-  feed: boolean,
 ) {
   const left = layout.eyebrow.x
   setFont(ctx, 600, layout.eyebrow.size, BVP, `${layout.eyebrow.size * 0.3}px`)
@@ -709,7 +710,9 @@ function veTemTheoLayout(
   ctx.letterSpacing = '0px'
   ctx.restore()
 
-  veDauBuuDien(ctx, feed ? 760 : 720, layout.hero.y + 8, feed ? 0.72 : 1)
+  if (layout.dauBuuDien) {
+    veDauBuuDien(ctx, layout.dauBuuDien.x, layout.dauBuuDien.y, layout.dauBuuDien.scale)
+  }
 
   setFont(ctx, 700, layout.to.size, DS)
   ctx.fillStyle = spec.toColor
@@ -797,7 +800,7 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
   )
 
   if (input.mau === 'tem-thu') {
-    veTemTheoLayout(ctx, layout, giapImg, spec, feed)
+    veTemTheoLayout(ctx, layout, giapImg, spec)
   } else {
     veTheoLayout(ctx, layout, input.mau, spec, giapImg, feed)
   }
