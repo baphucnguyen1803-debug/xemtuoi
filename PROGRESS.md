@@ -17,10 +17,11 @@
 - [x] Review `641267f`: build:pages không dựng lại ảnh mẫu; 2 nút trang đầu nằm trong màn hình đầu; đổi trang thì cuộn về đầu
 - [x] Ô Gửi/Từ không điền sẵn; placeholder VD; focus chọn hết chữ draft; xem trước ô trống dùng Bố mẹ
 - [x] Review `7d9b5aa`: tự chọn nhóm theo tên; tên tối đa 40; đổi khổ trên /gui-thiep; tem thư feed to hơn
+- [x] Review `5edec27`: so khớp xưng hô có dấu; tem thư feed và câu đối giữ tiêu đề ≥ 72px, tên ≥ 56px
 
 ## Test / build
 
-- `npm test`: **158/158 pass** (không chạy snapshot)
+- `npm test`: **160/160 pass** (không chạy snapshot)
 - `npm run test:snapshot`: chạy khi `THIEP_SNAPSHOT=1`; thiếu Chrome thì skip
 - `npm run build:pages`: OK — `dist/index.html` tiền tố `/xemtuoi/`, có `404.html` + `.nojekyll`
 - `vite build` + `check-data-mau`: OK

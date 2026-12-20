@@ -80,14 +80,29 @@ describe('layout thiệp không chồng khối', () => {
           expect(gui.x + gui.w).toBeLessThanOrEqual(lienTrai - 24)
           expect(ky.x).toBeGreaterThanOrEqual(lienPhai + 24)
           expect(ky.x + ky.w).toBeLessThanOrEqual(lienTrai - 24)
-          expect(layout.to.size).toBeGreaterThanOrEqual(40)
-          expect(layout.from?.size ?? 0).toBeGreaterThanOrEqual(40)
+          expect(layout.to.size).toBeGreaterThanOrEqual(56)
+          expect(layout.from?.size ?? 0).toBeGreaterThanOrEqual(56)
+          expect(layout.title.size).toBeGreaterThanOrEqual(72)
         }
         if (mau.id === 'tem-thu' && kho === 'feed') {
-          expect(layout.hero.w / layout.w).toBeGreaterThanOrEqual(0.42)
-          expect(layout.hero.w / layout.w).toBeLessThanOrEqual(0.48)
+          expect(layout.title.size).toBeGreaterThanOrEqual(72)
+          expect(layout.to.size).toBeGreaterThanOrEqual(56)
+          if (layout.from) expect(layout.from.size).toBeGreaterThanOrEqual(56)
         }
       })
     }
   }
+
+  it('tem thư feed tên ngắn giữ con tem khoảng 44% bề ngang', () => {
+    const layout = layoutThiepVe({
+      mau: 'tem-thu',
+      kho: 'feed',
+      gui: 'Bố mẹ',
+      tu: 'Phúc',
+      loiChuc: 'Chúc mừng năm mới an khang',
+    })
+    expect(layout.hero.w / layout.w).toBeGreaterThanOrEqual(0.42)
+    expect(layout.hero.w / layout.w).toBeLessThanOrEqual(0.48)
+    expect(layout.title.size).toBeGreaterThanOrEqual(72)
+  })
 })

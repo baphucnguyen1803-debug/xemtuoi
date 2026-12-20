@@ -127,7 +127,24 @@ function fit(text: string, size: number, min: number, maxW: number, kind: FontKi
   return s
 }
 
-/** Co tới min; nếu vẫn tràn thì xuống dòng, chỉ co dưới min khi một từ vẫn rộng hơn khung. */
+function catDongDai(line: string, maxW: number, fontPx: number, kind: FontKind, measure: MeasureVe): string[] {
+  if (measure(line, fontPx, kind) <= maxW) return [line]
+  const parts: string[] = []
+  let cur = ''
+  for (const ch of [...line]) {
+    const thu = cur + ch
+    if (cur && measure(thu, fontPx, kind) > maxW) {
+      parts.push(cur)
+      cur = ch
+    } else {
+      cur = thu
+    }
+  }
+  if (cur) parts.push(cur)
+  return parts
+}
+
+/** Co tới min; nếu vẫn tràn thì xuống dòng. `giuMin` thì không co dưới min, từ dài bị cắt dòng. */
 function fitVaWrap(
   text: string,
   size: number,
@@ -135,14 +152,19 @@ function fitVaWrap(
   maxW: number,
   kind: FontKind,
   measure: MeasureVe,
+  giuMin = false,
 ): { size: number; lines: string[] } {
   let s = fit(text, size, min, maxW, kind, measure)
   let lines = [text]
   if (measure(text, s, kind) <= maxW) return { size: s, lines }
   lines = wrap(text, maxW, s, kind, measure)
-  while (lines.some((line) => measure(line, s, kind) > maxW) && s > 16) {
+  const day = giuMin ? min : 16
+  while (lines.some((line) => measure(line, s, kind) > maxW) && s > day) {
     s -= 2
     lines = wrap(text, maxW, s, kind, measure)
+  }
+  if (giuMin && lines.some((line) => measure(line, s, kind) > maxW)) {
+    lines = lines.flatMap((line) => catDongDai(line, maxW, s, kind, measure))
   }
   return { size: s, lines }
 }
@@ -275,11 +297,13 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
   if (feed) wishSize = Math.max(WISH_MIN, Math.round(wishSize * 0.92))
   const temFeed = mau === 'tem-thu' && feed
   let giap = temFeed ? GIAP_TEM_FEED : feed ? 360 : GIAP_STORY[mau]
-  const giapMin = feed ? GIAP_MIN_FEED : GIAP_MIN_STORY
+  const giapMin = mau === 'cau-doi' && feed ? 200 : feed ? GIAP_MIN_FEED : GIAP_MIN_STORY
   const giapMax = temFeed ? GIAP_TEM_FEED : feed ? 360 : GIAP_STORY[mau]
   const wishMaxSize = feed ? wishSize : mau === 'bao-li-xi' || mau === 'cau-doi' ? 44 : 42
   let nameCat = 0
-  const nameMin = mau === 'cau-doi' ? 40 : 32
+  const giuChu = temFeed || mau === 'cau-doi'
+  const nameMin = giuChu ? 56 : 32
+  const titleSan = giuChu ? 72 : 48
   let temKhe = 0
   const kheTem = (g: number) => Math.max(8, g - temKhe)
 
@@ -294,11 +318,19 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
   const tinh = () => {
     const titleMax = mau === 'cau-doi' ? contentMax : mau === 'tem-thu' ? 500 : mau === 'kinh-lup' && feed ? 640 : safeW
     const longest = lines.reduce((a, b) => (measure(a, titleSize, 'playfair') >= measure(b, titleSize, 'playfair') ? a : b))
-    const titleMin = feed && mau === 'kinh-lup' ? 56 : 48
+    const titleMin = giuChu ? 72 : feed && mau === 'kinh-lup' ? 56 : 48
     titleSize = fit(longest, titleSize, titleMin, titleMax, 'playfair', measure)
     const toText = mau === 'tem-thu' ? `Gửi ${gui},` : `Gửi ${gui}`.trim()
     const toMax = mau === 'tem-thu' ? wishWidth : contentMax
-    const toFit = fitVaWrap(toText, Math.max(nameMin, toStart - nameCat), Math.min(toMin, nameMin), toMax, 'dancing', measure)
+    const toFit = fitVaWrap(
+      toText,
+      Math.max(nameMin, toStart - nameCat),
+      giuChu ? 56 : Math.min(toMin, nameMin),
+      toMax,
+      'dancing',
+      measure,
+      giuChu,
+    )
     const toSize = toFit.size
     const toLines = toFit.lines
     const fromText = tu ? `— ${tu}` : ''
@@ -307,10 +339,11 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
       ? fitVaWrap(
           fromText,
           Math.max(nameMin, fromStart - nameCat),
-          Math.min(fromMin, nameMin),
+          giuChu ? 56 : Math.min(fromMin, nameMin),
           toMax,
           'dancing',
           measure,
+          giuChu,
         )
       : { size: 0, lines: [] as string[] }
     const fromSize = fromFit.size
@@ -342,8 +375,8 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
   let m = tinh()
   const tran = () => m.total > yMax - yMin
   const thuNhoChu = () => {
-    while (tran() && titleSize > 48) {
-      titleSize = Math.max(48, titleSize - 4)
+    while (tran() && titleSize > titleSan) {
+      titleSize = Math.max(titleSan, titleSize - 4)
       m = tinh()
     }
     while (tran() && wishSize > WISH_MIN) {
@@ -367,8 +400,8 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
   }
   if (!temFeed) thuNhoChu()
   else {
-    while (tran() && titleSize > 48) {
-      titleSize = Math.max(48, titleSize - 4)
+    while (tran() && titleSize > titleSan) {
+      titleSize = Math.max(titleSan, titleSize - 4)
       m = tinh()
     }
   }

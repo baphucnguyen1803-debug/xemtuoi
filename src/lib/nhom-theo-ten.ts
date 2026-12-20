@@ -1,4 +1,4 @@
-/** Bỏ dấu để so khớp tên người nhận. */
+/** Bỏ dấu — chỉ dùng khi người dùng gõ cả chuỗi không dấu. */
 export function khongDau(s: string): string {
   return s
     .normalize('NFD')
@@ -8,10 +8,21 @@ export function khongDau(s: string): string {
     .toLowerCase()
 }
 
-function tachTu(s: string): string[] {
-  return khongDau(s)
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean)
+function chuan(s: string): string {
+  return s.normalize('NFC').toLowerCase()
+}
+
+function coDau(s: string): boolean {
+  return khongDau(s) !== chuan(s)
+}
+
+function tachTu(s: string, boDau: boolean): string[] {
+  const raw = (boDau ? khongDau(s) : chuan(s)).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+  return raw
+}
+
+function khoa(s: string, boDau: boolean): string {
+  return boDau ? khongDau(s) : chuan(s)
 }
 
 function coCum(tu: string[], cum: string): boolean {
@@ -23,31 +34,72 @@ function coCum(tu: string[], cum: string): boolean {
   return false
 }
 
-/** Cụm dài đứng trước để "anh yêu" không bị hiểu thành "anh". */
-const LUAT: Array<{ nhom: string; cum: string[] }> = [
-  { nhom: 'vo-chong-nguoi-yeu', cum: ['em yeu', 'anh yeu', 'nguoi yeu'] },
-  { nhom: 'anh-chi-em-ban-be', cum: ['anh em', 'chi em'] },
-  { nhom: 'sep-dong-nghiep', cum: ['dong nghiep'] },
-  { nhom: 'khach-hang-doi-tac', cum: ['doi tac'] },
-  { nhom: 'sep-dong-nghiep', cum: ['sep', 'anh', 'chi'] },
-  { nhom: 'ong-ba-bo-me', cum: ['bo', 'me', 'ba', 'ma', 'ong', 'noi', 'ngoai'] },
-  { nhom: 'vo-chong-nguoi-yeu', cum: ['vo', 'chong'] },
-  { nhom: 'con-chau', cum: ['con', 'chau'] },
-  { nhom: 'anh-chi-em-ban-be', cum: ['ban'] },
-  { nhom: 'khach-hang-doi-tac', cum: ['khach'] },
+const CUM_HAI_TU: Array<{ nhom: string; cum: string }> = [
+  { nhom: 'vo-chong-nguoi-yeu', cum: 'bà xã' },
+  { nhom: 'vo-chong-nguoi-yeu', cum: 'ông xã' },
+  { nhom: 'vo-chong-nguoi-yeu', cum: 'vợ yêu' },
+  { nhom: 'vo-chong-nguoi-yeu', cum: 'chồng yêu' },
+  { nhom: 'vo-chong-nguoi-yeu', cum: 'em yêu' },
+  { nhom: 'vo-chong-nguoi-yeu', cum: 'anh yêu' },
+  { nhom: 'vo-chong-nguoi-yeu', cum: 'người yêu' },
+  { nhom: 'sep-dong-nghiep', cum: 'đồng nghiệp' },
+  { nhom: 'khach-hang-doi-tac', cum: 'đối tác' },
+  { nhom: 'khach-hang-doi-tac', cum: 'khách hàng' },
+  { nhom: 'anh-chi-em-ban-be', cum: 'anh em' },
+  { nhom: 'anh-chi-em-ban-be', cum: 'chị em' },
+  { nhom: 'anh-chi-em-ban-be', cum: 'bạn bè' },
 ]
+
+/** Chỉ từ đầu tiên. null = không đổi nhóm. */
+const TU_DAU: Record<string, string | null> = {
+  sếp: 'sep-dong-nghiep',
+  bố: 'ong-ba-bo-me',
+  mẹ: 'ong-ba-bo-me',
+  ba: 'ong-ba-bo-me',
+  má: 'ong-ba-bo-me',
+  ông: 'ong-ba-bo-me',
+  bà: 'ong-ba-bo-me',
+  nội: 'ong-ba-bo-me',
+  ngoại: 'ong-ba-bo-me',
+  vợ: 'vo-chong-nguoi-yeu',
+  chồng: 'vo-chong-nguoi-yeu',
+  con: 'con-chau',
+  cháu: 'con-chau',
+  anh: 'anh-chi-em-ban-be',
+  chị: 'anh-chi-em-ban-be',
+  em: 'anh-chi-em-ban-be',
+  bạn: 'anh-chi-em-ban-be',
+  khách: 'khach-hang-doi-tac',
+  cô: null,
+  chú: null,
+  bác: null,
+  dì: null,
+  cậu: null,
+  mợ: null,
+  thím: null,
+  thầy: null,
+}
 
 /** Nhóm lời chúc suy từ ô Gửi. Không khớp thì trả null. */
 export function nhomTuTenNguoiNhan(ten: string): string | null {
-  const tu = tachTu(ten)
+  const boDau = !coDau(ten)
+  const tu = tachTu(ten, boDau)
   if (tu.length === 0) return null
-  let tot: { nhom: string; dai: number } | null = null
-  for (const luat of LUAT) {
-    for (const cum of luat.cum) {
-      if (!coCum(tu, cum)) continue
-      const dai = cum.split(' ').length
-      if (!tot || dai > tot.dai) tot = { nhom: luat.nhom, dai }
-    }
+
+  for (const { nhom, cum } of CUM_HAI_TU) {
+    const can = cum
+      .split(' ')
+      .map((p) => khoa(p, boDau))
+      .join(' ')
+    if (coCum(tu, can)) return nhom
   }
-  return tot?.nhom ?? null
+
+  const sep = khoa('sếp', boDau)
+  if (tu.includes(sep)) return 'sep-dong-nghiep'
+
+  const dau = tu[0]
+  for (const [tuKhoa, nhom] of Object.entries(TU_DAU)) {
+    if (khoa(tuKhoa, boDau) === dau) return nhom
+  }
+  return null
 }
