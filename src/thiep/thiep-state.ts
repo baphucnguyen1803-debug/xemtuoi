@@ -31,3 +31,10 @@ export function loadThiepDraft(): ThiepDraft | null {
 export function clearThiepDraft(): void {
   sessionStorage.removeItem(KEY)
 }
+
+/** Chữ mẫu trên thiệp khi ô Gửi còn trống. */
+export const GUI_MAU_XEM_TRUOC = 'Bố mẹ'
+
+export function guiTrenThiep(gui: string): string {
+  return gui.trim() || GUI_MAU_XEM_TRUOC
+}

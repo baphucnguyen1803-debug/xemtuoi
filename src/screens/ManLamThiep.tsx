@@ -12,7 +12,7 @@ import { RIG_IDS, CON_GIAP_TEN, type RigId } from '../lib/rig'
 import { urlConGiapAnh, urlThumbMau } from '../lib/con-giap-anh'
 import { cauChucData, cauChucTheoConGiap, locCauChuc } from '../lib/cau-chuc'
 import { MAU_THIEP_V1, type KhoThiep, type MauThiepId } from '../thiep/types'
-import { loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
+import { guiTrenThiep, loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
 import { canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
 import {
   CANH_BAO_LOI_DAI,
@@ -42,7 +42,7 @@ function khoiPhucTuDraft() {
       mau: 'troi-xanh-mai-vang' as MauThiepId,
       kho: 'story' as KhoThiep,
       rigId: 'mui' as RigId,
-      gui: 'Bố mẹ',
+      gui: '',
       tu: '',
       loiChuc: '',
       tuViet: false,
@@ -135,6 +135,7 @@ export function ManLamThiep() {
     danhSachCau[0]?.noi_dung ||
     cauChucData.cau_chuc[0]?.noi_dung ||
     ''
+  const guiVe = guiTrenThiep(gui)
 
   const cauDoi = cauChucData.cau_doi[cauDoiIdx]
 
@@ -144,12 +145,12 @@ export function ManLamThiep() {
       layoutThiepChu({
         kho,
         mau,
-        gui,
+        gui: guiVe,
         tu,
         loiChuc: tuViet ? loiChuc : loiHienThi,
         measure: measureApprox,
       }),
-    [kho, mau, gui, tu, tuViet, loiChuc, loiHienThi],
+    [kho, mau, guiVe, tu, tuViet, loiChuc, loiHienThi],
   )
   const loiQuaDai = tuViet && layoutChu.loiQuaDai
 
@@ -177,7 +178,7 @@ export function ManLamThiep() {
             mau,
             kho,
             rigId,
-            gui,
+            gui: guiVe,
             tu,
             loiChuc: loiHienThi,
             ve1: mau === 'cau-doi' ? cauDoi?.ve_1 : undefined,
@@ -194,7 +195,7 @@ export function ManLamThiep() {
       cancelled = true
       window.clearTimeout(timer)
     }
-  }, [mau, kho, rigId, gui, tu, loiHienThi, cauDoi, cauDoiIdx])
+  }, [mau, kho, rigId, guiVe, tu, loiHienThi, cauDoi, cauDoiIdx])
 
   function doiCauDoi() {
     setCauDoiIdx((i) => (i + 1) % cauChucData.cau_doi.length)
@@ -422,11 +423,13 @@ export function ManLamThiep() {
           id="gui"
           value={gui}
           maxLength={MAX_TEN}
+          placeholder="VD: Bố mẹ"
           onChange={(e) => {
             setGui(e.target.value)
             setCanhBaoTen('')
           }}
           onPaste={(e) => onTenPaste(e, setGui)}
+          onFocus={(e) => e.target.select()}
           style={inputStyle}
         />
         <p className="muted">
@@ -439,11 +442,13 @@ export function ManLamThiep() {
           id="tu"
           value={tu}
           maxLength={MAX_TEN}
+          placeholder="VD: Phúc"
           onChange={(e) => {
             setTu(e.target.value)
             setCanhBaoTen('')
           }}
           onPaste={(e) => onTenPaste(e, setTu)}
+          onFocus={(e) => e.target.select()}
           style={inputStyle}
         />
         <p className="muted">

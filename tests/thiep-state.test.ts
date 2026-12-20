@@ -1,5 +1,10 @@
 import { describe, expect, it, beforeEach } from 'vitest'
-import { clearThiepDraft, loadThiepDraft, saveThiepDraft } from '../src/thiep/thiep-state'
+import {
+  clearThiepDraft,
+  guiTrenThiep,
+  loadThiepDraft,
+  saveThiepDraft,
+} from '../src/thiep/thiep-state'
 
 class MemoryStorage {
   store = new Map<string, string>()
@@ -59,5 +64,11 @@ describe('thiep draft không dùng URL', () => {
       loiChuc: 'Chúc ông bà năm mới an khang',
     })
     expect(d?.gui.length).toBeLessThanOrEqual(25)
+  })
+
+  it('ô Gửi trống thì thiệp dùng chữ mẫu Bố mẹ', () => {
+    expect(guiTrenThiep('')).toBe('Bố mẹ')
+    expect(guiTrenThiep('   ')).toBe('Bố mẹ')
+    expect(guiTrenThiep('Cô Mai')).toBe('Cô Mai')
   })
 })

@@ -12,7 +12,7 @@ import {
   urlChiaSeThiep,
 } from '../lib/chia-se'
 import { canvasToJpegBlob, canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
-import { loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
+import { guiTrenThiep, loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
 
 const TEN_FILE = 'thiep-tet-2027.jpg'
 const KEY_LAM_THEM = 'xemtuoi-lam-them'
@@ -136,7 +136,7 @@ export function ManGuiThiep() {
           mau: draft.mau,
           kho: draft.kho,
           rigId: draft.rigId,
-          gui: draft.gui,
+          gui: guiTrenThiep(draft.gui),
           tu: draft.tu,
           loiChuc: draft.loiChuc,
           ve1: draft.ve1,

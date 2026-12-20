@@ -6,11 +6,18 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { ManChao } from '../src/screens/ManChao'
 import { ManLamThiep } from '../src/screens/ManLamThiep'
 import { MAU_THIEP_V1 } from '../src/thiep/types'
+import { saveThiepDraft } from '../src/thiep/thiep-state'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
+const { lanVe } = vi.hoisted(() => ({
+  lanVe: [] as Array<{ gui: string; tu: string }>,
+}))
+
 vi.mock('../src/thiep/veThiep', () => ({
-  veThiep: async () => undefined,
+  veThiep: async (_canvas: unknown, input: { gui: string; tu: string }) => {
+    lanVe.push(input)
+  },
   canvasToJpegBlob: async () => new Blob(['jpeg'], { type: 'image/jpeg' }),
   canvasToJpegDataUrl: () => 'data:image/jpeg;base64,xx',
 }))
@@ -37,6 +44,7 @@ async function ve(path: string) {
 
 beforeEach(() => {
   sessionStorage.clear()
+  lanVe.length = 0
 })
 
 afterEach(() => {
@@ -83,5 +91,48 @@ describe('trang đầu và làm thiệp', () => {
       }
     }
     expect(xemTruoc).toBeTruthy()
+  })
+
+  it('ô Gửi và Từ trống, có placeholder, thiệp xem trước dùng Bố mẹ', async () => {
+    await ve('/lam-thiep')
+    const gui = document.querySelector('#gui') as HTMLInputElement
+    const tu = document.querySelector('#tu') as HTMLInputElement
+    expect(gui.value).toBe('')
+    expect(tu.value).toBe('')
+    expect(gui.placeholder).toBe('VD: Bố mẹ')
+    expect(tu.placeholder).toBe('VD: Phúc')
+    for (let i = 0; i < 40 && lanVe.length === 0; i++) {
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 20))
+      })
+    }
+    expect(lanVe.at(-1)?.gui).toBe('Bố mẹ')
+    expect(lanVe.at(-1)?.tu).toBe('')
+  })
+
+  it('ô có chữ từ draft thì focus chọn hết', async () => {
+    saveThiepDraft({
+      mau: 'troi-xanh-mai-vang',
+      kho: 'story',
+      rigId: 'mui',
+      gui: 'Mẹ yêu',
+      tu: 'Phúc',
+      loiChuc: '',
+    })
+    await ve('/lam-thiep')
+    const gui = document.querySelector('#gui') as HTMLInputElement
+    const tu = document.querySelector('#tu') as HTMLInputElement
+    expect(gui.value).toBe('Mẹ yêu')
+    expect(tu.value).toBe('Phúc')
+    await act(async () => {
+      gui.focus()
+    })
+    expect(gui.selectionStart).toBe(0)
+    expect(gui.selectionEnd).toBe(gui.value.length)
+    await act(async () => {
+      tu.focus()
+    })
+    expect(tu.selectionStart).toBe(0)
+    expect(tu.selectionEnd).toBe(tu.value.length)
   })
 })
