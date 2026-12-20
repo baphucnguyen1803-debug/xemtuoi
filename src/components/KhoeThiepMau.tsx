@@ -60,7 +60,15 @@ export function KhoeThiepMau() {
               width={1080}
               height={1920}
               draggable={false}
-              style={{ width: '100%', flex: '0 0 100%', height: 'auto', display: 'block' }}
+              style={{
+                width: '100%',
+                flex: '0 0 100%',
+                height: 'auto',
+                maxHeight: '48vh',
+                objectFit: 'contain',
+                display: 'block',
+                background: 'var(--cream)',
+              }}
             />
           ))}
         </div>

@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import { HeaderLogo } from './components/HeaderLogo'
+import { ScrollToTop } from './components/ScrollToTop'
 import { ManChao } from './screens/ManChao'
 import { ManNamSinh } from './screens/ManNamSinh'
 import { ManNamSinhThang } from './screens/ManNamSinhThang'
@@ -12,6 +13,7 @@ import { CachTinhPage } from './pages/CachTinhPage'
 export default function App() {
   return (
     <div className="app-shell">
+      <ScrollToTop />
       <HeaderLogo />
       <Routes>
         <Route path="/" element={<ManChao />} />

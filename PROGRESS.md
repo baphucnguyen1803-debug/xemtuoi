@@ -14,10 +14,11 @@
 - [x] Review `373ea7b`: snapshot tách khỏi `npm test`; câu đối có lời chúc, tên/chữ ký không đè liễn; bao lì xì chữ trong khung vàng; kính lúp feed không đè trang trí; layout test 6 mẫu × 2 khổ không cần Chrome
 - [x] M5 gửi thiệp: fanpage thật, playlist trống thì ẩn nút; chuẩn bị sẵn file ảnh trước khi share; tải ảnh Android không mở share sheet
 - [x] Review `2b63b8b`: canShare file false thì tải ảnh; trang đầu khoe 3 thiệp mẫu; làm thiệp dùng thumbnail thật và xem trước lớn
+- [x] Review `641267f`: build:pages không dựng lại ảnh mẫu; 2 nút trang đầu nằm trong màn hình đầu; đổi trang thì cuộn về đầu
 
 ## Test / build
 
-- `npm test`: **148/148 pass** (không chạy snapshot)
+- `npm test`: **151/151 pass** (không chạy snapshot)
 - `npm run test:snapshot`: chạy khi `THIEP_SNAPSHOT=1`; thiếu Chrome thì skip
 - `npm run build:pages`: OK — `dist/index.html` tiền tố `/xemtuoi/`, có `404.html` + `.nojekyll`
 - `vite build` + `check-data-mau`: OK

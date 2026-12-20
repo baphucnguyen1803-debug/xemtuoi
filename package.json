@@ -7,7 +7,7 @@
     "dev": "vite",
     "gen:og": "node scripts/gen-og-and-tuoi-pages.mjs",
     "gen:thiep-mau": "node scripts/gen-thiep-mau.mjs",
-    "build": "npm run gen:og && npm run gen:thiep-mau && tsc -p tsconfig.app.json --noEmit && vite build && node scripts/check-data-mau.mjs && node scripts/check-lien-ket.mjs",
+    "build": "npm run gen:og && node scripts/check-thiep-mau.mjs && tsc -p tsconfig.app.json --noEmit && vite build && node scripts/check-data-mau.mjs && node scripts/check-lien-ket.mjs",
     "build:pages": "node scripts/build-pages.mjs",
     "preview": "vite preview",
     "test": "vitest run",

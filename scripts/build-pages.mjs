@@ -25,7 +25,7 @@ function run(cmd, args) {
 }
 
 run('npm', ['run', 'gen:og'])
-run('npm', ['run', 'gen:thiep-mau'])
+run('node', ['scripts/check-thiep-mau.mjs'])
 run('npx', ['tsc', '-p', 'tsconfig.app.json', '--noEmit'])
 run('npx', ['vite', 'build'])
 run('node', ['scripts/check-data-mau.mjs'])

@@ -54,6 +54,7 @@ mkdirSync(outDir, { recursive: true })
 
 const server = await createServer({
   root,
+  base: '/',
   server: { port: 5198, strictPort: true, host: '127.0.0.1' },
   logLevel: 'error',
 })

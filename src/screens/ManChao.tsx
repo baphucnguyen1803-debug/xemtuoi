@@ -22,6 +22,16 @@ export function ManChao() {
         <p className="muted">
           Chọn năm sinh, xem mình đứng đâu trong năm Đinh Mùi, rồi làm thiệp gửi Zalo.
         </p>
+        <Link className="btn-primary" to="/lam-thiep" style={{ textDecoration: 'none', marginTop: 12 }}>
+          Làm thiệp ngay
+        </Link>
+        <Link
+          className="btn-secondary"
+          to="/nam-sinh"
+          style={{ width: '100%', marginTop: 8, minHeight: 48 }}
+        >
+          Xem tuổi 2027
+        </Link>
         <KhoeThiepMau />
         <div className="zodiac-grid" aria-label="12 con giáp">
           {RIG_IDS.map((id) => (
@@ -98,16 +108,6 @@ export function ManChao() {
           <span>Miễn phí, không cần đăng ký, không lưu thông tin của bạn.</span>
         </p>
       </div>
-      <Link className="btn-primary" to="/lam-thiep" style={{ textDecoration: 'none' }}>
-        Làm thiệp ngay
-      </Link>
-      <Link
-        className="btn-secondary"
-        to="/nam-sinh"
-        style={{ width: '100%', marginTop: 8, minHeight: 48 }}
-      >
-        Xem tuổi 2027
-      </Link>
     </main>
   )
 }
