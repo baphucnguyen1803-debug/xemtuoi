@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom'
+import { Pencil } from 'lucide-react'
 import {
   canChiNam,
   lunarYearFromBirth,
@@ -54,15 +55,18 @@ export function ManKetQua() {
 
   return (
     <main className="page-with-sticky">
-      <Link className="btn-secondary" to={urlSuaNamSinh(nam, gioi)}>
-        Sửa năm sinh
-      </Link>
-      <div className="card" style={{ marginTop: 16, textAlign: 'center' }}>
+      <div className="card" style={{ textAlign: 'center' }}>
         <ConGiapView id={rigId} size={180} />
         <h1 style={{ marginTop: 12 }}>
           Tuổi {tenConGiap(lunarYear)} · {canChi} {lunarYear}
         </h1>
-        <p className="muted">Sinh năm {nam} (dương lịch)</p>
+        <p className="muted" style={{ marginBottom: 0 }}>
+          Sinh năm {nam} (dương lịch)
+        </p>
+        <Link className="link-nho" to={urlSuaNamSinh(nam, gioi)}>
+          <Pencil size={18} aria-hidden="true" />
+          Sửa năm sinh
+        </Link>
         {khongNho ? (
           <p className="muted" role="note">
             Bạn chọn &quot;Tôi không nhớ&quot; ngày Tết — kết quả lấy theo năm dương lịch {nam}. Nếu
@@ -73,31 +77,34 @@ export function ManKetQua() {
 
       <ul style={{ listStyle: 'none', padding: 0, margin: '16px 0', display: 'grid', gap: 8 }}>
         <li className="card">
-          <strong>Sao chiếu mệnh 2027</strong>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 8 }}>
+          <div className="muc-tieu-de">
+            <strong>Sao chiếu mệnh 2027</strong>
+            <LaGiButton muc="sao_chieu_menh" />
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 4 }}>
             <span>{sao.ten}</span>
             <MucDoBadge nhan={sao.nhan} mucDo={sao.mucDo} />
           </div>
-          <div style={{ marginTop: 8 }}>
-            <LaGiButton muc="sao_chieu_menh" />
-          </div>
         </li>
         <li className="card">
-          <strong>Thái Tuế 2027</strong>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 8 }}>
+          <div className="muc-tieu-de">
+            <strong>Thái Tuế 2027</strong>
+            <LaGiButton muc="thai_tue" />
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 4 }}>
             <span>{thaiTue.tomTat}</span>
             <MucDoBadge nhan={thaiTue.nhan} mucDo={thaiTue.mucDo} />
           </div>
-          <p className="muted" style={{ marginTop: 8 }}>
+          <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
             {thaiTue.giaiThich}
           </p>
-          <div style={{ marginTop: 8 }}>
-            <LaGiButton muc="thai_tue" />
-          </div>
         </li>
         <li className="card">
-          <strong>Tam Tai</strong>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 8 }}>
+          <div className="muc-tieu-de">
+            <strong>Tam Tai</strong>
+            <LaGiButton muc="tam_tai" />
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 4 }}>
             <span>{tamTai.gapTamTai ? 'Đang trong chu kỳ' : 'Không gặp năm này'}</span>
             <MucDoBadge nhan={tamTai.nhan} mucDo={tamTai.mucDo} />
           </div>
@@ -106,9 +113,6 @@ export function ManKetQua() {
               Tam Tai tiếp theo: {tamTai.namTamTai[0]}–{tamTai.namTamTai[2]}
             </p>
           ) : null}
-          <div style={{ marginTop: 8 }}>
-            <LaGiButton muc="tam_tai" />
-          </div>
         </li>
         <li className="card">
           <strong>Màu hợp mệnh</strong>
@@ -133,8 +137,6 @@ export function ManKetQua() {
 
       <p className="disclaimer card">{DISCLAIMER}</p>
 
-      <DongNguonTongHop search={params.toString()} />
-
       <Link
         className="btn-secondary"
         to={`/xem-them?${params.toString()}`}
@@ -142,6 +144,8 @@ export function ManKetQua() {
       >
         Xem thêm về tuổi của bạn
       </Link>
+
+      <DongNguonTongHop search={params.toString()} />
 
       <ThanhDinhDay className="sticky-cta">
         <Link className="btn-primary" to="/lam-thiep" style={{ textDecoration: 'none', marginTop: 0 }}>

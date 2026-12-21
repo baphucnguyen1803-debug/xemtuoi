@@ -964,52 +964,141 @@ button.bd-muc:focus-visible {
   animation: none;
 }
 
-/* Viền theo quan hệ (kèm chú thích chữ, không chỉ dựa màu) */
-.bd-v-tam {
-  border: 3px solid var(--green);
-}
-
-.bd-v-nhi {
-  border: 3px solid var(--blue);
-}
-
-.bd-v-xung {
-  border: 3px dashed var(--red);
-}
-
-.bd-v-hai {
-  border: 3px dotted var(--orange);
-}
-
 .bd-chon {
   background: var(--cream-dam);
   outline: 3px solid var(--navy);
   outline-offset: 2px;
 }
 
-.bd-chuthich {
-  list-style: none;
-  margin: 12px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px 8px;
-  font-size: 17px;
-  font-weight: 600;
+/* "Xem cả vòng": chip lọc quan hệ, tuổi thuộc nhóm phóng to + viền màu + nối với bạn, tuổi khác mờ */
+.bd-vong {
+  --mau-quan-he: var(--navy);
 }
 
-.bd-chuthich li {
-  display: flex;
+.bd-loc-tam-hop {
+  --mau-quan-he: var(--green);
+}
+
+.bd-loc-nhi-hop {
+  --mau-quan-he: var(--blue);
+}
+
+.bd-loc-xung {
+  --mau-quan-he: var(--red);
+}
+
+.bd-loc-hai {
+  --mau-quan-he: var(--orange);
+}
+
+.bd-loc-thai-tue {
+  --mau-quan-he: var(--navy);
+}
+
+.bd-mo {
+  opacity: 0.25;
+  transition: opacity 200ms ease;
+}
+
+.bd-muc {
+  transition: opacity 200ms ease;
+}
+
+.bd-hinh.bd-lien {
+  transform: scale(1.3);
+  border: 3px solid var(--mau-quan-he);
+  box-shadow:
+    0 0 0 3px var(--white),
+    0 0 14px 6px var(--mau-quan-he);
+  transition: transform 200ms ease;
+}
+
+.bd-day {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.bd-day-duong {
+  stroke: var(--mau-quan-he);
+  stroke-width: 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bd-loc-xung .bd-day-duong {
+  stroke-dasharray: 10 8;
+}
+
+.bd-loc-hai .bd-day-duong {
+  stroke-dasharray: 2 8;
+}
+
+.bd-chip-hang {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.bd-chip {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 2px solid var(--teal);
+  border-radius: var(--radius-btn);
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
 }
 
-.bd-mau-vien {
-  flex: 0 0 24px;
-  height: 24px;
+.bd-chip-ghi {
+  font-weight: 500;
+}
+
+.bd-chip-cham {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: var(--white);
-  box-sizing: border-box;
+  background: var(--navy);
+}
+
+.bd-chip-tam-hop .bd-chip-cham {
+  background: var(--green);
+}
+
+.bd-chip-nhi-hop .bd-chip-cham {
+  background: var(--blue);
+}
+
+.bd-chip-xung .bd-chip-cham {
+  background: var(--red);
+}
+
+.bd-chip-hai .bd-chip-cham {
+  background: var(--orange);
+}
+
+.bd-chip[aria-pressed='true'] {
+  background: var(--cream-dam);
+  border: 3px solid var(--navy);
+  padding: 5px 11px;
+}
+
+.bd-chip:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
 }
 
 /* Hình bước 3 */
@@ -1661,4 +1750,326 @@ button.bd-muc:focus-visible {
   .mt-lop {
     display: none;
   }
+
+  .hop-giai-thich {
+    animation: none;
+  }
+
+  .bd-mo,
+  .bd-muc,
+  .bd-hinh.bd-lien {
+    transition: none;
+  }
+
+  .ct-tl .ct-dai-truoc,
+  .ct-tl .ct-co {
+    transition: none;
+  }
+}
+
+
+/* ——— Nút Định nghĩa (icon Info) và hộp giải thích dưới đáy ——— */
+.la-gi-nut {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--teal);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.la-gi-nut:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.muc-tieu-de {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+}
+
+.muc-tieu-de > strong {
+  font-size: 18px;
+}
+
+.hop-lop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(31, 58, 104, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hop-giai-thich {
+  width: 100%;
+  max-width: 480px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 20px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-radius: 16px 16px 0 0;
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 -8px 24px rgba(31, 58, 104, 0.25);
+  animation: hop-len 220ms ease-out;
+}
+
+.hop-tieu-de {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.hop-noi-dung {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.hop-dong {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+@keyframes hop-len {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+/* Liên kết chữ nhỏ có icon: "Sửa năm sinh", "Cách tính" */
+.link-nho,
+.link-cach-tinh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.link-nho {
+  text-decoration: underline;
+  text-decoration-color: var(--teal);
+  text-underline-offset: 3px;
+}
+
+.link-cach-tinh:hover,
+.link-cach-tinh:focus-visible,
+.link-nho:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link-nho:focus-visible,
+.link-cach-tinh:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Tiêu đề thẻ mở / đóng: không viền, không giống nút hành động */
+.acc-nut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.acc-nut:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.acc-nut .acc-mo {
+  transform: rotate(180deg);
+}
+
+/* ——— Cách tính: thanh năm âm lịch (hai đầu có con giáp) và nhóm Tam Tai ——— */
+.ct-tl {
+  margin-top: 4px;
+}
+
+.ct-tl-dau {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.ct-tl-nam {
+  text-align: left;
+}
+
+.ct-tl-nam-sau {
+  text-align: right;
+}
+
+.ct-tl-nam .ct-anh {
+  margin: 0 0 4px;
+}
+
+.ct-tl-nam-sau .ct-anh {
+  margin-left: auto;
+}
+
+.ct-tl-nam .ct-dong,
+.ct-tl-nam .ct-ghi {
+  margin-bottom: 0;
+}
+
+.ct-tl .ct-dai {
+  margin: 36px 4px 44px;
+}
+
+.ct-ban-cham::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: -19px;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 2px var(--navy);
+}
+
+.ct-tl .ct-dai-truoc,
+.ct-tl .ct-co {
+  transition:
+    left 700ms ease-out,
+    width 700ms ease-out;
+}
+
+.ct-ban-cham {
+  position: absolute;
+  top: 100%;
+  width: 0;
+  height: 0;
+}
+
+.ct-ban-nhan {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  transform: translateX(-50%);
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.ct-ban-nhan::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top: 0;
+  border-bottom-color: var(--navy);
+}
+
+.ct-tl .ct-dai-chu {
+  gap: 8px;
+  align-items: center;
+}
+
+.ct-tet-chu {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.ct-nhom-tt {
+  padding: 10px 12px;
+  border-radius: var(--radius-card);
+  border: 2px solid var(--xam-nhat);
+  background: var(--white);
+}
+
+.ct-nhom-tt + .ct-nhom-tt,
+.ct-nhom-khac {
+  margin-top: 8px;
+}
+
+.ct-nhom-khac {
+  display: grid;
+  gap: 8px;
+}
+
+.ct-nhom-tt .ct-ba-anh {
+  display: flex;
+  gap: 12px;
+  margin: 4px 0 8px;
+}
+
+.ct-tt-con {
+  display: grid;
+  justify-items: center;
+}
+
+.ct-tt-con .ct-ghi {
+  margin: 0;
+  font-weight: 700;
+}
+
+.ct-nhom-tt .ct-thanh {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.ct-nhom-tt .ct-nam {
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 2px;
+  line-height: 1.25;
+}
+
+.ct-nam-chi {
+  font-weight: 600;
+}
+
+.ct-xem-khac {
+  margin-top: 8px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ct-xem-khac .acc-mo {
+  transform: rotate(180deg);
 }

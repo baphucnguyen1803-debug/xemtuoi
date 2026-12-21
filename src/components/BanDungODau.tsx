@@ -6,6 +6,7 @@ import { MucDoBadge } from './MucDoBadge'
 import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { CON_GIAP_TEN, RIG_IDS, type RigId } from '../lib/rig'
 import { gocTrenVong } from '../lib/quan-he-mui'
+import { cauQuanHeVoiBan, tuoiTheoQuanHe, type KieuQuanHe } from '../lib/quan-he-dia-chi'
 import { quanHeDoiThuong, type KieuHinh, type NhanDoiThuong } from '../lib/ban-va-nam-de'
 
 const SO_BUOC = 3
@@ -98,14 +99,6 @@ function HinhQuanHe({ kieu, rigId }: { kieu: KieuHinh; rigId: RigId }) {
   return <Cap a={rigId} b="mui" Icon={icon[kieu] ?? ArrowLeftRight} />
 }
 
-function vien(kieu: KieuHinh): string {
-  if (kieu === 'tam-hop') return 'bd-v-tam'
-  if (kieu === 'nhi-hop') return 'bd-v-nhi'
-  if (kieu === 'doi-dien') return 'bd-v-xung'
-  if (kieu === 'lech-nhip') return 'bd-v-hai'
-  return ''
-}
-
 /**
  * Nhãn đặt phía ngoài vòng, theo hướng từ tâm ra con giáp, cách mép con giáp đủ xa
  * để không đè con giáp kế bên (khoảng cách = bán kính con giáp + nửa nhãn theo hướng đó).
@@ -130,31 +123,61 @@ type VongProps = {
   rigId: RigId
   quay?: boolean
   chon?: RigId | null
-  hienVien?: boolean
   onChon?: (id: RigId) => void
+  /** Quan hệ đang lọc ("Xem cả vòng"): tuổi thuộc quan hệ được phóng to và nối với bạn, tuổi khác mờ đi. */
+  loc?: KieuQuanHe | null
+  /** Chạm vào nền vòng (không trúng con giáp nào). */
+  onNen?: () => void
 }
 
-function Vong({ noiBat, rigId, quay, chon, hienVien, onChon }: VongProps) {
+/** Toạ độ tâm con giáp trên vòng, theo phần trăm của khung vuông (0–100). */
+function toaDoVong(id: RigId): [number, number] {
+  const a = gocTrenVong(id)
+  return [50 + 32 * Math.cos(a), 50 + 32 * Math.sin(a)]
+}
+
+function Vong({ noiBat, rigId, quay, chon, onChon, loc, onNen }: VongProps) {
+  const sang = loc ? new Set<RigId>([...tuoiTheoQuanHe(rigId, loc)]) : null
+  const noi = loc && loc !== 'thai-tue' ? [...tuoiTheoQuanHe(rigId, loc)].filter((x) => x !== rigId) : []
+  const [bx, by] = toaDoVong(rigId)
   return (
-    <div className={`bd-vong${quay ? ' bd-quay' : ''}`}>
+    <div
+      className={`bd-vong${quay ? ' bd-quay' : ''}${loc ? ` bd-loc bd-loc-${loc}` : ''}`}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onNen?.()
+      }}
+    >
+      {noi.length > 0 ? (
+        <svg className="bd-day" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          {noi.map((id) => {
+            const [x, y] = toaDoVong(id)
+            return <line key={id} className="bd-day-duong" x1={bx} y1={by} x2={x} y2={y} />
+          })}
+        </svg>
+      ) : null}
       {RIG_IDS.map((id) => {
+        const [px, py] = toaDoVong(id)
         const a = gocTrenVong(id)
         const style: CSSProperties = {
-          left: `${50 + 32 * Math.cos(a)}%`,
-          top: `${50 + 32 * Math.sin(a)}%`,
-          zIndex: noiBat === id ? 4 : chon === id ? 3 : undefined,
+          left: `${px}%`,
+          top: `${py}%`,
+          zIndex: noiBat === id ? 4 : chon === id ? 3 : loc && sang?.has(id) ? 2 : undefined,
         }
-        const kieu = quanHeDoiThuong(id).kieuHinh
+        const laBan = loc ? id === rigId : false
+        const trongNhom = !!loc && !!sang?.has(id) && id !== rigId
+        const mo = !!loc && !trongNhom && id !== rigId
         const cls = [
           'bd-hinh',
           noiBat === id && id === 'mui' ? 'bd-sang' : '',
           noiBat === id && id !== 'mui' ? 'bd-ban' : '',
-          hienVien ? vien(kieu) : '',
+          laBan ? 'bd-ban' : '',
+          trongNhom ? 'bd-lien' : '',
           chon === id ? 'bd-chon' : '',
         ]
           .filter(Boolean)
           .join(' ')
         const nhan = id === 'mui' && noiBat === 'mui' ? 'Năm Dê' : noiBat === id && id !== 'mui' ? 'Bạn' : ''
+        const trangThai = laBan ? 'ban' : trongNhom ? 'sang' : mo ? 'mo' : undefined
         const trong = (
           <>
             <span className="bd-nguoc">
@@ -173,8 +196,10 @@ function Vong({ noiBat, rigId, quay, chon, hienVien, onChon }: VongProps) {
           <button
             key={id}
             type="button"
-            className="bd-muc"
+            className={`bd-muc${mo ? ' bd-mo' : ''}`}
             style={style}
+            data-rig={id}
+            data-trang-thai={trangThai}
             aria-label={`Tuổi ${CON_GIAP_TEN[id]}${id === rigId ? ' (bạn)' : ''}`}
             aria-pressed={chon === id}
             onClick={() => onChon(id)}
@@ -182,7 +207,15 @@ function Vong({ noiBat, rigId, quay, chon, hienVien, onChon }: VongProps) {
             {trong}
           </button>
         ) : (
-          <span key={id} className="bd-muc" style={style} role="img" aria-label={`Tuổi ${CON_GIAP_TEN[id]}`}>
+          <span
+            key={id}
+            className={`bd-muc${mo ? ' bd-mo' : ''}`}
+            style={style}
+            data-rig={id}
+            data-trang-thai={trangThai}
+            role="img"
+            aria-label={`Tuổi ${CON_GIAP_TEN[id]}`}
+          >
             {trong}
           </span>
         )
@@ -191,11 +224,13 @@ function Vong({ noiBat, rigId, quay, chon, hienVien, onChon }: VongProps) {
   )
 }
 
-const CHU_VIEN: Array<{ cls: string; ten: string }> = [
-  { cls: 'bd-v-tam', ten: 'Hội bạn thân' },
-  { cls: 'bd-v-nhi', ten: 'Cặp đôi hợp' },
-  { cls: 'bd-v-xung', ten: 'Đối nhau' },
-  { cls: 'bd-v-hai', ten: 'Dễ lệch nhịp' },
+/** Hàng chip lọc quan hệ trong "Xem cả vòng". Mỗi chip có chữ, màu chỉ là phụ. */
+const CHIP_QUAN_HE: Array<{ kieu: KieuQuanHe; ten: string; ghi: string }> = [
+  { kieu: 'tam-hop', ten: 'Hội bạn thân', ghi: 'tam hợp' },
+  { kieu: 'nhi-hop', ten: 'Cặp đôi hợp', ghi: 'nhị hợp' },
+  { kieu: 'xung', ten: 'Đối nhau', ghi: 'xung' },
+  { kieu: 'hai', ten: 'Hại', ghi: '' },
+  { kieu: 'thai-tue', ten: 'Thái Tuế 2027', ghi: '' },
 ]
 
 /**
@@ -205,11 +240,11 @@ const CHU_VIEN: Array<{ cls: string; ten: string }> = [
 export function BanDungODau({ rigId }: { rigId: RigId }) {
   const [buoc, setBuoc] = useState(0)
   const [xemVong, setXemVong] = useState(false)
-  const [chon, setChon] = useState<RigId>(rigId)
+  const [chon, setChon] = useState<RigId | null>(null)
+  const [loc, setLoc] = useState<KieuQuanHe | null>(null)
   const cham = useRef<{ x: number; y: number } | null>(null)
   const tenBan = CON_GIAP_TEN[rigId]
   const qh = quanHeDoiThuong(rigId)
-  const qhChon = quanHeDoiThuong(chon, chon === rigId ? 'ban' : 'tuoi')
 
   function tiep() {
     setBuoc((b) => Math.min(SO_BUOC - 1, b + 1))
@@ -237,20 +272,40 @@ export function BanDungODau({ rigId }: { rigId: RigId }) {
     return (
       <div className="bd">
         <h3 className="bd-tieu-de">Cả vòng 12 con giáp</h3>
-        <p className="bd-chu">Chạm một con giáp để xem quan hệ với năm Dê.</p>
-        <Vong rigId={rigId} noiBat={rigId} chon={chon} hienVien onChon={setChon} />
-        <ul className="bd-chuthich" aria-label="Chú thích vien">
-          {CHU_VIEN.map((c) => (
-            <li key={c.cls}>
-              <span className={`bd-mau-vien ${c.cls}`} aria-hidden="true" />
-              {c.ten}
-            </li>
+        <p className="bd-chu">Chạm một nhóm để xem tuổi nào hợp hay xung với bạn.</p>
+        <div className="bd-chip-hang" role="group" aria-label="Lọc theo quan hệ với tuổi của bạn">
+          {CHIP_QUAN_HE.map((c) => (
+            <button
+              key={c.kieu}
+              type="button"
+              className={`bd-chip bd-chip-${c.kieu}`}
+              aria-pressed={loc === c.kieu}
+              onClick={() => setLoc((cur) => (cur === c.kieu ? null : c.kieu))}
+            >
+              <span className="bd-chip-cham" aria-hidden="true" />
+              <span>
+                {c.ten}
+                {c.ghi ? <span className="bd-chip-ghi"> ({c.ghi})</span> : null}
+              </span>
+            </button>
           ))}
-        </ul>
+        </div>
+        <Vong
+          rigId={rigId}
+          noiBat={rigId}
+          chon={chon}
+          loc={loc}
+          onChon={setChon}
+          onNen={() => setLoc(null)}
+        />
         <div className="bd-the" aria-live="polite">
-          <p className="bd-cau">{qhChon.cau}</p>
-          {qhChon.cauPhu ? <p className="bd-chu">{qhChon.cauPhu}</p> : null}
-          <NhanQuanHe nhan={qhChon.nhan} />
+          {chon ? (
+            <p className="bd-cau">{cauQuanHeVoiBan(rigId, chon)}</p>
+          ) : (
+            <p className="bd-chu" style={{ marginBottom: 0 }}>
+              Chạm một con giáp để đọc quan hệ của tuổi đó với bạn.
+            </p>
+          )}
         </div>
         <div className="bd-nut">
           <button type="button" className="btn-secondary" onClick={() => setXemVong(false)}>
@@ -330,7 +385,8 @@ export function BanDungODau({ rigId }: { rigId: RigId }) {
             type="button"
             className="btn-secondary bd-tiep"
             onClick={() => {
-              setChon(rigId)
+              setChon(null)
+              setLoc(null)
               setXemVong(true)
             }}
           >

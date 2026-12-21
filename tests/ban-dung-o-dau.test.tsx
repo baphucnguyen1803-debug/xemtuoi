@@ -49,13 +49,14 @@ describe('Bạn đứng ở đâu: 3 bước', () => {
     expect(h.textContent).toContain('Bạn và năm Dê')
     expect(h.textContent).toContain('hội bạn thân')
     expect(h.textContent).toContain('Tốt')
-    expect(h.textContent).toContain('Định nghĩa')
+    expect(h.querySelector('button.la-gi-nut[aria-label^="Định nghĩa: "]')).toBeTruthy()
     await bam(h, 'Xem cả vòng')
     const ngua = h.querySelector('button[aria-label="Tuổi Ngọ"]') as HTMLButtonElement
     await act(async () => {
       ngua.click()
     })
-    expect(h.textContent).toContain('Tuổi Ngọ và năm Dê là cặp đôi hợp nhau')
+    // Mão (người xem) và Ngọ: không nhóm, không nhị hợp, không xung, không hại
+    expect(h.querySelector('.bd-cau')?.textContent).toContain('Tuổi Ngọ và bạn (tuổi Mão) không có quan hệ đặc biệt')
   })
 
   it('mọi tuổi cùng một khuôn câu: có nhãn Tốt/Trung bình/Lưu ý và kết luận sau dấu —', () => {

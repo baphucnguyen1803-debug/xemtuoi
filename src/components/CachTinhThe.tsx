@@ -1,13 +1,12 @@
-import type { ReactNode } from 'react'
-import { ArrowRight, ChevronDown, Star } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
+import { ChevronDown, Star } from 'lucide-react'
 import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { CON_GIAP_TEN, type RigId } from '../lib/rig'
 import { tuoiData } from '../lib/tuoi-data'
-import { chuKyTamTai } from '../lib/tam-tai'
 import { mauHopTheoNamAm } from '../lib/menh-mau'
 import { canVienXam, hexMau } from '../lib/mau-swatch'
 import { useDaThay, useDemSo } from '../lib/chuyen-dong'
-import type { ViDuCachTinh } from '../lib/cach-tinh-vi-du'
+import { viTriBanTrenThanh, viTriTrenThanh, type ViDuCachTinh } from '../lib/cach-tinh-vi-du'
 import type { GioiTinh } from '../lib/sao-chieu-menh'
 
 /** Khung chung: tiêu đề + 1 câu dẫn (≤ 2 dòng) + hình minh hoạ. */
@@ -37,47 +36,60 @@ function Anh({ id, size = 56 }: { id: RigId; size?: number }) {
 
 /* ————— 1. Năm âm lịch và con giáp ————— */
 export function TheAmLich({ vd }: { vd: ViDuCachTinh }) {
-  const { namSinh, tet, truocTet, caNhan } = vd
-  const dau = new Date(namSinh, 0, 1).getTime()
-  const cuoi = new Date(namSinh, 11, 31).getTime()
-  const tiLe = Math.min(94, Math.max(6, ((new Date(namSinh, tet.month - 1, tet.day).getTime() - dau) / (cuoi - dau)) * 100))
+  const { namSinh, tet, caNhan } = vd
+  const [ref, thay] = useDaThay<HTMLDivElement>()
+  const tiLeTet = viTriTrenThanh(namSinh, tet.day, tet.month)
+  const tiLeBan = viTriBanTrenThanh(vd)
+  const ngayTet = `${tet.day}/${tet.month}`
+  const hienTet = thay ? tiLeTet : 0
   return (
     <The
       id="am-lich"
       tieuDe="Năm âm lịch và con giáp"
-      dan={`Con giáp đổi vào mùng 1 Tết, không phải ngày 1/1. Năm ${namSinh}, mùng 1 Tết rơi vào ${tet.day}/${tet.month}.`}
+      dan={`Con giáp đổi vào mùng 1 Tết, không phải ngày 1/1. Năm ${namSinh}, mùng 1 Tết rơi vào ${ngayTet}.`}
     >
-      <div className="ct-dai" role="img" aria-label={`Năm ${namSinh}: mùng 1 Tết là ngày ${tet.day}/${tet.month}`}>
-        <span className="ct-dai-truoc" style={{ width: `${tiLe}%` }} />
-        <span className="ct-co" style={{ left: `${tiLe}%` }}>
-          <Star size={20} aria-hidden="true" />
-        </span>
-      </div>
-      <div className="ct-dai-chu">
-        <span>1/1</span>
-        <span>31/12</span>
-      </div>
-      <div className="ct-hang-nam">
-        <div className={`ct-nam-hang${caNhan && !truocTet ? ' ct-o-ban' : ''}`}>
-          <p className="ct-dong">Sinh từ mùng 1 Tết</p>
-          <ArrowRight size={28} aria-hidden="true" />
-          <div className="ct-ket-qua">
-            <Anh id={vd.namSauTet.rigId} size={48} />
-            <p className="ct-ghi">{vd.namSauTet.canChi}</p>
+      <div
+        ref={ref}
+        className="ct-tl"
+        role="img"
+        aria-label={`Năm ${namSinh}: trước mùng 1 Tết (${ngayTet}) là năm ${vd.namTruoc.canChi}, từ mùng 1 Tết là năm ${vd.namSauTet.canChi}`}
+      >
+        <div className="ct-tl-dau">
+          <div className="ct-tl-nam">
+            <Anh id={vd.namTruoc.rigId} size={56} />
+            <p className="ct-dong">{vd.namTruoc.canChi}</p>
+            <p className="ct-ghi">Trước mùng 1 Tết</p>
+          </div>
+          <div className="ct-tl-nam ct-tl-nam-sau">
+            <Anh id={vd.namSauTet.rigId} size={56} />
+            <p className="ct-dong">{vd.namSauTet.canChi}</p>
+            <p className="ct-ghi">Từ mùng 1 Tết</p>
           </div>
         </div>
-        <div className={`ct-nam-hang${caNhan && truocTet ? ' ct-o-ban' : ''}`}>
-          <p className="ct-dong">Sinh trước mùng 1 Tết</p>
-          <ArrowRight size={28} aria-hidden="true" />
-          <div className="ct-ket-qua">
-            <Anh id={vd.namTruoc.rigId} size={48} />
-            <p className="ct-ghi">{vd.namTruoc.canChi}</p>
-          </div>
+        <div className="ct-dai" data-tet={tiLeTet.toFixed(1)}>
+          <span className="ct-dai-truoc" style={{ width: `${hienTet}%` }} />
+          <span className="ct-co" style={{ left: `${hienTet}%` }}>
+            <Star size={20} aria-hidden="true" />
+          </span>
+          {tiLeBan != null ? (
+            <span className="ct-ban-cham" style={{ left: `${tiLeBan}%` }}>
+              <span className="ct-ban-nhan">Bạn</span>
+            </span>
+          ) : null}
+        </div>
+        <div className="ct-dai-chu">
+          <span>1/1</span>
+          <span className="ct-tet-chu">
+            <Star size={16} aria-hidden="true" /> Mùng 1 Tết: {ngayTet}
+          </span>
+          <span>31/12</span>
         </div>
       </div>
       <p className="ct-ghi">
         {caNhan
-          ? `Bạn sinh năm ${namSinh}, ${truocTet ? 'trước' : 'từ'} mùng 1 Tết: tuổi ${CON_GIAP_TEN[vd.rigId]}.`
+          ? vd.khongNho
+            ? `Bạn chưa nhớ tháng sinh, nên tính theo năm dương lịch ${namSinh}: tuổi ${CON_GIAP_TEN[vd.rigId]}.`
+            : `Bạn sinh năm ${namSinh}, ${vd.truocTet ? 'trước' : 'từ'} mùng 1 Tết: tuổi ${CON_GIAP_TEN[vd.rigId]}.`
           : 'Sinh trước mùng 1 Tết thì lùi về con giáp của năm trước.'}
       </p>
     </The>
@@ -211,57 +223,73 @@ export function TheThaiTue({ vd }: { vd: ViDuCachTinh }) {
 }
 
 /* ————— 4. Tam Tai ————— */
-const NAM_THANH = Array.from({ length: 12 }, (_, i) => 2025 + i)
+type NhomTamTaiData = (typeof tuoiData.tam_tai.nhom)[number]
+
+function NhomTamTai({ g, laBan, vd }: { g: NhomTamTaiData; laBan: boolean; vd: ViDuCachTinh }) {
+  return (
+    <div className={`ct-nhom-tt${laBan ? ' ct-o-ban' : ''}`}>
+      <p className="ct-dong">
+        Tam Tai {g.nam[0]}–{g.nam[2]}
+        {laBan ? (vd.caNhan ? ' (nhóm của bạn)' : ` (ví dụ tuổi ${CON_GIAP_TEN[vd.rigId]})`) : ''}
+      </p>
+      <p className="ct-ba-anh" aria-label="Ba con giáp của nhóm">
+        {g.members.map((m) => (
+          <span key={m} className="ct-tt-con">
+            <Anh id={m} size={52} />
+            <span className="ct-ghi">{CON_GIAP_TEN[m]}</span>
+          </span>
+        ))}
+      </p>
+      <div className="ct-thanh" role="list" aria-label={`Ba năm Tam Tai ${g.nam[0]} đến ${g.nam[2]}`}>
+        {g.nam.map((n, i) => (
+          <span
+            key={n}
+            role="listitem"
+            className={`ct-nam ct-nam-tt${n === 2027 ? ' ct-nam-xem' : ''}`}
+            aria-label={`Năm ${g.nam_chi[i]} ${n}${n === 2027 ? ', năm xem' : ''}`}
+          >
+            {n === 2027 ? <Star size={16} aria-hidden="true" /> : null}
+            <span className="ct-nam-chi">{g.nam_chi[i]}</span>
+            {n}
+          </span>
+        ))}
+      </div>
+      <p className="ct-ghi" style={{ marginBottom: 0 }}>
+        {(g.nam as number[]).includes(2027) ? 'Năm 2027 nằm trong 3 năm này.' : 'Năm 2027 không nằm trong 3 năm này.'}
+      </p>
+    </div>
+  )
+}
 
 export function TheTamTai({ vd }: { vd: ViDuCachTinh }) {
+  const [xemKhac, setXemKhac] = useState(false)
   const nhom = tuoiData.tam_tai.nhom
   const nhomBan = nhom.find((g) => (g.members as string[]).includes(vd.rigId))!
-  const chuKy = chuKyTamTai(nhomBan.nam[0], 2027)
+  const khac = nhom.filter((g) => g !== nhomBan)
   return (
     <The
       id="tam-tai"
       tieuDe="Tam Tai"
       dan="Mỗi nhóm ba con giáp gặp Tam Tai ba năm liền, 12 năm lặp lại một lần."
     >
-      <ul className="ct-ds">
-        {nhom.map((g) => {
-          const ky = chuKyTamTai(g.nam[0], 2027)
-          const laBan = g === nhomBan
-          return (
-            <li key={g.members.join('-')} className={`ct-hang${laBan && vd.caNhan ? ' ct-o-ban' : ''}`}>
-              <span className="ct-ba-anh">
-                {g.members.map((m) => (
-                  <Anh key={m} id={m} size={44} />
-                ))}
-              </span>
-              <div>
-                <p className="ct-dong">
-                  {ky[0]}–{ky[2]}
-                  {laBan && vd.caNhan ? ' (bạn)' : ''}
-                </p>
-              </div>
-            </li>
-          )
-        })}
-      </ul>
-      <p className="ct-ghi">{vd.caNhan ? 'Nhóm của bạn' : `Ví dụ nhóm tuổi ${CON_GIAP_TEN[vd.rigId]}`}: Tam Tai {chuKy[0]}–{chuKy[2]}.</p>
-      <div className="ct-thanh" role="list" aria-label="Thanh 12 năm từ 2025 đến 2036">
-        {NAM_THANH.map((n) => {
-          const tt = n >= chuKy[0] && n <= chuKy[2]
-          return (
-            <span
-              key={n}
-              role="listitem"
-              className={`ct-nam${tt ? ' ct-nam-tt' : ''}${n === 2027 ? ' ct-nam-xem' : ''}`}
-              aria-label={`${n}${tt ? ', năm Tam Tai' : ''}${n === 2027 ? ', năm xem' : ''}`}
-            >
-              {n === 2027 ? <Star size={16} aria-hidden="true" /> : null}
-              {n}
-            </span>
-          )
-        })}
-      </div>
-      <p className="ct-ghi">Ô tô đậm: 3 năm Tam Tai. Ô có sao: năm 2027.</p>
+      <NhomTamTai g={nhomBan} laBan vd={vd} />
+      <button
+        type="button"
+        className="link-nho ct-xem-khac"
+        aria-expanded={xemKhac}
+        aria-controls="tam-tai-khac"
+        onClick={() => setXemKhac((v) => !v)}
+      >
+        {xemKhac ? 'Ẩn các nhóm khác' : 'Xem các nhóm khác'}
+        <ChevronDown size={18} aria-hidden="true" className={xemKhac ? 'acc-mo' : undefined} />
+      </button>
+      {xemKhac ? (
+        <div id="tam-tai-khac" className="ct-nhom-khac">
+          {khac.map((g) => (
+            <NhomTamTai key={g.members.join('-')} g={g} laBan={false} vd={vd} />
+          ))}
+        </div>
+      ) : null}
     </The>
   )
 }

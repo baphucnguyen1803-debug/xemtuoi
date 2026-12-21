@@ -17,6 +17,12 @@ export type ViDuCachTinh = {
   gioi: GioiTinh | null
   /** Người xem sinh trước mùng 1 Tết của năm dương lịch đó. */
   truocTet: boolean
+  /** Người xem chọn "sinh từ tháng 3 trở đi". */
+  thang3: boolean
+  /** Người xem chọn "Tôi không nhớ" (không biết tháng). */
+  khongNho: boolean
+  /** Đã biết tháng sinh (đã chọn trước/sau Tết hoặc từ tháng 3). */
+  bietThang: boolean
   lunarYear: number
   rigId: RigId
   canChi: string
@@ -28,6 +34,10 @@ export type ViDuCachTinh = {
   tuoiMu: number
   du: number
   nap: NapAmKetQua
+}
+
+function khongRo2(params: URLSearchParams): boolean {
+  return params.get('thang3') !== '1' && params.get('khongNho') === '1'
 }
 
 export function viDuCachTinh(params: URLSearchParams): ViDuCachTinh {
@@ -46,6 +56,9 @@ export function viDuCachTinh(params: URLSearchParams): ViDuCachTinh {
     namSinh,
     gioi,
     truocTet,
+    thang3: caNhan && params.get('thang3') === '1',
+    khongNho: caNhan && params.get('thang3') !== '1' && params.get('khongNho') === '1',
+    bietThang: caNhan && !khongRo2(params) && (params.get('thang3') === '1' || params.get('truocTet') != null),
     lunarYear,
     rigId: rigIdFromLunarYear(lunarYear),
     canChi: canChiNam(lunarYear).canChi,
@@ -64,4 +77,32 @@ export function viDuCachTinh(params: URLSearchParams): ViDuCachTinh {
     du: duTuoiMu(tm),
     nap: napAmTuNamAm(lunarYear),
   }
+}
+
+/** Số ngày từ 1/1 tới ngày (d/m) của năm `nam` (1/1 = 0). */
+export function ngayTrongNam(nam: number, ngay: number, thang: number): number {
+  return Math.round((Date.UTC(nam, thang - 1, ngay) - Date.UTC(nam, 0, 1)) / 86400000)
+}
+
+export function soNgayTrongNam(nam: number): number {
+  return (nam % 4 === 0 && nam % 100 !== 0) || nam % 400 === 0 ? 366 : 365
+}
+
+/** Vị trí (0–100) của một ngày trên thanh 1/1 → 31/12, tỉ lệ theo ngày trong năm. */
+export function viTriTrenThanh(nam: number, ngay: number, thang: number): number {
+  return (ngayTrongNam(nam, ngay, thang) / (soNgayTrongNam(nam) - 1)) * 100
+}
+
+/**
+ * Chấm "Bạn" trên thanh năm: giữa khoảng thời gian người xem đã chọn.
+ * Trước Tết: 1/1 → mùng 1 Tết; từ Tết: mùng 1 Tết → 28/2; từ tháng 3: 1/3 → 31/12; không nhớ: không có.
+ */
+export function viTriBanTrenThanh(vd: ViDuCachTinh): number | null {
+  if (!vd.caNhan || vd.khongNho || !vd.bietThang) return null
+  const tet = viTriTrenThanh(vd.namSinh, vd.tet.day, vd.tet.month)
+  const hetT2 = viTriTrenThanh(vd.namSinh, 28, 2)
+  const dauT3 = viTriTrenThanh(vd.namSinh, 1, 3)
+  if (vd.thang3) return (dauT3 + 100) / 2
+  if (vd.truocTet) return tet / 2
+  return (tet + Math.max(hetT2, tet)) / 2
 }

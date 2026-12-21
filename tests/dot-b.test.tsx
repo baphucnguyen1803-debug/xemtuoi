@@ -98,18 +98,23 @@ describe('Đợt B: 12 tuổi × 3 bước', () => {
       // hình minh hoạ theo kiểu
       if (kv.kieu === 'tam-hop') expect(h.querySelectorAll('.bd-ruybang .bd-hinh-lon').length).toBe(3)
       if (kv.kieu === 'doi-dien') expect(h.querySelector('.bd-doidien')).toBeTruthy()
-      // có ít nhất một nút Định nghĩa khi có thuật ngữ (trừ tuổi bình thường)
-      const coDn = [...the.querySelectorAll('button')].some((b) => b.textContent === 'Định nghĩa')
+      // có ít nhất một nút Định nghĩa (icon Info) khi có thuật ngữ (trừ tuổi bình thường)
+      const coDn = the.querySelectorAll('button.la-gi-nut[aria-label^="Định nghĩa: "]').length > 0
       expect(coDn, id).toBe(kv.kieu !== 'binh-thuong')
-      // Xem cả vòng: chạm đủ 12 con giáp đều ra đúng một câu
+      // Xem cả vòng: chạm đủ 12 con giáp đều ra đúng một câu nói về quan hệ với tuổi của bạn
       await bam(h, 'Xem cả vòng')
       for (const j of RIG_IDS) {
         const nut = h.querySelector(`button[aria-label^="Tuổi ${CON_GIAP_TEN[j]}"]`) as HTMLButtonElement
         await act(async () => {
           nut.click()
         })
+        expect(h.querySelectorAll('.bd-cau').length, `${id}→${j}`).toBe(1)
         const cau = h.querySelector('.bd-cau')!.textContent!
-        expect(cau, `${id}→${j}`).toContain(kyVong(j).cum)
+        if (j === id) expect(cau).toContain('Đây là tuổi')
+        else {
+          expect(cau, `${id}→${j}`).toContain(`Tuổi ${CON_GIAP_TEN[j]}`)
+          expect(cau).toContain(`tuổi ${CON_GIAP_TEN[id]}`)
+        }
       }
     })
   }
@@ -170,11 +175,14 @@ describe('Đợt B: số liệu trang Cách tính', () => {
     expect(h.querySelectorAll('.ct-vong').length).toBe(1)
     expect(t).toContain('Can chi: Ất Hợi')
     expect(t).toContain('Mệnh: Sơn Đầu Hỏa')
-    expect(t).toContain('2028–2030')
     expect(t).toContain('Nguồn khác nhau ở tuổi Thìn')
-    // nhóm Tam Tai của Hợi (Hợi-Mão-Mùi) = 2025–2027, 2027 là năm Tam Tai
+    // chỉ nhóm của Hợi (Hợi-Mão-Mùi): Tỵ 2025, Ngọ 2026, Mùi 2027; 3 nhóm còn lại ẩn
+    expect(t).toContain('Tam Tai 2025–2027')
+    expect(t).not.toContain('2028–2030')
     expect(h.querySelectorAll('.ct-nam-tt').length).toBe(3)
+    expect([...h.querySelectorAll('#tam-tai .ct-nam')].map((e) => e.textContent)).toEqual(['Tỵ2025', 'Ngọ2026', 'Mùi2027'])
     expect(h.querySelector('.ct-nam-xem')?.className).toContain('ct-nam-tt')
+    expect(h.querySelector('.ct-nam-xem')?.textContent).toContain('2027')
     khongLinkNguon(h)
   })
 
@@ -190,7 +198,10 @@ describe('Đợt B: số liệu trang Cách tính', () => {
     expect(t).toContain('Can chi: Canh Ngọ')
     expect(t).toContain('Mệnh: Lộ Bàng Thổ')
     // Ngọ thuộc nhóm Dần-Ngọ-Tuất: Tam Tai 2028–2030, không rơi vào 2027
-    expect(h.querySelector('.ct-nam-xem')?.className).not.toContain('ct-nam-tt')
+    expect(t).toContain('Tam Tai 2028–2030')
+    expect(t).not.toContain('Tam Tai 2025–2027')
+    expect(h.querySelector('.ct-nam-xem')).toBeNull()
+    expect(t).toContain('Năm 2027 không nằm trong 3 năm này.')
     khongLinkNguon(h)
   })
 
@@ -206,9 +217,10 @@ describe('Đợt B: số liệu trang Cách tính', () => {
     expect(t).toContain('Vòng sao của nữ: Thái Bạch')
     expect(t).toContain('Can chi: Giáp Tý')
     expect(t).toContain('Mệnh: Hải Trung Kim')
-    // hai ô năm: trước Tết (1984 Giáp Tý) được đánh dấu là của bạn
-    expect(h.querySelectorAll('.ct-nam-hang.ct-o-ban').length).toBe(1)
-    expect(h.querySelector('.ct-nam-hang.ct-o-ban')?.textContent).toContain('Giáp Tý')
+    // hai đầu thanh: năm trước Tết (1984 Giáp Tý) và từ Tết (1985 Ất Sửu); có chấm Bạn
+    expect(h.querySelector('.ct-tl-dau')?.textContent).toContain('Giáp Tý')
+    expect(h.querySelector('.ct-tl-dau')?.textContent).toContain('Ất Sửu')
+    expect(h.querySelectorAll('.ct-ban-cham').length).toBe(1)
     expect(t).toContain('Nguồn khác nhau ở tuổi Thìn')
     khongLinkNguon(h)
   })

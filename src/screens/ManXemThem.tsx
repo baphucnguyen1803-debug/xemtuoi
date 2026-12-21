@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { Calculator, ChevronDown } from 'lucide-react'
 import { canChiNam, lunarYearFromBirth, rigIdFromLunarYear } from '../lib/amlich'
 import { daiSao, type GioiTinh } from '../lib/sao-chieu-menh'
 import {
@@ -82,13 +83,12 @@ export function ManXemThem() {
       <section id="the-vong" className="card" style={{ marginTop: 12 }}>
         <button
           type="button"
-          className="btn-secondary"
-          style={{ width: '100%', justifyContent: 'space-between' }}
+          className="acc-nut"
           aria-expanded={mo === 'vong'}
           onClick={() => toggle('vong')}
         >
           Bạn đứng ở đâu năm 2027
-          <span aria-hidden="true">{mo === 'vong' ? '−' : '+'}</span>
+          <ChevronDown size={22} aria-hidden="true" className={mo === 'vong' ? 'acc-mo' : undefined} />
         </button>
         {mo === 'vong' ? (
           <div style={{ marginTop: 16 }}>
@@ -97,7 +97,8 @@ export function ManXemThem() {
               {thaiTue.giaiThich}
             </p>
             <p className="disclaimer">{DISCLAIMER}</p>
-            <Link className="btn-secondary" to={urlCachTinh('thai-tue', params.toString())}>
+            <Link className="link-cach-tinh" to={urlCachTinh('thai-tue', params.toString())}>
+              <Calculator size={20} aria-hidden="true" />
               Cách tính
             </Link>
           </div>
@@ -108,13 +109,12 @@ export function ManXemThem() {
       <section id="the-sao" className="card" style={{ marginTop: 12 }}>
         <button
           type="button"
-          className="btn-secondary"
-          style={{ width: '100%', justifyContent: 'space-between' }}
+          className="acc-nut"
           aria-expanded={mo === 'sao'}
           onClick={() => toggle('sao')}
         >
           Sao của bạn các năm tới
-          <span aria-hidden="true">{mo === 'sao' ? '−' : '+'}</span>
+          <ChevronDown size={22} aria-hidden="true" className={mo === 'sao' ? 'acc-mo' : undefined} />
         </button>
         {mo === 'sao' ? (
           <div style={{ marginTop: 16, display: 'grid', gap: 8 }}>
@@ -140,7 +140,8 @@ export function ManXemThem() {
               </div>
             ))}
             <p className="disclaimer">{DISCLAIMER}</p>
-            <Link className="btn-secondary" to={urlCachTinh('sao', params.toString())}>
+            <Link className="link-cach-tinh" to={urlCachTinh('sao', params.toString())}>
+              <Calculator size={20} aria-hidden="true" />
               Cách tính
             </Link>
           </div>
@@ -151,19 +152,19 @@ export function ManXemThem() {
       <section id="the-tam" className="card" style={{ marginTop: 12 }}>
         <button
           type="button"
-          className="btn-secondary"
-          style={{ width: '100%', justifyContent: 'space-between' }}
+          className="acc-nut"
           aria-expanded={mo === 'tam'}
           onClick={() => toggle('tam')}
         >
           Tam Tai
-          <span aria-hidden="true">{mo === 'tam' ? '−' : '+'}</span>
+          <ChevronDown size={22} aria-hidden="true" className={mo === 'tam' ? 'acc-mo' : undefined} />
         </button>
         {mo === 'tam' ? (
           <div style={{ marginTop: 16 }}>
             <p>{tamTai.giaiThich}</p>
             <p className="disclaimer">{DISCLAIMER}</p>
-            <Link className="btn-secondary" to={urlCachTinh('tam-tai', params.toString())}>
+            <Link className="link-cach-tinh" to={urlCachTinh('tam-tai', params.toString())}>
+              <Calculator size={20} aria-hidden="true" />
               Cách tính
             </Link>
           </div>
@@ -174,13 +175,12 @@ export function ManXemThem() {
       <section id="the-menh" className="card" style={{ marginTop: 12 }}>
         <button
           type="button"
-          className="btn-secondary"
-          style={{ width: '100%', justifyContent: 'space-between' }}
+          className="acc-nut"
           aria-expanded={mo === 'menh'}
           onClick={() => toggle('menh')}
         >
           Mệnh, ngũ hành và màu hợp
-          <span aria-hidden="true">{mo === 'menh' ? '−' : '+'}</span>
+          <ChevronDown size={22} aria-hidden="true" className={mo === 'menh' ? 'acc-mo' : undefined} />
         </button>
         {mo === 'menh' ? (
           <div style={{ marginTop: 16 }}>
@@ -212,7 +212,8 @@ export function ManXemThem() {
               lyDo="Hành khắc mệnh của bạn."
             />
             <p className="disclaimer">{DISCLAIMER}</p>
-            <Link className="btn-secondary" to={urlCachTinh('menh', params.toString())}>
+            <Link className="link-cach-tinh" to={urlCachTinh('menh', params.toString())}>
+              <Calculator size={20} aria-hidden="true" />
               Cách tính
             </Link>
           </div>

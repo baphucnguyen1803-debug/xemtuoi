@@ -1,5 +1,7 @@
-import { useId, useState } from 'react'
+import { useCallback, useId, useRef, useState } from 'react'
+import { Info } from 'lucide-react'
 import { layLaGi, type MucLaGi } from '../lib/nguon-tuoi'
+import { HopGiaiThich } from './HopGiaiThich'
 
 type Props = {
   muc: MucLaGi
@@ -10,29 +12,32 @@ export function tenMucLaGi(tieuDe: string): string {
   return tieuDe.replace(/\s*là gì\??\s*$/iu, '').trim()
 }
 
-/** Nút "Định nghĩa" — đọc tieu_de / noi_dung từ la_gi trong data. */
+/**
+ * Nút tròn nhỏ (icon Info) đặt cạnh tiêu đề mục; bấm mở hộp giải thích dưới đáy.
+ * Đọc tieu_de / noi_dung từ la_gi trong data. Vùng chạm 48px, nhãn đọc: "Định nghĩa: <mục>".
+ */
 export function LaGiButton({ muc }: Props) {
   const [mo, setMo] = useState(false)
-  const panelId = useId()
+  const id = useId()
+  const nut = useRef<HTMLButtonElement>(null)
   const { tieu_de, noi_dung } = layLaGi(muc)
+  const dong = useCallback(() => setMo(false), [])
   return (
-    <div>
+    <>
       <button
+        ref={nut}
         type="button"
-        className="btn-secondary"
-        style={{ minHeight: 48, fontSize: 16 }}
+        className="la-gi-nut"
+        aria-haspopup="dialog"
         aria-expanded={mo}
-        aria-controls={panelId}
         aria-label={`Định nghĩa: ${tenMucLaGi(tieu_de)}`}
-        onClick={() => setMo((v) => !v)}
+        onClick={() => setMo(true)}
       >
-        Định nghĩa
+        <Info size={22} aria-hidden="true" />
       </button>
-      {mo ? (
-        <p id={panelId} className="muted" style={{ marginTop: 8 }} role="note">
-          <strong>{tieu_de}</strong> {noi_dung}
-        </p>
-      ) : null}
-    </div>
+      <HopGiaiThich mo={mo} onDong={dong} tieuDe={tieu_de} idTieuDe={`${id}-tieu-de`} nutMo={nut}>
+        <p>{noi_dung}</p>
+      </HopGiaiThich>
+    </>
   )
 }
