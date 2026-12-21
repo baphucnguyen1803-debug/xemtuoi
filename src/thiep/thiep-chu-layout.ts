@@ -3,9 +3,15 @@ import { KICH_THUOC, LOGO_W, SAFE, type KhoThiep, type MauThiepId } from './type
 export type MeasureFn = (text: string, fontPx: number, weight: 400 | 700) => number
 
 export const MAX_TEN = 40
-export const MAX_LOI = 120
+export const MAX_LOI = 180
 export const MIN_GUI_FONT = 32
-export const MIN_LOI_FONT = 42
+/** Cỡ chữ lời chúc nhỏ nhất (px trên canvas 1080 rộng): đủ đọc khi ảnh xem trên điện thoại. */
+export const MIN_LOI_FONT: Record<KhoThiep, number> = { story: 36, feed: 32 }
+/** Cỡ chữ lời chúc "thoải mái": thu nhỏ con giáp trước khi hạ chữ xuống dưới mức này. */
+const LOI_FONT_THOAI_MAI = 44
+/** Con giáp thu nhỏ tới mức này trước, rồi mới hạ chữ tới mức nhỏ nhất. */
+const GIAP_THOAI_MAI = 300
+const MAX_DONG_LOI = 8
 export const LOGO_ZONE_H = 140
 export const CANH_BAO_LOI_DAI = 'Lời chúc dài quá, bạn rút gọn giúp nhé'
 export const CANH_BAO_TEN_DAI = 'Tên dài quá 40 ký tự'
@@ -234,7 +240,8 @@ export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
   let giapSize = defaultGiapSize(input.kho, input.mau)
   let guiTuSize = 48
   let loiSize = input.kho === 'story' ? 56 : 52
-  let maxLoiLines = input.mau === 'cau-doi' ? 0 : 5
+  let maxLoiLines = input.mau === 'cau-doi' ? 0 : MAX_DONG_LOI
+  const minLoi = MIN_LOI_FONT[input.kho]
 
   const hasLoi = input.mau !== 'cau-doi' && !!input.loiChuc.trim()
 
@@ -261,7 +268,8 @@ export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
     if (hasLoi && maxLines > 0) {
       const full = wrapLines(input.loiChuc, textW, lSize, input.measure, 0, 400)
       loiLinesFull = full.length
-      const shown = Math.min(full.length, maxLines)
+      // Khi còn đủ chỗ cho mọi dòng thì tính đủ (không cắt); chỉ cắt ở bước cuối cùng.
+      const shown = maxLines >= MAX_DONG_LOI ? full.length : Math.min(full.length, maxLines)
       loiH = shown * (lSize + 12)
     }
     const blockH =
@@ -290,7 +298,8 @@ export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
     const available = textBottomLimit - textTopMin
 
     const m = estimateBlockH(guiTuSize, loiSize, maxLoiLines)
-    if (m.blockH <= available + 0.5) {
+    const duDong = maxLoiLines < MAX_DONG_LOI || m.loiLinesFull <= MAX_DONG_LOI
+    if (m.blockH <= available + 0.5 && duDong) {
       fitted = m
       textBlockTop = textTopMin
       if (input.kho === 'story') {
@@ -300,13 +309,26 @@ export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
       break
     }
 
+    // Thứ tự thu nhỏ: chữ về mức thoải mái → con giáp về ~300 → chữ về mức nhỏ nhất
+    // → con giáp về mức nhỏ nhất → tên Gửi/Từ.
+    if (loiSize > LOI_FONT_THOAI_MAI) {
+      loiSize = Math.max(LOI_FONT_THOAI_MAI, loiSize - 2)
+      continue
+    }
+    if (giapSize > GIAP_THOAI_MAI) {
+      giapSize = Math.max(GIAP_THOAI_MAI, giapSize - 20)
+      continue
+    }
+    if (loiSize > minLoi) {
+      loiSize = Math.max(minLoi, loiSize - 2)
+      continue
+    }
     if (giapSize > MIN_GIAP) {
       giapSize = Math.max(MIN_GIAP, giapSize - 20)
       continue
     }
-    if (loiSize > MIN_LOI_FONT || guiTuSize > MIN_GUI_FONT) {
-      if (loiSize > MIN_LOI_FONT) loiSize -= 2
-      if (guiTuSize > MIN_GUI_FONT) guiTuSize -= 2
+    if (guiTuSize > MIN_GUI_FONT) {
+      guiTuSize -= 2
       continue
     }
     if (maxLoiLines > 2) {

@@ -147,7 +147,7 @@ Có **hai loại thiệp**:
 - Bước 1: chọn mẫu thiệp.
 - Bước 2: chọn con giáp của người nhận (chọn thẳng, hoặc nhập năm sinh để web tự tính).
 - Bước 3: điền "Gửi" (tên hoặc cách xưng hô: Bố, Mẹ, Ông bà, Sếp…) và "Từ" (tên người gửi).
-- Bước 4: chọn câu chúc từ thư viện `data/cau-chuc.json` (lọc theo người nhận), hoặc tự viết (tối đa 120 ký tự). Mẫu Câu đối thì chọn cặp câu đối thay cho câu chúc.
+- Bước 4: chọn câu chúc từ thư viện `data/cau-chuc.json` (lọc theo người nhận), hoặc tự viết (tối đa 180 ký tự); lọc thêm theo giọng văn Ấm áp / Trang trọng / Vui vẻ (`data/cau-chuc-giong.json`, 108 câu; 72 câu cũ coi là giọng ấm áp). Mẫu Câu đối thì chọn cặp câu đối thay cho câu chúc.
 - Bước 5: xem trước, rồi Tải về hoặc Chia sẻ.
 
 **B. Thẻ tuổi 2027:** con giáp + 3 dòng tóm tắt (sao chiếu mệnh, Thái Tuế, Tam Tai) + ghi chú tham khảo ở chân thẻ.

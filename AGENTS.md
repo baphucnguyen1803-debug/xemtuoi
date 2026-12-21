@@ -13,7 +13,7 @@ Web tĩnh cho mùa Tết Đinh Mùi 2027: xem tuổi theo quan niệm dân gian 
 - Trả lời và viết giao diện bằng tiếng Việt.
 - Không máy chủ, không lưu và không gửi tên, ngày sinh của người dùng đi đâu.
 - Dữ liệu tử vi chỉ đọc từ `data/tuoi-2027.json`; mỗi mục có nguồn. Không tự viết thêm nhận định.
-- Câu chúc và câu đối chỉ đọc từ `data/cau-chuc.json` (SPEC mục 8). Không viết cứng, không tự thêm hay sửa câu; câu nào cần sửa thì báo chủ kênh.
+- Câu chúc và câu đối chỉ đọc từ `data/cau-chuc.json` và `data/cau-chuc-giong.json` (câu theo giọng văn; SPEC mục 8). Không viết cứng, không tự thêm hay sửa câu; câu nào cần sửa thì báo chủ kênh.
 - Màu chỉ lấy từ bảng màu kênh ở mục 3 của SPEC.
 - Không thêm ảnh tạo bằng AI hay mô hình 3D mới khi chưa được chủ kênh duyệt.
 - Sau mỗi phần: chạy `npm test`, commit, cập nhật `PROGRESS.md`.

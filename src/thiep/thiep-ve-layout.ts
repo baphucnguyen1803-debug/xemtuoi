@@ -82,7 +82,9 @@ const GIAP_MIN_FEED = 260
 const TEM_FEED_RONG = 0.44
 const GIAP_TEM_FEED = 383
 const TITLE_MIN = 100
-const WISH_MIN = 36
+/** Cỡ chữ lời chúc nhỏ nhất (px trên canvas 1080 rộng): story 36, feed 32. */
+const WISH_MIN_STORY = 36
+const WISH_MIN_FEED = 32
 
 function nfc(s: string | undefined): string {
   return (s ?? '').normalize('NFC')
@@ -294,6 +296,7 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
   if (feed && mau === 'kinh-lup') titleSize = 78
   let wishSize = mau === 'bao-li-xi' ? 44 : mau === 'tem-thu' ? 40 : 42
   if (mau === 'cau-doi') wishSize = 42
+  const WISH_MIN = WISH_MIN_STORY
   if (feed) wishSize = Math.max(WISH_MIN, Math.round(wishSize * 0.92))
   const temFeed = mau === 'tem-thu' && feed
   let giap = temFeed ? GIAP_TEM_FEED : feed ? 360 : GIAP_STORY[mau]
@@ -404,6 +407,11 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
       titleSize = Math.max(titleSan, titleSize - 4)
       m = tinh()
     }
+  }
+  // Lời chúc rất dài ở khổ feed: hạ thêm tới mức sàn (32px) sau khi mọi cách khác đã hết.
+  while (tran() && feed && wishSize > WISH_MIN_FEED) {
+    wishSize = Math.max(WISH_MIN_FEED, wishSize - 2)
+    m = tinh()
   }
   // Còn chỗ thì phóng lại con giáp và lời chúc về cỡ thiết kế.
   while (!tran() && giap < giapMax) {

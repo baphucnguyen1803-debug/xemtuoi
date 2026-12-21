@@ -8,6 +8,7 @@ import {
   LOGO_ZONE_H,
   MAX_TEN,
   MIN_GUI_FONT,
+  MIN_LOI_FONT,
   wrapLines,
 } from '../src/thiep/thiep-chu-layout'
 import { KICH_THUOC, MAU_THIEP_V1, SAFE, type MauThiepId } from '../src/thiep/types'
@@ -86,7 +87,7 @@ describe('layoutThiepChu — khối chữ không tràn', () => {
         expect(layout.textBlockTop, label).toBeGreaterThanOrEqual(layout.contentInset.top - 1)
         expect(layout.textBlockBottom, label).toBeLessThanOrEqual(layout.contentInset.bottom + 0.5)
         if (mau !== 'cau-doi') {
-          expect(layout.loiSize, label).toBeGreaterThanOrEqual(42)
+          expect(layout.loiSize, label).toBeGreaterThanOrEqual(MIN_LOI_FONT[kho])
         }
       }
     }

@@ -285,7 +285,42 @@ describe('bước lời chúc 2 cấp', () => {
       nut('Tự viết')!.click()
     })
     expect(document.querySelector('#tu-viet')).toBeTruthy()
-    expect(document.body.textContent).toMatch(/\d+\/120/)
+    expect(document.body.textContent).toMatch(/\d+\/180/)
+  })
+
+  it('hàng Giọng văn: 3 nút có icon, mặc định Ấm áp, đổi giọng thì danh sách đổi, câu theo tuổi vẫn đứng đầu', async () => {
+    await ve('/lam-thiep')
+    await moTab('Lời chúc')
+    const nhom = document.querySelector('[role="group"][aria-label="Giọng văn"]')!
+    const nutGiong = [...nhom.querySelectorAll('button')]
+    expect(nutGiong.map((b) => b.textContent)).toEqual(['Ấm áp', 'Trang trọng', 'Vui vẻ'])
+    for (const b of nutGiong) {
+      expect(b.querySelector('svg'), b.textContent ?? '').toBeTruthy()
+      expect(b.getBoundingClientRect).toBeTruthy()
+    }
+    expect(nutGiong.map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false'])
+    // vị trí: sau "Cụ thể hơn", trước tab Câu có sẵn
+    const thuTu = [...document.querySelectorAll('h2, h3, .lt-tab-loi')].map((e) => e.textContent)
+    expect(thuTu.indexOf('Giọng văn')).toBeGreaterThan(thuTu.indexOf('Cụ thể hơn'))
+
+    const doc = () => [...document.querySelectorAll('#bang-co-san [role="radio"]')].map((b) => b.textContent ?? '')
+    const amAp = doc()
+    await act(async () => {
+      nutGiong[1].click()
+    })
+    const trangTrong = doc()
+    expect(nutGiong[1].getAttribute('aria-pressed')).toBe('true')
+    expect(trangTrong[0]).toContain('Hợp tuổi Mùi')
+    expect(trangTrong.slice(1)).not.toEqual(amAp.slice(1))
+    await act(async () => {
+      nutGiong[2].click()
+    })
+    const vuiVe = doc()
+    expect(vuiVe[0]).toContain('Hợp tuổi Mùi')
+    expect(vuiVe.slice(1)).not.toEqual(trangTrong.slice(1))
+    expect(vuiVe.slice(1)).not.toEqual(amAp.slice(1))
+    // câu mới dài 126–170 ký tự; câu cũ ngắn hơn
+    expect(vuiVe[1].length).toBeGreaterThan(120)
   })
 
   it('web tự chọn nhóm theo tên thì hiện dòng Đã chọn theo tên · Đổi', async () => {

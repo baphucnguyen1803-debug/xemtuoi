@@ -10,11 +10,18 @@ import {
   type ReactNode,
 } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Baby, Briefcase, Check, Handshake, Heart, Smile, Users, type LucideIcon } from 'lucide-react'
+import { Award, Baby, Briefcase, Check, Handshake, Heart, Smile, Users, type LucideIcon } from 'lucide-react'
 import { NutQuayLai } from '../components/NutQuayLai'
 import { RIG_IDS, CON_GIAP_TEN, type RigId } from '../lib/rig'
 import { urlConGiapAnh, urlThumbMau } from '../lib/con-giap-anh'
-import { cauChucData, cauChucTheoConGiap, locCauChuc } from '../lib/cau-chuc'
+import {
+  cauChucData,
+  cauChucTheoConGiap,
+  GIONG_MAC_DINH,
+  GIONG_VAN,
+  locCauChuc,
+  type GiongVan,
+} from '../lib/cau-chuc'
 import { nhomTuTenNguoiNhan } from '../lib/nhom-theo-ten'
 import {
   goiYBangMau,
@@ -60,6 +67,12 @@ const TABS: Array<{ id: TabId; ten: string }> = [
   { id: 'loi', ten: 'Lời chúc' },
 ]
 
+const ICON_GIONG: Record<GiongVan, LucideIcon> = {
+  'am-ap': Heart,
+  'trang-trong': Award,
+  'vui-ve': Smile,
+}
+
 const ICON_NHOM: Record<string, LucideIcon> = {
   'ong-ba-bo-me': Users,
   'vo-chong-nguoi-yeu': Heart,
@@ -79,6 +92,7 @@ function khoiPhucTuDraft() {
       gui: '',
       tu: '',
       loiChuc: '',
+      giong: GIONG_MAC_DINH as GiongVan,
       tuViet: false,
       cauDoiIdx: 0,
       loaiMau: 'goc' as LoaiBangMau,
@@ -90,9 +104,11 @@ function khoiPhucTuDraft() {
     const i = cauChucData.cau_doi.findIndex((c) => c.ve_1 === d.ve1 && c.ve_2 === d.ve2)
     if (i >= 0) cauDoiIdx = i
   }
-  const trongKho = cauChucData.cau_chuc.some((c) => c.noi_dung === d.loiChuc)
+  const cauDaChon = cauChucData.cau_chuc.find((c) => c.noi_dung === d.loiChuc)
+  const trongKho = !!cauDaChon
   const theoGiap = cauChucData.theo_con_giap.some((c) => c.noi_dung === d.loiChuc)
   return {
+    giong: cauDaChon?.giong ?? GIONG_MAC_DINH,
     mau: d.mau,
     kho: d.kho,
     rigId: d.rigId,
@@ -127,6 +143,7 @@ export function ManLamThiep() {
   const [nhomTheoTen, setNhomTheoTen] = useState(false)
   const [moLuoiNhom, setMoLuoiNhom] = useState(false)
   const [danhCho, setDanhCho] = useState('tat-ca')
+  const [giong, setGiong] = useState<GiongVan>(init.giong)
   const [loiChuc, setLoiChuc] = useState(init.loiChuc)
   const [tuViet, setTuViet] = useState(init.tuViet)
   const [cauDoiIdx, setCauDoiIdx] = useState(init.cauDoiIdx)
@@ -226,6 +243,7 @@ export function ManLamThiep() {
     const base = locCauChuc({
       nhomId,
       danhCho: danhCho === 'tat-ca' ? undefined : danhCho,
+      giong,
     })
     const rieng = cauChucTheoConGiap(rigId)
     if (!rieng) return base
@@ -240,7 +258,7 @@ export function ManLamThiep() {
       },
       ...base,
     ]
-  }, [nhomId, danhCho, rigId])
+  }, [nhomId, danhCho, giong, rigId])
 
   const loiHienThi =
     loiChuc ||
@@ -264,7 +282,7 @@ export function ManLamThiep() {
       }),
     [kho, mau, guiVe, tu, tuViet, loiChuc, loiHienThi],
   )
-  const loiQuaDai = tuViet && layoutChu.loiQuaDai
+  const loiQuaDai = layoutChu.loiQuaDai
 
   const cauHienThi = hienThemCau ? danhSachCau.slice(0, 12) : danhSachCau.slice(0, 3)
 
@@ -698,6 +716,27 @@ export function ManLamThiep() {
             </>
           ) : null}
 
+          <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>Giọng văn</h3>
+          <div className="lt-seg lt-seg-icon" role="group" aria-label="Giọng văn">
+            {GIONG_VAN.map((g) => {
+              const Icon = ICON_GIONG[g.id]
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  aria-pressed={giong === g.id}
+                  onClick={() => {
+                    setGiong(g.id)
+                    setHienThemCau(false)
+                  }}
+                >
+                  <Icon size={20} aria-hidden="true" />
+                  <span>{g.ten}</span>
+                </button>
+              )
+            })}
+          </div>
+
           <div className="lt-tab-loi" role="tablist" aria-label="Cách chọn lời chúc" style={{ marginTop: 16 }}>
             <button
               type="button"
@@ -824,7 +863,7 @@ export function ManLamThiep() {
                 id="tu-viet"
                 value={loiChuc}
                 maxLength={MAX_LOI}
-                rows={4}
+                rows={5}
                 onChange={(e) => setLoiChuc(e.target.value.slice(0, MAX_LOI))}
                 style={{ ...inputStyle, minHeight: 120, resize: 'vertical' }}
                 {...oNhap}

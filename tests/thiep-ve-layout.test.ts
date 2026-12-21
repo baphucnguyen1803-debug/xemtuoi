@@ -10,6 +10,13 @@ const LOI_120 = (() => {
   return [...s].slice(0, 120).join('')
 })()
 
+const LOI_180 = (() => {
+  let s =
+    'Năm mới về, con chỉ mong bố mẹ luôn mạnh khỏe, ăn ngon ngủ yên, sáng nào cũng thức dậy với nụ cười và chiều nào cũng có con cháu quây quần bên mâm cơm ấm.'
+  while ([...s].length < 180) s += ' Vui nhé.'
+  return [...s].slice(0, 180).join('')
+})()
+
 const BO_QUA = new Set([
   'khung|hero',
   'khung|chan',
@@ -31,17 +38,19 @@ describe('layout thiệp không chồng khối', () => {
   it('tên 40 ký tự và lời chúc 120 ký tự nằm đúng độ dài', () => {
     expect([...TEN_40]).toHaveLength(40)
     expect([...LOI_120]).toHaveLength(120)
+    expect([...LOI_180]).toHaveLength(180)
   })
 
+  for (const [tenLoi, LOI] of [['120 ký tự', LOI_120], ['180 ký tự', LOI_180]] as const) {
   for (const mau of MAU_THIEP_V1) {
     for (const kho of ['story', 'feed'] as KhoThiep[]) {
-      it(`${mau.id} ${kho}: khối không giao nhau và nằm trong vùng an toàn`, () => {
+      it(`${mau.id} ${kho} lời ${tenLoi}: khối không giao nhau và nằm trong vùng an toàn`, () => {
         const layout = layoutThiepVe({
           mau: mau.id as MauThiepId,
           kho,
           gui: TEN_40,
           tu: TEN_40,
-          loiChuc: LOI_120,
+          loiChuc: LOI,
           ve1: 'Xuân về phúc lộc đầy nhà ấm',
           ve2: 'Tết đến an khang khắp chốn vui',
         })
@@ -70,6 +79,10 @@ describe('layout thiệp không chồng khối', () => {
             expect(giaoNhau(a, b), `${mau.id}/${kho} ${a.id} giao ${b.id}`).toBe(false)
           }
         }
+        if (mau.id !== 'cau-doi') {
+          expect(layout.wish.size, `${mau.id}/${kho} cỡ lời chúc`).toBeGreaterThanOrEqual(kho === 'story' ? 36 : 32)
+          expect(layout.wish.lines?.join(' ').replace(/\s+/g, ' ')).toBe(LOI.replace(/\s+/g, ' '))
+        }
         if (mau.id === 'cau-doi') {
           expect(layout.wish.lines?.length ?? 0).toBeGreaterThan(0)
           const lienPhai = layout.banners[0].x + layout.banners[0].w
@@ -91,6 +104,7 @@ describe('layout thiệp không chồng khối', () => {
         }
       })
     }
+  }
   }
 
   it('tem thư feed tên ngắn giữ con tem khoảng 44% bề ngang', () => {
