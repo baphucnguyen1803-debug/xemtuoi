@@ -63,6 +63,42 @@ describe.skipIf(!CHROME)('Đợt D (trình duyệt): trang kết quả, Cách t�
     expect(kq.ngang).toBe(false)
   }, 90000)
 
+  it('nút "Cách tính" 390×844: nút phụ full rộng, viền teal 1,5px, cao ≥ 44px, cách nút Xem thêm 8px, có mũi tên', async () => {
+    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
+    await page.goto(`${origin}/ket-qua?nam=1995&gioi=nam&truocTet=0`, {
+      waitUntil: 'networkidle0',
+      timeout: 60000,
+    })
+    const k = (await page.evaluate(`(() => {
+      const a = [...document.querySelectorAll('a')]
+      const xem = a.find((e) => e.textContent.trim() === 'Xem thêm về tuổi của bạn')
+      const ct = a.find((e) => e.textContent.trim() === 'Cách tính')
+      const cs = getComputedStyle(ct)
+      // Chrome làm tròn viền tính ra theo điểm ảnh thiết bị, nên đọc độ dày khai báo trong CSS
+      let khaiBao = ''
+      for (const sh of document.styleSheets) for (const r of sh.cssRules) if (r.selectorText === '.nut-cach-tinh') khaiBao = r.style.borderTopWidth || r.style.border
+      const rx = xem.getBoundingClientRect(), rc = ct.getBoundingClientRect()
+      const mt = ct.querySelector('.nut-cach-tinh-mui-ten').getBoundingClientRect()
+      return {
+        radius: cs.borderTopLeftRadius === getComputedStyle(xem).borderTopLeftRadius,
+        vien: khaiBao, mau: cs.borderTopColor, nen: cs.backgroundColor, chu: cs.color, dam: cs.fontWeight,
+        cao: rc.height, rongCt: Math.round(rc.width), rongXem: Math.round(rx.width), khoang: Math.round(rc.top - rx.bottom),
+        mui: Math.round(mt.right) >= Math.round(rc.right - 20), svg: ct.querySelectorAll('svg').length,
+      }
+    })()`)) as Record<string, unknown>
+    expect(k.vien).toContain('1.5px')
+    expect(k.mau).toBe('rgb(46, 196, 182)')
+    expect(k.nen).toBe('rgb(255, 255, 255)')
+    expect(k.chu).toBe('rgb(31, 58, 104)')
+    expect(Number(k.dam)).toBeGreaterThanOrEqual(700)
+    expect(k.radius).toBe(true)
+    expect(Number(k.cao)).toBeGreaterThanOrEqual(44)
+    expect(k.rongCt).toBe(k.rongXem)
+    expect(k.khoang).toBe(8)
+    expect(k.mui).toBe(true)
+    expect(k.svg).toBe(2)
+  }, 90000)
+
   it('Định nghĩa mở hộp dưới đáy, nút Đóng ≥ 48px, Esc đóng', async () => {
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
     await page.goto(`${origin}/ket-qua?nam=1995&gioi=nam&truocTet=0`, {

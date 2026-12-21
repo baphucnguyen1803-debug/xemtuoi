@@ -6,7 +6,7 @@ import { MucDoBadge } from './MucDoBadge'
 import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { CON_GIAP_TEN, RIG_IDS, type RigId } from '../lib/rig'
 import { gocTrenVong } from '../lib/quan-he-mui'
-import { cauQuanHeVoiBan, tuoiTheoQuanHe, type KieuQuanHe } from '../lib/quan-he-dia-chi'
+import { cauQuanHeVoiBan, cauThaiTueCuaBan, laTuoiThaiTue, tuoiTheoQuanHe, type KieuQuanHe } from '../lib/quan-he-dia-chi'
 import { giamChuyenDong } from '../lib/chuyen-dong'
 import { quanHeDoiThuong, type KieuHinh, type NhanDoiThuong } from '../lib/ban-va-nam-de'
 
@@ -141,6 +141,9 @@ function Vong({ noiBat, rigId, quay, chon, onChon, loc, onNen }: VongProps) {
   const sang = loc ? new Set<RigId>([...tuoiTheoQuanHe(rigId, loc)]) : null
   const noi = loc && loc !== 'thai-tue' ? [...tuoiTheoQuanHe(rigId, loc)].filter((x) => x !== rigId) : []
   const [bx, by] = toaDoVong(rigId)
+  // Chip Thái Tuế: tuổi người xem chỉ sáng khi thuộc danh sách phạm; không thì mờ như các tuổi khác (giữ nhãn "Bạn").
+  // Tam hợp, nhị hợp, xung, hại luôn tính từ tuổi người xem nên tuổi người xem vẫn là tâm.
+  const banMo = loc === 'thai-tue' && !laTuoiThaiTue(rigId)
   return (
     <div
       className={`bd-vong${quay ? ' bd-quay' : ''}${loc ? ` bd-loc bd-loc-${loc}` : ''}`}
@@ -164,13 +167,14 @@ function Vong({ noiBat, rigId, quay, chon, onChon, loc, onNen }: VongProps) {
           top: `${py}%`,
           zIndex: noiBat === id ? 4 : chon === id ? 3 : loc && sang?.has(id) ? 2 : undefined,
         }
-        const laBan = loc ? id === rigId : false
+        const hinhBanMo = banMo && id === rigId
+        const laBan = loc ? id === rigId && !hinhBanMo : false
         const trongNhom = !!loc && !!sang?.has(id) && id !== rigId
         const mo = !!loc && !trongNhom && id !== rigId
         const cls = [
           'bd-hinh',
           noiBat === id && id === 'mui' ? 'bd-sang' : '',
-          noiBat === id && id !== 'mui' ? 'bd-ban' : '',
+          noiBat === id && id !== 'mui' && !hinhBanMo ? 'bd-ban' : '',
           laBan ? 'bd-ban' : '',
           trongNhom ? 'bd-lien' : '',
           chon === id ? 'bd-chon' : '',
@@ -178,7 +182,7 @@ function Vong({ noiBat, rigId, quay, chon, onChon, loc, onNen }: VongProps) {
           .filter(Boolean)
           .join(' ')
         const nhan = id === 'mui' && noiBat === 'mui' ? 'Năm Dê' : noiBat === id && id !== 'mui' ? 'Bạn' : ''
-        const trangThai = laBan ? 'ban' : trongNhom ? 'sang' : mo ? 'mo' : undefined
+        const trangThai = laBan ? 'ban' : trongNhom ? 'sang' : mo || hinhBanMo ? 'mo' : undefined
         const trong = (
           <>
             <span className="bd-nguoc">
@@ -197,7 +201,7 @@ function Vong({ noiBat, rigId, quay, chon, onChon, loc, onNen }: VongProps) {
           <button
             key={id}
             type="button"
-            className={`bd-muc${mo ? ' bd-mo' : ''}`}
+            className={`bd-muc${mo ? ' bd-mo' : ''}${hinhBanMo ? ' bd-mo-ban' : ''}`}
             style={style}
             data-rig={id}
             data-trang-thai={trangThai}
@@ -316,6 +320,7 @@ export function BanDungODau({ rigId }: { rigId: RigId }) {
           ))}
         </div>
         <div className="bd-the" aria-live="polite">
+          {loc === 'thai-tue' ? <p className="bd-cau bd-cau-ban" data-ban="thai-tue">{cauThaiTueCuaBan(rigId)}</p> : null}
           {chon ? (
             <p className="bd-cau">{cauQuanHeVoiBan(rigId, chon)}</p>
           ) : (

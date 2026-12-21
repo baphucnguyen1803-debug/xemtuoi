@@ -69,6 +69,24 @@ export function laTuoiThaiTue(id: RigId): boolean {
   return (tuoiData.thai_tue_2027.pho_bien as string[]).includes(id)
 }
 
+/**
+ * Dòng dưới vòng khi chọn chip "Thái Tuế 2027": tuổi người xem có phạm hay không, và phạm kiểu nào
+ * (lấy từ thai_tue_2027.quan_he trong data). Thìn: chỉ VTC News ghi, nên nói rõ nguồn thay vì khẳng định.
+ */
+export function cauThaiTueCuaBan(id: RigId): string {
+  const ten = CON_GIAP_TEN[id]
+  const t = tuoiData.thai_tue_2027
+  if (!laTuoiThaiTue(id)) {
+    if ((t.vtc_them as string[]).includes(id)) {
+      return `Tuổi ${ten}: chỉ VTC News ghi là hình Thái Tuế 2027, các báo khác không ghi.`
+    }
+    return `Tuổi ${ten} không phạm Thái Tuế 2027.`
+  }
+  const goc = (t.quan_he as Record<string, string>)[id] ?? ''
+  const kieu = goc.replace(/\s*\(.*\)\s*$/, '').replace(/\s*Thái Tuế\s*$/, '').toLowerCase()
+  return `Tuổi ${ten} ${kieu} Thái Tuế 2027.`
+}
+
 /** Một câu: quan hệ của tuổi người xem với con giáp vừa chạm, kèm lưu ý Thái Tuế nếu có. */
 export function cauQuanHeVoiBan(ban: RigId, khac: RigId): string {
   const k = quanHeGiua(ban, khac)

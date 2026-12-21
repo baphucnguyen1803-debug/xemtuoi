@@ -7,7 +7,7 @@ import { BanDungODau } from '../src/components/BanDungODau'
 import { CachTinhPage } from '../src/pages/CachTinhPage'
 import { ManKetQua } from '../src/screens/ManKetQua'
 import { viDuCachTinh, viTriBanTrenThanh, viTriTrenThanh } from '../src/lib/cach-tinh-vi-du'
-import { cauQuanHeVoiBan, quanHeGiua, tuoiTheoQuanHe, type KieuQuanHe } from '../src/lib/quan-he-dia-chi'
+import { cauQuanHeVoiBan, cauThaiTueCuaBan, quanHeGiua, tuoiTheoQuanHe, type KieuQuanHe } from '../src/lib/quan-he-dia-chi'
 import { CON_GIAP_TEN, RIG_IDS, type RigId } from '../src/lib/rig'
 import { tuoiData } from '../src/lib/tuoi-data'
 
@@ -91,8 +91,8 @@ describe('A1. Trang kết quả: ít nút, rõ thứ bậc', () => {
     expect(sua.querySelector('svg')).toBeTruthy()
     expect(sua.getAttribute('href')).toBe('/nam-sinh?nam=1995&gioi=nam')
     const ct = [...h.querySelectorAll('a')].find((a) => a.textContent?.trim() === 'Cách tính')!
-    expect(ct.className).toContain('link-cach-tinh')
-    expect(ct.querySelector('svg')).toBeTruthy()
+    expect(ct.className).toContain('nut-cach-tinh')
+    expect(ct.querySelectorAll('svg')).toHaveLength(2) // máy tính + mũi tên ›
     // Cách tính nằm sau cùng nội dung chính (dưới nút Xem thêm)
     const xem = [...h.querySelectorAll('a, button')].find(
       (a) => a.textContent === 'Xem thêm về tuổi của bạn',
@@ -339,16 +339,71 @@ describe('A4. Xem cả vòng: chip lọc quan hệ', () => {
     expect(h.querySelectorAll('.bd-chip[aria-pressed="true"]').length).toBe(0)
   })
 
-  it('Thái Tuế 2027: sáng các tuổi trong danh sách phạm Thái Tuế; tuổi của bạn vẫn rõ', async () => {
+  const icon = (h: HTMLElement, id: RigId) => h.querySelector<HTMLElement>(`[data-rig="${id}"] .bd-hinh`)!
+  const nhanBan = (h: HTMLElement, id: RigId) => h.querySelector(`[data-rig="${id}"] .bd-nhan`)?.textContent
+
+  it('Thái Tuế 2027, tuổi Hợi (không phạm): chỉ 4 tuổi phạm sáng; Hợi mờ như các tuổi khác, chỉ còn nhãn Bạn', async () => {
     const h = await vong('hoi')
     await act(async () => {
       chip(h, 'Thái Tuế 2027').click()
     })
     const t = trangThai(h)
     expect(t.sang.sort()).toEqual([...(tuoiData.thai_tue_2027.pho_bien as string[])].sort())
-    expect(t.ban).toEqual(['hoi'])
-    expect(t.mo).toHaveLength(12 - 1 - 4)
+    expect(t.ban).toEqual([])
+    expect(t.mo).toHaveLength(12 - 4)
+    expect(t.mo).toContain('hoi')
     expect(h.querySelectorAll('.bd-day-duong')).toHaveLength(0)
+    expect(nhanBan(h, 'hoi')).toBe('Bạn')
+  })
+
+  it('Thái Tuế 2027: tuổi Thân (không phạm) không có class highlight; tuổi Sửu (phạm xung) có', async () => {
+    const than = await vong('than')
+    await act(async () => {
+      chip(than, 'Thái Tuế 2027').click()
+    })
+    expect(icon(than, 'than').className).not.toMatch(/bd-ban|bd-sang|bd-lien/)
+    expect(than.querySelector('[data-rig="than"]')?.className).toContain('bd-mo-ban')
+    expect(nhanBan(than, 'than')).toBe('Bạn')
+    expect(than.querySelector('.bd-cau-ban')?.textContent).toBe('Tuổi Thân không phạm Thái Tuế 2027.')
+    act(() => root?.unmount())
+    host?.remove()
+
+    const suu = await vong('suu')
+    await act(async () => {
+      chip(suu, 'Thái Tuế 2027').click()
+    })
+    expect(icon(suu, 'suu').className).toContain('bd-ban')
+    expect(suu.querySelector('[data-rig="suu"]')?.className).not.toContain('bd-mo')
+    expect(nhanBan(suu, 'suu')).toBe('Bạn')
+    expect(suu.querySelector('.bd-cau-ban')?.textContent).toBe('Tuổi Sửu xung Thái Tuế 2027.')
+    expect(trangThai(suu).ban).toEqual(['suu'])
+    expect(trangThai(suu).sang.sort()).toEqual(['mui', 'tuat', 'tys'])
+  })
+
+  it('dòng Thái Tuế của bạn theo từng kiểu phạm trong data (Mùi trực, Tý hại, Tuất hình và phá, Thìn một nguồn)', () => {
+    expect(cauThaiTueCuaBan('mui')).toBe('Tuổi Mùi trực Thái Tuế 2027.')
+    expect(cauThaiTueCuaBan('tys')).toBe('Tuổi Tý hại Thái Tuế 2027.')
+    expect(cauThaiTueCuaBan('tuat')).toBe('Tuổi Tuất hình và phá Thái Tuế 2027.')
+    expect(cauThaiTueCuaBan('thin')).toContain('chỉ VTC News')
+  })
+
+  it('chip khác: tuổi người xem luôn sáng làm tâm, kể cả không thuộc Thái Tuế; bỏ chip Thái Tuế thì tuổi Thân sáng lại', async () => {
+    const h = await vong('than')
+    for (const ten of ['Hội bạn thân', 'Cặp đôi hợp', 'Đối nhau', 'Hại']) {
+      await act(async () => {
+        chip(h, ten).click()
+      })
+      expect(trangThai(h).ban, ten).toEqual(['than'])
+      expect(icon(h, 'than').className, ten).toContain('bd-ban')
+    }
+    await act(async () => {
+      chip(h, 'Thái Tuế 2027').click()
+    })
+    expect(trangThai(h).ban).toEqual([])
+    await act(async () => {
+      chip(h, 'Thái Tuế 2027').click()
+    })
+    expect(icon(h, 'than').className).toContain('bd-ban')
   })
 
   it('chạm một con giáp: hiện đúng 1 câu quan hệ với tuổi người xem', async () => {

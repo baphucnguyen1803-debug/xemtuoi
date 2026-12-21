@@ -220,7 +220,9 @@ export function ManXemThem() {
         ) : null}
       </section>
 
-      <DongNguonTongHop search={params.toString()} />
+      <div style={{ marginTop: 8 }}>
+        <DongNguonTongHop search={params.toString()} />
+      </div>
 
       <Link
         className="btn-primary"

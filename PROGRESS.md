@@ -68,6 +68,9 @@
   - Tab Mẫu: lưới 3 cột; "Mới" là tag nhỏ ở góc trên phải thumbnail; tên 1 dòng, cắt bằng dấu ba chấm, `title` đầy đủ; 12 mẫu + chip lọc ≤ 1 màn hình 390×844 và 375×667
   - Xem cả vòng: vòng ngay dưới tiêu đề, chip lọc bên dưới vòng; chạm chip khi vòng không nằm trọn trong màn hình thì cuộn mượt đưa vòng vào giữa (giảm chuyển động: cuộn tức thì)
   - Mẫu `son-mai` đổi tên hiển thị thành "Mai đào ngày Tết", phong cách Truyền thống (id giữ nguyên)
+- [x] Đợt D (C) — 2 điểm UI trang kết quả / Xem thêm:
+  - "Cách tính" thành nút phụ `.nut-cach-tinh` (nền trắng, viền teal 1,5px, bo như nút Xem thêm, icon máy tính + chữ đậm navy + mũi tên ›, cao ≥ 48px, full rộng, cách nút "Xem thêm về tuổi của bạn" 8px, có trạng thái nhấn và focus ring); dòng "Nội dung tổng hợp…" xuống dưới nút
+  - Xem cả vòng, chip "Thái Tuế 2027": tuổi người xem chỉ sáng khi thuộc danh sách phạm (Mùi, Sửu, Tý, Tuất); không phạm thì icon mờ như các tuổi khác, chỉ giữ nhãn "Bạn", kèm dòng dưới vòng ("Tuổi Thân không phạm Thái Tuế 2027." / "Tuổi Sửu xung Thái Tuế 2027."). Tam hợp, nhị hợp, xung, hại vẫn lấy tuổi người xem làm tâm. Thìn (chỉ VTC News ghi) không sáng, dòng dưới ghi rõ nguồn
 - [x] Đợt sang trọng:
   - Mở thiệp ~1,2s khi vào /gui-thiep sau "Xem thiệp" (bao lì xì → nắp mở → thiệp trượt và phóng to vào khung → pháo hoa ≤ 40 hạt); chạm để bỏ qua; chỉ chạy 1 lần cho mỗi thiệp (đổi khổ/màu nhấn không tính); giảm chuyển động thì không dựng
   - Ánh nhũ vàng chạy chéo (CSS mask) chỉ trên khung xem trước, thẻ kem có vân giấy (SVG nhiễu 0.05), nút chính bóng mềm + nảy scale(0.98)

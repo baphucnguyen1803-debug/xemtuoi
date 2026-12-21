@@ -987,6 +987,12 @@ button.bd-muc:focus-visible {
   transition: opacity 200ms ease;
 }
 
+/* Chip Thái Tuế, tuổi người xem không phạm: icon mờ như các tuổi khác, chỉ giữ nhãn "Bạn" (không vòng sáng) */
+.bd-mo-ban .bd-hinh {
+  opacity: 0.25;
+  transition: opacity 200ms ease;
+}
+
 .bd-hinh.bd-lien {
   transform: scale(1.3);
   border: 3px solid var(--mau-quan-he);
@@ -1740,7 +1746,9 @@ button.bd-muc:focus-visible {
 
   .bd-mo,
   .bd-muc,
-  .bd-hinh.bd-lien {
+  .bd-mo-ban .bd-hinh,
+  .bd-hinh.bd-lien,
+  .nut-cach-tinh {
     transition: none;
   }
 
@@ -1861,6 +1869,39 @@ button.bd-muc:focus-visible {
   outline: 3px solid var(--navy);
   outline-offset: 2px;
   border-radius: 6px;
+}
+
+/* "Cách tính": nút phụ rộng full, dưới nút "Xem thêm về tuổi của bạn" */
+.nut-cach-tinh {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--teal);
+  border-radius: var(--radius-btn);
+  background: var(--white);
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 120ms ease;
+}
+
+.nut-cach-tinh .nut-cach-tinh-mui-ten {
+  margin-left: auto;
+}
+
+.nut-cach-tinh:active {
+  background: rgba(46, 196, 182, 0.18);
+}
+
+.nut-cach-tinh:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
 }
 
 /* Tiêu đề thẻ mở / đóng: không viền, không giống nút hành động */
