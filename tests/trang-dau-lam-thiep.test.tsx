@@ -116,7 +116,6 @@ describe('trang đầu và làm thiệp', () => {
   it('ô có chữ từ draft thì focus chọn hết', async () => {
     saveThiepDraft({
       mau: 'troi-xanh-mai-vang',
-      kho: 'story',
       rigId: 'mui',
       gui: 'Mẹ yêu',
       tu: 'Phúc',
@@ -239,10 +238,15 @@ describe('bố cục làm thiệp', () => {
     }
   })
 
-  it('khổ Dọc/Vuông nằm trên ảnh xem trước', async () => {
+  it('chỉ còn khổ dọc: không có nút Dọc/Vuông, xem trước tỉ lệ 1080/1920', async () => {
     await ve('/lam-thiep')
-    const nhom = document.querySelector('[data-vung="xem-truoc"] [role="group"][aria-label="Khổ ảnh"]')
-    expect(nhom?.textContent).toBe('DọcVuông')
+    await cho(300)
+    expect(document.querySelector('[aria-label="Khổ ảnh"]')).toBeNull()
+    const chu = [...document.querySelectorAll('button')].map((b) => b.textContent)
+    expect(chu).not.toContain('Dọc')
+    expect(chu).not.toContain('Vuông')
+    const khung = document.querySelector<HTMLElement>('[data-vung="xem-truoc"] .nhu')
+    expect(khung?.getAttribute('style')?.replace(/\s/g, '')).toContain('aspect-ratio:1080/1920')
   })
 
   it('đổi lựa chọn thì xem trước vẽ lại trong 150ms', async () => {
@@ -499,7 +503,7 @@ describe('dáng con giáp', () => {
   })
 
   it('draft cũ không có dang hoặc dang lạ thì vẽ theo mẫu', async () => {
-    saveThiepDraft({ mau: 'giao-thua', kho: 'story', rigId: 'mui', gui: '', tu: '', loiChuc: '' })
+    saveThiepDraft({ mau: 'giao-thua', rigId: 'mui', gui: '', tu: '', loiChuc: '' })
     await ve('/lam-thiep')
     await moTab('Con giáp')
     expect(dangDangChon()).toEqual(['Nhảy cẫng'])
@@ -507,7 +511,7 @@ describe('dáng con giáp', () => {
     host?.remove()
     sessionStorage.setItem(
       'xemtuoi-thiep-draft',
-      JSON.stringify({ mau: 'giao-thua', kho: 'story', rigId: 'mui', gui: '', tu: '', loiChuc: '', dang: 'bay_luon' }),
+      JSON.stringify({ mau: 'giao-thua', rigId: 'mui', gui: '', tu: '', loiChuc: '', dang: 'bay_luon' }),
     )
     await ve('/lam-thiep')
     await moTab('Con giáp')

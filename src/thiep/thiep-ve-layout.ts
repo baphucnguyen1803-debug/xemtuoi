@@ -1,6 +1,6 @@
 import { tenMienTrenThiep } from '../lib/duong-dan'
-import { KICH_THUOC, type KhoThiep, type MauThiepId } from './types'
-import { NEN_MOI, laNenMoi } from './mau-nen-moi'
+import { THIEP_W, THIEP_H, type MauThiepId } from './types'
+import { NEN_MOI } from './mau-nen-moi'
 
 export type Rect = { id: string; x: number; y: number; w: number; h: number }
 
@@ -10,7 +10,6 @@ export type MeasureVe = (text: string, fontPx: number, kind: FontKind, spacing?:
 
 export type ThiepVeInput = {
   mau: MauThiepId
-  kho: KhoThiep
   gui: string
   tu: string
   loiChuc: string
@@ -96,14 +95,8 @@ const TITLE_STORY: Record<MauThiepId, number> = {
 const BAO_KHUNG = { left: 82, right: 940, top: 104, bottom: 1425, imgW: 1024, imgH: 1536 }
 const FOOT_H = 76
 const GIAP_MIN_STORY = 380
-const GIAP_MIN_FEED = 260
-/** Tem thư khổ feed: con tem ~44% bề ngang, con giáp to theo. */
-const TEM_FEED_RONG = 0.44
-const GIAP_TEM_FEED = 383
-const TITLE_MIN = 100
-/** Cỡ chữ lời chúc nhỏ nhất (px trên canvas 1080 rộng): story 36, feed 32. */
-const WISH_MIN_STORY = 36
-const WISH_MIN_FEED = 32
+/** Cỡ chữ lời chúc nhỏ nhất (px trên canvas 1080 rộng). */
+const WISH_MIN = 36
 
 function nfc(s: string | undefined): string {
   return (s ?? '').normalize('NFC')
@@ -190,17 +183,8 @@ function fitVaWrap(
   return { size: s, lines }
 }
 
-export function khungBaoLiXi(kho: KhoThiep, w: number, h: number): Rect {
+export function khungBaoLiXi(w: number, h: number): Rect {
   const { left, right, top, bottom, imgW, imgH } = BAO_KHUNG
-  if (kho === 'feed') {
-    return {
-      id: 'khung',
-      x: (left / imgW) * w,
-      y: (top / imgH) * h,
-      w: ((right - left) / imgW) * w,
-      h: ((bottom - top) / imgH) * h,
-    }
-  }
   const scale = Math.max(w / imgW, h / imgH)
   const dx = (w - imgW * scale) / 2
   const dy = (h - imgH * scale) / 2
@@ -223,16 +207,12 @@ function heroH(mau: MauThiepId, giap: number): number {
   return Math.round(580 * k)
 }
 
-function titleLines(mau: MauThiepId, kho: KhoThiep): string[] {
-  const story =
-    mau === 'kinh-lup'
-      ? ['Năm Mới', 'Phát Lộc']
-      : mau === 'tem-thu'
-        ? ['Thư Chúc', 'Năm Mới']
-        : ['Chúc Mừng', 'Năm Mới']
-  // Feed: kính lúp giữ 2 dòng để không đè trang trí; tem giữ 2 dòng để tiêu đề không bị co quá nhỏ.
-  if (kho === 'feed' && mau !== 'kinh-lup' && mau !== 'tem-thu') return [story.join(' ')]
-  return story
+function titleLines(mau: MauThiepId): string[] {
+  return mau === 'kinh-lup'
+    ? ['Năm Mới', 'Phát Lộc']
+    : mau === 'tem-thu'
+      ? ['Thư Chúc', 'Năm Mới']
+      : ['Chúc Mừng', 'Năm Mới']
 }
 
 function eyebrowText(mau: MauThiepId): string {
@@ -242,13 +222,8 @@ function eyebrowText(mau: MauThiepId): string {
   return 'XUÂN ĐINH MÙI · 2027'
 }
 
-export function topSafeVe(mau: MauThiepId, kho: KhoThiep, h: number): number {
-  const story = TOP_SAFE_STORY[mau]
-  if (kho === 'story') return story
-  // Mẫu nền mới: ảnh nền khổ Vuông giữ nguyên phần trang trí phía trên, không thu nhỏ theo tỉ lệ.
-  if (laNenMoi(mau)) return story
-  if (mau === 'kinh-lup') return 300
-  return Math.round((story * h) / 1920)
+export function topSafeVe(mau: MauThiepId): number {
+  return TOP_SAFE_STORY[mau]
 }
 
 function rect(id: string, x: number, y: number, w: number, h: number): Rect {
@@ -270,8 +245,8 @@ function khoi(
 
 /** Layout thuần, không cần canvas. veThiep vẽ theo kết quả này. */
 export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureGan): ThiepVeLayout {
-  const { w, h } = KICH_THUOC[input.kho]
-  const feed = input.kho === 'feed'
+  const w = THIEP_W
+  const h = THIEP_H
   const mau = input.mau
   const gui = nfc(input.gui)
   const tu = nfc(input.tu)
@@ -279,14 +254,14 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
   const ve1 = nfc(input.ve1 || 'An Khang Thịnh Vượng')
   const ve2 = nfc(input.ve2 || 'Vạn Sự Như Ý')
 
-  const frame = mau === 'bao-li-xi' ? khungBaoLiXi(input.kho, w, h) : null
+  const frame = mau === 'bao-li-xi' ? khungBaoLiXi(w, h) : null
   const inset = mau === 'bao-li-xi' ? 40 : 48
   const safeX = frame ? frame.x + inset : inset
   const safeR = frame ? frame.x + frame.w - inset : w - inset
   const safeW = safeR - safeX
 
-  const lienW = feed ? 118 : 150
-  const lienX = feed ? 28 : 40
+  const lienW = 150
+  const lienX = 40
   const banners: ThiepVeLayout['banners'] = []
   let contentMax = safeW
   if (mau === 'cau-doi') {
@@ -300,49 +275,43 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
   const footerTextW = measure(footerDomain, 26, 'bvp')
   const logoBoxW = Math.round((52 * 1011) / 365) + 40
   const footerW = footerTextW + 20 + logoBoxW
-  let footerBottomGap = mau === 'tem-thu' ? (feed ? 56 : 96) : 54
+  let footerBottomGap = mau === 'tem-thu' ? 96 : 54
   if (frame) {
     const frameBottom = frame.y + frame.h
-    // Chân thiệp nằm trong khung, cách viền ít nhất 16px (feed) hoặc 40px nếu tính là chữ.
-    const minBottom = h - (frameBottom - (feed ? 16 : 40))
+    // Chân thiệp nằm trong khung, cách viền ít nhất 40px.
+    const minBottom = h - (frameBottom - 40)
     footerBottomGap = Math.max(footerBottomGap, minBottom)
   }
   const footerY = h - footerBottomGap - FOOT_H
   const footer = rect('chan', (w - footerW) / 2, footerY, footerW, FOOT_H)
 
-  const yMin = Math.max(topSafeVe(mau, input.kho, h), frame ? frame.y + 40 : 0)
+  const yMin = Math.max(topSafeVe(mau), frame ? frame.y + 40 : 0)
   const yMax = footer.y - 16
 
-  let titleSize = feed && mau !== 'kinh-lup' ? Math.max(TITLE_MIN, Math.round(TITLE_STORY[mau] * 0.82)) : TITLE_STORY[mau]
-  if (feed && mau === 'kinh-lup') titleSize = 78
+  let titleSize = TITLE_STORY[mau]
   let wishSize = mau === 'bao-li-xi' ? 44 : mau === 'tem-thu' ? 40 : 42
   if (mau === 'cau-doi') wishSize = 42
-  const WISH_MIN = WISH_MIN_STORY
-  if (feed) wishSize = Math.max(WISH_MIN, Math.round(wishSize * 0.92))
-  const temFeed = mau === 'tem-thu' && feed
-  let giap = temFeed ? GIAP_TEM_FEED : feed ? 360 : GIAP_STORY[mau]
-  const giapMin = mau === 'cau-doi' && feed ? 200 : feed ? GIAP_MIN_FEED : GIAP_MIN_STORY
-  const giapMax = temFeed ? GIAP_TEM_FEED : feed ? 360 : GIAP_STORY[mau]
-  const wishMaxSize = feed ? wishSize : mau === 'bao-li-xi' || mau === 'cau-doi' ? 44 : 42
+  let giap = GIAP_STORY[mau]
+  const giapMin = GIAP_MIN_STORY
+  const giapMax = GIAP_STORY[mau]
+  const wishMaxSize = mau === 'bao-li-xi' || mau === 'cau-doi' ? 44 : 42
   let nameCat = 0
-  const giuChu = temFeed || mau === 'cau-doi'
+  const giuChu = mau === 'cau-doi'
   const nameMin = giuChu ? 56 : 32
   const titleSan = giuChu ? 72 : 48
-  let temKhe = 0
-  const kheTem = (g: number) => Math.max(8, g - temKhe)
 
-  const lines = titleLines(mau, input.kho)
-  const eyebrowSize = feed ? 26 : mau === 'cau-doi' ? 28 : mau === 'tem-thu' ? 30 : 32
-  const toStart = mau === 'bao-li-xi' ? (feed ? 84 : 112) : feed ? 78 : mau === 'cau-doi' ? 100 : 104
-  const fromStart = mau === 'cau-doi' ? (feed ? 56 : 70) : feed ? 54 : 70
+  const lines = titleLines(mau)
+  const eyebrowSize = mau === 'cau-doi' ? 28 : mau === 'tem-thu' ? 30 : 32
+  const toStart = mau === 'bao-li-xi' ? 112 : mau === 'cau-doi' ? 100 : 104
+  const fromStart = 70
   const toMin = mau === 'cau-doi' ? 56 : 48
 
-  const wishWidth = mau === 'tem-thu' ? w - (feed ? 180 : 220) : Math.min(mau === 'cau-doi' ? contentMax : 840, safeW)
+  const wishWidth = mau === 'tem-thu' ? w - 220 : Math.min(mau === 'cau-doi' ? contentMax : 840, safeW)
 
   const tinh = () => {
-    const titleMax = mau === 'cau-doi' ? contentMax : mau === 'tem-thu' ? 500 : mau === 'kinh-lup' && feed ? 640 : safeW
+    const titleMax = mau === 'cau-doi' ? contentMax : mau === 'tem-thu' ? 500 : safeW
     const longest = lines.reduce((a, b) => (measure(a, titleSize, 'playfair') >= measure(b, titleSize, 'playfair') ? a : b))
-    const titleMin = giuChu ? 72 : feed && mau === 'kinh-lup' ? 56 : 48
+    const titleMin = giuChu ? 72 : 48
     titleSize = fit(longest, titleSize, titleMin, titleMax, 'playfair', measure)
     const toText = mau === 'tem-thu' ? `Gửi ${gui},` : `Gửi ${gui}`.trim()
     const toMax = mau === 'tem-thu' ? wishWidth : contentMax
@@ -376,21 +345,21 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
     const titleH = lines.length * titleSize * 1.02
     const hHero = heroH(mau, giap)
     const wishH = wishLines.length * wishSize * (mau === 'tem-thu' ? 1.55 : 1.5)
-    const gaps = feed ? [12, 10, 16, 8, 12] : [20, 16, 28, 12, 20]
+    const gaps = [20, 16, 28, 12, 20]
     let total =
       eyebrowSize + gaps[0] + titleH + gaps[1] + hHero + gaps[2] + toLines.length * toSize * 1.15 + gaps[3] + wishH + gaps[4] + fromLines.length * fromSize * 1.15
     if (mau === 'tem-thu') {
       total =
         eyebrowSize +
-        kheTem(18) +
+        18 +
         titleH +
-        kheTem(20) +
+        20 +
         hHero +
-        kheTem(24) +
+        24 +
         toLines.length * toSize * 1.15 +
-        kheTem(16) +
+        16 +
         wishH +
-        kheTem(16) +
+        16 +
         fromLines.length * fromSize * 1.15
     }
     return { titleH, hHero, wishLines, wishH, toText, toSize, toLines, fromText, fromSize, fromLines, gaps, total, titleMax }
@@ -412,28 +381,11 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
       m = tinh()
     }
   }
-  // Tem thư feed giữ con tem to; thu chữ và khe trước rồi mới thu tem.
-  if (temFeed) thuNhoChu()
-  while (temFeed && tran() && temKhe < 10) {
-    temKhe += 2
-    m = tinh()
-  }
   while (tran() && giap > giapMin) {
     giap = Math.max(giapMin, giap - 16)
     m = tinh()
   }
-  if (!temFeed) thuNhoChu()
-  else {
-    while (tran() && titleSize > titleSan) {
-      titleSize = Math.max(titleSan, titleSize - 4)
-      m = tinh()
-    }
-  }
-  // Lời chúc rất dài ở khổ feed: hạ thêm tới mức sàn (32px) sau khi mọi cách khác đã hết.
-  while (tran() && feed && wishSize > WISH_MIN_FEED) {
-    wishSize = Math.max(WISH_MIN_FEED, wishSize - 2)
-    m = tinh()
-  }
+  thuNhoChu()
   // Còn chỗ thì phóng lại con giáp và lời chúc về cỡ thiết kế.
   while (!tran() && giap < giapMax) {
     const next = Math.min(giapMax, giap + 16)
@@ -462,28 +414,26 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
   let y = yMin
 
   const align: KhoiVe['align'] = mau === 'tem-thu' ? 'left' : 'center'
-  const textX = mau === 'tem-thu' ? (feed ? 90 : 110) : mau === 'cau-doi' ? (w - contentMax) / 2 : safeX
+  const textX = mau === 'tem-thu' ? 110 : mau === 'cau-doi' ? (w - contentMax) / 2 : safeX
   const textW = mau === 'tem-thu' ? wishWidth : mau === 'cau-doi' ? contentMax : safeW
 
   const eyebrow = khoi('eyebrow', textX, y, textW, eyebrowSize, eyebrowSize, align, { text: eyebrowText(mau) })
-  y += eyebrowSize + (mau === 'tem-thu' ? kheTem(18) : m.gaps[0])
+  y += eyebrowSize + (mau === 'tem-thu' ? 18 : m.gaps[0])
 
   const title = khoi('title', textX, y, textW, m.titleH, titleSize, align, { lines })
-  y += m.titleH + (mau === 'tem-thu' ? kheTem(20) : m.gaps[1])
+  y += m.titleH + (mau === 'tem-thu' ? 20 : m.gaps[1])
 
   const heroW =
     mau === 'cau-doi'
       ? Math.min(contentMax + 24, Math.round(520 * (giap / GIAP_STORY[mau])))
       : mau === 'kinh-lup'
         ? Math.round(760 * (giap / GIAP_STORY[mau]))
-        : temFeed
-          ? Math.round(w * TEM_FEED_RONG * (giap / GIAP_TEM_FEED))
-          : Math.min(w - 80, Math.max(giap + 40, Math.round(620 * (giap / GIAP_STORY[mau]))))
+        : Math.min(w - 80, Math.max(giap + 40, Math.round(620 * (giap / GIAP_STORY[mau]))))
   const hero = rect('hero', (w - heroW) / 2, y, heroW, m.hHero)
-  y += m.hHero + (mau === 'tem-thu' ? kheTem(24) : m.gaps[2])
+  y += m.hHero + (mau === 'tem-thu' ? 24 : m.gaps[2])
 
   if (mau === 'cau-doi') {
-    const font = feed ? 34 : 44
+    const font = 44
     const words1 = ve1.trim().split(/\s+/).filter(Boolean)
     const words2 = ve2.trim().split(/\s+/).filter(Boolean)
     const n = Math.max(words1.length, words2.length, 1)
@@ -494,10 +444,10 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
   }
 
   const to = khoi('gui', textX, y, textW, m.toLines.length * m.toSize * 1.15, m.toSize, align, { text: m.toText, lines: m.toLines })
-  y += to.h + (mau === 'tem-thu' ? kheTem(16) : m.gaps[3])
+  y += to.h + (mau === 'tem-thu' ? 16 : m.gaps[3])
 
   const wish = khoi('loi', textX, y, textW, m.wishH, wishSize, align, { lines: m.wishLines })
-  y += wish.h + (mau === 'tem-thu' ? kheTem(16) : m.gaps[4])
+  y += wish.h + (mau === 'tem-thu' ? 16 : m.gaps[4])
 
   const from = m.fromText
     ? khoi('ky', textX, y, textW, m.fromLines.length * m.fromSize * 1.15, m.fromSize, mau === 'tem-thu' ? 'right' : 'center', { text: m.fromText, lines: m.fromLines })
@@ -529,25 +479,17 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
   for (const b of banners) rects.push(rect(b.id, b.x, b.y, b.w, b.h))
   if (frame) rects.push(frame)
 
-  // Trang trí nền cần tránh: kính lúp feed có đồng xu / sao hai bên tiêu đề.
-  if (mau === 'kinh-lup' && feed) {
-    rects.push(rect('trang-tri-trai', 0, 250, 150, 220))
-    rects.push(rect('trang-tri-phai', 930, 250, 150, 220))
-  }
   let dauBuuDien: ThiepVeLayout['dauBuuDien'] = null
   if (mau === 'tem-thu') {
-    const markScale = feed ? 0.72 : 1
-    const markW = 280 * markScale
-    const markX = feed ? Math.round(hero.x + hero.w - markW * 0.72) : 720
-    dauBuuDien = { x: markX, y: hero.y + 8, scale: markScale }
-    rects.push(rect('dau-buu-dien', markX, hero.y + 8, markW, 160 * markScale))
+    dauBuuDien = { x: 720, y: hero.y + 8, scale: 1 }
+    rects.push(rect('dau-buu-dien', 720, hero.y + 8, 280, 160))
   }
 
   // Vùng an toàn của cả thiệp: chân thiệp được phép nằm dưới khối chữ.
-  const safeDay = frame ? frame.y + frame.h - (feed ? 16 : 40) : h - 24
-  const safeTren = frame ? frame.y + (feed ? 16 : 24) : 24
-  const safeTrai = frame ? frame.x + (feed ? 16 : 24) : 24
-  const safePhai = frame ? frame.x + frame.w - (feed ? 16 : 24) : w - 24
+  const safeDay = frame ? frame.y + frame.h - 40 : h - 24
+  const safeTren = frame ? frame.y + 24 : 24
+  const safeTrai = frame ? frame.x + 24 : 24
+  const safePhai = frame ? frame.x + frame.w - 24 : w - 24
 
   const safe = rect('safe', safeTrai, safeTren, safePhai - safeTrai, safeDay - safeTren)
 

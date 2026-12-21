@@ -1,11 +1,9 @@
 /**
  * Chuyển nền thiệp mới (PNG 1024×1536, tỉ lệ 2:3) sang WebP đúng khổ thiệp, không méo hình, không cắt bên hông:
- *   public/nen-thiep/nen-<id>.webp       1080×1920 (khổ Dọc / story)
- *   public/nen-thiep/nen-<id>-feed.webp  1080×1350 (khổ Vuông / feed)
+ *   public/nen-thiep/nen-<id>.webp  1080×1920 (khổ Dọc, khổ duy nhất của thiệp)
  *
  * Cách làm: phóng ảnh cho vừa bề ngang 1080 (1620 cao), phần trang trí trên và dưới giữ nguyên tỉ lệ;
- * chỉ vùng giữa (nền trơn, nơi đặt chữ) được giãn thêm 300 px cho khổ Dọc, hoặc cắt bớt 270 px
- * (nối mờ 48 px) cho khổ Vuông; nền chuyển màu trơn (kiểu 'nen') thì thu nhỏ vùng giữa thay vì cắt để không thấy mối nối. Viền dọc và hoạ tiết ở mép không bị cắt, hoạ tiết không bị méo.
+ * chỉ vùng giữa (nền trơn, nơi đặt chữ) được giãn thêm 300 px. Viền dọc và hoạ tiết ở mép không bị cắt, hoạ tiết không bị méo.
  *
  * Chạy: node scripts/gen-nen-moi.mjs [thư mục chứa nen-*.png, mặc định ~/Downloads]
  * Thiếu file nào thì bỏ qua mẫu đó và in ra để ghi vào PROGRESS.md "Đang chờ".
@@ -23,8 +21,6 @@ const src = process.argv[2] ?? path.join(os.homedir(), 'Downloads')
 const W = 1080
 const H_SRC = 1620 // 1536 × 1080 / 1024
 const H_STORY = 1920
-const H_FEED = 1350
-const NOI_MO = 48 // số hàng nối mờ khi cắt
 
 /**
  * giang: [đầu, cuối] vùng giãn (tỉ lệ chiều cao ảnh gốc), cat: tâm vùng cắt (tỉ lệ),
@@ -88,30 +84,6 @@ for (const n of NEN_MOI) {
   const story = Buffer.concat([hang(goc, 0, a), giua, hang(goc, b, H_SRC)])
   const rs = await ghi(story, H_STORY, path.join(out, `nen-${n.id}.webp`))
 
-  // Khổ Vuông: cắt (1620 − 1350) hàng quanh tâm rồi nối mờ, hoặc thu nhỏ vùng giữa
-  const cat = H_SRC - H_FEED
-  let feed
-  if (n.kieu === 'thu') {
-    const nho = b - a - cat
-    const giuaNho = await raw(
-      await sharp(hang(goc, a, b), { raw: { width: W, height: b - a, channels: 3 } }).png().toBuffer(),
-      W,
-      nho,
-    )
-    feed = Buffer.concat([hang(goc, 0, a), giuaNho, hang(goc, b, H_SRC)])
-  } else {
-    const c0 = Math.round(n.cat * H_SRC - cat / 2)
-    const c1 = c0 + cat
-    feed = Buffer.from(Buffer.concat([hang(goc, 0, c0), hang(goc, c1, H_SRC)]))
-    for (let i = 0; i < NOI_MO; i++) {
-      const t = (i + 1) / (NOI_MO + 1)
-      const yDich = c0 - NOI_MO + i
-      const tren = hang(goc, c0 - NOI_MO + i, c0 - NOI_MO + i + 1)
-      const duoi = hang(goc, c1 - NOI_MO + i, c1 - NOI_MO + i + 1)
-      for (let k = 0; k < W * 3; k++) feed[yDich * W * 3 + k] = Math.round(tren[k] * (1 - t) + duoi[k] * t)
-    }
-  }
-  const rf = await ghi(feed, H_FEED, path.join(out, `nen-${n.id}-feed.webp`))
-  console.log(`[gen-nen-moi] ${n.id}: story q${rs.q} ${rs.kb} KB, feed q${rf.q} ${rf.kb} KB`)
+  console.log(`[gen-nen-moi] ${n.id}: q${rs.q} ${rs.kb} KB`)
 }
 if (thieu.length) console.log(`[gen-nen-moi] Thiếu file, bỏ qua: ${thieu.join(', ')}`)

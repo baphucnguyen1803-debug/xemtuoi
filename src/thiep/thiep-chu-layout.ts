@@ -1,4 +1,4 @@
-import { KICH_THUOC, LOGO_W, SAFE, type KhoThiep, type MauThiepId } from './types'
+import { THIEP_W, THIEP_H, LOGO_W, SAFE, type MauThiepId } from './types'
 
 export type MeasureFn = (text: string, fontPx: number, weight: 400 | 700) => number
 
@@ -6,7 +6,7 @@ export const MAX_TEN = 40
 export const MAX_LOI = 180
 export const MIN_GUI_FONT = 32
 /** Cỡ chữ lời chúc nhỏ nhất (px trên canvas 1080 rộng): đủ đọc khi ảnh xem trên điện thoại. */
-export const MIN_LOI_FONT: Record<KhoThiep, number> = { story: 36, feed: 32 }
+export const MIN_LOI_FONT = 36
 /** Cỡ chữ lời chúc "thoải mái": thu nhỏ con giáp trước khi hạ chữ xuống dưới mức này. */
 const LOI_FONT_THOAI_MAI = 44
 /** Con giáp thu nhỏ tới mức này trước, rồi mới hạ chữ tới mức nhỏ nhất. */
@@ -20,7 +20,6 @@ export const CANH_BAO_LINK_SAI =
   'Link không hợp lệ. Bạn nhập lại năm sinh và giới tính nhé.'
 
 export type ThiepChuInput = {
-  kho: KhoThiep
   mau: MauThiepId
   gui: string
   tu: string
@@ -214,13 +213,10 @@ function contentInsetFor(mau: MauThiepId, w: number, h: number) {
 }
 
 /** Con giáp rộng khoảng 50% bề ngang thiệp (SPEC / review). */
-function defaultGiapSize(kho: KhoThiep, mau: MauThiepId): number {
-  const { w } = KICH_THUOC[kho]
-  const half = Math.round(w * 0.5)
-  if (mau === 'cau-doi') return Math.min(half, kho === 'story' ? 400 : 340)
-  if (mau === 'kinh-lup') return Math.min(half, kho === 'story' ? 480 : 360)
-  if (mau === 'bao-li-xi') return Math.min(half, kho === 'story' ? 480 : 340)
-  if (mau === 'giao-thua') return Math.min(half, kho === 'story' ? 480 : 360)
+function defaultGiapSize(mau: MauThiepId): number {
+  const half = Math.round(THIEP_W * 0.5)
+  if (mau === 'cau-doi') return Math.min(half, 400)
+  if (mau === 'kinh-lup' || mau === 'bao-li-xi' || mau === 'giao-thua') return Math.min(half, 480)
   return half
 }
 
@@ -229,7 +225,8 @@ function defaultGiapSize(kho: KhoThiep, mau: MauThiepId): number {
  * loiQuaDai tính SAU khi fit: wrap đủ ở loiSize cuối > maxLoiLines cuối.
  */
 export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
-  const { w, h } = KICH_THUOC[input.kho]
+  const w = THIEP_W
+  const h = THIEP_H
   const inset = contentInsetFor(input.mau, w, h)
   const textBottomLimit = Math.min(inset.bottom, h - SAFE - LOGO_ZONE_H)
   const titleBottom = inset.top
@@ -237,11 +234,11 @@ export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
   const textRight = Math.min(w - SAFE - LOGO_W - 24, inset.right)
   const textW = Math.max(200, textRight - textX)
 
-  let giapSize = defaultGiapSize(input.kho, input.mau)
+  let giapSize = defaultGiapSize(input.mau)
   let guiTuSize = 48
-  let loiSize = input.kho === 'story' ? 56 : 52
+  let loiSize = 56
   let maxLoiLines = input.mau === 'cau-doi' ? 0 : MAX_DONG_LOI
-  const minLoi = MIN_LOI_FONT[input.kho]
+  const minLoi = MIN_LOI_FONT
 
   const hasLoi = input.mau !== 'cau-doi' && !!input.loiChuc.trim()
 
@@ -288,7 +285,7 @@ export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
       const minTop = h * 0.3
       giapCy = minTop + giapSize / 2
     } else {
-      giapCy = titleBottom + giapSize / 2 + (input.kho === 'feed' ? 24 : 40)
+      giapCy = titleBottom + giapSize / 2 + 40
     }
     const maxGiapCy = textBottomLimit - GAP_GIAP_TEXT - 80 - giapSize / 2
     if (giapCy > maxGiapCy) giapCy = Math.max(titleBottom + giapSize / 2, maxGiapCy)
@@ -301,11 +298,7 @@ export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
     const duDong = maxLoiLines < MAX_DONG_LOI || m.loiLinesFull <= MAX_DONG_LOI
     if (m.blockH <= available + 0.5 && duDong) {
       fitted = m
-      textBlockTop = textTopMin
-      if (input.kho === 'story') {
-        const slack = available - m.blockH
-        textBlockTop = textTopMin + Math.max(0, slack / 2)
-      }
+      textBlockTop = textTopMin + Math.max(0, (available - m.blockH) / 2)
       break
     }
 
@@ -362,12 +355,8 @@ export function layoutThiepChu(input: ThiepChuInput): ThiepChuLayout {
     fitted.tuL.height +
     (loiH > 0 ? GUI_LOI_GAP + loiH : 0)
 
-  // Căn lại story với chiều cao thật
-  if (input.kho === 'story') {
-    const available = textBottomLimit - textTopMin
-    const slack = available - blockH
-    textBlockTop = textTopMin + Math.max(0, slack / 2)
-  }
+  // Căn lại với chiều cao thật
+  textBlockTop = textTopMin + Math.max(0, (textBottomLimit - textTopMin - blockH) / 2)
 
   const giapBottom = giapCy + giapSize / 2
   const textBlockBottom = Math.min(textBlockTop + blockH, textBottomLimit)

@@ -29,7 +29,6 @@ describe('thiep draft không dùng URL', () => {
   it('lưu và đọc draft (gui/tu/loi không cần URL)', () => {
     saveThiepDraft({
       mau: 'cau-doi',
-      kho: 'feed',
       rigId: 'mui',
       gui: 'Bố mẹ',
       tu: 'Phúc',
@@ -41,15 +40,13 @@ describe('thiep draft không dùng URL', () => {
     expect(d?.gui).toBe('Bố mẹ')
     expect(d?.tu).toBe('Phúc')
     expect(d?.ve1).toContain('Xuân')
-    expect(d?.kho).toBe('feed')
     clearThiepDraft()
     expect(loadThiepDraft()).toBeNull()
   })
 
-  it('M5 → M4: đọc lại draft giữ mẫu, khổ, con giáp, tên, lời', () => {
+  it('M5 → M4: đọc lại draft giữ mẫu, con giáp, tên, lời', () => {
     saveThiepDraft({
       mau: 'bao-li-xi',
-      kho: 'story',
       rigId: 'ngo',
       gui: 'Ông bà nội ngoại và cả đại gia'.slice(0, 25),
       tu: 'Con cháu',
@@ -58,12 +55,22 @@ describe('thiep draft không dùng URL', () => {
     const d = loadThiepDraft()
     expect(d).toMatchObject({
       mau: 'bao-li-xi',
-      kho: 'story',
       rigId: 'ngo',
       tu: 'Con cháu',
       loiChuc: 'Chúc ông bà năm mới an khang',
     })
     expect(d?.gui.length).toBeLessThanOrEqual(25)
+  })
+
+  it('bản nháp cũ có khổ Vuông (kho = feed) vẫn đọc được, trường kho bị bỏ', () => {
+    sessionStorage.setItem(
+      'xemtuoi-thiep-draft',
+      JSON.stringify({ mau: 'cau-doi', kho: 'feed', rigId: 'mui', gui: 'Mẹ', tu: 'Con', loiChuc: 'Chúc mẹ' }),
+    )
+    const d = loadThiepDraft()
+    expect(d?.mau).toBe('cau-doi')
+    expect(d?.gui).toBe('Mẹ')
+    expect(d).not.toHaveProperty('kho')
   })
 
   it('ô Gửi trống thì thiệp dùng chữ mẫu Bố mẹ', () => {

@@ -15,7 +15,7 @@ import {
   MIN_LOI_FONT,
   wrapLines,
 } from '../src/thiep/thiep-chu-layout'
-import { KICH_THUOC, MAU_THIEP_V1, SAFE, type MauThiepId } from '../src/thiep/types'
+import { THIEP_H, THIEP_W, MAU_THIEP_V1, SAFE, type MauThiepId } from '../src/thiep/types'
 
 type Cau = { id: string; nhom: string; danh_cho: string; giong: string; noi_dung: string }
 const moi = JSON.parse(readFileSync(path.resolve('data/cau-chuc-giong.json'), 'utf8')) as {
@@ -108,48 +108,43 @@ describe('câu 180 ký tự + tên 40 ký tự: vẽ không tràn', () => {
   })
 
   for (const mau of MAU_THIEP_V1.filter((m) => m.id !== 'cau-doi')) {
-    for (const kho of ['story', 'feed'] as const) {
-      it(`${mau.id} / ${kho}: hiện đủ chữ, cỡ ≥ ${MIN_LOI_FONT[kho]}px, trong vùng an toàn`, () => {
-        const layout = layoutThiepChu({
-          kho,
-          mau: mau.id as MauThiepId,
-          gui: TEN_40,
-          tu: TEN_40,
-          loiChuc: L180,
-          measure,
-        })
-        const { w, h } = KICH_THUOC[kho]
-        expect(layout.loiQuaDai).toBe(false)
-        expect(layout.loiSize).toBeGreaterThanOrEqual(kho === 'story' ? 36 : 32)
-        const full = wrapLines(L180, layout.textW, layout.loiSize, measure, 0)
-        expect(layout.loiLines).toEqual(full)
-        expect(layout.textBlockBottom).toBeLessThanOrEqual(layout.textBottomLimit + 0.5)
-        expect(layout.textBlockTop).toBeGreaterThanOrEqual(layout.contentInset.top - 1)
-        expect(layout.textX).toBeGreaterThanOrEqual(SAFE)
-        expect(layout.textX + layout.textW).toBeLessThanOrEqual(w - SAFE + 1)
-        expect(layout.textBlockBottom).toBeLessThanOrEqual(h - SAFE - 140 + 8)
-        for (const line of layout.loiLines) {
-          expect(measure(line, layout.loiSize, 400)).toBeLessThanOrEqual(layout.textW + 1)
-        }
+    it(`${mau.id}: hiện đủ chữ, cỡ ≥ ${MIN_LOI_FONT}px, trong vùng an toàn`, () => {
+      const layout = layoutThiepChu({
+        mau: mau.id as MauThiepId,
+        gui: TEN_40,
+        tu: TEN_40,
+        loiChuc: L180,
+        measure,
       })
-    }
+      const w = THIEP_W
+      const h = THIEP_H
+      expect(layout.loiQuaDai).toBe(false)
+      expect(layout.loiSize).toBeGreaterThanOrEqual(MIN_LOI_FONT)
+      const full = wrapLines(L180, layout.textW, layout.loiSize, measure, 0)
+      expect(layout.loiLines).toEqual(full)
+      expect(layout.textBlockBottom).toBeLessThanOrEqual(layout.textBottomLimit + 0.5)
+      expect(layout.textBlockTop).toBeGreaterThanOrEqual(layout.contentInset.top - 1)
+      expect(layout.textX).toBeGreaterThanOrEqual(SAFE)
+      expect(layout.textX + layout.textW).toBeLessThanOrEqual(w - SAFE + 1)
+      expect(layout.textBlockBottom).toBeLessThanOrEqual(h - SAFE - 140 + 8)
+      for (const line of layout.loiLines) {
+        expect(measure(line, layout.loiSize, 400)).toBeLessThanOrEqual(layout.textW + 1)
+      }
+    })
   }
 
-  it('mọi câu trong thư viện hiện đủ ở 6 mẫu × 2 khổ (không bị cắt)', () => {
+  it('mọi câu trong thư viện hiện đủ ở mọi mẫu (không bị cắt)', () => {
     for (const c of cauChucData.cau_chuc) {
       for (const mau of MAU_THIEP_V1.filter((m) => m.id !== 'cau-doi')) {
-        for (const kho of ['story', 'feed'] as const) {
-          const l = layoutThiepChu({
-            kho,
-            mau: mau.id as MauThiepId,
-            gui: 'Bố mẹ',
-            tu: 'Con',
-            loiChuc: c.noi_dung,
-            measure,
-          })
-          expect(l.loiQuaDai, `${c.id} ${mau.id}/${kho}`).toBe(false)
-          expect(l.loiSize, `${c.id} ${mau.id}/${kho}`).toBeGreaterThanOrEqual(MIN_LOI_FONT[kho])
-        }
+        const l = layoutThiepChu({
+          mau: mau.id as MauThiepId,
+          gui: 'Bố mẹ',
+          tu: 'Con',
+          loiChuc: c.noi_dung,
+          measure,
+        })
+        expect(l.loiQuaDai, `${c.id} ${mau.id}`).toBe(false)
+        expect(l.loiSize, `${c.id} ${mau.id}`).toBeGreaterThanOrEqual(MIN_LOI_FONT)
       }
     }
   })

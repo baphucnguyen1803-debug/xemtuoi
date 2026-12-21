@@ -1,4 +1,4 @@
-import { existsSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
@@ -6,12 +6,11 @@ import { urlNenThiep, urlThumbMau } from '../src/lib/con-giap-anh'
 import { doChoi, hexToRgb, mauNhanChoMau, tuongPhan } from '../src/thiep/mau-nhan'
 import { NEN_MOI, NEN_MOI_IDS, type KhoiChu, type NenMoiId } from '../src/thiep/mau-nen-moi'
 import { layoutThiepVe, measureGan, type FontKind, type KhoiVe } from '../src/thiep/thiep-ve-layout'
-import { KICH_THUOC, MAU_THIEP_V1, PHONG_CACH, type KhoThiep, type MauThiepId } from '../src/thiep/types'
+import { THIEP_H, THIEP_W, MAU_THIEP_V1, PHONG_CACH, type MauThiepId } from '../src/thiep/types'
 import { goiYBangMau } from '../src/lib/bang-mau-thiep'
 import { RIG_IDS } from '../src/lib/rig'
 
 const root = path.resolve(__dirname, '..')
-const KHO: KhoThiep[] = ['story', 'feed']
 
 const PHONG_CACH_MONG: Record<MauThiepId, string> = {
   'troi-xanh-mai-vang': 'hien-dai',
@@ -48,24 +47,29 @@ describe('cấu hình mẫu thiệp', () => {
 })
 
 describe('ảnh nền và thumbnail mẫu mới', () => {
-  it('mẫu nền mới có ảnh nền 1080×1920 (Dọc), 1080×1350 (Vuông), dưới 400 KB; thumbnail nào cũng có', async () => {
+  it('mẫu nền mới có ảnh nền 1080×1920, dưới 400 KB; không còn ảnh nền khổ Vuông; thumbnail nào cũng có', async () => {
     for (const id of NEN_MOI_IDS) {
-      for (const kho of KHO) {
-        const file = path.join(root, 'public', urlNenThiep(id, kho))
-        expect(existsSync(file), file).toBe(true)
-        expect(statSync(file).size, file).toBeLessThan(400 * 1024)
-        const meta = await sharp(file).metadata()
-        expect([meta.width, meta.height], file).toEqual([KICH_THUOC[kho].w, KICH_THUOC[kho].h])
-      }
+      const file = path.join(root, 'public', urlNenThiep(id))
+      expect(existsSync(file), file).toBe(true)
+      expect(statSync(file).size, file).toBeLessThan(400 * 1024)
+      const meta = await sharp(file).metadata()
+      expect([meta.width, meta.height], file).toEqual([THIEP_W, THIEP_H])
     }
     for (const m of MAU_THIEP_V1) {
       expect(existsSync(path.join(root, 'public', urlThumbMau(m.id))), m.id).toBe(true)
     }
   })
 
-  it('mẫu cũ chỉ có một ảnh nền cho cả hai khổ', () => {
-    expect(urlNenThiep('giao-thua', 'feed')).toBe(urlNenThiep('giao-thua', 'story'))
-    expect(urlNenThiep('hoi-an', 'feed')).not.toBe(urlNenThiep('hoi-an', 'story'))
+  it('không còn file nền khổ Vuông (-feed) trong public/nen-thiep', () => {
+    const feed = readdirSync(path.join(root, 'public/nen-thiep')).filter((f) => f.includes('feed'))
+    expect(feed).toEqual([])
+  })
+
+  it('thumbnail chọn mẫu là dải trên của nền, tỉ lệ 3:1 (360×120)', async () => {
+    for (const m of MAU_THIEP_V1) {
+      const meta = await sharp(path.join(root, 'public', urlThumbMau(m.id))).metadata()
+      expect([meta.width, meta.height], m.id).toEqual([360, 120])
+    }
   })
 })
 
@@ -140,59 +144,57 @@ const TEN_40 = [...'Nguyễn Thị Mai Anh Hương Lan Quỳnh Dao thêm chữ']
 
 describe('chữ trên nền mới đủ tương phản (đo trên ảnh nền thật)', () => {
   for (const id of NEN_MOI_IDS) {
-    for (const kho of KHO) {
-      for (const [ten, gui, loiChuc] of [
-        ['lời ngắn', 'Bố mẹ', LOI_NGAN],
-        ['lời 180 ký tự, tên 40 ký tự', TEN_40, LOI_180],
-      ]) {
-        it(`${id} · ${kho} · ${ten}: mọi khối chữ ≥ 4.5:1 ở 98% điểm ảnh phía sau`, async () => {
-          const { w, h } = KICH_THUOC[kho]
-          const { data } = await sharp(path.join(root, 'public', urlNenThiep(id, kho)))
-            .removeAlpha()
-            .raw()
-            .toBuffer({ resolveWithObject: true })
-          const l = layoutThiepVe({
-            mau: id,
-            kho,
-            gui,
-            tu: 'Phúc',
-            loiChuc,
-            ve1: 'An Khang Thịnh Vượng',
-            ve2: 'Vạn Sự Như Ý',
-          })
-          const cfg = NEN_MOI[id]
-          const loi: string[] = []
-          for (const k of KHOI_CHU) {
-            const b = k.khoi(l)
-            if (!b) continue
-            const mau = k.mau(cfg.chu)
-            // Bề ngang thật của chữ (căn giữa), không phải cả khung: tránh tính cả hoạ tiết ở mép
-            const dong = b.lines ?? [b.text ?? '']
-            const rong = Math.min(
-              b.w,
-              Math.max(...dong.map((d) => measureGan(d, b.size, k.kind, b.size * k.gian))),
-            )
-            const giua = b.x + b.w / 2
-            const x0 = Math.max(0, Math.round(giua - rong / 2))
-            const x1 = Math.min(w, Math.round(giua + rong / 2))
-            const y0 = Math.max(0, Math.round(b.y))
-            const y1 = Math.min(h, Math.round(b.y + b.h))
-            const tp: number[] = []
-            for (let y = y0; y < y1; y += 2) {
-              for (let x = x0; x < x1; x += 2) {
-                const i = (y * w + x) * 3
-                let px: [number, number, number] = [data[i], data[i + 1], data[i + 2]]
-                if (cfg.bangChu && trongBang(id, k.ten)) px = phu(px, cfg.bangChu.fill)
-                tp.push(tuongPhan(mau, hexTu(px)))
-              }
-            }
-            tp.sort((a, b) => a - b)
-            const thap = tp[Math.floor(tp.length * 0.02)]
-            if (thap < 4.5) loi.push(`${k.ten} ${mau}: ${thap.toFixed(2)}`)
-          }
-          expect(loi).toEqual([])
+    for (const [ten, gui, loiChuc] of [
+      ['lời ngắn', 'Bố mẹ', LOI_NGAN],
+      ['lời 180 ký tự, tên 40 ký tự', TEN_40, LOI_180],
+    ]) {
+      it(`${id} · ${ten}: mọi khối chữ ≥ 4.5:1 ở 98% điểm ảnh phía sau`, async () => {
+        const w = THIEP_W
+        const h = THIEP_H
+        const { data } = await sharp(path.join(root, 'public', urlNenThiep(id)))
+          .removeAlpha()
+          .raw()
+          .toBuffer({ resolveWithObject: true })
+        const l = layoutThiepVe({
+          mau: id,
+          gui,
+          tu: 'Phúc',
+          loiChuc,
+          ve1: 'An Khang Thịnh Vượng',
+          ve2: 'Vạn Sự Như Ý',
         })
-      }
+        const cfg = NEN_MOI[id]
+        const loi: string[] = []
+        for (const k of KHOI_CHU) {
+          const b = k.khoi(l)
+          if (!b) continue
+          const mau = k.mau(cfg.chu)
+          // Bề ngang thật của chữ (căn giữa), không phải cả khung: tránh tính cả hoạ tiết ở mép
+          const dong = b.lines ?? [b.text ?? '']
+          const rong = Math.min(
+            b.w,
+            Math.max(...dong.map((d) => measureGan(d, b.size, k.kind, b.size * k.gian))),
+          )
+          const giua = b.x + b.w / 2
+          const x0 = Math.max(0, Math.round(giua - rong / 2))
+          const x1 = Math.min(w, Math.round(giua + rong / 2))
+          const y0 = Math.max(0, Math.round(b.y))
+          const y1 = Math.min(h, Math.round(b.y + b.h))
+          const tp: number[] = []
+          for (let y = y0; y < y1; y += 2) {
+            for (let x = x0; x < x1; x += 2) {
+              const i = (y * w + x) * 3
+              let px: [number, number, number] = [data[i], data[i + 1], data[i + 2]]
+              if (cfg.bangChu && trongBang(id, k.ten)) px = phu(px, cfg.bangChu.fill)
+              tp.push(tuongPhan(mau, hexTu(px)))
+            }
+          }
+          tp.sort((a, b) => a - b)
+          const thap = tp[Math.floor(tp.length * 0.02)]
+          if (thap < 4.5) loi.push(`${k.ten} ${mau}: ${thap.toFixed(2)}`)
+        }
+        expect(loi).toEqual([])
+      })
     }
   }
 })

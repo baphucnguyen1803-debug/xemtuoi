@@ -47,8 +47,7 @@ afterEach(() => {
 
 const chip = () => [...document.querySelectorAll<HTMLButtonElement>('.lt-loc-nut')]
 const o = () => [...document.querySelectorAll<HTMLButtonElement>('.lt-luoi-mau .lt-o')]
-const ten = (b: Element) =>
-  b.querySelector('span:not(.lt-o-anh):not(.lt-moi):not(.lt-dang-tick)')?.textContent
+const ten = (b: Element) => b.querySelector('.lt-o-ten')?.firstChild?.textContent
 const chipDangChon = () =>
   chip()
     .filter((b) => b.getAttribute('aria-pressed') === 'true')
@@ -136,6 +135,8 @@ describe('tab Mẫu: lọc theo phong cách', () => {
       expect(b.querySelector('img')?.getAttribute('src')).toBe(`/thiep-mau/thumb-${m.id}.webp`)
       expect(!!b.querySelector('.lt-moi'), m.id).toBe(m.moi)
       if (m.moi) expect(b.querySelector('.lt-moi')?.textContent).toBe('Mới')
+      // tên mẫu nằm dưới dải thumbnail
+      expect(b.querySelector('.lt-o-ten')?.textContent?.startsWith(m.ten), m.id).toBe(true)
     }
     expect(o().filter((b) => b.querySelector('.lt-moi'))).toHaveLength(6)
   })

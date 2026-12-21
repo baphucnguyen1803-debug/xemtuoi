@@ -128,7 +128,7 @@ describe.skipIf(!CHROME)('đợt C: giọng văn, dáng, mẫu nền (trình duy
       ghi = []
       const canvas = document.createElement('canvas')
       await veMod.veThiep(canvas, c.input)
-      const l = lay.layoutThiepVe({ mau: c.input.mau, kho: c.input.kho, gui: c.input.gui, tu: c.input.tu, loiChuc: c.input.loiChuc, ve1: c.input.ve1, ve2: c.input.ve2 })
+      const l = lay.layoutThiepVe({ mau: c.input.mau, gui: c.input.gui, tu: c.input.tu, loiChuc: c.input.loiChuc, ve1: c.input.ve1, ve2: c.input.ve2 })
       const g = ghi[ghi.length - 1]
       let ketQua = { ten: c.ten, ve: g ? g.src.split('/con-giap/')[1] : null, giao: [] }
       if (g) {
@@ -150,7 +150,7 @@ describe.skipIf(!CHROME)('đợt C: giọng văn, dáng, mẫu nền (trình duy
     return kq
   }`
 
-  it('veThiep vẽ đúng ảnh dáng ở 6 mẫu × 2 khổ × 5 dáng, phần nhìn thấy của ảnh không đè chữ', async () => {
+  it('veThiep vẽ đúng ảnh dáng ở 6 mẫu × 5 dáng, phần nhìn thấy của ảnh không đè chữ', async () => {
     await page.setViewport({ width: 1200, height: 900 })
     await page.goto(`${origin}/`, { waitUntil: 'networkidle0', timeout: 60000 })
     const RIG = ['tys', 'suu', 'dan', 'mao', 'thin', 'tyr', 'ngo', 'mui', 'than', 'dau', 'tuat', 'hoi']
@@ -159,23 +159,21 @@ describe.skipIf(!CHROME)('đợt C: giọng văn, dáng, mẫu nền (trình duy
     const cases: Array<{ ten: string; input: Record<string, unknown> }> = []
     for (const rigId of RIG)
       for (const mau of MAU)
-        for (const kho of ['story', 'feed'])
-          for (const dang of DANG)
-            cases.push({
-              ten: `${rigId}/${mau}/${kho}/${dang}`,
-              input: {
-                mau,
-                kho,
-                rigId,
-                dang,
-                gui: 'Bố mẹ yêu quý',
-                tu: 'Phúc',
-                loiChuc:
-                  'Năm mới về, con chỉ mong bố mẹ luôn mạnh khỏe, ăn ngon ngủ yên, sáng nào cũng thức dậy với nụ cười.',
-                ve1: 'Xuân về phúc lộc đầy nhà ấm',
-                ve2: 'Tết đến an khang khắp chốn vui',
-              },
-            })
+        for (const dang of DANG)
+          cases.push({
+            ten: `${rigId}/${mau}/${dang}`,
+            input: {
+              mau,
+              rigId,
+              dang,
+              gui: 'Bố mẹ yêu quý',
+              tu: 'Phúc',
+              loiChuc:
+                'Năm mới về, con chỉ mong bố mẹ luôn mạnh khỏe, ăn ngon ngủ yên, sáng nào cũng thức dậy với nụ cười.',
+              ve1: 'Xuân về phúc lộc đầy nhà ấm',
+              ve2: 'Tết đến an khang khắp chốn vui',
+            },
+          })
     const kq = (await page.evaluate(
       async (src, cs) => {
         const fn = (0, eval)(src) as (c: typeof cs) => Promise<
@@ -189,7 +187,7 @@ describe.skipIf(!CHROME)('đợt C: giọng văn, dáng, mẫu nền (trình duy
     expect(kq).toHaveLength(cases.length)
     const sai: string[] = []
     for (const k of kq) {
-      const [rigId, , , dang] = k.ten.split('/')
+      const [rigId, , dang] = k.ten.split('/')
       if (k.ve !== `${rigId}_${dang}.webp`) sai.push(`${k.ten}: vẽ ${k.ve}`)
       if (k.giao.length) sai.push(`${k.ten}: đè ${k.giao.join(',')}`)
       if (k.trongKhung === false) sai.push(`${k.ten}: ảnh ra ngoài thiệp`)

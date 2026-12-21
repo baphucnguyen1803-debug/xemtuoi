@@ -152,7 +152,7 @@ Có **hai loại thiệp**:
 
 **B. Thẻ tuổi 2027:** con giáp + 3 dòng tóm tắt (sao chiếu mệnh, Thái Tuế, Tam Tai) + ghi chú tham khảo ở chân thẻ.
 
-**Khổ ảnh:** dọc 1080×1920 (gửi Zalo, đăng story) và 4:5 1080×1350 (đăng bảng tin). Mọi chữ nằm trong vùng an toàn, cách mép ít nhất 64 px.
+**Khổ ảnh:** chỉ một khổ dọc 1080×1920 (gửi Zalo, đăng story). Đã bỏ khổ vuông 1080×1350 theo góp ý chủ kênh. Mọi chữ nằm trong vùng an toàn, cách mép ít nhất 64 px.
 
 **10 mẫu thiệp** (V1 có ít nhất 6 mẫu đánh dấu ★):
 
@@ -180,11 +180,11 @@ Có **hai loại thiệp**:
 | Lụa thêu | Sang trọng | Lụa vàng, hoa đào và mai thêu |
 | Mai vàng Nam Bộ | Hiện đại | Trời xanh, cành mai vàng, bao lì xì, pháo giấy |
 
-Ảnh nền mỗi mẫu có 2 bản dựng sẵn (`scripts/gen-nen-moi.mjs`): 1080×1920 cho khổ Dọc và 1080×1350 cho khổ Vuông; phần trang trí trên và dưới giữ nguyên tỉ lệ, chỉ vùng trơn ở giữa được giãn hoặc cắt. Tab "Mẫu" có chip lọc Tất cả · Truyền thống · Hiện đại · Sang trọng (khi hơn 6 mẫu); lọc không đổi mẫu đang chọn.
+Ảnh nền mỗi mẫu có một bản dựng sẵn 1080×1920 (`scripts/gen-nen-moi.mjs`); phần trang trí trên và dưới giữ nguyên tỉ lệ, chỉ vùng trơn ở giữa được giãn hoặc cắt. Tab "Mẫu" có chip lọc Tất cả · Truyền thống · Hiện đại · Sang trọng (khi hơn 6 mẫu); lọc không đổi mẫu đang chọn.
 
 **Màu may mắn trên thiệp (tuỳ chọn):** khi web biết mệnh của người nhận (người dùng nhập năm sinh), một chi tiết nhỏ trên thiệp lấy màu bản mệnh hoặc màu tương sinh của người đó, ví dụ nơ, viền ô tên, dải ruy băng. Nền và chữ vẫn theo bảng màu kênh. Bên dưới thiệp có một dòng nhỏ: "Chi tiết màu … hợp mệnh … của người nhận (theo quan niệm dân gian)". Người dùng tắt được tuỳ chọn này.
 
-**Logo Lều báo Happy trên mọi thiệp (cả loại A và B, cả 2 khổ):**
+**Logo Lều báo Happy trên mọi thiệp (cả loại A và B):**
 - Vị trí: **góc dưới bên phải**, cách mép phải và mép dưới 64 px (đúng vùng an toàn).
 - Cỡ: rộng 160 px trên khổ 1080 px (khoảng 15% bề ngang), giữ nguyên tỉ lệ. Không phóng to, không xoay, không đổi màu.
 - Logo luôn nằm trên nền trắng ngà bo góc của chính nó (như trong clip), nên đọc rõ trên cả mẫu nền sáng lẫn mẫu nền đêm Giao thừa. Không đặt logo trần lên nền ảnh.
@@ -221,7 +221,7 @@ Cách hoạt động:
 **Tải về và chia sẻ:**
 - Điện thoại: nút Chia sẻ mở bảng chia sẻ của máy (Web Share API, gửi kèm file ảnh), chọn Zalo hoặc Messenger.
 - Máy không hỗ trợ: nút Tải về.
-- **Trình duyệt bên trong Zalo hoặc Facebook** thường chặn tải file. Khi phát hiện đang mở trong các trình duyệt này, hiện ảnh thiệp toàn màn hình với hướng dẫn "Nhấn giữ ảnh để lưu", kèm nút "Mở bằng trình duyệt".
+- **Trình duyệt bên trong Zalo hoặc Facebook** thường chặn tải file. Khi phát hiện đang mở trong các trình duyệt này, chỉ hiện ảnh thiệp to, nút "Tải ảnh về" và dòng "Nếu không tải được: nhấn giữ ảnh → Lưu ảnh". Không có nút "Mở bằng trình duyệt" vì nút này không hoạt động.
 - Thiệp vẽ ngay trên máy người dùng bằng `<canvas>`; tên người gửi và người nhận không gửi đi đâu.
 
 ---
@@ -276,7 +276,7 @@ Cách hoạt động:
 - Thiệp: tên dài 20 ký tự có dấu vẫn nằm gọn trong mọi mẫu; câu chúc dài nhất không tràn khung.
 - Câu chúc (đọc `data/cau-chuc.json`): đủ 72 câu theo người nhận, 12 câu theo con giáp, 6 cặp câu đối; mỗi câu ≤ 115 ký tự; mỗi nhóm có đủ 5 chủ đề; `id` con giáp khớp RIG_IDS của bộ 3D; mỗi vế câu đối đúng 7 chữ; không có từ lóng, không có ký tự "~".
 - Vẽ thử mọi mẫu thiệp với câu chúc dài nhất trong file và cặp câu đối dài nhất: không tràn khung, không đè logo.
-- Logo: trên mọi mẫu và cả 2 khổ, logo nằm đúng góc dưới phải, đủ 160 px, không bị chữ hay hình nào đè (kiểm bằng ảnh chụp từng mẫu với câu chúc dài nhất và tên dài nhất).
+- Logo: trên mọi mẫu, logo nằm đúng góc dưới phải, đủ 160 px, không bị chữ hay hình nào đè (kiểm bằng ảnh chụp từng mẫu với câu chúc dài nhất và tên dài nhất).
 - Nội dung: quét toàn bộ văn bản trên web, không có từ lóng, không có ký tự "~", mục nào có dữ liệu thì phải có nguồn.
 
 ## 13. Phân công và thứ tự làm
@@ -328,7 +328,7 @@ Hồ sơ UX đầy đủ nằm ở file `.ux-profile.md` (đặt ở thư mục 
 | M2 Kết quả lớp 1 | Như mục 5 | "Làm thiệp Tết" |
 | M3 Xem thêm | 3 thẻ lớp 2 (mục 5) | Không có nút chính; cuối trang có "Làm thiệp Tết" |
 | M4 Làm thiệp | 4 bước nhỏ trên cùng một màn hình cuộn dọc: chọn mẫu (lưới 2 cột) → chọn con giáp người nhận (lưới 3 cột, có tên dưới ảnh) → ô "Gửi" và "Từ" → chọn lời chúc (thẻ câu chúc từ `data/cau-chuc.json`, lọc theo người nhận bằng 6 nút có hình, nút "Đổi câu khác", "Tự viết"). Ảnh thiệp xem trước cập nhật ngay khi chọn | "Xem thiệp" |
-| M5 Gửi thiệp | Ảnh thiệp to; nút "Gửi qua Zalo, Messenger…" (mở bảng chia sẻ của máy); nút phụ "Tải ảnh về"; nếu đang ở trình duyệt của Zalo/Facebook: hướng dẫn bằng hình "Nhấn giữ vào ảnh → chọn Lưu ảnh"; dưới cùng: nút Follow fanpage và "Làm thêm thiệp cho người khác" | "Gửi thiệp" |
+| M5 Gửi thiệp | Ảnh thiệp to; nút "Gửi qua Zalo, Messenger…" (mở bảng chia sẻ của máy); nút phụ "Tải ảnh về"; nếu đang ở trình duyệt của Zalo/Facebook: chỉ ảnh to + nút "Tải ảnh về" + dòng "Nếu không tải được: nhấn giữ ảnh → Lưu ảnh"; dưới cùng: nút Follow fanpage và "Làm thêm thiệp cho người khác" | "Gửi thiệp" |
 
 ### 16.3 Hình giải thích cách tính
 

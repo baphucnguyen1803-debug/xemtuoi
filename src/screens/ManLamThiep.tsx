@@ -36,7 +36,7 @@ import {
   namSinhHopLe,
   type LoaiBangMau,
 } from '../lib/bang-mau-thiep'
-import { MAU_THIEP_V1, PHONG_CACH, type KhoThiep, type MauThiepId, type PhongCach } from '../thiep/types'
+import { MAU_THIEP_V1, PHONG_CACH, type MauThiepId, type PhongCach } from '../thiep/types'
 import { guiTrenThiep, loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
 import { canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
 import {
@@ -94,7 +94,6 @@ function khoiPhucTuDraft() {
   if (!d) {
     return {
       mau: 'troi-xanh-mai-vang' as MauThiepId,
-      kho: 'story' as KhoThiep,
       rigId: 'mui' as RigId,
       gui: '',
       tu: '',
@@ -119,7 +118,6 @@ function khoiPhucTuDraft() {
     giong: cauDaChon?.giong ?? GIONG_MAC_DINH,
     dang: laDangHopLe(d.dang) ? d.dang : null,
     mau: d.mau,
-    kho: d.kho,
     rigId: d.rigId,
     gui: [...d.gui].slice(0, MAX_TEN).join(''),
     tu: [...d.tu].slice(0, MAX_TEN).join(''),
@@ -145,7 +143,6 @@ export function ManLamThiep() {
   const [mau, setMau] = useState<MauThiepId>(init.mau)
   /** Lọc ô chọn mẫu theo phong cách; đổi bộ lọc không đổi mẫu đang chọn. */
   const [phongCach, setPhongCach] = useState<PhongCach | 'tat-ca'>('tat-ca')
-  const [kho, setKho] = useState<KhoThiep>(init.kho)
   const [rigId, setRigId] = useState<RigId>(init.rigId)
   // null = chưa tự chọn: vẽ dáng mặc định theo mẫu.
   const [dangChon, setDangChon] = useState<ConGiapPose | null>(init.dang)
@@ -287,14 +284,13 @@ export function ManLamThiep() {
   const layoutChu = useMemo(
     () =>
       layoutThiepChu({
-        kho,
         mau,
         gui: guiVe,
         tu,
         loiChuc: tuViet ? loiChuc : loiHienThi,
         measure: measureApprox,
       }),
-    [kho, mau, guiVe, tu, tuViet, loiChuc, loiHienThi],
+    [mau, guiVe, tu, tuViet, loiChuc, loiHienThi],
   )
   const loiQuaDai = layoutChu.loiQuaDai
 
@@ -320,7 +316,6 @@ export function ManLamThiep() {
         try {
           await veThiep(canvas, {
             mau,
-            kho,
             rigId,
             dang: dangChon ?? undefined,
             gui: guiVe,
@@ -342,7 +337,7 @@ export function ManLamThiep() {
       window.clearTimeout(timer)
     }
     // mauNhanKhoa thay cho mảng mauNhan để không vẽ lại khi mảng đổi tham chiếu
-  }, [mau, kho, rigId, dangChon, guiVe, tu, loiHienThi, cauDoi, cauDoiIdx, mauNhanKhoa])
+  }, [mau, rigId, dangChon, guiVe, tu, loiHienThi, cauDoi, cauDoiIdx, mauNhanKhoa])
 
   function moTab(id: TabId) {
     setTab(id)
@@ -371,7 +366,6 @@ export function ManLamThiep() {
     if (loiQuaDai) return
     saveThiepDraft({
       mau,
-      kho,
       rigId,
       dang: dangChon ?? undefined,
       gui,
@@ -449,7 +443,7 @@ export function ManLamThiep() {
         <div className={`lt-xem-truoc${dangCuon ? ' dang-cuon' : ''}${dangGo ? ' dang-go' : ''}`} data-vung="xem-truoc">
           <div className="lt-anh">
             {previewUrl ? (
-              <NhuAnh tiLe={kho === 'story' ? '1080 / 1920' : '1080 / 1350'}>
+              <NhuAnh tiLe="1080 / 1920">
                 <img src={previewUrl} alt="Ảnh thiệp xem trước" />
               </NhuAnh>
             ) : (
@@ -457,14 +451,6 @@ export function ManLamThiep() {
                 Đang vẽ thiệp…
               </p>
             )}
-          </div>
-          <div className="lt-kho" role="group" aria-label="Khổ ảnh">
-            <button type="button" aria-pressed={kho === 'story'} onClick={() => setKho('story')}>
-              Dọc
-            </button>
-            <button type="button" aria-pressed={kho === 'feed'} onClick={() => setKho('feed')}>
-              Vuông
-            </button>
           </div>
         </div>
         <div className="lt-tabs" role="tablist" aria-label="Các phần của thiệp">
@@ -520,21 +506,17 @@ export function ManLamThiep() {
                 onClick={() => setMau(m.id)}
               >
                 <span className="lt-o-anh">
-                  <img
-                    src={urlThumbMau(m.id)}
-                    alt={`Mẫu ${m.ten}`}
-                    width={240}
-                    height={427}
-                    draggable={false}
-                  />
-                  {m.moi && <span className="lt-moi">Mới</span>}
+                  <img src={urlThumbMau(m.id)} alt={`Mẫu ${m.ten}`} width={360} height={120} draggable={false} />
                   {mau === m.id && (
                     <span className="lt-dang-tick" aria-hidden="true">
                       <Check size={18} strokeWidth={3} />
                     </span>
                   )}
                 </span>
-                <span>{m.ten}</span>
+                <span className="lt-o-ten">
+                  {m.ten}
+                  {m.moi && <span className="lt-moi">Mới</span>}
+                </span>
               </button>
             ))}
           </div>

@@ -13,7 +13,6 @@ import {
 } from '../lib/chia-se'
 import { canvasToJpegBlob, canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
 import { guiTrenThiep, loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
-import type { KhoThiep } from '../thiep/types'
 import { MoThiep } from '../components/MoThiep'
 import { NhuAnh } from '../components/NhuAnh'
 import { ghiNhoDaMo, nenMoThiep } from '../thiep/mo-thiep'
@@ -26,53 +25,6 @@ function loiTuViet(loi: string): boolean {
   const trongKho = cauChucData.cau_chuc.some((c) => c.noi_dung === loi)
   const theoGiap = cauChucData.theo_con_giap.some((c) => c.noi_dung === loi)
   return !trongKho && !theoGiap
-}
-
-/** Hình hướng dẫn: Bấm ⋯ góc trên phải → Mở bằng trình duyệt. */
-function HuongDanMoTrinhDuyet() {
-  return (
-    <svg
-      viewBox="0 0 340 200"
-      width="100%"
-      role="img"
-      aria-label="Bấm ba chấm góc trên phải, rồi chọn Mở bằng trình duyệt"
-      style={{ display: 'block', borderRadius: 12, background: 'var(--cream)', maxWidth: '100%' }}
-    >
-      <rect x="8" y="8" width="324" height="184" rx="12" fill="#FFF8EE" stroke="#1F3A68" strokeWidth="3" />
-      <rect x="24" y="24" width="292" height="40" rx="8" fill="#1F3A68" />
-      <text x="40" y="50" fill="#FFF8EE" fontSize="16" fontFamily="system-ui,sans-serif" fontWeight="700">
-        Zalo / Facebook
-      </text>
-      <circle cx="288" cy="44" r="14" fill="#F5A332" />
-      <text x="288" y="50" textAnchor="middle" fill="#1F3A68" fontSize="18" fontWeight="700">
-        ⋯
-      </text>
-      <text
-        x="170"
-        y="88"
-        textAnchor="middle"
-        fill="#1F3A68"
-        fontSize="16"
-        fontFamily="system-ui,sans-serif"
-        fontWeight="600"
-      >
-        Bấm ⋯ góc trên phải
-      </text>
-      <path d="M170 96 L158 118 L182 118 Z" fill="#2EC4B6" />
-      <rect x="50" y="128" width="240" height="44" rx="8" fill="#FFFFFF" stroke="#2EC4B6" strokeWidth="3" />
-      <text
-        x="170"
-        y="156"
-        textAnchor="middle"
-        fill="#1F3A68"
-        fontSize="16"
-        fontFamily="system-ui,sans-serif"
-        fontWeight="700"
-      >
-        Mở bằng trình duyệt
-      </text>
-    </svg>
-  )
 }
 
 /** M5 — pattern: share / download result (page-patterns). */
@@ -89,7 +41,7 @@ export function ManGuiThiep() {
   const [huongDanLuu, setHuongDanLuu] = useState(false)
   const inApp = isInAppBrowser()
   const iosSafari = isIosSafari()
-  const [draft, setDraft] = useState(() => loadThiepDraft())
+  const [draft] = useState(() => loadThiepDraft())
   // Hiệu ứng mở thiệp: quyết định một lần lúc vào trang (không đọc lại khi đổi khổ/màu).
   const [dangMo, setDangMo] = useState(() => nenMoThiep(loadThiepDraft()))
   const khungXemTruocRef = useRef<HTMLDivElement>(null)
@@ -111,7 +63,6 @@ export function ManGuiThiep() {
       try {
         await veThiep(canvas, {
           mau: draft.mau,
-          kho: draft.kho,
           rigId: draft.rigId,
           dang: draft.dang,
           gui: guiTrenThiep(draft.gui),
@@ -227,18 +178,10 @@ export function ManGuiThiep() {
     }
   }
 
-  function doiKho(kho: KhoThiep) {
-    if (!draft || draft.kho === kho) return
-    const moi = { ...draft, kho }
-    saveThiepDraft(moi)
-    setDraft(moi)
-  }
-
   function lamThemThiep() {
     if (!draft) return
     saveThiepDraft({
       mau: draft.mau,
-      kho: draft.kho,
       rigId: 'mui',
       gui: '',
       tu: draft.tu,
@@ -267,7 +210,6 @@ export function ManGuiThiep() {
       {dangMo ? (
         <MoThiep
           anhUrl={previewUrl}
-          kho={draft.kho}
           dich={khungXemTruocRef}
           onXong={() => setDangMo(false)}
         />
@@ -279,48 +221,6 @@ export function ManGuiThiep() {
         <h1>Gửi thiệp</h1>
         {loi ? <p role="alert">{loi}</p> : null}
 
-        {inApp ? (
-          <div style={{ marginBottom: 12 }}>
-            <p style={{ fontSize: 18, fontWeight: 700, margin: '0 0 8px' }}>
-              Nhấn giữ ảnh → Lưu ảnh
-            </p>
-            <p className="muted" style={{ margin: '0 0 8px' }}>
-              ⋯ → Mở bằng trình duyệt
-            </p>
-            <HuongDanMoTrinhDuyet />
-          </div>
-        ) : null}
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 12 }}>
-          <button
-            type="button"
-            className="btn-secondary"
-            aria-pressed={draft.kho === 'story'}
-            style={{
-              minHeight: 48,
-              fontSize: 16,
-              background: draft.kho === 'story' ? 'var(--cream)' : 'var(--white)',
-              borderColor: draft.kho === 'story' ? 'var(--navy)' : 'var(--teal)',
-            }}
-            onClick={() => doiKho('story')}
-          >
-            Dọc (Zalo, story)
-          </button>
-          <button
-            type="button"
-            className="btn-secondary"
-            aria-pressed={draft.kho === 'feed'}
-            style={{
-              minHeight: 48,
-              fontSize: 16,
-              background: draft.kho === 'feed' ? 'var(--cream)' : 'var(--white)',
-              borderColor: draft.kho === 'feed' ? 'var(--navy)' : 'var(--teal)',
-            }}
-            onClick={() => doiKho('feed')}
-          >
-            Vuông (Facebook)
-          </button>
-        </div>
         <div ref={khungXemTruocRef}>
           {previewUrl ? (
             <NhuAnh rong>
@@ -340,7 +240,16 @@ export function ManGuiThiep() {
         </a>
       </div>
 
-      {!inApp ? (
+      {inApp ? (
+        <>
+          <button type="button" className="btn-primary" onClick={taiAnhVe} disabled={!sanSang}>
+            {sanSang ? 'Tải ảnh về' : 'Đang chuẩn bị ảnh…'}
+          </button>
+          <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
+            Nếu không tải được: nhấn giữ ảnh → Lưu ảnh
+          </p>
+        </>
+      ) : (
         <>
           <button type="button" className="btn-primary" onClick={chiaSe} disabled={!sanSang}>
             {sanSang ? 'Gửi thiệp' : 'Đang chuẩn bị ảnh…'}
@@ -371,7 +280,7 @@ export function ManGuiThiep() {
             Sao chép link mời làm thiệp
           </button>
         </>
-      ) : null}
+      )}
 
       {toast ? (
         <p role="status" style={{ marginTop: 12, fontWeight: 700 }}>

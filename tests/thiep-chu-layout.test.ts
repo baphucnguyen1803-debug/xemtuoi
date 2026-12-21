@@ -11,7 +11,7 @@ import {
   MIN_LOI_FONT,
   wrapLines,
 } from '../src/thiep/thiep-chu-layout'
-import { KICH_THUOC, MAU_THIEP_V1, SAFE, type MauThiepId } from '../src/thiep/types'
+import { THIEP_H, MAU_THIEP_V1, SAFE, type MauThiepId } from '../src/thiep/types'
 
 type CauChuc = { noi_dung: string }
 
@@ -42,27 +42,24 @@ describe('layoutThiepChu — khối chữ không tràn', () => {
     expect(MAX_TEN).toBe(40)
   })
 
-  it('tên 40 ký tự có dấu vừa mọi mẫu × 2 khổ', () => {
+  it('tên 40 ký tự có dấu vừa mọi mẫu', () => {
     for (const mau of MAU_THIEP_V1.map((m) => m.id) as MauThiepId[]) {
-      for (const kho of ['story', 'feed'] as const) {
-        const layout = layoutThiepChu({
-          kho,
-          mau,
-          gui: TEN_40,
-          tu: TEN_40,
-          loiChuc: mau === 'cau-doi' ? '' : 'Chúc mừng năm mới an khang',
-          measure,
-        })
-        const label = `${mau}/${kho}`
-        expect(layout.guiLayout.fontSize, label).toBeGreaterThanOrEqual(MIN_GUI_FONT)
-        expect(layout.tuLayout.fontSize, label).toBeGreaterThanOrEqual(MIN_GUI_FONT)
-        expect(layout.guiLayout.lines.length, label).toBeLessThanOrEqual(2)
-        expect(layout.textBlockBottom, label).toBeLessThanOrEqual(layout.textBottomLimit + 0.5)
-      }
+      const layout = layoutThiepChu({
+        mau,
+        gui: TEN_40,
+        tu: TEN_40,
+        loiChuc: mau === 'cau-doi' ? '' : 'Chúc mừng năm mới an khang',
+        measure,
+      })
+      const label = mau
+      expect(layout.guiLayout.fontSize, label).toBeGreaterThanOrEqual(MIN_GUI_FONT)
+      expect(layout.tuLayout.fontSize, label).toBeGreaterThanOrEqual(MIN_GUI_FONT)
+      expect(layout.guiLayout.lines.length, label).toBeLessThanOrEqual(2)
+      expect(layout.textBlockBottom, label).toBeLessThanOrEqual(layout.textBottomLimit + 0.5)
     }
   })
 
-  it('câu dài nhất × mọi mẫu × 2 khổ: khối chữ trong vùng cho phép', () => {
+  it('câu dài nhất × mọi mẫu: khối chữ trong vùng cho phép', () => {
     let longest = ''
     for (const c of data.cau_chuc) {
       if (c.noi_dung.length > longest.length) longest = c.noi_dung
@@ -71,35 +68,31 @@ describe('layoutThiepChu — khối chữ không tràn', () => {
 
     const maus = MAU_THIEP_V1.map((m) => m.id) as MauThiepId[]
     for (const mau of maus) {
-      for (const kho of ['story', 'feed'] as const) {
-        const { h } = KICH_THUOC[kho]
-        const layout = layoutThiepChu({
-          kho,
-          mau,
-          gui: TEN_20,
-          tu: TEN_20,
-          loiChuc: mau === 'cau-doi' ? '' : longest,
-          measure,
-        })
-        const label = `${mau}/${kho}`
-        expect(layout.textBlockBottom, label).toBeLessThanOrEqual(h - SAFE - LOGO_ZONE_H + 0.5)
-        expect(layout.textBlockBottom, label).toBeLessThanOrEqual(layout.textBottomLimit + 0.5)
-        expect(layout.textBlockTop, label).toBeGreaterThanOrEqual(layout.contentInset.top - 1)
-        expect(layout.textBlockBottom, label).toBeLessThanOrEqual(layout.contentInset.bottom + 0.5)
-        if (mau !== 'cau-doi') {
-          expect(layout.loiSize, label).toBeGreaterThanOrEqual(MIN_LOI_FONT[kho])
-        }
+      const h = THIEP_H
+      const layout = layoutThiepChu({
+        mau,
+        gui: TEN_20,
+        tu: TEN_20,
+        loiChuc: mau === 'cau-doi' ? '' : longest,
+        measure,
+      })
+      const label = mau
+      expect(layout.textBlockBottom, label).toBeLessThanOrEqual(h - SAFE - LOGO_ZONE_H + 0.5)
+      expect(layout.textBlockBottom, label).toBeLessThanOrEqual(layout.textBottomLimit + 0.5)
+      expect(layout.textBlockTop, label).toBeGreaterThanOrEqual(layout.contentInset.top - 1)
+      expect(layout.textBlockBottom, label).toBeLessThanOrEqual(layout.contentInset.bottom + 0.5)
+      if (mau !== 'cau-doi') {
+        expect(layout.loiSize, label).toBeGreaterThanOrEqual(MIN_LOI_FONT)
       }
     }
   })
 
-  it('story căn khối chữ giữa đáy giáp và vùng logo', () => {
+  it('căn khối chữ giữa đáy giáp và vùng logo', () => {
     const longest = data.cau_chuc.reduce(
       (a, b) => (a.noi_dung.length >= b.noi_dung.length ? a : b),
       data.cau_chuc[0],
     ).noi_dung
     const layout = layoutThiepChu({
-      kho: 'story',
       mau: 'troi-xanh-mai-vang',
       gui: 'Bố mẹ',
       tu: 'Con',
@@ -139,7 +132,7 @@ describe('wrapLines và loiQuaDai sau fit', () => {
     expect(lines.join('')).toBe(word)
   })
 
-  it('120 ký tự có emoji × mọi mẫu × 2 khổ: hiện đủ hoặc loiQuaDai', () => {
+  it('120 ký tự có emoji × mọi mẫu: hiện đủ hoặc loiQuaDai', () => {
     const chars: string[] = []
     while (chars.length < 120) chars.push(chars.length % 2 === 0 ? '🎉' : 'W')
     const padded = chars.slice(0, 120).join('')
@@ -147,25 +140,22 @@ describe('wrapLines và loiQuaDai sau fit', () => {
 
     for (const mau of MAU_THIEP_V1.map((m) => m.id) as MauThiepId[]) {
       if (mau === 'cau-doi') continue
-      for (const kho of ['story', 'feed'] as const) {
-        const layout = layoutThiepChu({
-          kho,
-          mau,
-          gui: 'Bố mẹ',
-          tu: 'Con',
-          loiChuc: padded,
-          measure,
-        })
-        const label = `${mau}/${kho}`
-        const full = wrapLines(padded, layout.textW, layout.loiSize, measure, 0)
-        if (layout.loiQuaDai) {
-          expect(full.length, label).toBeGreaterThan(layout.maxLoiLines)
-          expect(layout.loiLinesFull, label).toBe(full.length)
-        } else {
-          // Hiện đủ chữ — số dòng layout = wrap đủ
-          expect(layout.loiLines.length, label).toBe(full.length)
-          expect(layout.loiLinesFull, label).toBe(full.length)
-        }
+      const layout = layoutThiepChu({
+        mau,
+        gui: 'Bố mẹ',
+        tu: 'Con',
+        loiChuc: padded,
+        measure,
+      })
+      const label = mau
+      const full = wrapLines(padded, layout.textW, layout.loiSize, measure, 0)
+      if (layout.loiQuaDai) {
+        expect(full.length, label).toBeGreaterThan(layout.maxLoiLines)
+        expect(layout.loiLinesFull, label).toBe(full.length)
+      } else {
+        // Hiện đủ chữ — số dòng layout = wrap đủ
+        expect(layout.loiLines.length, label).toBe(full.length)
+        expect(layout.loiLinesFull, label).toBe(full.length)
       }
     }
   })
@@ -173,7 +163,6 @@ describe('wrapLines và loiQuaDai sau fit', () => {
   it('loiQuaDai tính sau fit theo loiSize và maxLoiLines cuối', () => {
     const noSpace = 'W'.repeat(120)
     const layout = layoutThiepChu({
-      kho: 'feed',
       mau: 'troi-xanh-mai-vang',
       gui: 'Bố',
       tu: 'Con',

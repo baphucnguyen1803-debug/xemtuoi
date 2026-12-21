@@ -15,7 +15,6 @@ const doi = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 const DRAFT = (gui: string) => ({
   mau: 'troi-xanh-mai-vang',
-  kho: 'story',
   rigId: 'mui',
   gui,
   tu: 'Phúc',
@@ -79,10 +78,6 @@ describe.skipIf(!CHROME)('sang trọng: hiệu ứng trong trình duyệt', () =
     expect(dt).toBeGreaterThan(900)
     expect(dt).toBeLessThan(2200)
 
-    // đổi khổ: không chạy lại
-    await page.evaluate(() => {
-      ;[...document.querySelectorAll('button')].find((b) => b.textContent === 'Vuông (Facebook)')!.click()
-    })
     await doi(400)
     expect(await page.$('[data-vung="mo-thiep"]')).toBeNull()
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { layoutThiepChu, MAX_TEN, MAX_LOI } from '../src/thiep/thiep-chu-layout'
-import { KICH_THUOC, MAU_THIEP_V1, SAFE, LOGO_W, type MauThiepId } from '../src/thiep/types'
+import { THIEP_H, THIEP_W, MAU_THIEP_V1, SAFE, LOGO_W, type MauThiepId } from '../src/thiep/types'
 
 /** Đo giả lập gần canvas — cùng quy ước M4. */
 function measure(text: string, fontPx: number, _w: 400 | 700): number {
@@ -25,37 +25,35 @@ describe('thiệp: khối chữ trong vùng an toàn (mọi mẫu × 2 khổ)', 
     expect(LOI_DAI.length).toBeLessThanOrEqual(MAX_LOI)
 
     for (const mau of MAU_THIEP_V1) {
-      for (const kho of ['story', 'feed'] as const) {
-        const layout = layoutThiepChu({
-          kho,
-          mau: mau.id as MauThiepId,
-          gui: TEN_40,
-          tu: TEN_40,
-          loiChuc: mau.id === 'cau-doi' ? '' : LOI_DAI,
-          measure,
-        })
-        const { w, h } = KICH_THUOC[kho]
-        const logoZoneTop = h - SAFE - 140
+      const layout = layoutThiepChu({
+        mau: mau.id as MauThiepId,
+        gui: TEN_40,
+        tu: TEN_40,
+        loiChuc: mau.id === 'cau-doi' ? '' : LOI_DAI,
+        measure,
+      })
+      const w = THIEP_W
+    const h = THIEP_H
+      const logoZoneTop = h - SAFE - 140
 
-        expect(layout.textX, `${mau.id}/${kho} textX`).toBeGreaterThanOrEqual(SAFE)
-        expect(layout.textX + layout.textW, `${mau.id}/${kho} textRight`).toBeLessThanOrEqual(
-          w - SAFE + 1,
-        )
-        expect(layout.guiY, `${mau.id}/${kho} guiY`).toBeGreaterThanOrEqual(SAFE - 1)
-        expect(layout.textBlockBottom, `${mau.id}/${kho} textBottom`).toBeLessThanOrEqual(
-          logoZoneTop + 8,
-        )
-        // Logo góc dưới phải: khối chữ không đè vùng logo
-        expect(layout.textBlockBottom).toBeLessThanOrEqual(h - SAFE - LOGO_W / 2)
+      expect(layout.textX, `${mau.id} textX`).toBeGreaterThanOrEqual(SAFE)
+      expect(layout.textX + layout.textW, `${mau.id} textRight`).toBeLessThanOrEqual(
+        w - SAFE + 1,
+      )
+      expect(layout.guiY, `${mau.id} guiY`).toBeGreaterThanOrEqual(SAFE - 1)
+      expect(layout.textBlockBottom, `${mau.id} textBottom`).toBeLessThanOrEqual(
+        logoZoneTop + 8,
+      )
+      // Logo góc dưới phải: khối chữ không đè vùng logo
+      expect(layout.textBlockBottom).toBeLessThanOrEqual(h - SAFE - LOGO_W / 2)
 
-        // Con giáp ~50% bề ngang (cho phép fit nhỏ hơn khi chật)
-        expect(layout.giapSize).toBeLessThanOrEqual(Math.round(w * 0.5) + 1)
-        expect(layout.giapSize).toBeGreaterThanOrEqual(140)
+      // Con giáp ~50% bề ngang (cho phép fit nhỏ hơn khi chật)
+      expect(layout.giapSize).toBeLessThanOrEqual(Math.round(w * 0.5) + 1)
+      expect(layout.giapSize).toBeGreaterThanOrEqual(140)
 
-        if (mau.id === 'giao-thua') {
-          const top = layout.giapCy - layout.giapSize / 2
-          expect(top, `giao-thua/${kho} giap top`).toBeGreaterThanOrEqual(h * 0.3 - 1)
-        }
+      if (mau.id === 'giao-thua') {
+        const top = layout.giapCy - layout.giapSize / 2
+        expect(top, `giao-thua giap top`).toBeGreaterThanOrEqual(h * 0.3 - 1)
       }
     }
   })

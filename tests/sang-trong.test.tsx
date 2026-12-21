@@ -21,9 +21,9 @@ import {
 import { tuongPhan } from '../src/thiep/mau-nhan'
 
 vi.mock('../src/thiep/veThiep', () => ({
-  veThiep: async (canvas: HTMLCanvasElement, input: { kho: 'story' | 'feed' }) => {
+  veThiep: async (canvas: HTMLCanvasElement) => {
     canvas.width = 1080
-    canvas.height = input.kho === 'feed' ? 1350 : 1920
+    canvas.height = 1920
   },
   canvasToJpegBlob: async () => new Blob(['jpeg'], { type: 'image/jpeg' }),
   canvasToJpegDataUrl: () => 'data:image/jpeg;base64,xx',
@@ -51,7 +51,6 @@ function giamChuyenDong(bat: boolean) {
 
 const DRAFT: ThiepDraft = {
   mau: 'bao-li-xi',
-  kho: 'story',
   rigId: 'ngo',
   gui: 'Mẹ yêu',
   tu: 'Phúc',
@@ -148,14 +147,13 @@ describe('mở thiệp: quyết định chạy một lần cho mỗi thiệp', (
     expect(nenMoThiep(null)).toBe(false)
   })
 
-  it('sau khi mở, cùng thiệp bấm Xem thiệp lại hoặc đổi khổ/màu nhấn thì không chạy lại', () => {
+  it('sau khi mở, cùng thiệp bấm Xem thiệp lại hoặc đổi màu nhấn thì không chạy lại', () => {
     sessionStorage.setItem(KEY_MO_THIEP, '1')
     ghiNhoDaMo(DRAFT, true)
     expect(sessionStorage.getItem(KEY_MO_THIEP)).toBeNull()
     sessionStorage.setItem(KEY_MO_THIEP, '1')
-    expect(nenMoThiep({ ...DRAFT, kho: 'feed' })).toBe(false)
     expect(nenMoThiep({ ...DRAFT, mau_nhan: { loai: 'ban-menh', mau: ['#D4A537', '#C9CED6', '#B87333'] } })).toBe(false)
-    expect(danhTinhThiep({ ...DRAFT, kho: 'feed' })).toBe(danhTinhThiep(DRAFT))
+    expect(danhTinhThiep({ ...DRAFT, dang: 'bay_luon' })).toBe(danhTinhThiep(DRAFT))
   })
 
   it('thiệp khác (đổi tên, lời chúc, con giáp, mẫu) thì chạy lại', () => {
@@ -195,7 +193,7 @@ describe('mở thiệp: hiệu ứng', () => {
     vi.useFakeTimers()
     const xong = vi.fn()
     const dich = { current: document.createElement('div') }
-    const h = await dung(<MoThiep anhUrl={null} kho="story" dich={dich} onXong={xong} />)
+    const h = await dung(<MoThiep anhUrl={null} dich={dich} onXong={xong} />)
     const lop = h.querySelector('[data-vung="mo-thiep"]') as HTMLElement
     expect(lop.getAttribute('role')).toBe('button')
     expect(h.textContent).toContain('Chạm để bỏ qua')
@@ -220,7 +218,7 @@ describe('mở thiệp: hiệu ứng', () => {
     expect(xong).toHaveBeenCalledTimes(1)
   })
 
-  it('vào trang gửi sau Xem thiệp: có lớp mở thiệp, hết 1,2s thì gỡ, đổi khổ không chạy lại', async () => {
+  it('vào trang gửi sau Xem thiệp: có lớp mở thiệp, hết 1,2s thì gỡ, vẽ lại không chạy lại', async () => {
     saveThiepDraft(DRAFT)
     sessionStorage.setItem(KEY_MO_THIEP, '1')
     vi.useFakeTimers({ shouldAdvanceTime: true })
@@ -231,9 +229,8 @@ describe('mở thiệp: hiệu ứng', () => {
       vi.advanceTimersByTime(1300)
     })
     expect(h.querySelector('[data-vung="mo-thiep"]')).toBeNull()
-    const vuong = [...h.querySelectorAll('button')].find((b) => b.textContent === 'Vuông (Facebook)')!
     await act(async () => {
-      vuong.click()
+      vi.advanceTimersByTime(500)
     })
     expect(h.querySelector('[data-vung="mo-thiep"]')).toBeNull()
   })

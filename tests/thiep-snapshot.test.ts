@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createServer, type ViteDevServer } from 'vite'
 import puppeteer, { type Browser, type Page } from 'puppeteer-core'
 import sharp from 'sharp'
-import { MAU_THIEP_V1, type KhoThiep, type MauThiepId } from '../src/thiep/types'
+import { MAU_THIEP_V1, type MauThiepId } from '../src/thiep/types'
 import type { RigId } from '../src/lib/rig'
 import { laNenMoi } from '../src/thiep/mau-nen-moi'
 
@@ -42,7 +42,6 @@ let origin = ''
 
 type VeCase = {
   mau: MauThiepId
-  kho: KhoThiep
   rigId: RigId
   gui?: string
   tu?: string
@@ -170,24 +169,20 @@ describe.skipIf(!BAT_SNAPSHOT || !CHROME)('font thiệp trước khi vẽ', () =
 
 describe.skipIf(!BAT_SNAPSHOT || !CHROME)('snapshot thiệp', () => {
   const rigs: RigId[] = ['mui', 'dau', 'dan']
-  const khos: KhoThiep[] = ['story', 'feed']
 
-  it('mẫu cũ × 2 khổ × 3 con giáp; mẫu nền mới × 2 khổ × 1 con giáp (giữ kho ảnh gọn)', async () => {
+  it('mẫu cũ × 3 con giáp; mẫu nền mới × 1 con giáp (giữ kho ảnh gọn)', async () => {
     for (const mau of MAU_THIEP_V1) {
-      for (const kho of khos) {
-        for (const rigId of laNenMoi(mau.id) ? rigs.slice(0, 1) : rigs) {
-          const png = await veAnh({
-            mau: mau.id,
-            kho,
-            rigId,
-            gui: 'Mẹ yêu',
-            tu: 'Phúc',
-            loiChuc: LOI_MAC_DINH,
-            ve1: 'An Khang Thịnh Vượng',
-            ve2: 'Vạn Sự Như Ý',
-          })
-          await soSanh(`${mau.id}-${kho}-${rigId}`, png)
-        }
+      for (const rigId of laNenMoi(mau.id) ? rigs.slice(0, 1) : rigs) {
+        const png = await veAnh({
+          mau: mau.id,
+          rigId,
+          gui: 'Mẹ yêu',
+          tu: 'Phúc',
+          loiChuc: LOI_MAC_DINH,
+          ve1: 'An Khang Thịnh Vượng',
+          ve2: 'Vạn Sự Như Ý',
+        })
+        await soSanh(`${mau.id}-story-${rigId}`, png)
       }
     }
   }, 180000)
@@ -197,7 +192,6 @@ describe.skipIf(!BAT_SNAPSHOT || !CHROME)('snapshot thiệp', () => {
     expect([...TEN_24]).toHaveLength(24)
     const pngLoi = await veAnh({
       mau: 'bao-li-xi',
-      kho: 'story',
       rigId: 'mui',
       gui: 'Mẹ yêu',
       tu: 'Phúc',
@@ -206,7 +200,6 @@ describe.skipIf(!BAT_SNAPSHOT || !CHROME)('snapshot thiệp', () => {
     await soSanh('bao-li-xi-story-loi-180', pngLoi)
     const pngTen = await veAnh({
       mau: 'troi-xanh-mai-vang',
-      kho: 'story',
       rigId: 'dan',
       gui: TEN_24,
       tu: 'Phúc',

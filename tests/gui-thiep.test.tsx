@@ -12,15 +12,15 @@ import { ManXemThem } from '../src/screens/ManXemThem'
 import { ManLamThiep } from '../src/screens/ManLamThiep'
 import { ManGuiThiep } from '../src/screens/ManGuiThiep'
 import { CachTinhPage } from '../src/pages/CachTinhPage'
-import { loadThiepDraft, saveThiepDraft } from '../src/thiep/thiep-state'
+import { saveThiepDraft } from '../src/thiep/thiep-state'
 import { urlChiaSeThiep } from '../src/lib/chia-se'
 
 const thuTu: string[] = []
 
 vi.mock('../src/thiep/veThiep', () => ({
-  veThiep: async (canvas: HTMLCanvasElement, input: { kho: 'story' | 'feed' }) => {
+  veThiep: async (canvas: HTMLCanvasElement) => {
     canvas.width = 1080
-    canvas.height = input.kho === 'feed' ? 1350 : 1920
+    canvas.height = 1920
   },
   canvasToJpegBlob: async () => {
     thuTu.push('blob')
@@ -50,7 +50,6 @@ function datUa(ua: string) {
 function ganDraft() {
   saveThiepDraft({
     mau: 'bao-li-xi',
-    kho: 'story',
     rigId: 'ngo',
     gui: 'Mẹ yêu',
     tu: 'Phúc',
@@ -230,29 +229,41 @@ describe('gửi thiệp và link kênh', () => {
     click.mockRestore()
   })
 
-  it('đổi khổ trên trang gửi ra ảnh 1080×1350 và 1080×1920', async () => {
+  it('trang gửi chỉ còn khổ dọc 1080×1920, không có nút đổi khổ; bản nháp cũ khổ Vuông vẫn ra ảnh dọc', async () => {
+    sessionStorage.setItem(
+      'xemtuoi-thiep-draft',
+      JSON.stringify({ mau: 'bao-li-xi', kho: 'feed', rigId: 'ngo', gui: 'Mẹ yêu', tu: 'Phúc', loiChuc: 'Chúc mẹ.' }),
+    )
     await ve('/gui-thiep')
     await choNut('Gửi thiệp')
     const canvas = document.querySelector('canvas') as HTMLCanvasElement
     expect(canvas.width).toBe(1080)
     expect(canvas.height).toBe(1920)
-    const vuong = [...document.querySelectorAll('button')].find((b) => b.textContent === 'Vuông (Facebook)')
-    expect(vuong).toBeTruthy()
-    await act(async () => {
-      vuong!.click()
-    })
+    const chu = [...document.querySelectorAll('button')].map((b) => b.textContent)
+    expect(chu).not.toContain('Vuông (Facebook)')
+    expect(chu).not.toContain('Dọc (Zalo, story)')
+    expect(document.body.textContent).not.toContain('Vuông')
+  })
+
+  it('trong trình duyệt Zalo/Facebook: ảnh to + nút "Tải ảnh về" + dòng nhắc nhấn giữ ảnh; không có "Mở bằng trình duyệt"', async () => {
+    datUa(`${UA_ANDROID} Zalo/12.0 FBAN/FB4A`)
+    await ve('/gui-thiep')
+    await choNut('Tải ảnh về')
+    const t = document.body.textContent ?? ''
+    expect(t).not.toContain('Mở bằng trình duyệt')
+    expect(t).not.toContain('⋯')
+    expect(t).toContain('Nếu không tải được: nhấn giữ ảnh → Lưu ảnh')
+    expect(document.querySelector('img[alt="Ảnh thiệp Tết xem trước"]')).toBeTruthy()
+    const chu = [...document.querySelectorAll('button')].map((b) => b.textContent)
+    expect(chu).not.toContain('Gửi thiệp')
+    expect(document.querySelector('svg[role="img"]')).toBeNull()
+    expect(chu.filter((c) => c === 'Tải ảnh về')).toHaveLength(1)
+  })
+
+  it('ngoài Zalo/Facebook không hiện dòng nhắc nhấn giữ ảnh', async () => {
+    await ve('/gui-thiep')
     await choNut('Gửi thiệp')
-    expect(canvas.width).toBe(1080)
-    expect(canvas.height).toBe(1350)
-    expect(loadThiepDraft()?.kho).toBe('feed')
-    const doc = [...document.querySelectorAll('button')].find((b) => b.textContent === 'Dọc (Zalo, story)')
-    await act(async () => {
-      doc!.click()
-    })
-    await choNut('Gửi thiệp')
-    expect(canvas.width).toBe(1080)
-    expect(canvas.height).toBe(1920)
-    expect(loadThiepDraft()?.kho).toBe('story')
+    expect(document.body.textContent).not.toContain('Nếu không tải được')
   })
 
   it('sao chép link giữ UTM và chữ trên trang thì không', async () => {

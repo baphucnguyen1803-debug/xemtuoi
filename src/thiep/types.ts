@@ -15,19 +15,15 @@ export type MauThiepId =
   | 'lua-theu'
   | 'mai-nam-bo'
 
-export type KhoThiep = 'story' | 'feed'
-
-export const KICH_THUOC: Record<KhoThiep, { w: number; h: number }> = {
-  story: { w: 1080, h: 1920 },
-  feed: { w: 1080, h: 1350 },
-}
+/** Thiệp chỉ có một khổ dọc 1080×1920 (Story). */
+export const THIEP_W = 1080
+export const THIEP_H = 1920
 
 export const SAFE = 64
 export const LOGO_W = 160
 
 export type ThiepInput = {
   mau: MauThiepId
-  kho: KhoThiep
   rigId: RigId
   gui: string
   tu: string

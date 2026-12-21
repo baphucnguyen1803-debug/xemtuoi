@@ -59,6 +59,10 @@
   - Cách tính › Tam Tai: chỉ hiện nhóm của bạn (3 con giáp + 3 năm có tên chi, đánh dấu 2027); 3 nhóm còn lại sau "Xem các nhóm khác" (mặc định đóng)
   - Xem cả vòng: 5 chip lọc (Hội bạn thân/tam hợp · Cặp đôi hợp/nhị hợp · Đối nhau/xung · Hại · Thái Tuế 2027, `aria-pressed`); tuổi trong nhóm phóng to + viền sáng + nối với tuổi của bạn, tuổi khác mờ 25%; chạm lại chip hoặc nền để bỏ; chạm một con giáp ra 1 câu quan hệ với tuổi bạn (`src/lib/quan-he-dia-chi.ts`). Tam hợp lấy từ data; nhị hợp, xung, hại suy theo quy tắc cổ điển (đối chiếu `quan_he_mui` khớp) — **chờ chủ kênh duyệt nguồn**
   - Test: `tests/dot-d-xem-tuoi.test.tsx`, `tests/dot-d-trinh-duyet.test.ts` (cổng 5202); cập nhật `dot-b`, `ban-dung-o-dau`, `la-gi-button`
+- [x] Đợt D (B) — làm thiệp và gửi thiệp theo góp ý chủ kênh:
+  - Bỏ khổ Vuông 1080×1350: chỉ còn Dọc 1080×1920. Xoá nút Dọc/Vuông ở trang làm thiệp và trang gửi, trường `kho` khỏi bản nháp (bản nháp cũ có `kho = feed` vẫn đọc được, trường bị bỏ), nhánh feed trong layout/veThiep/MoThiep, 6 file `nen-*-feed.webp`, 24 ảnh snapshot feed, `cau-doi-layout.ts` (mã chết) và test của nó; `gen-nen-moi.mjs` chỉ ra 1080×1920. Xem trước cao 44vh ở màn ≥ 720px (trước 42vh); màn thấp giữ 30vh
+  - Tab Mẫu: lưới 2 cột; mỗi ô là dải trên 3:1 của ảnh nền (rộng tối đa 120px) + tên bên dưới, nhãn "Mới" cạnh tên, tick + viền dày khi chọn; chip lọc phong cách giữ nguyên. `npm run gen:thiep-mau` cắt dải 360×120 thẳng từ `public/nen-thiep` (không cần Chrome); 12 mẫu cao 754px ở 390×844 (vừa một màn hình), 772px ở 375×667 (≈1,16 màn)
+  - Trang gửi: trong Zalo/Facebook chỉ còn ảnh to, nút "Tải ảnh về" và dòng "Nếu không tải được: nhấn giữ ảnh → Lưu ảnh"; bỏ hướng dẫn "Mở bằng trình duyệt" (hình + chữ), bỏ nút Gửi thiệp và Sao chép link ở chế độ này
 - [x] Đợt sang trọng:
   - Mở thiệp ~1,2s khi vào /gui-thiep sau "Xem thiệp" (bao lì xì → nắp mở → thiệp trượt và phóng to vào khung → pháo hoa ≤ 40 hạt); chạm để bỏ qua; chỉ chạy 1 lần cho mỗi thiệp (đổi khổ/màu nhấn không tính); giảm chuyển động thì không dựng
   - Ánh nhũ vàng chạy chéo (CSS mask) chỉ trên khung xem trước, thẻ kem có vân giấy (SVG nhiễu 0.05), nút chính bóng mềm + nảy scale(0.98)
@@ -66,7 +70,7 @@
 
 ## Test / build
 
-- `npm test`: **354/354 pass** (44 file, không chạy snapshot; có test Chrome 390×844 và 375×667 cho trang làm thiệp) (không chạy snapshot; có test Chrome 390×844 và 375×667 cho trang làm thiệp)
+- `npm test`: **330/330 pass** (45 file, không chạy snapshot; có test Chrome 390×844 và 375×667 cho trang làm thiệp; số ca giảm vì bỏ khổ Vuông)
 - `npm run test:snapshot`: chạy khi `THIEP_SNAPSHOT=1`; thiếu Chrome thì skip
 - `npm run build:pages`: OK — `dist/index.html` tiền tố `/xemtuoi/`, có `404.html` + `.nojekyll`
 - `vite build` + `check-data-mau`: OK

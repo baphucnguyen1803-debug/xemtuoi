@@ -36,8 +36,7 @@ const BAM_HET = `async () => {
     if (r.top < 0 || r.bottom > day || r.height < 120) loi.push('khung ' + Math.round(r.top) + '..' + Math.round(r.bottom) + ' / ' + Math.round(day))
     if (!a || a.height < 100) loi.push('chưa thấy ảnh')
     else if (a.top < r.top - 1 || a.bottom > r.bottom + 1 || a.left < r.left - 1 || a.right > r.right + 1) loi.push('ảnh tràn khung ' + Math.round(a.top) + '..' + Math.round(a.bottom))
-    const kho = khung.querySelector('.lt-kho').getBoundingClientRect()
-    if (a && kho.left < a.right - 1 && kho.right > a.left + 1 && kho.top < a.bottom - 1 && kho.bottom > a.top + 1) loi.push('nút khổ đè ảnh')
+    if (khung.querySelector('.lt-kho')) loi.push('còn nút đổi khổ')
     if (tabs.top < r.bottom - 1 || tabs.bottom > day) loi.push('tab bị che ' + Math.round(tabs.top))
     if (loi.length) sai.push(nhan + ': ' + loi.join('; '))
   }
@@ -58,11 +57,6 @@ const BAM_HET = `async () => {
     window.scrollTo(0, document.body.scrollHeight)
     await doi(40)
     kiem(tab.textContent + ' cuộn cuối')
-  }
-  for (const k of [...document.querySelectorAll('.lt-kho button')]) {
-    k.click()
-    await doi(40)
-    kiem('khổ ' + k.textContent)
   }
   return sai
 }`
@@ -86,7 +80,22 @@ const KIEM_LUOI = `async () => {
     const luoi = document.querySelector('#bang-' + id + ' [class^="lt-luoi"]')
     if (luoi.scrollWidth > luoi.clientWidth + 1) sai.push(ten + ': lưới cuộn ngang')
   }
-  await ghi('Mẫu', 'mau', 3, 4, 12)
+  await ghi('Mẫu', 'mau', 2, 6, 12)
+  // Mỗi ô: dải trên 3:1 + tên bên dưới; ô đang chọn có tick; cả bảng Mẫu không cao hơn một màn hình
+  document.querySelector('#tab-mau').click()
+  await new Promise((r) => setTimeout(r, 80))
+  for (const o of document.querySelectorAll('#bang-mau .lt-o-mau')) {
+    const a = o.querySelector('.lt-o-anh').getBoundingClientRect()
+    const ti = a.width / a.height
+    if (Math.abs(ti - 3) > 0.05) sai.push('Mẫu ' + o.textContent.trim() + ': dải ' + Math.round(a.width) + 'x' + Math.round(a.height) + ' không phải 3:1')
+    if (a.width > 130) sai.push('Mẫu ' + o.textContent.trim() + ': dải rộng ' + Math.round(a.width))
+    if (!o.querySelector('.lt-o-ten').textContent.trim()) sai.push('Mẫu thiếu tên')
+  }
+  if (document.querySelectorAll('#bang-mau .lt-o-mau[aria-pressed="true"] .lt-dang-tick').length !== 1) sai.push('Mẫu đang chọn thiếu tick')
+  const caoMau = document.getElementById('bang-mau').getBoundingClientRect().height
+  // Điện thoại phổ thông (cao ≥ 800): vừa một màn hình; máy thấp (iPhone SE): không quá 1,2 màn hình
+  const gioiHan = window.innerHeight >= 800 ? window.innerHeight : window.innerHeight * 1.2
+  if (caoMau > gioiHan) sai.push('Tab Mẫu cao ' + Math.round(caoMau) + ' > ' + Math.round(gioiHan))
   document.querySelector('#tab-mau').click()
   for (const b of document.querySelectorAll('#bang-mau .lt-loc-nut')) {
     const r = b.getBoundingClientRect()
@@ -101,7 +110,7 @@ const KIEM_LUOI = `async () => {
 
 const VE_HAI_BAN = `async () => {
   const mod = await import('/src/thiep/veThiep.ts')
-  const goc = { mau: 'troi-xanh-mai-vang', kho: 'story', rigId: 'mui', gui: 'Mẹ yêu', tu: 'Phúc', loiChuc: 'Chúc mẹ năm mới mạnh khoẻ.' }
+  const goc = { mau: 'troi-xanh-mai-vang', rigId: 'mui', gui: 'Mẹ yêu', tu: 'Phúc', loiChuc: 'Chúc mẹ năm mới mạnh khoẻ.' }
   const a = document.createElement('canvas')
   const b = document.createElement('canvas')
   await mod.veThiep(a, goc)

@@ -1,4 +1,4 @@
-import type { KhoThiep, MauThiepId } from './types'
+import type { MauThiepId } from './types'
 import type { RigId } from '../lib/rig'
 import type { LoaiBangMau } from '../lib/bang-mau-thiep'
 import { laDangHopLe, type ConGiapPose } from '../lib/con-giap-anh'
@@ -7,7 +7,6 @@ const KEY = 'xemtuoi-thiep-draft'
 
 export type ThiepDraft = {
   mau: MauThiepId
-  kho: KhoThiep
   rigId: RigId
   gui: string
   tu: string
@@ -35,7 +34,9 @@ export function loadThiepDraft(): ThiepDraft | null {
   try {
     const raw = sessionStorage.getItem(KEY)
     if (!raw) return null
-    const d = JSON.parse(raw) as ThiepDraft
+    const d = JSON.parse(raw) as ThiepDraft & { kho?: unknown }
+    // Bản nháp cũ có khổ Vuông (feed): bỏ qua trường này, thiệp chỉ còn khổ dọc.
+    delete d.kho
     if (d.dang !== undefined && !laDangHopLe(d.dang)) delete d.dang
     return d
   } catch {

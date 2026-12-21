@@ -1,5 +1,4 @@
 import { useEffect, useRef, type KeyboardEvent, type RefObject } from 'react'
-import type { KhoThiep } from '../thiep/types'
 
 /** Tổng thời gian hiệu ứng (ms) và số hạt pháo hoa tối đa. */
 export const THOI_GIAN_MO_THIEP_MS = 1200
@@ -36,7 +35,6 @@ export function taoHatPhaoHoa(
 type Props = {
   /** Ảnh thiệp thật khi đã vẽ xong; chưa có thì dùng thẻ kem. */
   anhUrl: string | null
-  kho: KhoThiep
   /** Khung xem trước thật ở trang gửi: thiệp bay tới đó. */
   dich: RefObject<HTMLElement | null>
   onXong: () => void
@@ -47,7 +45,7 @@ type Props = {
  * vị trí → vài tia pháo hoa vàng (canvas, ≤ 40 hạt). Chạm (hoặc Enter/Esc) để bỏ qua.
  * Chỉ dựng khi người dùng không chọn giảm chuyển động (nơi gọi quyết định).
  */
-export function MoThiep({ anhUrl, kho, dich, onXong }: Props) {
+export function MoThiep({ anhUrl, dich, onXong }: Props) {
   const goc = useRef<HTMLDivElement>(null)
   const nap = useRef<SVGSVGElement>(null)
   const the = useRef<HTMLDivElement>(null)
@@ -178,7 +176,6 @@ export function MoThiep({ anhUrl, kho, dich, onXong }: Props) {
     }
   }
 
-  const doc = kho === 'story'
   return (
     <div
       ref={goc}
@@ -205,7 +202,7 @@ export function MoThiep({ anhUrl, kho, dich, onXong }: Props) {
           />
           <circle cx="120" cy="82" r="11" fill="#F5A332" />
         </svg>
-        <div ref={the} className={`mt-the${doc ? ' mt-the-doc' : ''}`}>
+        <div ref={the} className="mt-the mt-the-doc">
           {anhUrl ? <img src={anhUrl} alt="" draggable={false} /> : <span className="mt-the-trong" />}
         </div>
         <svg className="mt-truoc" viewBox="0 0 240 160" width="240" height="160">

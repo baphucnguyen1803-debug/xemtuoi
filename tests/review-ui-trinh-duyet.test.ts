@@ -157,15 +157,15 @@ describe.skipIf(!CHROME)('đợt review UI: màn thấp, nhãn vòng, thanh dín
     expect(k.veLai).toBeLessThanOrEqual(k.vh * 0.3 + 1)
   }, 60000)
 
-  it('làm thiệp 390×844: màn cao vẫn 42vh', async () => {
+  it('làm thiệp 390×844: màn cao: xem trước 44vh (dùng chỗ nút đổi khổ đã bỏ)', async () => {
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
     await page.goto(`${origin}/lam-thiep`, { waitUntil: 'networkidle0', timeout: 60000 })
     await page.waitForSelector('[data-vung="xem-truoc"] img', { timeout: 20000 })
     const h = await page.evaluate(
       () => document.querySelector('[data-vung="xem-truoc"]')!.getBoundingClientRect().height / window.innerHeight,
     )
-    expect(h).toBeGreaterThan(0.41)
-    expect(h).toBeLessThan(0.43)
+    expect(h).toBeGreaterThan(0.43)
+    expect(h).toBeLessThan(0.45)
   }, 60000)
 
   for (const w of [375, 360]) {

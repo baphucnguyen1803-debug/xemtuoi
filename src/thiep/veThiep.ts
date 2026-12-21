@@ -2,7 +2,7 @@ import { poseThiep, urlConGiapAnh, urlNenThiep } from '../lib/con-giap-anh'
 import { mauNhanChoMau, rgba, type MauNhanVe } from './mau-nhan'
 import { assetUrl, tenMienTrenThiep } from '../lib/duong-dan'
 import { layoutThiepVe, type FontKind, type MeasureVe, type ThiepVeLayout } from './thiep-ve-layout'
-import { KICH_THUOC, type KhoThiep, type MauThiepId, type ThiepInput } from './types'
+import { THIEP_W, THIEP_H, type MauThiepId, type ThiepInput } from './types'
 import { cauHinhNenMoi, type KhoiChu } from './mau-nen-moi'
 
 export { TOP_SAFE_STORY } from './thiep-ve-layout'
@@ -82,15 +82,9 @@ function drawCover(ctx: Ctx, img: HTMLImageElement, w: number, h: number) {
   ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh)
 }
 
-/** Khung vàng / viền tem: khổ feed kéo vừa khung để không cắt viền. */
-function drawStretch(ctx: Ctx, img: HTMLImageElement, w: number, h: number) {
-  ctx.drawImage(img, 0, 0, w, h)
-}
-
-function veNen(ctx: Ctx, mau: MauThiepId, kho: KhoThiep, img: HTMLImageElement, w: number, h: number) {
-  // Nền mới đã dựng sẵn đúng khổ 1080×1920 / 1080×1350.
-  if (cauHinhNenMoi(mau)) drawStretch(ctx, img, w, h)
-  else if (kho === 'feed' && (mau === 'bao-li-xi' || mau === 'tem-thu')) drawStretch(ctx, img, w, h)
+function veNen(ctx: Ctx, mau: MauThiepId, img: HTMLImageElement, w: number, h: number) {
+  // Nền mới đã dựng sẵn đúng khổ 1080×1920 nên kéo vừa khung; nền cũ phủ kín (cover).
+  if (cauHinhNenMoi(mau)) ctx.drawImage(img, 0, 0, w, h)
   else drawCover(ctx, img, w, h)
 }
 
@@ -317,7 +311,7 @@ function veLien(
     const cy = innerTop + ((i + 0.5) * innerH) / Math.max(1, words.length)
     let size = fontPx
     setFont(ctx, 900, size, PF)
-    // Giữ story ~44px và feed ~34px; chỉ co khi một chữ vẫn rộng hơn lòng liễn.
+    // Giữ ~44px; chỉ co khi một chữ vẫn rộng hơn lòng liễn.
     while (size > 18 && ctx.measureText(word).width > w - 12) {
       size -= 1
       setFont(ctx, 900, size, PF)
@@ -541,7 +535,6 @@ function veTheoLayout(
   mau: MauThiepId,
   spec: KhoiChu,
   giapImg: HTMLImageElement,
-  feed: boolean,
   nhan: MauNhanVe | null,
 ) {
   const cx = layout.w / 2
@@ -573,25 +566,6 @@ function veTheoLayout(
 
   layout.title.lines?.forEach((line, i) => {
     const color = i === 1 && spec.titleSecond ? spec.titleSecond : spec.titleColor
-    if (feed && spec.titleSecond && layout.title.lines?.length === 1) {
-      const giua = line.split(' ').length > 2 ? 2 : 1
-      const parts = line.split(' ')
-      const trai = parts.slice(0, giua).join(' ')
-      const phai = parts.slice(giua).join(' ')
-      setFont(ctx, 900, layout.title.size, PF)
-      const wTrai = ctx.measureText(trai).width
-      const wPhai = ctx.measureText(phai ? ` ${phai}` : '').width
-      const x0 = cx - (wTrai + wPhai) / 2
-      ctx.textAlign = 'left'
-      ctx.textBaseline = 'top'
-      ctx.fillStyle = spec.titleColor
-      ctx.fillText(trai, x0, layout.title.y)
-      if (phai) {
-        ctx.fillStyle = spec.titleSecond
-        ctx.fillText(` ${phai}`, x0 + wTrai, layout.title.y)
-      }
-      return
-    }
     veDong(line, layout.title.y + i * layout.title.size * 1.02, layout.title.size, {
       weight: 900,
       size: layout.title.size,
@@ -604,7 +578,7 @@ function veTheoLayout(
     })
   })
 
-  veHero(ctx, mau, giapImg, cx, layout.hero.y, layout.giap, GIAP_STORY[mau], layout.hero.h, feed, nhan)
+  veHero(ctx, mau, giapImg, cx, layout.hero.y, layout.giap, GIAP_STORY[mau], layout.hero.h, nhan)
 
   // Nền tối nhiều chi tiết (Hội An): bảng mờ đỡ khối Gửi → lời chúc → chữ ký để chữ luôn đọc được.
   const bang = cauHinhNenMoi(mau)?.bangChu
@@ -796,7 +770,8 @@ function veTemTheoLayout(
 
 /** Vẽ thiệp lên canvas đã có sẵn kích thước. */
 export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Promise<void> {
-  const { w, h } = KICH_THUOC[input.kho]
+  const w = THIEP_W
+  const h = THIEP_H
   canvas.width = w
   canvas.height = h
   const ctx = canvas.getContext('2d')
@@ -812,19 +787,17 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
   if (!kiemTraFontThiep()) throw new Error('Font thiệp chưa sẵn sàng')
 
   const [nenImg, giapImg] = await Promise.all([
-    loadImage(urlNenThiep(input.mau, input.kho)),
+    loadImage(urlNenThiep(input.mau)),
     loadImage(urlConGiapAnh(input.rigId, poseThiep(input.mau, input.dang))),
   ])
 
-  veNen(ctx, input.mau, input.kho, nenImg, w, h)
+  veNen(ctx, input.mau, nenImg, w, h)
 
   const nhan = input.mauNhan?.length ? mauNhanChoMau(input.mauNhan, input.mau) : null
   const spec = nhan ? apDungMauNhan(khoiTheoMau(input.mau), nhan) : khoiTheoMau(input.mau)
-  const feed = input.kho === 'feed'
   const layout = layoutThiepVe(
     {
       mau: input.mau,
-      kho: input.kho,
       gui,
       tu,
       loiChuc: loi,
@@ -837,7 +810,7 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
   if (input.mau === 'tem-thu') {
     veTemTheoLayout(ctx, layout, giapImg, spec, nhan)
   } else {
-    veTheoLayout(ctx, layout, input.mau, spec, giapImg, feed, nhan)
+    veTheoLayout(ctx, layout, input.mau, spec, giapImg, nhan)
   }
   await veChanThiep(ctx, w, spec.footColor, layout.footer.y, cauHinhNenMoi(input.mau)?.nenChan)
 }
@@ -851,7 +824,6 @@ function veHero(
   giap: number,
   giapGoc: number,
   heroH: number,
-  feed: boolean,
   nhan: MauNhanVe | null,
 ) {
   const k = giap / giapGoc
@@ -1054,7 +1026,6 @@ function veHero(
       dy: 16,
       color: 'rgba(0,0,0,0.25)',
     })
-    void feed
     return
   }
 

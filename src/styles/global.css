@@ -267,7 +267,7 @@ a {
 
 .lt-xem-truoc {
   position: relative;
-  height: 42vh;
+  height: 44vh;
   padding: 8px;
   display: flex;
   align-items: stretch;
@@ -326,37 +326,6 @@ a {
   border-radius: 8px;
 }
 
-/* Khổ ảnh: cột nhỏ góc trên bên phải, không đè lên ảnh */
-.lt-kho {
-  flex: 0 0 auto;
-  align-self: flex-start;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 4px;
-  border-radius: var(--radius-btn);
-  background: var(--xam-nhat);
-}
-
-.lt-kho button {
-  min-height: 48px;
-  min-width: 56px;
-  padding: 4px 10px;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--navy);
-  font: inherit;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.lt-kho button[aria-pressed='true'] {
-  background: var(--white);
-  box-shadow: 0 1px 3px rgba(31, 58, 104, 0.25);
-}
-
 .lt-tabs {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -385,7 +354,6 @@ a {
 }
 
 .lt-tab:focus-visible,
-.lt-kho button:focus-visible,
 .lt-the:focus-visible,
 .lt-seg button:focus-visible,
 .lt-chip:focus-visible {
@@ -401,7 +369,7 @@ a {
 }
 
 .lt-luoi-mau {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -409,17 +377,18 @@ a {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
-/* Ô chọn mẫu thiệp: ảnh thật tỉ lệ 9:16, nhãn "Mới", dấu tick khi đang chọn */
+/* Ô chọn mẫu thiệp: dải trang trí phía trên của nền (3:1) + tên; 2 cột để 12 mẫu vừa một màn hình */
 .lt-o-mau {
-  padding: 4px 4px 6px;
-  gap: 4px;
+  padding: 6px 6px 8px;
+  gap: 6px;
+  min-height: 48px;
 }
 
 .lt-o-anh {
   position: relative;
   display: block;
-  width: 100%;
-  aspect-ratio: 9 / 16;
+  width: min(100%, 120px);
+  aspect-ratio: 3 / 1;
   border-radius: 8px;
   overflow: hidden;
   background: var(--xam-nhat);
@@ -431,23 +400,29 @@ a {
   object-fit: cover;
 }
 
+.lt-o-ten {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 6px;
+  text-align: center;
+}
+
 .lt-moi {
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  padding: 2px 8px;
+  padding: 0 8px;
   border-radius: 8px;
   background: var(--orange);
   color: var(--navy);
   font-size: 16px;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.4;
 }
 
 .lt-o-mau .lt-dang-tick {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  top: 3px;
+  right: 3px;
 }
 
 /* Bộ lọc phong cách: chữ trắng trên nền navy khi chọn, xuống dòng chứ không vuốt ngang */
