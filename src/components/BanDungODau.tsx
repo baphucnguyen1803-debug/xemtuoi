@@ -106,6 +106,24 @@ function vien(kieu: KieuHinh): string {
   return ''
 }
 
+/**
+ * Nhãn đặt phía ngoài vòng, theo hướng từ tâm ra con giáp, cách mép con giáp đủ xa
+ * để không đè con giáp kế bên (khoảng cách = bán kính con giáp + nửa nhãn theo hướng đó).
+ */
+function viTriNhan(goc: number, nhan: string): CSSProperties {
+  const ux = Math.cos(goc)
+  const uy = Math.sin(goc)
+  // Con giáp phóng to: nửa cạnh ô vuông bao quanh (42px × 1,3 hoặc × 1,35, chia đôi), cộng 2px đệm
+  const nuaCanh = (nhan === 'Bạn' ? 27.3 : 28.4) + 2
+  const nuaRong = nhan === 'Bạn' ? 23 : 31
+  const nuaCao = 13
+  // Hai hộp (ô vuông con giáp, hộp nhãn) không giao nhau khi tách đủ theo trục x HOẶC trục y
+  const theoX = Math.abs(ux) > 0.01 ? (nuaCanh + nuaRong) / Math.abs(ux) : Infinity
+  const theoY = Math.abs(uy) > 0.01 ? (nuaCanh + nuaCao) / Math.abs(uy) : Infinity
+  const d = Math.min(theoX, theoY)
+  return { left: `calc(50% + ${(d * ux).toFixed(1)}px)`, top: `calc(50% + ${(d * uy).toFixed(1)}px)` }
+}
+
 type VongProps = {
   /** Con giáp được làm nổi: Dê ở bước 1, người xem ở bước 2. */
   noiBat?: RigId
@@ -122,8 +140,8 @@ function Vong({ noiBat, rigId, quay, chon, hienVien, onChon }: VongProps) {
       {RIG_IDS.map((id) => {
         const a = gocTrenVong(id)
         const style: CSSProperties = {
-          left: `${50 + 38 * Math.cos(a)}%`,
-          top: `${50 + 38 * Math.sin(a)}%`,
+          left: `${50 + 32 * Math.cos(a)}%`,
+          top: `${50 + 32 * Math.sin(a)}%`,
           zIndex: noiBat === id ? 4 : chon === id ? 3 : undefined,
         }
         const kieu = quanHeDoiThuong(id).kieuHinh
@@ -143,8 +161,12 @@ function Vong({ noiBat, rigId, quay, chon, hienVien, onChon }: VongProps) {
               <span className={cls}>
                 <img src={urlConGiapAnh(id)} alt="" width={40} height={40} draggable={false} />
               </span>
+              {nhan ? (
+                <span className="bd-nhan bd-nhan-vong" style={viTriNhan(a, nhan)}>
+                  {nhan}
+                </span>
+              ) : null}
             </span>
-            {nhan ? <span className="bd-nhan bd-nhan-vong">{nhan}</span> : null}
           </>
         )
         return onChon ? (

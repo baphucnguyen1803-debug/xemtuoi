@@ -102,7 +102,13 @@ export function du3Mau(mau: string[]): [string, string, string] {
 export function mauNhanChoMau(mau: string[], mauThiep: MauThiepId): MauNhanVe {
   const bang = du3Mau(mau)
   const nen = NEN_DAI_DIEN[mauThiep]
-  const xep = [...bang].sort((x, y) => tuongPhan(y, nen) - tuongPhan(x, nen))
+  // Ưu tiên màu đứng đầu bảng nếu đã đủ tương phản (giữ nguyên sắc, ví dụ vàng kim trên nền xanh đậm);
+  // màu nào chưa đạt thì xếp sau theo độ tương phản cao nhất rồi mới chỉnh.
+  const dat = bang.filter((m) => tuongPhan(m, nen) >= TUONG_PHAN_TOI_THIEU)
+  const chua = bang
+    .filter((m) => tuongPhan(m, nen) < TUONG_PHAN_TOI_THIEU)
+    .sort((x, y) => tuongPhan(y, nen) - tuongPhan(x, nen))
+  const xep = [...dat, ...chua]
   const chu = datTuongPhan(xep[0], nen)
   const chu2 = datTuongPhan(xep[1], nen)
   const [p0, p1, p2] = bang

@@ -1064,7 +1064,10 @@
       "hồng": "#F48FB1",
       "tím": "#8E5BB5",
       "vàng": "#F2C230",
-      "nâu đất": "#8B5A2B"
+      "nâu đất": "#8B5A2B",
+      "vàng kim": "#D4A537",
+      "bạc ánh": "#C9CED6",
+      "đồng": "#B87333"
     },
     "ghi_chu_ma_mau": "Mã màu chỉ để vẽ ô màu minh họa trên web, không phải màu chuẩn của nguồn.",
     "vong_sinh": [
@@ -1098,7 +1101,22 @@
         "link": "https://hoanghamobile.com/tin-tuc/menh-tho-hop-mau-gi/",
         "ngay_truy_cap": "2026-12-18"
       }
-    ]
+    ],
+    "bang_mau_thiep": {
+      "kim": {
+        "ban_menh": [
+          "vàng kim",
+          "bạc ánh",
+          "đồng"
+        ],
+        "ket_hop": [
+          "vàng kim",
+          "nâu đất",
+          "bạc ánh"
+        ],
+        "ghi_chu": "Chủ kênh chọn (21/12/2026): trên thiệp, hành Kim dùng sắc kim loại (vàng kim, bạc ánh, đồng) thay cho trắng/xám phẳng cho thiệp rực rỡ. Trang kết quả vẫn hiện màu theo nguồn (trắng, xám, ghi, bạc)."
+      }
+    }
   },
   "la_gi": {
     "sao_chieu_menh": {

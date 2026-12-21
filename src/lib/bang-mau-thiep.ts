@@ -1,6 +1,6 @@
 /**
  * Bảng màu nhấn gợi ý cho thiệp theo tuổi người nhận.
- * Màu đọc từ mau_hop.theo_hanh + ma_mau_hien_thi trong data/tuoi-2027.json.
+ * Màu đọc từ mau_hop.theo_hanh + ma_mau_hien_thi (và bang_mau_thiep nếu có ngoại lệ) trong data/tuoi-2027.json.
  */
 
 import { hexMau } from './mau-swatch'
@@ -63,10 +63,13 @@ export function goiYBangMau(rigId: RigId, namSinh?: number | null): GoiYBangMau 
     menhTen = nap.ten
     theo = `Theo mệnh ${nap.ten}`
   }
-  const { ban_menh, tuong_sinh } = mauTheoHanh(hanh)
-  const ketHop = [ban_menh[0], tuong_sinh[0], ban_menh[1] ?? tuong_sinh[1]].filter(
-    (m): m is string => Boolean(m),
-  )
+  const goc = mauTheoHanh(hanh)
+  const rieng = tuoiData.mau_hop.bang_mau_thiep?.[hanh]
+  const ban_menh = rieng?.ban_menh ?? goc.ban_menh
+  const tuong_sinh = goc.tuong_sinh
+  const ketHop =
+    rieng?.ket_hop ??
+    [ban_menh[0], tuong_sinh[0], ban_menh[1] ?? tuong_sinh[1]].filter((m): m is string => Boolean(m))
   return {
     hanh,
     theo,

@@ -136,9 +136,43 @@ export function ManLamThiep() {
   const [toast, setToast] = useState('')
   const [tab, setTab] = useState<TabId>('mau')
   const [dangGo, setDangGo] = useState(false)
+  const [dangCuon, setDangCuon] = useState(false)
+  const [caoThanh, setCaoThanh] = useState(88)
+  const thanhRef = useRef<HTMLDivElement>(null)
   const [canFocusGui, setCanFocusGui] = useState(false)
   const previewCanvasRef = useRef<HTMLCanvasElement>(null)
   const mocBangRef = useRef<HTMLDivElement>(null)
+
+  // Đo thanh "Xem thiệp" dính đáy để chừa chỗ cho lựa chọn cuối.
+  useEffect(() => {
+    const el = thanhRef.current
+    if (!el) return
+    const do_ = () => setCaoThanh(Math.ceil(el.getBoundingClientRect().height))
+    do_()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(do_)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  // Màn thấp: cuộn trong vùng chọn thì thu xem trước (có độ trễ để không nhấp nháy).
+  useEffect(() => {
+    const khiCuon = () => {
+      if (window.innerHeight > 720) {
+        setDangCuon(false)
+        return
+      }
+      const y = window.scrollY
+      setDangCuon((cu) => (cu ? y > 8 : y > 48))
+    }
+    khiCuon()
+    window.addEventListener('scroll', khiCuon, { passive: true })
+    window.addEventListener('resize', khiCuon)
+    return () => {
+      window.removeEventListener('scroll', khiCuon)
+      window.removeEventListener('resize', khiCuon)
+    }
+  }, [])
 
   useEffect(() => {
     if (sessionStorage.getItem('xemtuoi-lam-them') !== '1') return
@@ -363,7 +397,7 @@ export function ManLamThiep() {
   }
 
   return (
-    <main style={{ paddingBottom: 104 }}>
+    <main className="lt-main" style={{ ['--lt-bar' as string]: `${caoThanh}px` }}>
       <canvas ref={previewCanvasRef} hidden aria-hidden="true" />
 
       <NutQuayLai />
@@ -375,7 +409,7 @@ export function ManLamThiep() {
       ) : null}
 
       <div className="lt-dinh" data-vung="dinh">
-        <div className={`lt-xem-truoc${dangGo ? ' dang-go' : ''}`} data-vung="xem-truoc">
+        <div className={`lt-xem-truoc${dangCuon ? ' dang-cuon' : ''}${dangGo ? ' dang-go' : ''}`} data-vung="xem-truoc">
           <div className="lt-anh">
             {previewUrl ? (
               <img src={previewUrl} alt="Ảnh thiệp xem trước" />
@@ -804,6 +838,7 @@ export function ManLamThiep() {
       )}
 
       <div
+        ref={thanhRef}
         style={{
           position: 'fixed',
           left: 0,

@@ -82,16 +82,28 @@ body {
 }
 
 .sticky-cta {
-  position: sticky;
+  position: fixed;
+  left: 0;
+  right: 0;
   bottom: 0;
   z-index: 15;
-  margin: 16px -16px -32px;
+  max-width: 480px;
+  margin: 0 auto;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
   background: var(--sky);
+  box-shadow: 0 -4px 12px rgba(31, 58, 104, 0.12);
 }
 
+/* Nội dung chừa chỗ cho thanh dính đáy (cao đo bằng JS) + 16px */
 .page-with-sticky {
-  padding-bottom: 88px;
+  padding-bottom: calc(var(--cta-bar, 88px) + 16px);
+}
+
+.page-with-sticky .card,
+.page-with-sticky .card strong,
+.page-with-sticky h1,
+.page-with-sticky h2 {
+  scroll-margin-bottom: calc(var(--cta-bar, 88px) + 16px);
 }
 
 h1,
@@ -268,6 +280,30 @@ a {
 
 .lt-xem-truoc.dang-go {
   height: 20vh;
+}
+
+/* Màn thấp (iPhone SE…): xem trước thấp hơn, thu thêm khi cuộn trong vùng chọn */
+@media (max-height: 720px) {
+  .lt-xem-truoc {
+    height: 30vh;
+  }
+
+  .lt-xem-truoc.dang-cuon {
+    height: 22vh;
+  }
+
+  .lt-xem-truoc.dang-go {
+    height: 20vh;
+  }
+}
+
+/* Chừa chỗ cho thanh "Xem thiệp" dính đáy để lựa chọn cuối không bị che */
+.lt-main {
+  padding-bottom: calc(var(--lt-bar, 88px) + 16px);
+}
+
+.lt-main [role='tabpanel'] {
+  scroll-margin-bottom: calc(var(--lt-bar, 88px) + 16px);
 }
 
 .lt-anh {
@@ -675,7 +711,7 @@ a {
   width: 100%;
   max-width: 340px;
   aspect-ratio: 1;
-  margin: 0 auto;
+  margin: 40px auto 44px;
 }
 
 .bd-muc {
@@ -701,6 +737,10 @@ button.bd-muc:focus-visible {
   border-radius: 50%;
 }
 
+.bd-nguoc {
+  position: relative;
+}
+
 .bd-nguoc,
 .bd-hinh {
   display: grid;
@@ -710,6 +750,9 @@ button.bd-muc:focus-visible {
 }
 
 .bd-hinh {
+  /* Ô chạm 48px (.bd-muc), hình tròn 42px để con giáp phóng to không đè hàng xóm */
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: var(--white);
   border: 2px solid var(--teal);
@@ -717,8 +760,8 @@ button.bd-muc:focus-visible {
 }
 
 .bd-hinh img {
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
   display: block;
 }
@@ -734,7 +777,7 @@ button.bd-muc:focus-visible {
 /* Dê: phóng to và toả sáng */
 
 .bd-sang {
-  transform: scale(1.5);
+  transform: scale(1.35);
   background: radial-gradient(circle, #fff8ee 55%, #fce8cc 100%);
   border-color: var(--orange);
   box-shadow: 0 0 0 4px rgba(245, 163, 50, 0.35), 0 0 22px 8px rgba(245, 163, 50, 0.55);
@@ -747,7 +790,7 @@ button.bd-muc:focus-visible {
 
 /* Người xem: nảy lên, có vầng sáng */
 .bd-ban {
-  transform: scale(1.35);
+  transform: scale(1.3);
   border: 3px solid var(--navy);
   box-shadow: 0 0 0 5px rgba(46, 196, 182, 0.55), 0 0 18px 6px rgba(46, 196, 182, 0.55);
   animation: bd-nay 600ms ease-out backwards;
@@ -767,11 +810,13 @@ button.bd-muc:focus-visible {
 
 .bd-nhan-vong {
   position: absolute;
-  left: 50%;
-  top: 100%;
-  margin-top: 14px;
-  transform: translateX(-50%);
+  min-width: 46px;
+  padding: 0 6px;
+  text-align: center;
+  font-size: 16px;
+  transform: translate(-50%, -50%);
   z-index: 5;
+  animation: none;
 }
 
 /* Viền theo quan hệ (kèm chú thích chữ, không chỉ dựa màu) */
@@ -947,10 +992,10 @@ button.bd-muc:focus-visible {
     transform: scale(1) translateY(0);
   }
   40% {
-    transform: scale(1.35) translateY(-14px);
+    transform: scale(1.3) translateY(-14px);
   }
   70% {
-    transform: scale(1.35) translateY(2px);
+    transform: scale(1.3) translateY(2px);
   }
 }
 

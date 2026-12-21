@@ -32,9 +32,16 @@
   - `/cach-tinh` làm lại thành 5 thẻ minh hoạ theo năm sinh trên URL (mặc định 1995); bỏ danh sách nguồn (xoá `NguonDanhSach`), giữ trường `nguon` trong data
   - Dòng cuối kết quả/Xem thêm: "Cách tính"; SPEC mục 0, 5, 10 cập nhật theo quyết định này
 
+- [x] Review `0c010e9` (4 điểm UI):
+  - Màn thấp (≤720px): xem trước dính 30vh, cuộn trong vùng chọn thì thu 22vh; vùng nội dung chừa chỗ bằng cao thanh "Xem thiệp" + 16px (đo bằng JS)
+  - Hành Kim: bảng màu thiệp dùng vàng kim / bạc ánh / đồng (`mau_hop.bang_mau_thiep.kim` trong data, chỉ cho thiệp; trang kết quả vẫn màu theo nguồn); chữ nhấn ưu tiên màu đầu bảng nếu đủ tương phản
+  - Vòng "Bạn đứng ở đâu": nhãn đặt ngoài vòng theo hướng ra xa tâm; con giáp nổi bật nhỏ lại để không đè hàng xóm
+  - Trang kết quả: thanh "Làm thiệp Tết" cố định, nội dung chừa cao thanh + 16px, `scroll-margin-bottom` cho tiêu đề mục
+  - Test trình duyệt mới `tests/review-ui-trinh-duyet.test.ts` (375×667, 360, 12 tuổi)
+
 ## Test / build
 
-- `npm test`: **208/208 pass** (không chạy snapshot; có test Chrome 390×844 và 375×667 cho trang làm thiệp)
+- `npm test`: **220/220 pass** (không chạy snapshot; có test Chrome 390×844 và 375×667 cho trang làm thiệp)
 - `npm run test:snapshot`: chạy khi `THIEP_SNAPSHOT=1`; thiếu Chrome thì skip
 - `npm run build:pages`: OK — `dist/index.html` tiền tố `/xemtuoi/`, có `404.html` + `.nojekyll`
 - `vite build` + `check-data-mau`: OK

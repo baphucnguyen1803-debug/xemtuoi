@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   datTuongPhan,
   du3Mau,
+  hexToRgb,
   mauNhanChoMau,
   NEN_DAI_DIEN,
   tuongPhan,
@@ -11,6 +12,8 @@ import { goiYBangMau, hanhDiaChi, mauCuaBang, namSinhHopLe } from '../src/lib/ba
 import { RIG_IDS } from '../src/lib/rig'
 import { MAU_THIEP_V1 } from '../src/thiep/types'
 import { tuoiData } from '../src/lib/tuoi-data'
+import { canVienXam } from '../src/lib/mau-swatch'
+import type { MauThiepId } from '../src/thiep/types'
 
 describe('tương phản màu nhấn', () => {
   it('tính đúng tỉ lệ WCAG', () => {
@@ -89,5 +92,64 @@ describe('bảng màu gợi ý theo tuổi', () => {
   it('Màu gốc không đổi màu thiệp', () => {
     expect(mauCuaBang('goc', 'mui')).toBeUndefined()
     expect(mauCuaBang('ket-hop', 'mui')).toHaveLength(3)
+  })
+
+  describe('hành Kim: sắc kim loại thay trắng/xám phẳng', () => {
+    const hsl = (hex: string) => {
+      const [r, g, b] = hexToRgb(hex).map((v) => v / 255)
+      const max = Math.max(r, g, b)
+      const min = Math.min(r, g, b)
+      const l = (max + min) / 2
+      const s = max === min ? 0 : (max - min) / (1 - Math.abs(2 * l - 1))
+      return { s, l }
+    }
+    const PHANG = ['#FFFFFF', '#9AA0A6', '#6B7280', '#C0C0C0']
+
+    it('Bản mệnh = vàng kim #D4A537, bạc ánh #C9CED6, đồng #B87333 (cho Thân, Dậu và mệnh Kim theo năm sinh)', () => {
+      for (const g of [goiYBangMau('than'), goiYBangMau('dau'), goiYBangMau('mui', 1984)]) {
+        expect(g.hanh).toBe('kim')
+        const bm = g.bang.find((b) => b.id === 'ban-menh')!
+        expect(bm.tenMau).toEqual(['vàng kim', 'bạc ánh', 'đồng'])
+        expect(bm.mau).toEqual(['#D4A537', '#C9CED6', '#B87333'])
+      }
+    })
+
+    it('không bảng nào của Kim có trắng/xám phẳng; màu đầu (vầng, đĩa) là vàng kim bão hoà', () => {
+      for (const id of ['than', 'dau'] as const) {
+        for (const b of goiYBangMau(id).bang) {
+          for (const m of b.mau) expect(PHANG, `${id}/${b.id}`).not.toContain(m.toUpperCase())
+          const baoHoa = b.mau.filter((m) => hsl(m).s >= 0.4).length
+          expect(baoHoa, `${id}/${b.id} cần ≥ 2 màu bão hoà`).toBeGreaterThanOrEqual(2)
+          expect(hsl(b.mau[0]).s, `${id}/${b.id} màu đầu`).toBeGreaterThanOrEqual(0.5)
+        }
+      }
+    })
+
+    it('Thân/Dậu × 3 bảng × 6 mẫu: chữ nhấn đạt ≥ 4.5:1; đĩa và viền giữ sắc ấm (thiệp không xám)', () => {
+      for (const id of ['than', 'dau'] as const) {
+        for (const b of goiYBangMau(id).bang) {
+          for (const mau of Object.keys(NEN_DAI_DIEN) as MauThiepId[]) {
+            const n = mauNhanChoMau(b.mau, mau)
+            expect(tuongPhan(n.chu, NEN_DAI_DIEN[mau]), `${id}/${b.id}/${mau} chu`).toBeGreaterThanOrEqual(4.5)
+            expect(tuongPhan(n.chu2, NEN_DAI_DIEN[mau]), `${id}/${b.id}/${mau} chu2`).toBeGreaterThanOrEqual(4.5)
+            // đĩa sau con giáp: sáng → đậm, vẫn thấy sắc (không trắng/xám trung tính)
+            expect(hsl(n.dia[1]).s, `${id}/${b.id}/${mau} đĩa`).toBeGreaterThanOrEqual(0.3)
+            expect(hsl(n.vien[0]).s, `${id}/${b.id}/${mau} viền`).toBeGreaterThanOrEqual(0.4)
+          }
+        }
+      }
+    })
+
+    it('Tương sinh của Kim vẫn theo nguồn (vàng, nâu đất); trang kết quả vẫn hiện màu theo nguồn', () => {
+      const ts = goiYBangMau('than').bang.find((b) => b.id === 'tuong-sinh')!
+      expect(ts.tenMau).toEqual(['vàng', 'nâu đất'])
+      expect(tuoiData.mau_hop.theo_hanh.kim.ban_menh).toEqual(['trắng', 'xám', 'ghi', 'bạc'])
+      expect(tuoiData.mau_hop.bang_mau_thiep?.kim?.ghi_chu).toContain('Chủ kênh')
+    })
+
+    it('các hành khác không đổi', () => {
+      expect(goiYBangMau('ngo').bang[0].tenMau).toEqual(tuoiData.mau_hop.theo_hanh.hoa.ban_menh.slice(0, 3))
+      expect(canVienXam('#C9CED6')).toBe(true)
+    })
   })
 })

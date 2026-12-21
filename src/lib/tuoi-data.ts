@@ -97,6 +97,8 @@ export type Tuoi2027Data = {
       { ban_menh: string[]; tuong_sinh: string[]; han_che: string[] }
     >
     ma_mau_hien_thi: Record<string, string>
+    /** Ngoại lệ chỉ cho màu nhấn trên thiệp (hiện tại: hành Kim dùng sắc kim loại). */
+    bang_mau_thiep?: Partial<Record<NguHanh, { ban_menh: string[]; ket_hop: string[]; ghi_chu: string }>>
     nguon: NguonMot[]
     nguon_doi_chieu?: NguonMot[]
     khac_biet_nguon?: string

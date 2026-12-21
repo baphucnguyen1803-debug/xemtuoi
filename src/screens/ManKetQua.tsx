@@ -17,6 +17,7 @@ import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
 import { LaGiButton } from '../components/LaGiButton'
 import { MauSwatch } from '../components/MauSwatch'
 import { DongNguonTongHop } from '../components/DongNguonTongHop'
+import { ThanhDinhDay } from '../components/ThanhDinhDay'
 
 const DISCLAIMER =
   'Nội dung theo quan niệm dân gian, chỉ nhằm mục đích tham khảo thông tin, không phải lời khuyên.'
@@ -142,11 +143,11 @@ export function ManKetQua() {
         Xem thêm về tuổi của bạn
       </Link>
 
-      <div className="sticky-cta">
+      <ThanhDinhDay className="sticky-cta">
         <Link className="btn-primary" to="/lam-thiep" style={{ textDecoration: 'none', marginTop: 0 }}>
           Làm thiệp Tết
         </Link>
-      </div>
+      </ThanhDinhDay>
     </main>
   )
 }

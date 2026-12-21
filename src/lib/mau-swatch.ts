@@ -9,5 +9,5 @@ export function hexMau(ten: string): string {
 /** Ô trắng / sáng cần viền xám để nhìn rõ trên nền cream. */
 export function canVienXam(hex: string): boolean {
   const h = hex.toUpperCase()
-  return h === '#FFFFFF' || h === '#F5F5F5' || h === '#FAFAFA' || h === '#C0C0C0'
+  return h === '#FFFFFF' || h === '#F5F5F5' || h === '#FAFAFA' || h === '#C0C0C0' || h === '#C9CED6'
 }
