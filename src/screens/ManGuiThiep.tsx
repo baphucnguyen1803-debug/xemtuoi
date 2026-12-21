@@ -113,6 +113,7 @@ export function ManGuiThiep() {
           mau: draft.mau,
           kho: draft.kho,
           rigId: draft.rigId,
+          dang: draft.dang,
           gui: guiTrenThiep(draft.gui),
           tu: draft.tu,
           loiChuc: draft.loiChuc,

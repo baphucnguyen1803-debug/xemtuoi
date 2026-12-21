@@ -13,7 +13,14 @@ import { useNavigate } from 'react-router-dom'
 import { Award, Baby, Briefcase, Check, Handshake, Heart, Smile, Users, type LucideIcon } from 'lucide-react'
 import { NutQuayLai } from '../components/NutQuayLai'
 import { RIG_IDS, CON_GIAP_TEN, type RigId } from '../lib/rig'
-import { urlConGiapAnh, urlThumbMau } from '../lib/con-giap-anh'
+import {
+  DANG_THIEP,
+  dangMacDinhTheoMau,
+  laDangHopLe,
+  urlConGiapAnh,
+  urlThumbMau,
+  type ConGiapPose,
+} from '../lib/con-giap-anh'
 import {
   cauChucData,
   cauChucTheoConGiap,
@@ -93,6 +100,7 @@ function khoiPhucTuDraft() {
       tu: '',
       loiChuc: '',
       giong: GIONG_MAC_DINH as GiongVan,
+      dang: null as ConGiapPose | null,
       tuViet: false,
       cauDoiIdx: 0,
       loaiMau: 'goc' as LoaiBangMau,
@@ -109,6 +117,7 @@ function khoiPhucTuDraft() {
   const theoGiap = cauChucData.theo_con_giap.some((c) => c.noi_dung === d.loiChuc)
   return {
     giong: cauDaChon?.giong ?? GIONG_MAC_DINH,
+    dang: laDangHopLe(d.dang) ? d.dang : null,
     mau: d.mau,
     kho: d.kho,
     rigId: d.rigId,
@@ -136,6 +145,9 @@ export function ManLamThiep() {
   const [mau, setMau] = useState<MauThiepId>(init.mau)
   const [kho, setKho] = useState<KhoThiep>(init.kho)
   const [rigId, setRigId] = useState<RigId>(init.rigId)
+  // null = chưa tự chọn: vẽ dáng mặc định theo mẫu.
+  const [dangChon, setDangChon] = useState<ConGiapPose | null>(init.dang)
+  const dang = dangChon ?? dangMacDinhTheoMau(mau)
   const [gui, setGui] = useState(init.gui)
   const [tu, setTu] = useState(init.tu)
   const [nhomId, setNhomId] = useState(cauChucData.nhom[0]?.id ?? '')
@@ -308,6 +320,7 @@ export function ManLamThiep() {
             mau,
             kho,
             rigId,
+            dang: dangChon ?? undefined,
             gui: guiVe,
             tu,
             loiChuc: loiHienThi,
@@ -327,7 +340,7 @@ export function ManLamThiep() {
       window.clearTimeout(timer)
     }
     // mauNhanKhoa thay cho mảng mauNhan để không vẽ lại khi mảng đổi tham chiếu
-  }, [mau, kho, rigId, guiVe, tu, loiHienThi, cauDoi, cauDoiIdx, mauNhanKhoa])
+  }, [mau, kho, rigId, dangChon, guiVe, tu, loiHienThi, cauDoi, cauDoiIdx, mauNhanKhoa])
 
   function moTab(id: TabId) {
     setTab(id)
@@ -358,6 +371,7 @@ export function ManLamThiep() {
       mau,
       kho,
       rigId,
+      dang: dangChon ?? undefined,
       gui,
       tu,
       loiChuc: loiHienThi,
@@ -523,6 +537,36 @@ export function ManLamThiep() {
                 {CON_GIAP_TEN[id]}
               </button>
             ))}
+          </div>
+
+          <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>Dáng</h3>
+          <div className="lt-luoi-dang" role="group" aria-label="Dáng con giáp">
+            {DANG_THIEP.map((d) => {
+              const chon = dang === d.id
+              return (
+                <button
+                  key={d.id}
+                  type="button"
+                  className="lt-dang"
+                  aria-pressed={chon}
+                  onClick={() => setDangChon(d.id)}
+                >
+                  {chon ? (
+                    <span className="lt-dang-tick" aria-hidden="true">
+                      <Check size={16} strokeWidth={3} />
+                    </span>
+                  ) : null}
+                  <img
+                    src={urlConGiapAnh(rigId, d.id)}
+                    alt=""
+                    width={64}
+                    height={64}
+                    draggable={false}
+                  />
+                  <span>{d.ten}</span>
+                </button>
+              )
+            })}
           </div>
         </>,
       )}

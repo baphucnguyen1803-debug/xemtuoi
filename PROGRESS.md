@@ -42,6 +42,10 @@
 - [x] Đợt C phần 1 — câu chúc theo giọng văn:
   - `data/cau-chuc-giong.json` (108 câu) gộp với bộ cũ (72 câu coi là giọng Ấm áp); hàng "Giọng văn" Ấm áp (Heart) · Trang trọng (Award) · Vui vẻ (Smile) dưới "Cụ thể hơn"; câu theo tuổi vẫn đứng đầu
   - Lời chúc tối đa 180 ký tự (cả Tự viết); cỡ chữ lời chúc ≥ 36px (story) / ≥ 32px (feed); chữ co theo thứ tự: chữ về 44 → con giáp về ~300 → chữ về mức sàn → con giáp về mức nhỏ nhất
+- [x] Đợt C phần 2 — dáng con giáp:
+  - 5 dáng ảnh thật `public/con-giap/<id>_<dáng>.webp` (60 ảnh): Nhún mừng · Cúi chào · Nghiêng đầu · Cầm lì xì (mới) · Nhảy cẫng (mới)
+  - Tab Con giáp có hàng "Dáng" (5 ô ảnh ~64px, 3+2 ở màn hẹp, tick + viền đậm); draft lưu `dang`; chưa chọn thì theo mẫu (Bao lì xì → Cầm lì xì, Giao thừa → Nhảy cẫng, còn lại Nhún mừng)
+  - Test trình duyệt: 12 con giáp × 6 mẫu × 2 khổ × 5 dáng vẽ đúng ảnh, phần nhìn thấy của ảnh không đè chữ; snapshot bao-li-xi và giao-thua làm mới có chủ đích; thumbnail Bao lì xì, Giao thừa dựng lại
 - [x] Đợt sang trọng:
   - Mở thiệp ~1,2s khi vào /gui-thiep sau "Xem thiệp" (bao lì xì → nắp mở → thiệp trượt và phóng to vào khung → pháo hoa ≤ 40 hạt); chạm để bỏ qua; chỉ chạy 1 lần cho mỗi thiệp (đổi khổ/màu nhấn không tính); giảm chuyển động thì không dựng
   - Ánh nhũ vàng chạy chéo (CSS mask) chỉ trên khung xem trước, thẻ kem có vân giấy (SVG nhiễu 0.05), nút chính bóng mềm + nảy scale(0.98)

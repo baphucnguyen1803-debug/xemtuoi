@@ -1,4 +1,5 @@
 import type { RigId } from '../lib/rig'
+import type { ConGiapPose } from '../lib/con-giap-anh'
 
 export type MauThiepId =
   | 'troi-xanh-mai-vang'
@@ -28,6 +29,8 @@ export type ThiepInput = {
   ve1?: string
   ve2?: string
   nenDem?: boolean
+  /** Dáng con giáp; không có = theo mẫu (Bao lì xì: cầm lì xì, Giao thừa: nhảy cẫng, còn lại nhún mừng). */
+  dang?: ConGiapPose
   /** Bảng màu nhấn (mã hex). Không có = màu gốc của mẫu. */
   mauNhan?: string[]
 }

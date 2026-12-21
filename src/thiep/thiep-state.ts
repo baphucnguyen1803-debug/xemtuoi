@@ -1,6 +1,7 @@
 import type { KhoThiep, MauThiepId } from './types'
 import type { RigId } from '../lib/rig'
 import type { LoaiBangMau } from '../lib/bang-mau-thiep'
+import { laDangHopLe, type ConGiapPose } from '../lib/con-giap-anh'
 
 const KEY = 'xemtuoi-thiep-draft'
 
@@ -15,6 +16,8 @@ export type ThiepDraft = {
   ve2?: string
   /** Bảng màu nhấn; không có hoặc loai 'goc' = màu gốc của mẫu. */
   mau_nhan?: MauNhanDraft
+  /** Dáng con giáp người dùng đã chọn; chưa chọn thì không có (vẽ theo mẫu). */
+  dang?: ConGiapPose
 }
 
 export type MauNhanDraft = {
@@ -32,7 +35,9 @@ export function loadThiepDraft(): ThiepDraft | null {
   try {
     const raw = sessionStorage.getItem(KEY)
     if (!raw) return null
-    return JSON.parse(raw) as ThiepDraft
+    const d = JSON.parse(raw) as ThiepDraft
+    if (d.dang !== undefined && !laDangHopLe(d.dang)) delete d.dang
+    return d
   } catch {
     return null
   }

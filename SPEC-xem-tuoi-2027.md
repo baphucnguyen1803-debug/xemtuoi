@@ -129,7 +129,7 @@ Mỗi thẻ kết bằng ghi chú tham khảo ở mục 0 và nút "Cách tính"
 
 - **Nguồn:** bộ 12 con giáp đã có xương và động tác trong repo remotion-econ: `public/models/congiap-rig/<id>.glb`, lõi động tác `src/custom/tuoi12/rigCore.ts`. Lõi này không phụ thuộc React hay Remotion nên chép sang web dùng được. Động tác có sẵn: gật đầu, lắc đầu, vẫy đuôi, nhún mừng, nhảy, chồm, run, giật mình, cúi chào, quay đầu, ngẩng đầu, uốn lượn (rồng, rắn), đi bộ. Chuột và gà có 2 chân.
 - **Trên trang (V1.1):** chỉ tải mô hình của con giáp đang xem. Khi kết quả hiện, con giáp nhảy mừng rồi cúi chào; chạm vào thì làm thêm một động tác ngẫu nhiên.
-- **Ảnh tĩnh cho thiệp và cho V1:** render từ chính các mô hình này (không tốn credit). Mỗi con 3 dáng (cúi chào, nhún mừng, ngẩng đầu), nền trong suốt, định dạng WebP 1024 px, tổng cộng 36 ảnh.
+- **Ảnh tĩnh cho thiệp và cho V1:** render từ chính các mô hình này (không tốn credit). Mỗi con 5 dáng (nhún mừng, cúi chào, nghiêng đầu, cầm lì xì, nhảy cẫng), nền trong suốt, định dạng WebP 1024 px, tổng cộng 60 ảnh. Người dùng chọn dáng ở tab Con giáp; chưa chọn thì theo mẫu (Bao lì xì: cầm lì xì, Giao thừa: nhảy cẫng, còn lại: nhún mừng).
 - **Không quá nặng:**
   - Nén mô hình (meshopt + texture KTX2 hoặc WebP), mục tiêu ≤ 1,5 MB mỗi con.
   - Giới hạn độ phân giải vẽ trên điện thoại (pixel ratio ≤ 2).

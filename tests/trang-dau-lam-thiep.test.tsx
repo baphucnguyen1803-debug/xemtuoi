@@ -11,11 +11,14 @@ import { saveThiepDraft } from '../src/thiep/thiep-state'
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
 const { lanVe } = vi.hoisted(() => ({
-  lanVe: [] as Array<{ gui: string; tu: string; mauNhan?: string[] }>,
+  lanVe: [] as Array<{ gui: string; tu: string; mauNhan?: string[]; dang?: string; rigId?: string; mau?: string }>,
 }))
 
 vi.mock('../src/thiep/veThiep', () => ({
-  veThiep: async (_canvas: unknown, input: { gui: string; tu: string; mauNhan?: string[] }) => {
+  veThiep: async (
+    _canvas: unknown,
+    input: { gui: string; tu: string; mauNhan?: string[]; dang?: string; rigId?: string; mau?: string },
+  ) => {
     lanVe.push(input)
   },
   canvasToJpegBlob: async () => new Blob(['jpeg'], { type: 'image/jpeg' }),
@@ -395,5 +398,119 @@ describe('tab Màu', () => {
       c.textContent?.startsWith('Bản mệnh'),
     )
     expect(lai?.getAttribute('aria-pressed')).toBe('true')
+  })
+})
+
+describe('dáng con giáp', () => {
+  const dangNut = () =>
+    [...document.querySelectorAll('[role="group"][aria-label="Dáng con giáp"] button')] as HTMLButtonElement[]
+  const dangDangChon = () => dangNut().filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.textContent)
+  const cho = async () => {
+    for (let i = 0; i < 40; i++) {
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 20))
+      })
+    }
+  }
+
+  it('tab Con giáp có hàng Dáng: 5 ô ảnh thật của con giáp đang chọn, dáng chọn có tick', async () => {
+    await ve('/lam-thiep')
+    await moTab('Con giáp')
+    const nut5 = dangNut()
+    expect(nut5.map((b) => b.textContent)).toEqual(['Nhún mừng', 'Cúi chào', 'Nghiêng đầu', 'Cầm lì xì', 'Nhảy cẫng'])
+    expect(nut5.map((b) => b.querySelector('img')?.getAttribute('src'))).toEqual([
+      '/con-giap/mui_nhun_mung.webp',
+      '/con-giap/mui_cui_chao.webp',
+      '/con-giap/mui_ngang_dau.webp',
+      '/con-giap/mui_li_xi.webp',
+      '/con-giap/mui_nhay_cang.webp',
+    ])
+    expect(dangDangChon()).toEqual(['Nhún mừng'])
+    expect(nut5[0].querySelector('.lt-dang-tick svg')).toBeTruthy()
+    expect(nut5[1].querySelector('.lt-dang-tick')).toBeNull()
+    // đổi con giáp → ảnh đổi theo
+    const ngo = [...document.querySelectorAll('.lt-luoi-giap button')].find((b) => b.textContent === 'Ngọ') as HTMLButtonElement
+    await act(async () => {
+      ngo.click()
+    })
+    expect(dangNut().map((b) => b.querySelector('img')?.getAttribute('src'))[3]).toBe('/con-giap/ngo_li_xi.webp')
+  })
+
+  it('chưa chọn thì dáng theo mẫu: Bao lì xì → Cầm lì xì, Giao thừa → Nhảy cẫng, còn lại Nhún mừng', async () => {
+    await ve('/lam-thiep')
+    const chonMau = async (ten: string) => {
+      await moTab('Mẫu')
+      const b = [...document.querySelectorAll('.lt-luoi-mau button')].find((x) => x.textContent?.includes(ten)) as HTMLButtonElement
+      await act(async () => {
+        b.click()
+      })
+      await moTab('Con giáp')
+    }
+    await chonMau('Bao lì xì')
+    expect(dangDangChon()).toEqual(['Cầm lì xì'])
+    await chonMau('Giao thừa')
+    expect(dangDangChon()).toEqual(['Nhảy cẫng'])
+    await chonMau('Tem thư')
+    expect(dangDangChon()).toEqual(['Nhún mừng'])
+  })
+
+  it('đã chọn dáng thì giữ khi đổi mẫu; veThiep nhận dang đã chọn; chưa chọn thì không gửi dang', async () => {
+    await ve('/lam-thiep')
+    await cho()
+    expect(lanVe.at(-1)?.dang).toBeUndefined()
+    await moTab('Con giáp')
+    await act(async () => {
+      dangNut()[1].click()
+    })
+    expect(dangDangChon()).toEqual(['Cúi chào'])
+    await cho()
+    expect(lanVe.at(-1)?.dang).toBe('cui_chao')
+    await moTab('Mẫu')
+    const b = [...document.querySelectorAll('.lt-luoi-mau button')].find((x) => x.textContent?.includes('Bao lì xì')) as HTMLButtonElement
+    await act(async () => {
+      b.click()
+    })
+    await moTab('Con giáp')
+    expect(dangDangChon()).toEqual(['Cúi chào'])
+    await cho()
+    expect(lanVe.at(-1)?.dang).toBe('cui_chao')
+    expect(lanVe.at(-1)?.mau).toBe('bao-li-xi')
+  })
+
+  it('xem thiệp lưu dáng vào draft, quay lại làm thiệp vẫn giữ dáng', async () => {
+    await ve('/lam-thiep')
+    await moTab('Con giáp')
+    await act(async () => {
+      dangNut()[4].click()
+    })
+    expect(dangDangChon()).toEqual(['Nhảy cẫng'])
+    saveThiepDraft({ ...JSON.parse(sessionStorage.getItem('xemtuoi-thiep-draft') ?? '{}') })
+    // mô phỏng xemThiep(): lưu draft qua nút Xem thiệp
+    const xem = [...document.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Xem thiệp') as HTMLButtonElement
+    await act(async () => {
+      xem.click()
+    })
+    expect(JSON.parse(sessionStorage.getItem('xemtuoi-thiep-draft')!).dang).toBe('nhay_cang')
+    act(() => root?.unmount())
+    host?.remove()
+    await ve('/lam-thiep')
+    await moTab('Con giáp')
+    expect(dangDangChon()).toEqual(['Nhảy cẫng'])
+  })
+
+  it('draft cũ không có dang hoặc dang lạ thì vẽ theo mẫu', async () => {
+    saveThiepDraft({ mau: 'giao-thua', kho: 'story', rigId: 'mui', gui: '', tu: '', loiChuc: '' })
+    await ve('/lam-thiep')
+    await moTab('Con giáp')
+    expect(dangDangChon()).toEqual(['Nhảy cẫng'])
+    act(() => root?.unmount())
+    host?.remove()
+    sessionStorage.setItem(
+      'xemtuoi-thiep-draft',
+      JSON.stringify({ mau: 'giao-thua', kho: 'story', rigId: 'mui', gui: '', tu: '', loiChuc: '', dang: 'bay_luon' }),
+    )
+    await ve('/lam-thiep')
+    await moTab('Con giáp')
+    expect(dangDangChon()).toEqual(['Nhảy cẫng'])
   })
 })

@@ -795,7 +795,7 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
 
   const [nenImg, giapImg] = await Promise.all([
     loadImage(urlNenThiep(input.mau)),
-    loadImage(urlConGiapAnh(input.rigId, poseThiep(input.mau))),
+    loadImage(urlConGiapAnh(input.rigId, poseThiep(input.mau, input.dang))),
   ])
 
   veNen(ctx, input.mau, input.kho, nenImg, w, h)
