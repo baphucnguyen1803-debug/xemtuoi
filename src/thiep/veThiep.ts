@@ -1,4 +1,5 @@
 import { poseThiep, urlConGiapAnh, urlNenThiep } from '../lib/con-giap-anh'
+import { mauNhanChoMau, rgba, type MauNhanVe } from './mau-nhan'
 import { assetUrl, tenMienTrenThiep } from '../lib/duong-dan'
 import { layoutThiepVe, type FontKind, type MeasureVe, type ThiepVeLayout } from './thiep-ve-layout'
 import { KICH_THUOC, type KhoThiep, type MauThiepId, type ThiepInput } from './types'
@@ -507,6 +508,19 @@ function khoiTheoMau(mau: MauThiepId): KhoiChu {
   }
 }
 
+/** Bảng màu nhấn: tiêu đề, tên Gửi, chữ ký. Lời chúc, dòng trên, chân thiệp giữ màu mẫu. */
+function apDungMauNhan(spec: KhoiChu, nhan: MauNhanVe): KhoiChu {
+  return {
+    ...spec,
+    titleColor: nhan.chu,
+    titleSecond: spec.titleSecond ? nhan.chu2 : undefined,
+    gold: false,
+    hardShadow: undefined,
+    toColor: nhan.chu,
+    fromColor: nhan.chu,
+  }
+}
+
 function measureCanvas(ctx: Ctx): MeasureVe {
   return (text, fontPx, kind: FontKind, spacing = 0) => {
     const family = kind === 'dancing' ? DS : kind === 'playfair' ? PF : BVP
@@ -525,6 +539,7 @@ function veTheoLayout(
   spec: KhoiChu,
   giapImg: HTMLImageElement,
   feed: boolean,
+  nhan: MauNhanVe | null,
 ) {
   const cx = layout.w / 2
   if (mau === 'cau-doi') {
@@ -586,7 +601,7 @@ function veTheoLayout(
     })
   })
 
-  veHero(ctx, mau, giapImg, cx, layout.hero.y, layout.giap, GIAP_STORY[mau], layout.hero.h, feed)
+  veHero(ctx, mau, giapImg, cx, layout.hero.y, layout.giap, GIAP_STORY[mau], layout.hero.h, feed, nhan)
 
   ;(layout.to.lines ?? [layout.to.text ?? '']).forEach((line, i) => {
     veDong(line, layout.to.y + i * layout.to.size * 1.15, layout.to.size, {
@@ -652,6 +667,7 @@ function veTemTheoLayout(
   layout: ThiepVeLayout,
   giapImg: HTMLImageElement,
   spec: KhoiChu,
+  nhan: MauNhanVe | null,
 ) {
   const left = layout.eyebrow.x
   setFont(ctx, 600, layout.eyebrow.size, BVP, `${layout.eyebrow.size * 0.3}px`)
@@ -682,8 +698,8 @@ function veTemTheoLayout(
   const innerW = stampW - pad * 2
   const innerH = stampH - pad * 2
   const paper = ctx.createLinearGradient(0, innerY, 0, innerY + innerH)
-  paper.addColorStop(0, '#FFE7B8')
-  paper.addColorStop(1, '#FFC86E')
+  paper.addColorStop(0, nhan ? nhan.dia[0] : '#FFE7B8')
+  paper.addColorStop(1, nhan ? nhan.dia[1] : '#FFC86E')
   ctx.fillStyle = paper
   ctx.fillRect(innerX, innerY, innerW, innerH)
 
@@ -784,7 +800,8 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
 
   veNen(ctx, input.mau, input.kho, nenImg, w, h)
 
-  const spec = khoiTheoMau(input.mau)
+  const nhan = input.mauNhan?.length ? mauNhanChoMau(input.mauNhan, input.mau) : null
+  const spec = nhan ? apDungMauNhan(khoiTheoMau(input.mau), nhan) : khoiTheoMau(input.mau)
   const feed = input.kho === 'feed'
   const layout = layoutThiepVe(
     {
@@ -800,9 +817,9 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
   )
 
   if (input.mau === 'tem-thu') {
-    veTemTheoLayout(ctx, layout, giapImg, spec)
+    veTemTheoLayout(ctx, layout, giapImg, spec, nhan)
   } else {
-    veTheoLayout(ctx, layout, input.mau, spec, giapImg, feed)
+    veTheoLayout(ctx, layout, input.mau, spec, giapImg, feed, nhan)
   }
   await veChanThiep(ctx, w, spec.footColor, layout.footer.y)
 }
@@ -817,8 +834,13 @@ function veHero(
   giapGoc: number,
   heroH: number,
   feed: boolean,
+  nhan: MauNhanVe | null,
 ) {
   const k = giap / giapGoc
+  const dia = (goc: Array<[number, string]>): Array<[number, string]> =>
+    nhan ? goc.map(([t], i) => [t, nhan.dia[Math.min(i, 2)]]) : goc
+  const vien = (goc: Array<[number, string]>): Array<[number, string]> =>
+    nhan ? goc.map(([d], i) => [d, nhan.vien[Math.min(i, 2)]]) : goc
   const shadow = { blur: 30, dy: 26, color: 'rgba(0,0,0,0.30)' }
 
   if (mau === 'bao-li-xi') {
@@ -828,17 +850,29 @@ function veHero(
     ctx.shadowColor = 'rgba(80,0,0,0.45)'
     ctx.shadowBlur = 40
     ctx.shadowOffsetY = 18
-    vienNgoai(ctx, cx, discCy, disc / 2, [
-      [10 * k, '#E9B23C'],
-      [6 * k, '#B7790F'],
-      [6 * k, '#F6D27A'],
-    ])
+    vienNgoai(
+      ctx,
+      cx,
+      discCy,
+      disc / 2,
+      vien([
+        [10 * k, '#E9B23C'],
+        [6 * k, '#B7790F'],
+        [6 * k, '#F6D27A'],
+      ]),
+    )
     ctx.restore()
-    vongTron(ctx, cx, discCy, disc / 2, [
-      [0, '#FFF8E4'],
-      [0.55, '#FFE9B8'],
-      [1, '#F6CC6E'],
-    ])
+    vongTron(
+      ctx,
+      cx,
+      discCy,
+      disc / 2,
+      dia([
+        [0, '#FFF8E4'],
+        [0.55, '#FFE9B8'],
+        [1, '#F6CC6E'],
+      ]),
+    )
     const imgBottom = heroY + heroH + 20 * k
     veConGiap(ctx, img, cx - giap / 2, imgBottom - giap, giap, shadow)
     return
@@ -847,21 +881,27 @@ function veHero(
   if (mau === 'cau-doi') {
     const disc = 440 * k
     const discCy = heroY + 40 * k + disc / 2
-    vienNgoai(ctx, cx, discCy, disc / 2, [
-      [10 * k, '#C8241B'],
-      [6 * k, '#FBF1E2'],
-      [4 * k, '#C8241B'],
-    ])
+    vienNgoai(
+      ctx,
+      cx,
+      discCy,
+      disc / 2,
+      vien([
+        [10 * k, '#C8241B'],
+        [6 * k, '#FBF1E2'],
+        [4 * k, '#C8241B'],
+      ]),
+    )
     vongTron(
       ctx,
       cx,
       discCy,
       disc / 2,
-      [
+      dia([
         [0, '#FFF1C2'],
         [0.55, '#FFD978'],
         [1, '#F0B03C'],
-      ],
+      ]),
       0.5,
       0.38,
     )
@@ -874,28 +914,28 @@ function veHero(
     const disc = 400 * k
     const discCy = heroY + 30 * k + disc / 2
     ctx.save()
-    ctx.shadowColor = 'rgba(255,200,90,0.45)'
+    ctx.shadowColor = nhan ? rgba(nhan.quang, 0.45) : 'rgba(255,200,90,0.45)'
     ctx.shadowBlur = 60
     vongTron(
       ctx,
       cx,
       discCy,
       disc / 2,
-      [
+      dia([
         [0, '#FFF6D8'],
         [0.5, '#FFE19A'],
         [1, '#F2B544'],
-      ],
+      ]),
       0.42,
       0.38,
     )
     ctx.restore()
     ctx.save()
-    ctx.shadowColor = 'rgba(255,170,60,0.18)'
+    ctx.shadowColor = nhan ? rgba(nhan.quang, 0.18) : 'rgba(255,170,60,0.18)'
     ctx.shadowBlur = 90
     ctx.beginPath()
     ctx.arc(cx, discCy, disc / 2, 0, Math.PI * 2)
-    ctx.fillStyle = 'rgba(255, 210, 120, 0.15)'
+    ctx.fillStyle = nhan ? rgba(nhan.quang, 0.15) : 'rgba(255, 210, 120, 0.15)'
     ctx.fill()
     ctx.restore()
     vongTron(
@@ -903,11 +943,11 @@ function veHero(
       cx,
       discCy,
       disc / 2,
-      [
+      dia([
         [0, '#FFF6D8'],
         [0.5, '#FFE19A'],
         [1, '#F2B544'],
-      ],
+      ]),
       0.42,
       0.38,
     )
@@ -946,7 +986,7 @@ function veHero(
     ctx.shadowOffsetY = 22
     ctx.beginPath()
     ctx.arc(lensCx, lensCy, lensR, 0, Math.PI * 2)
-    ctx.fillStyle = '#FFD27A'
+    ctx.fillStyle = nhan ? nhan.dia[2] : '#FFD27A'
     ctx.fill()
     ctx.restore()
     vongTron(
@@ -954,20 +994,20 @@ function veHero(
       lensCx,
       lensCy,
       lensR,
-      [
+      dia([
         [0, '#FFF6DC'],
         [0.6, '#FFE7AE'],
         [1, '#FFD27A'],
-      ],
+      ]),
       0.4,
       0.35,
     )
     // Viền trong vàng
-    const inset: Array<[number, string]> = [
+    const inset = vien([
       [26 * k, '#F2B530'],
       [6 * k, '#C98A12'],
       [4 * k, '#FFE27A'],
-    ]
+    ])
     let rr = lensR
     for (const [day, mauVien] of inset) {
       ctx.beginPath()
@@ -1005,22 +1045,22 @@ function veHero(
   const sunCy = heroY + 20 * k + sun / 2
   ctx.beginPath()
   ctx.arc(cx, sunCy, sun / 2 + 44 * k, 0, Math.PI * 2)
-  ctx.fillStyle = 'rgba(255,222,100,0.18)'
+  ctx.fillStyle = nhan ? rgba(nhan.quang, 0.18) : 'rgba(255,222,100,0.18)'
   ctx.fill()
   ctx.beginPath()
   ctx.arc(cx, sunCy, sun / 2 + 20 * k, 0, Math.PI * 2)
-  ctx.fillStyle = 'rgba(255,222,100,0.35)'
+  ctx.fillStyle = nhan ? rgba(nhan.quang, 0.35) : 'rgba(255,222,100,0.35)'
   ctx.fill()
   vongTron(
     ctx,
     cx,
     sunCy,
     sun / 2,
-    [
+    dia([
       [0, '#FFF3B0'],
       [0.55, '#FFD84D'],
       [1, '#FFB531'],
-    ],
+    ]),
     0.45,
     0.4,
   )

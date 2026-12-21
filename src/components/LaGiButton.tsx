@@ -5,7 +5,12 @@ type Props = {
   muc: MucLaGi
 }
 
-/** Nút "Là gì?" — đọc tieu_de / noi_dung từ la_gi trong data. */
+/** "Sao chiếu mệnh là gì?" → "Sao chiếu mệnh". */
+export function tenMucLaGi(tieuDe: string): string {
+  return tieuDe.replace(/\s*là gì\??\s*$/iu, '').trim()
+}
+
+/** Nút "Định nghĩa" — đọc tieu_de / noi_dung từ la_gi trong data. */
 export function LaGiButton({ muc }: Props) {
   const [mo, setMo] = useState(false)
   const panelId = useId()
@@ -18,9 +23,10 @@ export function LaGiButton({ muc }: Props) {
         style={{ minHeight: 48, fontSize: 16 }}
         aria-expanded={mo}
         aria-controls={panelId}
+        aria-label={`Định nghĩa: ${tenMucLaGi(tieu_de)}`}
         onClick={() => setMo((v) => !v)}
       >
-        Là gì?
+        Định nghĩa
       </button>
       {mo ? (
         <p id={panelId} className="muted" style={{ marginTop: 8 }} role="note">

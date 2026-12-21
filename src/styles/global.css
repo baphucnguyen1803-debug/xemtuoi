@@ -10,6 +10,10 @@
   --green: #2e9e5b;
   --blue: #2f6fd6;
   --cream: #fff8ee;
+  /* kem đậm = trắng trộn 25% cam logo */
+  --cream-dam: #fce8cc;
+  /* xám nhạt = trắng trộn 8% navy */
+  --xam-nhat: #ebeef2;
   --radius-card: 16px;
   --radius-btn: 12px;
   --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -237,4 +241,329 @@ a {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* ——— Trang làm thiệp: xem trước dính trên, tab ngang ——— */
+.lt-dinh {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  margin: 0 -16px;
+  padding: 8px 16px 8px;
+  background: var(--sky);
+}
+
+.lt-xem-truoc {
+  position: relative;
+  height: 42vh;
+  padding: 8px;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow: hidden;
+  background: var(--white);
+  border-radius: var(--radius-card);
+  transition: height 0.18s ease;
+}
+
+.lt-xem-truoc.dang-go {
+  height: 20vh;
+}
+
+.lt-anh {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lt-xem-truoc img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+/* Khổ ảnh: cột nhỏ góc trên bên phải, không đè lên ảnh */
+.lt-kho {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-btn);
+  background: var(--xam-nhat);
+}
+
+.lt-kho button {
+  min-height: 48px;
+  min-width: 56px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lt-kho button[aria-pressed='true'] {
+  background: var(--white);
+  box-shadow: 0 1px 3px rgba(31, 58, 104, 0.25);
+}
+
+.lt-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.lt-tab {
+  min-height: 48px;
+  padding: 4px 2px;
+  border: 2px solid var(--teal);
+  border-radius: var(--radius-btn);
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.lt-tab[aria-selected='true'] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.lt-tab:focus-visible,
+.lt-kho button:focus-visible,
+.lt-the:focus-visible,
+.lt-seg button:focus-visible,
+.lt-chip:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.lt-hang {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  scroll-snap-type: x proximity;
+}
+
+.lt-o {
+  flex: 0 0 88px;
+  width: 88px;
+  padding: 4px;
+  border: 2px solid var(--teal);
+  border-radius: var(--radius-btn);
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.lt-o[aria-pressed='true'] {
+  background: var(--cream-dam);
+  border: 3px solid var(--navy);
+}
+
+.lt-o img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* Cấp 1: thẻ to */
+.lt-luoi-nhom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.lt-the {
+  position: relative;
+  min-height: 88px;
+  padding: 10px 8px;
+  border: 2px solid var(--teal);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.lt-the[aria-pressed='true'] {
+  background: var(--cream-dam);
+  border: 4px solid var(--navy);
+  padding: 8px 6px;
+}
+
+.lt-tick {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+}
+
+/* Cấp 2: thanh phân đoạn, kiểu khác hẳn thẻ */
+.lt-seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-btn);
+  background: var(--xam-nhat);
+}
+
+.lt-seg button {
+  flex: 1 1 0;
+  min-height: 48px;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.lt-seg button[aria-pressed='true'] {
+  background: var(--white);
+  box-shadow: 0 1px 4px rgba(31, 58, 104, 0.3);
+}
+
+/* Câu có sẵn | Tự viết: tab gạch chân */
+.lt-tab-loi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 2px solid var(--xam-nhat);
+}
+
+.lt-tab-loi button {
+  min-height: 48px;
+  border: none;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -2px;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lt-tab-loi button[aria-selected='true'] {
+  border-bottom-color: var(--navy);
+  font-weight: 800;
+}
+
+.lt-tab-loi button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: -3px;
+}
+
+.lt-nhan-tuoi {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--cream-dam);
+  border: 2px solid var(--orange);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.lt-chip {
+  min-height: 56px;
+  padding: 6px 12px;
+  border: 2px solid var(--teal);
+  border-radius: var(--radius-btn);
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lt-chip[aria-pressed='true'] {
+  background: var(--cream-dam);
+  border: 3px solid var(--navy);
+}
+
+.lt-cham {
+  display: inline-flex;
+}
+
+.lt-cham span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  box-shadow: 0 0 0 1px #9aa0a6;
+  margin-left: -6px;
+}
+
+.lt-cham span:first-child {
+  margin-left: 0;
+}
+
+.lt-link {
+  min-height: 48px;
+  padding: 0 8px;
+  border: none;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--teal);
+  text-underline-offset: 3px;
+  cursor: pointer;
 }

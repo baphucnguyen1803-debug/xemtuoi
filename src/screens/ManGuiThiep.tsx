@@ -72,42 +72,6 @@ function HuongDanMoTrinhDuyet() {
   )
 }
 
-/** Hình hướng dẫn: Chọn Lưu hình ảnh trong sheet chia sẻ iPhone. */
-function HuongDanLuuHinhAnh() {
-  return (
-    <svg
-      viewBox="0 0 340 120"
-      width="100%"
-      role="img"
-      aria-label="Chọn Lưu hình ảnh để lưu vào album Ảnh"
-      style={{ display: 'block', borderRadius: 12, background: 'var(--cream)', maxWidth: '100%' }}
-    >
-      <rect x="8" y="8" width="324" height="104" rx="12" fill="#FFF8EE" stroke="#1F3A68" strokeWidth="3" />
-      <rect x="28" y="28" width="284" height="56" rx="12" fill="#FFFFFF" stroke="#2EC4B6" strokeWidth="3" />
-      <circle cx="64" cy="56" r="16" fill="#2EC4B6" />
-      <path
-        d="M64 48 v16 M56 56 h16"
-        stroke="#1F3A68"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      <text
-        x="92"
-        y="52"
-        fill="#1F3A68"
-        fontSize="16"
-        fontFamily="system-ui,sans-serif"
-        fontWeight="700"
-      >
-        Lưu hình ảnh
-      </text>
-      <text x="92" y="72" fill="#1F3A68" fontSize="14" fontFamily="system-ui,sans-serif">
-        vào album Ảnh
-      </text>
-    </svg>
-  )
-}
-
 /** M5 — pattern: share / download result (page-patterns). */
 export function ManGuiThiep() {
   const navigate = useNavigate()
@@ -142,6 +106,7 @@ export function ManGuiThiep() {
           loiChuc: draft.loiChuc,
           ve1: draft.ve1,
           ve2: draft.ve2,
+          mauNhan: draft.mau_nhan?.mau,
         })
         if (cancelled) return
         try {
@@ -267,6 +232,7 @@ export function ManGuiThiep() {
       loiChuc: loiTuViet(draft.loiChuc) ? '' : draft.loiChuc,
       ve1: draft.ve1,
       ve2: draft.ve2,
+      mau_nhan: draft.mau_nhan ? { loai: draft.mau_nhan.loai } : undefined,
     })
     sessionStorage.setItem(KEY_LAM_THEM, '1')
     navigate('/lam-thiep')
@@ -363,13 +329,10 @@ export function ManGuiThiep() {
           >
             {sanSang ? 'Tải ảnh về' : 'Đang chuẩn bị ảnh…'}
           </button>
-          {iosSafari || huongDanLuu ? (
-            <div className="card" style={{ marginTop: 12 }}>
-              <p style={{ fontSize: 16, fontWeight: 600, marginTop: 0 }}>
-                {huongDanLuu ? 'Nhấn giữ ảnh → Lưu ảnh' : 'Chọn "Lưu hình ảnh" để lưu vào album Ảnh'}
-              </p>
-              <HuongDanLuuHinhAnh />
-            </div>
+          {iosSafari && !huongDanLuu ? (
+            <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
+              Mẹo: trong bảng chia sẻ, chọn Lưu hình ảnh.
+            </p>
           ) : null}
           <p className="muted" style={{ marginTop: 8, fontSize: 14 }}>
             {textChiaSeHienThi()}

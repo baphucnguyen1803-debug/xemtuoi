@@ -28,6 +28,8 @@ export type ThiepInput = {
   ve1?: string
   ve2?: string
   nenDem?: boolean
+  /** Bảng màu nhấn (mã hex). Không có = màu gốc của mẫu. */
+  mauNhan?: string[]
 }
 
 export const MAU_THIEP_V1: Array<{ id: MauThiepId; ten: string; sao: boolean }> = [

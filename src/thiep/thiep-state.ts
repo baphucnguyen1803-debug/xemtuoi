@@ -1,5 +1,6 @@
 import type { KhoThiep, MauThiepId } from './types'
 import type { RigId } from '../lib/rig'
+import type { LoaiBangMau } from '../lib/bang-mau-thiep'
 
 const KEY = 'xemtuoi-thiep-draft'
 
@@ -12,6 +13,15 @@ export type ThiepDraft = {
   loiChuc: string
   ve1?: string
   ve2?: string
+  /** Bảng màu nhấn; không có hoặc loai 'goc' = màu gốc của mẫu. */
+  mau_nhan?: MauNhanDraft
+}
+
+export type MauNhanDraft = {
+  loai: LoaiBangMau
+  namSinh?: number
+  /** Mã màu đã tính lúc lưu — trang gửi vẽ thẳng, không tính lại. */
+  mau?: string[]
 }
 
 export function saveThiepDraft(draft: ThiepDraft): void {

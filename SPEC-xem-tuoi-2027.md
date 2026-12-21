@@ -294,7 +294,7 @@ Hồ sơ UX đầy đủ nằm ở file `.ux-profile.md` (đặt ở thư mục 
 3. **Chỉ gõ khi bắt buộc:** năm sinh (ô 4 chữ số, bật bàn phím số) và tên trên thiệp. Mỗi ô có nhãn hiện rõ phía trên, không dùng chữ gợi ý làm nhãn.
 4. **Luôn biết mình đang ở đâu:** thanh bước bằng hình "Bước 1/3", nút "Quay lại" ở góc trên trái, không bao giờ để người dùng kẹt.
 5. **Chữ to:** chữ thân ≥ 18 px, tiêu đề ≥ 24 px, nhãn phụ ≥ 16 px; mỗi đoạn tối đa 3 câu.
-6. **Từ Hán Việt có giải nghĩa:** cạnh mỗi từ như Thái Tuế, Tam Tai, nạp âm, tương sinh, tương khắc có nút chữ "Là gì?" mở một câu giải thích bằng lời thường. Ví dụ: "Tam Tai: theo dân gian, là ba năm liền nhau được cho là nên cẩn trọng hơn."
+6. **Từ Hán Việt có giải nghĩa:** cạnh mỗi từ như Thái Tuế, Tam Tai, nạp âm, tương sinh, tương khắc có nút chữ "Định nghĩa" mở một câu giải thích bằng lời thường. Ví dụ: "Tam Tai: theo dân gian, là ba năm liền nhau được cho là nên cẩn trọng hơn."
 7. **Không bất ngờ:** không popup khi vào trang, không âm thanh tự phát, không băng chuyền tự chạy, không bảng hỏi cookie.
 8. **Nhanh trên máy yếu và mạng 4G:** màn hình đầu hiện trong 2,5 giây; mô hình 3D tải sau khi đã có kết quả, trong lúc tải hiện ảnh tĩnh của chính con giáp đó.
 9. **Bề ngang:** thiết kế ở 375 px, kiểm thêm 360 px và 1280 px; không có cuộn ngang ở bất kỳ màn hình nào.

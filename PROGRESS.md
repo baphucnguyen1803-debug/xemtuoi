@@ -18,15 +18,24 @@
 - [x] Ô Gửi/Từ không điền sẵn; placeholder VD; focus chọn hết chữ draft; xem trước ô trống dùng Bố mẹ
 - [x] Review `7d9b5aa`: tự chọn nhóm theo tên; tên tối đa 40; đổi khổ trên /gui-thiep; tem thư feed to hơn
 - [x] Review `5edec27`: so khớp xưng hô có dấu; tem thư feed và câu đối giữ tiêu đề ≥ 72px, tên ≥ 56px
+- [x] Đợt A UX:
+  - /gui-thiep bỏ khung minh hoạ "Lưu hình ảnh"; iPhone chỉ còn dòng mẹo dưới nút Tải ảnh về
+  - Lời chúc 2 cấp: 6 thẻ "Gửi cho ai?" (icon Lucide) + thanh "Cụ thể hơn"; tab Câu có sẵn / Tự viết; câu theo tuổi gắn "Hợp tuổi …"; tự chọn theo tên hiện "Đã chọn theo tên người nhận · Đổi"
+  - Nút "Là gì?" → "Định nghĩa" (aria-label "Định nghĩa: <mục>"), SPEC mục 16 sửa theo
+  - Làm thiệp: xem trước dính trên (42vh, gõ chữ thu 20vh), tab Mẫu · Con giáp · Màu · Tên · Lời chúc, khổ Dọc/Vuông cạnh ảnh, vẽ lại sau 120 ms
+  - Tab Màu: Màu gốc / Bản mệnh / Tương sinh / Kết hợp theo hành địa chi; có năm sinh thì theo mệnh nạp âm; chỉ đổi màu nhấn, chữ tự chỉnh đạt ≥ 4.5:1; lưu `mau_nhan` trong draft
+  - Làm mới snapshot thiệp (tem thư feed theo `7d9b5aa`/`d8f718f`, phần còn lại lệch răng cưa theo Chrome)
 
 ## Test / build
 
-- `npm test`: **160/160 pass** (không chạy snapshot)
+- `npm test`: **183/183 pass** (không chạy snapshot; có test Chrome 390×844 và 375×667 cho trang làm thiệp)
 - `npm run test:snapshot`: chạy khi `THIEP_SNAPSHOT=1`; thiếu Chrome thì skip
 - `npm run build:pages`: OK — `dist/index.html` tiền tố `/xemtuoi/`, có `404.html` + `.nojekyll`
 - `vite build` + `check-data-mau`: OK
 - `npm run build` (kèm check-lien-ket): fanpage https; playlist được để trống
 
 ## Đang chờ
+
+- [ ] Chủ kênh duyệt bảng hành theo địa chi (`HANH_DIA_CHI` trong `src/lib/bang-mau-thiep.ts`, chưa có nguồn trong data)
 
 - [ ] Chủ kênh duyệt nội dung `tuoi-2027.json`

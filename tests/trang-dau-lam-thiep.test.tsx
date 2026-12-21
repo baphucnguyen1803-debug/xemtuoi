@@ -11,11 +11,11 @@ import { saveThiepDraft } from '../src/thiep/thiep-state'
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
 const { lanVe } = vi.hoisted(() => ({
-  lanVe: [] as Array<{ gui: string; tu: string }>,
+  lanVe: [] as Array<{ gui: string; tu: string; mauNhan?: string[] }>,
 }))
 
 vi.mock('../src/thiep/veThiep', () => ({
-  veThiep: async (_canvas: unknown, input: { gui: string; tu: string }) => {
+  veThiep: async (_canvas: unknown, input: { gui: string; tu: string; mauNhan?: string[] }) => {
     lanVe.push(input)
   },
   canvasToJpegBlob: async () => new Blob(['jpeg'], { type: 'image/jpeg' }),
@@ -120,6 +120,7 @@ describe('trang đầu và làm thiệp', () => {
       loiChuc: '',
     })
     await ve('/lam-thiep')
+    await moTab('Tên')
     const gui = document.querySelector('#gui') as HTMLInputElement
     const tu = document.querySelector('#tu') as HTMLInputElement
     expect(gui.value).toBe('Mẹ yêu')
@@ -136,6 +137,28 @@ describe('trang đầu và làm thiệp', () => {
     expect(tu.selectionEnd).toBe(tu.value.length)
   })
 })
+
+async function moTab(ten: string) {
+  const tab = [...document.querySelectorAll('[role="tab"]')].find((b) => b.textContent === ten) as
+    | HTMLButtonElement
+    | undefined
+  expect(tab, ten).toBeTruthy()
+  await act(async () => {
+    tab!.click()
+  })
+}
+
+function nut(ten: string): HTMLButtonElement | undefined {
+  return [...document.querySelectorAll('button')].find((b) => b.textContent === ten) as
+    | HTMLButtonElement
+    | undefined
+}
+
+async function cho(ms: number) {
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, ms))
+  })
+}
 
 function goTen(el: HTMLInputElement, value: string) {
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set
@@ -193,5 +216,149 @@ describe('tự chọn nhóm lời chúc', () => {
     })
     await choNhom()
     expect(nhomDangChon()).toBe('Con cháu')
+  })
+})
+
+describe('bố cục làm thiệp', () => {
+  it('5 tab, chỉ 1 bảng mở một lúc', async () => {
+    await ve('/lam-thiep')
+    const tabs = [...document.querySelectorAll('[role="tablist"][aria-label="Các phần của thiệp"] [role="tab"]')]
+    expect(tabs.map((t) => t.textContent)).toEqual(['Mẫu', 'Con giáp', 'Màu', 'Tên', 'Lời chúc'])
+    for (const t of tabs) {
+      await act(async () => {
+        ;(t as HTMLButtonElement).click()
+      })
+      const mo = [...document.querySelectorAll('[role="tabpanel"][id^="bang-"]')].filter(
+        (p) => !(p as HTMLElement).hidden && p.id !== 'bang-co-san' && p.id !== 'bang-tu-viet',
+      )
+      expect(mo.map((p) => p.id)).toEqual([t.getAttribute('aria-controls')])
+      expect(t.getAttribute('aria-selected')).toBe('true')
+    }
+  })
+
+  it('khổ Dọc/Vuông nằm trên ảnh xem trước', async () => {
+    await ve('/lam-thiep')
+    const nhom = document.querySelector('[data-vung="xem-truoc"] [role="group"][aria-label="Khổ ảnh"]')
+    expect(nhom?.textContent).toBe('DọcVuông')
+  })
+
+  it('đổi lựa chọn thì xem trước vẽ lại trong 150ms', async () => {
+    await ve('/lam-thiep')
+    await cho(200)
+    const truoc = lanVe.length
+    await moTab('Con giáp')
+    await act(async () => {
+      nut('Dần')!.click()
+    })
+    await cho(150)
+    expect(lanVe.length).toBeGreaterThan(truoc)
+  })
+})
+
+describe('bước lời chúc 2 cấp', () => {
+  it('cấp 1 là 6 thẻ có icon; cấp 2 là thanh Cụ thể hơn', async () => {
+    await ve('/lam-thiep')
+    await moTab('Lời chúc')
+    const the = [...document.querySelectorAll('button.lt-the')]
+    expect(the.map((b) => b.textContent)).toEqual([
+      'Ông bà, bố mẹ',
+      'Vợ chồng, người yêu',
+      'Anh chị em, bạn bè',
+      'Sếp, đồng nghiệp',
+      'Khách hàng, đối tác',
+      'Con cháu',
+    ])
+    for (const b of the) expect(b.querySelector('svg'), b.textContent ?? '').toBeTruthy()
+    expect(document.body.textContent).toContain('Cụ thể hơn')
+    const seg = document.querySelector('.lt-seg')
+    expect([...seg!.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Tất cả', 'Ông bà', 'Bố mẹ'])
+  })
+
+  it('câu có sẵn: 3 câu, câu theo tuổi đứng đầu có nhãn Hợp tuổi', async () => {
+    await ve('/lam-thiep')
+    await moTab('Lời chúc')
+    const cau = [...document.querySelectorAll('#bang-co-san [role="radio"]')]
+    expect(cau).toHaveLength(3)
+    expect(cau[0].textContent).toContain('Hợp tuổi Mùi')
+    expect(nut('Xem thêm câu')).toBeTruthy()
+    await act(async () => {
+      nut('Tự viết')!.click()
+    })
+    expect(document.querySelector('#tu-viet')).toBeTruthy()
+    expect(document.body.textContent).toMatch(/\d+\/120/)
+  })
+
+  it('web tự chọn nhóm theo tên thì hiện dòng Đã chọn theo tên · Đổi', async () => {
+    await ve('/lam-thiep')
+    await moTab('Tên')
+    const gui = document.querySelector('#gui') as HTMLInputElement
+    await act(async () => {
+      goTen(gui, 'Sếp Hùng')
+    })
+    await choNhom()
+    await moTab('Lời chúc')
+    expect(document.body.textContent).toContain('Đã chọn theo tên người nhận')
+    expect(document.querySelectorAll('button.lt-the')).toHaveLength(1)
+    await act(async () => {
+      nut('Đổi')!.click()
+    })
+    expect(document.querySelectorAll('button.lt-the')).toHaveLength(6)
+  })
+})
+
+describe('tab Màu', () => {
+  it('mặc định Màu gốc; gợi ý 3 bảng theo hành của con giáp', async () => {
+    await ve('/lam-thiep')
+    await moTab('Màu')
+    const chip = [...document.querySelectorAll('#bang-mau-nhan button.lt-chip')]
+    expect(chip).toHaveLength(4)
+    expect(chip[0].textContent).toBe('Màu gốc của mẫu')
+    expect(chip[0].getAttribute('aria-pressed')).toBe('true')
+    expect(chip.slice(1).map((c) => c.firstChild?.nextSibling?.firstChild?.textContent)).toEqual([
+      'Bản mệnh',
+      'Tương sinh',
+      'Kết hợp',
+    ])
+    for (const c of chip.slice(1)) expect(c.querySelectorAll('.lt-cham span')).toHaveLength(3)
+    expect(document.body.textContent).toContain('Theo tuổi Mùi · hành Thổ')
+    expect(document.body.textContent).toContain('Theo quan niệm ngũ hành dân gian, chỉ để tham khảo.')
+  })
+
+  it('nhập năm sinh thì gợi ý theo mệnh nạp âm', async () => {
+    await ve('/lam-thiep')
+    await moTab('Màu')
+    const o = document.querySelector('#nam-sinh-nhan') as HTMLInputElement
+    await act(async () => {
+      goTen(o, '1990')
+    })
+    expect(document.body.textContent).toContain('Theo mệnh Lộ Bàng Thổ')
+  })
+
+  it('chọn bảng màu thì thiệp vẽ với màu nhấn và draft giữ khi quay lại', async () => {
+    await ve('/lam-thiep')
+    await moTab('Màu')
+    const banMenh = [...document.querySelectorAll('button.lt-chip')].find((c) =>
+      c.textContent?.startsWith('Bản mệnh'),
+    ) as HTMLButtonElement
+    await act(async () => {
+      banMenh.click()
+    })
+    await cho(200)
+    expect(lanVe.at(-1)?.mauNhan).toHaveLength(3)
+    await act(async () => {
+      nut('Xem thiệp')!.click()
+    })
+    const draft = JSON.parse(sessionStorage.getItem('xemtuoi-thiep-draft') ?? '{}')
+    expect(draft.mau_nhan.loai).toBe('ban-menh')
+    expect(draft.mau_nhan.mau).toHaveLength(3)
+
+    act(() => root?.unmount())
+    host?.remove()
+    await ve('/lam-thiep')
+    await moTab('Màu')
+    const lai = [...document.querySelectorAll('button.lt-chip')].find((c) =>
+      c.textContent?.startsWith('Bản mệnh'),
+    )
+    expect(lai?.getAttribute('aria-pressed')).toBe('true')
   })
 })
