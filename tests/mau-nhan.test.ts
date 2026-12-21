@@ -7,7 +7,7 @@ import {
   tuongPhan,
   TUONG_PHAN_TOI_THIEU,
 } from '../src/thiep/mau-nhan'
-import { goiYBangMau, HANH_DIA_CHI, mauCuaBang, namSinhHopLe } from '../src/lib/bang-mau-thiep'
+import { goiYBangMau, hanhDiaChi, mauCuaBang, namSinhHopLe } from '../src/lib/bang-mau-thiep'
 import { RIG_IDS } from '../src/lib/rig'
 import { MAU_THIEP_V1 } from '../src/thiep/types'
 import { tuoiData } from '../src/lib/tuoi-data'
@@ -48,21 +48,17 @@ describe('tương phản màu nhấn', () => {
 })
 
 describe('bảng màu gợi ý theo tuổi', () => {
-  it('hành theo địa chi', () => {
-    expect(HANH_DIA_CHI).toEqual({
-      tys: 'thuy',
-      hoi: 'thuy',
-      dan: 'moc',
-      mao: 'moc',
-      tyr: 'hoa',
-      ngo: 'hoa',
-      than: 'kim',
-      dau: 'kim',
-      thin: 'tho',
-      tuat: 'tho',
-      suu: 'tho',
-      mui: 'tho',
+  it('hành theo địa chi đọc từ data, đủ 12 con giáp, có nguồn', () => {
+    const doc = Object.fromEntries(RIG_IDS.map((r) => [r, hanhDiaChi(r)]))
+    expect(doc).toEqual({
+      tys: 'thuy', hoi: 'thuy', dan: 'moc', mao: 'moc', tyr: 'hoa', ngo: 'hoa',
+      than: 'kim', dau: 'kim', thin: 'tho', tuat: 'tho', suu: 'tho', mui: 'tho',
     })
+    const nguon = tuoiData.ngu_hanh_dia_chi.nguon
+    expect(nguon.length).toBeGreaterThanOrEqual(2)
+    for (const n of nguon) expect(n.link).toMatch(/^https:\/\//)
+    const tong = Object.values(tuoiData.ngu_hanh_dia_chi.theo_hanh).flat()
+    expect(new Set(tong).size).toBe(12)
   })
 
   it('3 bảng Bản mệnh, Tương sinh, Kết hợp lấy màu từ data', () => {

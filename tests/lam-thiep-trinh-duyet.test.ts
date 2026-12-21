@@ -67,6 +67,31 @@ const BAM_HET = `async () => {
   return sai
 }`
 
+/** Mẫu và Con giáp là lưới, không vuốt ngang: mọi ô nằm trong màn hình, chạm ≥ 48px. */
+const KIEM_LUOI = `async () => {
+  const sai = []
+  const ghi = async (ten, id, cot, hang, tong) => {
+    document.querySelector('#tab-' + id).click()
+    await new Promise((r) => setTimeout(r, 80))
+    const o = [...document.querySelectorAll('#bang-' + id + ' .lt-o')]
+    if (o.length !== tong) sai.push(ten + ': ' + o.length + ' ô')
+    const hangY = new Set(o.map((b) => Math.round(b.getBoundingClientRect().top)))
+    if (hangY.size !== hang) sai.push(ten + ': ' + hangY.size + ' hàng, cần ' + hang)
+    for (const b of o) {
+      const r = b.getBoundingClientRect()
+      if (r.left < 0 || r.right > window.innerWidth) sai.push(ten + ' ' + b.textContent.trim() + ' tràn ngang')
+      if (r.width < 48 || r.height < 48) sai.push(ten + ' ' + b.textContent.trim() + ' nhỏ ' + Math.round(r.width) + 'x' + Math.round(r.height))
+      if (b.scrollWidth > b.clientWidth + 1) sai.push(ten + ' ' + b.textContent.trim() + ' chữ tràn ô')
+    }
+    const luoi = document.querySelector('#bang-' + id + ' [class^="lt-luoi"]')
+    if (luoi.scrollWidth > luoi.clientWidth + 1) sai.push(ten + ': lưới cuộn ngang')
+  }
+  await ghi('Mẫu', 'mau', 3, 2, 6)
+  await ghi('Con giáp', 'giap', 6, 2, 12)
+  if (document.documentElement.scrollWidth > window.innerWidth) sai.push('trang cuộn ngang')
+  return sai
+}`
+
 const VE_HAI_BAN = `async () => {
   const mod = await import('/src/thiep/veThiep.ts')
   const goc = { mau: 'troi-xanh-mai-vang', kho: 'story', rigId: 'mui', gui: 'Mẹ yêu', tu: 'Phúc', loiChuc: 'Chúc mẹ năm mới mạnh khoẻ.' }
@@ -128,6 +153,7 @@ describe.skipIf(!CHROME)('trang làm thiệp trong trình duyệt', () => {
       const dau = (await page.evaluate(`(${DO_KHUNG})()`)) as Khung
       expect(dau.top).toBeGreaterThanOrEqual(0)
       expect(dau.bottom).toBeLessThanOrEqual(dau.thanhDuoi)
+      expect((await page.evaluate(`(${KIEM_LUOI})()`)) as string[]).toEqual([])
       const sai = (await page.evaluate(`(${BAM_HET})()`)) as string[]
       expect(sai).toEqual([])
     }, 60000)

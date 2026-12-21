@@ -418,7 +418,7 @@ export function ManLamThiep() {
         'mau',
         <>
           <h2 style={{ fontSize: 18, margin: '0 0 8px' }}>Chọn mẫu thiệp</h2>
-          <div className="lt-hang">
+          <div className="lt-luoi-mau">
             {MAU_THIEP_V1.map((m) => (
               <button
                 key={m.id}
@@ -432,7 +432,7 @@ export function ManLamThiep() {
                   alt={`Mẫu ${m.ten}`}
                   width={240}
                   height={427}
-                  style={{ height: 96 }}
+                  style={{ height: 32 }}
                   draggable={false}
                 />
                 <span>{m.ten}</span>
@@ -446,7 +446,7 @@ export function ManLamThiep() {
         'giap',
         <>
           <h2 style={{ fontSize: 18, margin: '0 0 8px' }}>Con giáp người nhận</h2>
-          <div className="lt-hang">
+          <div className="lt-luoi-giap">
             {RIG_IDS.map((id) => (
               <button
                 key={id}
@@ -460,7 +460,7 @@ export function ManLamThiep() {
                   alt=""
                   width={72}
                   height={72}
-                  style={{ height: 72 }}
+                  style={{ height: 32 }}
                   draggable={false}
                 />
                 {CON_GIAP_TEN[id]}

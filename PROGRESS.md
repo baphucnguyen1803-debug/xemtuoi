@@ -23,6 +23,7 @@
   - Lời chúc 2 cấp: 6 thẻ "Gửi cho ai?" (icon Lucide) + thanh "Cụ thể hơn"; tab Câu có sẵn / Tự viết; câu theo tuổi gắn "Hợp tuổi …"; tự chọn theo tên hiện "Đã chọn theo tên người nhận · Đổi"
   - Nút "Là gì?" → "Định nghĩa" (aria-label "Định nghĩa: <mục>"), SPEC mục 16 sửa theo
   - Làm thiệp: xem trước dính trên (42vh, gõ chữ thu 20vh), tab Mẫu · Con giáp · Màu · Tên · Lời chúc, khổ Dọc/Vuông cạnh ảnh, vẽ lại sau 120 ms
+  - Mẫu (lưới 3×2) và Con giáp (lưới 6×2) không vuốt ngang; hành địa chi đọc từ `ngu_hanh_dia_chi` trong data (có nguồn)
   - Tab Màu: Màu gốc / Bản mệnh / Tương sinh / Kết hợp theo hành địa chi; có năm sinh thì theo mệnh nạp âm; chỉ đổi màu nhấn, chữ tự chỉnh đạt ≥ 4.5:1; lưu `mau_nhan` trong draft
   - Làm mới snapshot thiệp (tem thư feed theo `7d9b5aa`/`d8f718f`, phần còn lại lệch răng cưa theo Chrome)
 
@@ -36,6 +37,5 @@
 
 ## Đang chờ
 
-- [ ] Chủ kênh duyệt bảng hành theo địa chi (`HANH_DIA_CHI` trong `src/lib/bang-mau-thiep.ts`, chưa có nguồn trong data)
 
 - [ ] Chủ kênh duyệt nội dung `tuoi-2027.json`

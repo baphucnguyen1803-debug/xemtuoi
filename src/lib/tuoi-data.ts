@@ -101,6 +101,10 @@ export type Tuoi2027Data = {
     nguon_doi_chieu?: NguonMot[]
     khac_biet_nguon?: string
   }
+  ngu_hanh_dia_chi: {
+    theo_hanh: Record<NguHanh, RigId[]>
+    nguon: NguonMot[]
+  }
   la_gi: Record<string, LaGiMuc>
 }
 

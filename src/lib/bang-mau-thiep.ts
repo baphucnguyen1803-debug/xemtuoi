@@ -4,24 +4,18 @@
  */
 
 import { hexMau } from './mau-swatch'
+import { tuoiData } from './tuoi-data'
 import { mauTheoHanh, napAmTuNamAm, NGU_HANH_TEN, type NguHanh } from './menh-mau'
 import { CON_GIAP_TEN, type RigId } from './rig'
 import { du3Mau } from '../thiep/mau-nhan'
 
-/** Ngũ hành của địa chi (chủ kênh chốt 21/12/2026). */
-export const HANH_DIA_CHI: Record<RigId, NguHanh> = {
-  tys: 'thuy',
-  hoi: 'thuy',
-  dan: 'moc',
-  mao: 'moc',
-  tyr: 'hoa',
-  ngo: 'hoa',
-  than: 'kim',
-  dau: 'kim',
-  thin: 'tho',
-  tuat: 'tho',
-  suu: 'tho',
-  mui: 'tho',
+/** Ngũ hành của địa chi — đọc từ ngu_hanh_dia_chi trong data/tuoi-2027.json. */
+export function hanhDiaChi(rigId: RigId): NguHanh {
+  const theo = tuoiData.ngu_hanh_dia_chi.theo_hanh
+  for (const hanh of Object.keys(theo) as NguHanh[]) {
+    if (theo[hanh].includes(rigId)) return hanh
+  }
+  throw new Error(`Thiếu ngu_hanh_dia_chi cho ${rigId} trong data/tuoi-2027.json`)
 }
 
 export type LoaiBangMau = 'goc' | 'ban-menh' | 'tuong-sinh' | 'ket-hop'
@@ -60,7 +54,7 @@ function taoBang(id: BangMau['id'], ten: string, tenMau: string[]): BangMau {
 
 /** 3 bảng màu: Bản mệnh, Tương sinh, Kết hợp. Có năm sinh thì theo mệnh nạp âm. */
 export function goiYBangMau(rigId: RigId, namSinh?: number | null): GoiYBangMau {
-  let hanh = HANH_DIA_CHI[rigId]
+  let hanh = hanhDiaChi(rigId)
   let theo = `Theo tuổi ${CON_GIAP_TEN[rigId]} · hành ${NGU_HANH_TEN[hanh]}`
   let menhTen: string | undefined
   if (namSinh) {

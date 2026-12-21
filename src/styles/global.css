@@ -357,18 +357,26 @@ a {
   outline-offset: 2px;
 }
 
-.lt-hang {
-  display: flex;
+/* Lưới chọn: không vuốt ngang, mọi ô thấy hết ở 375px */
+.lt-luoi-mau,
+.lt-luoi-giap {
+  display: grid;
+  gap: 4px;
+}
+
+.lt-luoi-mau {
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  overflow-x: auto;
-  padding: 2px 2px 8px;
-  scroll-snap-type: x proximity;
+}
+
+.lt-luoi-giap {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
 .lt-o {
-  flex: 0 0 88px;
-  width: 88px;
-  padding: 4px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 2px;
   border: 2px solid var(--teal);
   border-radius: var(--radius-btn);
   background: var(--white);
@@ -376,13 +384,13 @@ a {
   font: inherit;
   font-size: 16px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.15;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  justify-content: flex-start;
+  gap: 2px;
   cursor: pointer;
-  scroll-snap-align: start;
 }
 
 .lt-o[aria-pressed='true'] {
