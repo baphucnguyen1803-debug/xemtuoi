@@ -3,6 +3,7 @@ import { mauNhanChoMau, rgba, type MauNhanVe } from './mau-nhan'
 import { assetUrl, tenMienTrenThiep } from '../lib/duong-dan'
 import { layoutThiepVe, type FontKind, type MeasureVe, type ThiepVeLayout } from './thiep-ve-layout'
 import { KICH_THUOC, type KhoThiep, type MauThiepId, type ThiepInput } from './types'
+import { cauHinhNenMoi, type KhoiChu } from './mau-nen-moi'
 
 export { TOP_SAFE_STORY } from './thiep-ve-layout'
 
@@ -38,6 +39,12 @@ const GIAP_STORY: Record<MauThiepId, number> = {
   'kinh-lup': 520,
   'tem-thu': 500,
   'troi-xanh-mai-vang': 560,
+  'son-mai': 560,
+  'dong-ho': 560,
+  'hoi-an': 560,
+  'gom-lam': 560,
+  'lua-theu': 560,
+  'mai-nam-bo': 560,
 }
 
 const FOOT_H = 76
@@ -81,7 +88,9 @@ function drawStretch(ctx: Ctx, img: HTMLImageElement, w: number, h: number) {
 }
 
 function veNen(ctx: Ctx, mau: MauThiepId, kho: KhoThiep, img: HTMLImageElement, w: number, h: number) {
-  if (kho === 'feed' && (mau === 'bao-li-xi' || mau === 'tem-thu')) drawStretch(ctx, img, w, h)
+  // Nền mới đã dựng sẵn đúng khổ 1080×1920 / 1080×1350.
+  if (cauHinhNenMoi(mau)) drawStretch(ctx, img, w, h)
+  else if (kho === 'feed' && (mau === 'bao-li-xi' || mau === 'tem-thu')) drawStretch(ctx, img, w, h)
   else drawCover(ctx, img, w, h)
 }
 
@@ -203,7 +212,7 @@ function vienNgoai(ctx: Ctx, cx: number, cy: number, r: number, rings: Array<[nu
   }
 }
 
-async function veChanThiep(ctx: Ctx, w: number, mauChu: string, footerY: number) {
+async function veChanThiep(ctx: Ctx, w: number, mauChu: string, footerY: number, nenChan?: string) {
   const domain = nfc(tenMienTrenThiep())
   const nhan = nfc(`Làm thiệp tại ${domain}`)
   const fontPx = 26
@@ -226,6 +235,14 @@ async function veChanThiep(ctx: Ctx, w: number, mauChu: string, footerY: number)
   const x0 = (w - total) / 2
   const boxY = footerY
   const midY = boxY + boxH / 2
+
+  if (nenChan) {
+    ctx.save()
+    roundRect(ctx, x0 - 28, boxY - 10, total + 56, boxH + 20, (boxH + 20) / 2)
+    ctx.fillStyle = nenChan
+    ctx.fill()
+    ctx.restore()
+  }
 
   ctx.save()
   ctx.shadowColor = 'rgba(0,0,0,0.12)'
@@ -405,23 +422,9 @@ function veMay(ctx: Ctx, x: number, y: number, w: number, h: number) {
   ctx.restore()
 }
 
-type KhoiChu = {
-  eyebrow: string
-  eyebrowColor: string
-  titleLines: string[]
-  titleColor: string
-  titleSecond?: string
-  gold: boolean
-  hardShadow?: { dy: number; color: string }
-  glow?: { blur: number; color: string }
-  toColor: string
-  wishMax: number
-  fromColor: string
-  footColor: string
-  wishColor: string
-}
-
 function khoiTheoMau(mau: MauThiepId): KhoiChu {
+  const moi = cauHinhNenMoi(mau)
+  if (moi) return moi.chu
   switch (mau) {
     case 'bao-li-xi':
       return {
@@ -602,6 +605,21 @@ function veTheoLayout(
   })
 
   veHero(ctx, mau, giapImg, cx, layout.hero.y, layout.giap, GIAP_STORY[mau], layout.hero.h, feed, nhan)
+
+  // Nền tối nhiều chi tiết (Hội An): bảng mờ đỡ khối Gửi → lời chúc → chữ ký để chữ luôn đọc được.
+  const bang = cauHinhNenMoi(mau)?.bangChu
+  if (bang) {
+    const top = layout.to.y - 28
+    const bot = (layout.from ? layout.from.y + layout.from.h : layout.wish.y + layout.wish.h) + 28
+    ctx.save()
+    roundRect(ctx, 56, top, layout.w - 112, bot - top, 36)
+    ctx.fillStyle = bang.fill
+    ctx.fill()
+    ctx.lineWidth = 3
+    ctx.strokeStyle = bang.vien
+    ctx.stroke()
+    ctx.restore()
+  }
 
   ;(layout.to.lines ?? [layout.to.text ?? '']).forEach((line, i) => {
     veDong(line, layout.to.y + i * layout.to.size * 1.15, layout.to.size, {
@@ -794,7 +812,7 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
   if (!kiemTraFontThiep()) throw new Error('Font thiệp chưa sẵn sàng')
 
   const [nenImg, giapImg] = await Promise.all([
-    loadImage(urlNenThiep(input.mau)),
+    loadImage(urlNenThiep(input.mau, input.kho)),
     loadImage(urlConGiapAnh(input.rigId, poseThiep(input.mau, input.dang))),
   ])
 
@@ -821,7 +839,7 @@ export async function veThiep(canvas: HTMLCanvasElement, input: ThiepInput): Pro
   } else {
     veTheoLayout(ctx, layout, input.mau, spec, giapImg, feed, nhan)
   }
-  await veChanThiep(ctx, w, spec.footColor, layout.footer.y)
+  await veChanThiep(ctx, w, spec.footColor, layout.footer.y, cauHinhNenMoi(input.mau)?.nenChan)
 }
 
 function veHero(
@@ -1037,6 +1055,48 @@ function veHero(
       color: 'rgba(0,0,0,0.25)',
     })
     void feed
+    return
+  }
+
+  const moi = cauHinhNenMoi(mau)
+  if (moi) {
+    // Đĩa đỡ con giáp: giữ con giáp nổi rõ trên mọi nền, màu đĩa theo bảng màu nhấn nếu có.
+    const disc = 500 * k
+    const discCy = heroY + 20 * k + disc / 2
+    const quang = nhan ? nhan.quang : moi.quang
+    if (moi.vangQuang) {
+      ctx.save()
+      ctx.shadowColor = nhan ? rgba(nhan.quang, 0.5) : moi.vangQuang.color
+      ctx.shadowBlur = moi.vangQuang.blur
+      ctx.beginPath()
+      ctx.arc(cx, discCy, disc / 2, 0, Math.PI * 2)
+      ctx.fillStyle = quang ? rgba(quang, 0.2) : 'rgba(255,210,120,0.2)'
+      ctx.fill()
+      ctx.restore()
+    }
+    ctx.save()
+    ctx.shadowColor = 'rgba(0,0,0,0.28)'
+    ctx.shadowBlur = 36
+    ctx.shadowOffsetY = 16
+    vienNgoai(
+      ctx,
+      cx,
+      discCy,
+      disc / 2,
+      vien(moi.vien.map(([d, c]) => [d * k, c] as [number, string])),
+    )
+    ctx.restore()
+    vongTron(
+      ctx,
+      cx,
+      discCy,
+      disc / 2,
+      dia(moi.dia as Array<[number, string]>),
+      0.45,
+      0.4,
+    )
+    const imgBottom = heroY + heroH - 40 * k
+    veConGiap(ctx, img, cx - giap / 2, imgBottom - giap, giap, shadow)
     return
   }
 

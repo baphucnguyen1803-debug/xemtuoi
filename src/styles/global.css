@@ -409,6 +409,83 @@ a {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
+/* Ô chọn mẫu thiệp: ảnh thật tỉ lệ 9:16, nhãn "Mới", dấu tick khi đang chọn */
+.lt-o-mau {
+  padding: 4px 4px 6px;
+  gap: 4px;
+}
+
+.lt-o-anh {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--xam-nhat);
+}
+
+.lt-o-mau .lt-o-anh img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lt-moi {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--orange);
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.lt-o-mau .lt-dang-tick {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+/* Bộ lọc phong cách: chữ trắng trên nền navy khi chọn, xuống dòng chứ không vuốt ngang */
+.lt-loc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.lt-loc-nut {
+  min-height: 48px;
+  padding: 6px 14px;
+  border: 2px solid var(--navy);
+  border-radius: var(--radius-btn);
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lt-loc-nut[aria-pressed='true'] {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.lt-loc-nut:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.lt-loc-dang {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
 .lt-o {
   min-width: 0;
   min-height: 48px;

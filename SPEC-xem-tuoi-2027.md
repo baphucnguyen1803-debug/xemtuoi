@@ -169,6 +169,19 @@ Có **hai loại thiệp**:
 | 9 | Cả nhà | Chọn tối đa 6 con giáp (mỗi người trong nhà một con) xếp thành hàng chụp ảnh chung |
 | 10 | Đào hồng | Tông hồng nhẹ với hoa đào, dành cho người yêu, vợ chồng (vẫn giữ navy và cam) |
 
+**Mẫu nền bổ sung (Đợt C phần 3):** mỗi mẫu có `phong_cach` (Truyền thống · Hiện đại · Sang trọng) và cờ `moi`. Sáu mẫu nền mới bố cục như "Trời xanh mai vàng" (tiêu đề 2 dòng → con giáp trên đĩa đỡ → Gửi… → lời chúc → chữ ký → chân thiệp), ảnh nền do chủ kênh cung cấp:
+
+| Mẫu | Phong cách | Nền |
+|---|---|---|
+| Sơn mài | Sang trọng | Kem, cành mai vàng và lồng đèn đỏ ở góc trên, bao lì xì và đồng xu ở góc dưới |
+| Tranh Đông Hồ | Truyền thống | Giấy điệp, viền đen, hoa đào, mây và sen |
+| Đèn lồng Hội An | Sang trọng | Nền tối hoàng hôn, hàng đèn lồng, phố cổ Hội An (chữ vàng kem, có bảng đỡ chữ) |
+| Gốm lam | Hiện đại | Kem, hoa văn xanh lam trên gốm |
+| Lụa thêu | Sang trọng | Lụa vàng, hoa đào và mai thêu |
+| Mai vàng Nam Bộ | Hiện đại | Trời xanh, cành mai vàng, bao lì xì, pháo giấy |
+
+Ảnh nền mỗi mẫu có 2 bản dựng sẵn (`scripts/gen-nen-moi.mjs`): 1080×1920 cho khổ Dọc và 1080×1350 cho khổ Vuông; phần trang trí trên và dưới giữ nguyên tỉ lệ, chỉ vùng trơn ở giữa được giãn hoặc cắt. Tab "Mẫu" có chip lọc Tất cả · Truyền thống · Hiện đại · Sang trọng (khi hơn 6 mẫu); lọc không đổi mẫu đang chọn.
+
 **Màu may mắn trên thiệp (tuỳ chọn):** khi web biết mệnh của người nhận (người dùng nhập năm sinh), một chi tiết nhỏ trên thiệp lấy màu bản mệnh hoặc màu tương sinh của người đó, ví dụ nơ, viền ô tên, dải ruy băng. Nền và chữ vẫn theo bảng màu kênh. Bên dưới thiệp có một dòng nhỏ: "Chi tiết màu … hợp mệnh … của người nhận (theo quan niệm dân gian)". Người dùng tắt được tuỳ chọn này.
 
 **Logo Lều báo Happy trên mọi thiệp (cả loại A và B, cả 2 khổ):**

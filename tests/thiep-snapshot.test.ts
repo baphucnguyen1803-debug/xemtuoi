@@ -6,6 +6,7 @@ import puppeteer, { type Browser, type Page } from 'puppeteer-core'
 import sharp from 'sharp'
 import { MAU_THIEP_V1, type KhoThiep, type MauThiepId } from '../src/thiep/types'
 import type { RigId } from '../src/lib/rig'
+import { laNenMoi } from '../src/thiep/mau-nen-moi'
 
 const SNAP_DIR = path.resolve('tests/snapshots/thiep')
 const UPDATE = process.env.UPDATE_THIEP_SNAPSHOTS === '1'
@@ -171,10 +172,10 @@ describe.skipIf(!BAT_SNAPSHOT || !CHROME)('snapshot thiệp', () => {
   const rigs: RigId[] = ['mui', 'dau', 'dan']
   const khos: KhoThiep[] = ['story', 'feed']
 
-  it('6 mẫu × 2 khổ × 3 con giáp', async () => {
+  it('mẫu cũ × 2 khổ × 3 con giáp; mẫu nền mới × 2 khổ × 1 con giáp (giữ kho ảnh gọn)', async () => {
     for (const mau of MAU_THIEP_V1) {
       for (const kho of khos) {
-        for (const rigId of rigs) {
+        for (const rigId of laNenMoi(mau.id) ? rigs.slice(0, 1) : rigs) {
           const png = await veAnh({
             mau: mau.id,
             kho,

@@ -1,6 +1,7 @@
 import type { MauThiepId } from '../thiep/types'
 import { assetUrl } from './duong-dan'
 import type { RigId } from './rig'
+import { laNenMoi } from '../thiep/mau-nen-moi'
 
 export type ConGiapPose = 'cui_chao' | 'nhun_mung' | 'ngang_dau' | 'li_xi' | 'nhay_cang'
 
@@ -35,8 +36,10 @@ export function poseThiep(mau: MauThiepId, dang?: ConGiapPose | null): ConGiapPo
   return dang && laDangHopLe(dang) ? dang : dangMacDinhTheoMau(mau)
 }
 
-export function urlNenThiep(mau: MauThiepId): string {
-  return assetUrl(`nen-thiep/nen-${mau}.webp`)
+/** Mẫu nền mới có 2 ảnh nền riêng cho khổ Dọc (1080×1920) và khổ Vuông (1080×1350). */
+export function urlNenThiep(mau: MauThiepId, kho: 'story' | 'feed' = 'story'): string {
+  const hauTo = kho === 'feed' && laNenMoi(mau) ? '-feed' : ''
+  return assetUrl(`nen-thiep/nen-${mau}${hauTo}.webp`)
 }
 
 /** Ảnh thiệp mẫu dựng sẵn lúc build. */

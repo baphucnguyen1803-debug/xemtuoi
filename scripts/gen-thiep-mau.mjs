@@ -1,7 +1,7 @@
 /**
  * Dựng ảnh thiệp mẫu bằng veThiep trong Chrome.
  * - 3 JPEG trang đầu
- * - 6 thumbnail webp rộng khoảng 240px cho ô chọn mẫu
+ * - 12 thumbnail webp rộng khoảng 240px cho ô chọn mẫu
  * Không có Chrome: giữ ảnh đã có; thiếu ảnh thì báo lỗi.
  */
 import { existsSync, mkdirSync } from 'node:fs'
@@ -20,7 +20,20 @@ const JPEG_TRANG_DAU = [
   { file: 'tem-thu-hoi.jpg', mau: 'tem-thu', rigId: 'hoi' },
 ]
 
-const MAU = ['troi-xanh-mai-vang', 'cau-doi', 'bao-li-xi', 'kinh-lup', 'giao-thua', 'tem-thu']
+const MAU = [
+  'troi-xanh-mai-vang',
+  'cau-doi',
+  'bao-li-xi',
+  'kinh-lup',
+  'giao-thua',
+  'tem-thu',
+  'son-mai',
+  'dong-ho',
+  'hoi-an',
+  'gom-lam',
+  'lua-theu',
+  'mai-nam-bo',
+]
 
 const LOI =
   'Con chúc bố mẹ năm mới mạnh khỏe, bớt lo toan, dành nhiều thời gian hơn cho những niềm vui của riêng mình.'
@@ -121,7 +134,7 @@ try {
     await sharp(png).resize({ width: 240 }).webp({ quality: 78 }).toFile(path.join(outDir, `thumb-${mau}.webp`))
   }
 
-  console.log('[gen-thiep-mau] Đã dựng 3 JPEG trang đầu và 6 thumbnail mẫu.')
+  console.log('[gen-thiep-mau] Đã dựng 3 JPEG trang đầu và 12 thumbnail mẫu.')
 } finally {
   await browser.close()
   await server.close()

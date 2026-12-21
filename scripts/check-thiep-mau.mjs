@@ -1,4 +1,4 @@
-/** Build chỉ kiểm tra đủ 9 ảnh thiệp mẫu đã commit. Thiếu thì dừng. */
+/** Build chỉ kiểm tra đủ 15 ảnh thiệp mẫu đã commit. Thiếu thì dừng. */
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,6 +15,12 @@ const can = [
   'thumb-kinh-lup.webp',
   'thumb-giao-thua.webp',
   'thumb-tem-thu.webp',
+  'thumb-son-mai.webp',
+  'thumb-dong-ho.webp',
+  'thumb-hoi-an.webp',
+  'thumb-gom-lam.webp',
+  'thumb-lua-theu.webp',
+  'thumb-mai-nam-bo.webp',
 ]
 
 const thieu = can.filter((file) => !existsSync(path.join(dir, file)))
@@ -23,4 +29,4 @@ if (thieu.length > 0) {
   process.exit(1)
 }
 
-console.log('[check-thiep-mau] Đủ 9 ảnh thiệp mẫu.')
+console.log('[check-thiep-mau] Đủ 15 ảnh thiệp mẫu.')

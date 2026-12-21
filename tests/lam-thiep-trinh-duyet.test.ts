@@ -86,7 +86,14 @@ const KIEM_LUOI = `async () => {
     const luoi = document.querySelector('#bang-' + id + ' [class^="lt-luoi"]')
     if (luoi.scrollWidth > luoi.clientWidth + 1) sai.push(ten + ': lưới cuộn ngang')
   }
-  await ghi('Mẫu', 'mau', 3, 2, 6)
+  await ghi('Mẫu', 'mau', 3, 4, 12)
+  document.querySelector('#tab-mau').click()
+  for (const b of document.querySelectorAll('#bang-mau .lt-loc-nut')) {
+    const r = b.getBoundingClientRect()
+    if (r.height < 48) sai.push('Chip lọc ' + b.textContent + ' cao ' + Math.round(r.height))
+    if (r.left < 0 || r.right > window.innerWidth) sai.push('Chip lọc ' + b.textContent + ' tràn ngang')
+  }
+  if (document.querySelectorAll('#bang-mau .lt-loc-nut').length !== 4) sai.push('Thiếu chip lọc')
   await ghi('Con giáp', 'giap', 6, 2, 12)
   if (document.documentElement.scrollWidth > window.innerWidth) sai.push('trang cuộn ngang')
   return sai

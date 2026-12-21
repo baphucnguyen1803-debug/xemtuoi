@@ -1,5 +1,6 @@
 import { tenMienTrenThiep } from '../lib/duong-dan'
 import { KICH_THUOC, type KhoThiep, type MauThiepId } from './types'
+import { NEN_MOI, laNenMoi } from './mau-nen-moi'
 
 export type Rect = { id: string; x: number; y: number; w: number; h: number }
 
@@ -54,6 +55,12 @@ export const TOP_SAFE_STORY: Record<MauThiepId, number> = {
   'kinh-lup': 322,
   'tem-thu': 230,
   'troi-xanh-mai-vang': 330,
+  'son-mai': NEN_MOI['son-mai'].topSafe,
+  'dong-ho': NEN_MOI['dong-ho'].topSafe,
+  'hoi-an': NEN_MOI['hoi-an'].topSafe,
+  'gom-lam': NEN_MOI['gom-lam'].topSafe,
+  'lua-theu': NEN_MOI['lua-theu'].topSafe,
+  'mai-nam-bo': NEN_MOI['mai-nam-bo'].topSafe,
 }
 
 const GIAP_STORY: Record<MauThiepId, number> = {
@@ -63,6 +70,12 @@ const GIAP_STORY: Record<MauThiepId, number> = {
   'kinh-lup': 520,
   'tem-thu': 500,
   'troi-xanh-mai-vang': 560,
+  'son-mai': 560,
+  'dong-ho': 560,
+  'hoi-an': 560,
+  'gom-lam': 560,
+  'lua-theu': 560,
+  'mai-nam-bo': 560,
 }
 
 const TITLE_STORY: Record<MauThiepId, number> = {
@@ -72,6 +85,12 @@ const TITLE_STORY: Record<MauThiepId, number> = {
   'kinh-lup': 120,
   'tem-thu': 128,
   'troi-xanh-mai-vang': 124,
+  'son-mai': 124,
+  'dong-ho': 124,
+  'hoi-an': 124,
+  'gom-lam': 124,
+  'lua-theu': 124,
+  'mai-nam-bo': 124,
 }
 
 const BAO_KHUNG = { left: 82, right: 940, top: 104, bottom: 1425, imgW: 1024, imgH: 1536 }
@@ -226,6 +245,8 @@ function eyebrowText(mau: MauThiepId): string {
 export function topSafeVe(mau: MauThiepId, kho: KhoThiep, h: number): number {
   const story = TOP_SAFE_STORY[mau]
   if (kho === 'story') return story
+  // Mẫu nền mới: ảnh nền khổ Vuông giữ nguyên phần trang trí phía trên, không thu nhỏ theo tỉ lệ.
+  if (laNenMoi(mau)) return story
   if (mau === 'kinh-lup') return 300
   return Math.round((story * h) / 1920)
 }

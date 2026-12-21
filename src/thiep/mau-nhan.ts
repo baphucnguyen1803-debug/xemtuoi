@@ -3,6 +3,7 @@
  * Ảnh nền giữ nguyên; chữ luôn đạt tương phản ≥ 4.5:1 với nền của mẫu.
  */
 
+import { NEN_MOI } from './mau-nen-moi'
 import type { MauThiepId } from './types'
 
 /** Màu trung bình vùng chữ của ảnh nền (đo từ public/nen-thiep/*.webp). */
@@ -13,6 +14,12 @@ export const NEN_DAI_DIEN: Record<MauThiepId, string> = {
   'kinh-lup': '#85D0F7',
   'giao-thua': '#1B366C',
   'tem-thu': '#F9ECDB',
+  'son-mai': NEN_MOI['son-mai'].nenDaiDien,
+  'dong-ho': NEN_MOI['dong-ho'].nenDaiDien,
+  'hoi-an': NEN_MOI['hoi-an'].nenDaiDien,
+  'gom-lam': NEN_MOI['gom-lam'].nenDaiDien,
+  'lua-theu': NEN_MOI['lua-theu'].nenDaiDien,
+  'mai-nam-bo': NEN_MOI['mai-nam-bo'].nenDaiDien,
 }
 
 export const TUONG_PHAN_TOI_THIEU = 4.5

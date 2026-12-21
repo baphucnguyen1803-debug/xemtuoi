@@ -36,7 +36,7 @@ import {
   namSinhHopLe,
   type LoaiBangMau,
 } from '../lib/bang-mau-thiep'
-import { MAU_THIEP_V1, type KhoThiep, type MauThiepId } from '../thiep/types'
+import { MAU_THIEP_V1, PHONG_CACH, type KhoThiep, type MauThiepId, type PhongCach } from '../thiep/types'
 import { guiTrenThiep, loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
 import { canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
 import {
@@ -143,6 +143,8 @@ export function ManLamThiep() {
   const navigate = useNavigate()
   const init = useMemo(() => khoiPhucTuDraft(), [])
   const [mau, setMau] = useState<MauThiepId>(init.mau)
+  /** Lọc ô chọn mẫu theo phong cách; đổi bộ lọc không đổi mẫu đang chọn. */
+  const [phongCach, setPhongCach] = useState<PhongCach | 'tat-ca'>('tat-ca')
   const [kho, setKho] = useState<KhoThiep>(init.kho)
   const [rigId, setRigId] = useState<RigId>(init.rigId)
   // null = chưa tự chọn: vẽ dáng mặc định theo mẫu.
@@ -489,23 +491,49 @@ export function ManLamThiep() {
         'mau',
         <>
           <h2 style={{ fontSize: 18, margin: '0 0 8px' }}>Chọn mẫu thiệp</h2>
-          <div className="lt-luoi-mau">
-            {MAU_THIEP_V1.map((m) => (
+          {MAU_THIEP_V1.length > 6 && (
+            <div className="lt-loc" role="group" aria-label="Lọc mẫu theo phong cách">
+              {[{ id: 'tat-ca' as const, ten: 'Tất cả' }, ...PHONG_CACH].map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  className="lt-loc-nut"
+                  aria-pressed={phongCach === c.id}
+                  onClick={() => setPhongCach(c.id)}
+                >
+                  {c.ten}
+                </button>
+              ))}
+            </div>
+          )}
+          <p className="lt-loc-dang" aria-live="polite">
+            Đang chọn: <strong>{MAU_THIEP_V1.find((m) => m.id === mau)?.ten}</strong>
+          </p>
+          <div className="lt-luoi-mau" data-phong-cach={phongCach}>
+            {MAU_THIEP_V1.filter((m) => phongCach === 'tat-ca' || m.phong_cach === phongCach).map((m) => (
               <button
                 key={m.id}
                 type="button"
-                className="lt-o"
+                className="lt-o lt-o-mau"
                 aria-pressed={mau === m.id}
+                data-mau={m.id}
                 onClick={() => setMau(m.id)}
               >
-                <img
-                  src={urlThumbMau(m.id)}
-                  alt={`Mẫu ${m.ten}`}
-                  width={240}
-                  height={427}
-                  style={{ height: 32 }}
-                  draggable={false}
-                />
+                <span className="lt-o-anh">
+                  <img
+                    src={urlThumbMau(m.id)}
+                    alt={`Mẫu ${m.ten}`}
+                    width={240}
+                    height={427}
+                    draggable={false}
+                  />
+                  {m.moi && <span className="lt-moi">Mới</span>}
+                  {mau === m.id && (
+                    <span className="lt-dang-tick" aria-hidden="true">
+                      <Check size={18} strokeWidth={3} />
+                    </span>
+                  )}
+                </span>
                 <span>{m.ten}</span>
               </button>
             ))}

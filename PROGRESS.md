@@ -46,6 +46,13 @@
   - 5 dáng ảnh thật `public/con-giap/<id>_<dáng>.webp` (60 ảnh): Nhún mừng · Cúi chào · Nghiêng đầu · Cầm lì xì (mới) · Nhảy cẫng (mới)
   - Tab Con giáp có hàng "Dáng" (5 ô ảnh ~64px, 3+2 ở màn hẹp, tick + viền đậm); draft lưu `dang`; chưa chọn thì theo mẫu (Bao lì xì → Cầm lì xì, Giao thừa → Nhảy cẫng, còn lại Nhún mừng)
   - Test trình duyệt: 12 con giáp × 6 mẫu × 2 khổ × 5 dáng vẽ đúng ảnh, phần nhìn thấy của ảnh không đè chữ; snapshot bao-li-xi và giao-thua làm mới có chủ đích; thumbnail Bao lì xì, Giao thừa dựng lại
+- [x] Đợt C phần 3 — 6 nền thiệp mới + lọc theo phong cách:
+  - `MAU_THIEP_V1` có `phong_cach` (truyen-thong | hien-dai | sang-trong) và `moi`; Trời xanh mai vàng/Kính lúp/Tem thư hiện đại, Câu đối/Bao lì xì truyền thống, Giao thừa sang trọng
+  - Nền mới (file chủ kênh gửi ở `~/Downloads`, đã nhận đủ 6/6): Sơn mài (`son-mai`, sang trọng), Tranh Đông Hồ (`dong-ho`, truyền thống), Đèn lồng Hội An (`hoi-an`, sang trọng, nền tối), Gốm lam (`gom-lam`, hiện đại), Lụa thêu (`lua-theu`, sang trọng), Mai vàng Nam Bộ (`mai-nam-bo`, hiện đại)
+  - `scripts/gen-nen-moi.mjs` dựng `public/nen-thiep/nen-<id>.webp` (1080×1920) và `nen-<id>-feed.webp` (1080×1350), q85, mỗi file < 400 KB; giữ nguyên hoạ tiết trên/dưới, chỉ giãn hoặc cắt vùng trơn giữa
+  - `src/thiep/mau-nen-moi.ts`: vùng an toàn phía trên, màu chữ, đĩa đỡ con giáp, bảng đỡ chữ và nền chân thiệp (Hội An, Sơn mài) cho từng mẫu; màu nhấn theo bảng màu vẫn đạt ≥ 4.5:1
+  - Tab Mẫu: chip lọc (nền navy, chữ trắng khi chọn), lưới 3 cột cuộn dọc, ô có ảnh thumbnail thật, nhãn "Mới" (nền cam, chữ navy), tick + viền dày khi chọn; đổi chip không đổi mẫu đang chọn (có dòng "Đang chọn")
+  - Test: `tests/mau-nen-moi.test.ts` (cấu hình, kích thước ảnh, tương phản đo trên điểm ảnh thật 2 khổ × lời ngắn/dài), `tests/loc-mau-thiep.test.tsx` (lọc, giữ mẫu, nhãn Mới, thumbnail), test trình duyệt 12 con giáp × 12 mẫu × 2 khổ × 5 dáng; snapshot mẫu mới 2 khổ × con giáp Mùi
 - [x] Đợt sang trọng:
   - Mở thiệp ~1,2s khi vào /gui-thiep sau "Xem thiệp" (bao lì xì → nắp mở → thiệp trượt và phóng to vào khung → pháo hoa ≤ 40 hạt); chạm để bỏ qua; chỉ chạy 1 lần cho mỗi thiệp (đổi khổ/màu nhấn không tính); giảm chuyển động thì không dựng
   - Ánh nhũ vàng chạy chéo (CSS mask) chỉ trên khung xem trước, thẻ kem có vân giấy (SVG nhiễu 0.05), nút chính bóng mềm + nảy scale(0.98)
@@ -53,7 +60,7 @@
 
 ## Test / build
 
-- `npm test`: **243/243 pass** (không chạy snapshot; có test Chrome 390×844 và 375×667 cho trang làm thiệp)
+- `npm test`: **354/354 pass** (44 file, không chạy snapshot; có test Chrome 390×844 và 375×667 cho trang làm thiệp) (không chạy snapshot; có test Chrome 390×844 và 375×667 cho trang làm thiệp)
 - `npm run test:snapshot`: chạy khi `THIEP_SNAPSHOT=1`; thiếu Chrome thì skip
 - `npm run build:pages`: OK — `dist/index.html` tiền tố `/xemtuoi/`, có `404.html` + `.nojekyll`
 - `vite build` + `check-data-mau`: OK
