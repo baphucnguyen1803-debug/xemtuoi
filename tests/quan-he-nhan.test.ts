@@ -35,9 +35,12 @@ describe('nhãn quan hệ tiếng Việt', () => {
   })
 
   it('ManXemThem chỉ hiện nhãn qua nhanQuanHe / cauQuanHeNamThuong (quét text không có _)', () => {
-    const src = readFileSync(path.resolve('src/screens/ManXemThem.tsx'), 'utf8')
-    expect(src.includes('nhanQuanHe(')).toBe(true)
-    expect(src.includes('cauQuanHeNamThuong(') || src.includes('nhanQuanHeNam(')).toBe(true)
+    const src = [
+      readFileSync(path.resolve('src/screens/ManXemThem.tsx'), 'utf8'),
+      readFileSync(path.resolve('src/components/BanDungODau.tsx'), 'utf8'),
+    ].join('\n')
+    expect(src.includes('quanHeDoiThuong(')).toBe(true)
+    expect(readFileSync(path.resolve('src/lib/ban-va-nam-de.ts'), 'utf8')).toContain('quanHeVoiMui(')
     // Không in thẳng id thô vào JSX (ví dụ nhi_hop / tam_hop / sinh_ra)
     const forbidden = [
       'nhi_hop',

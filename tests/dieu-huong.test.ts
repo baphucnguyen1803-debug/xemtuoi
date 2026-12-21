@@ -49,7 +49,7 @@ describe('điều hướng 5–9', () => {
     const ct = readFileSync(path.resolve('src/pages/CachTinhPage.tsx'), 'utf8')
     expect(ct).toContain('NutQuayLai')
     expect(ct.includes('Về trang đầu')).toBe(false)
-    expect(ct).toContain('Cách tính và nguồn tham khảo')
+    expect(ct).toContain('<h1>Cách tính</h1>')
   })
 
   it('mục 8: header logo mọi trang trong, aria-label Về trang đầu', () => {
@@ -76,7 +76,8 @@ describe('điều hướng 5–9', () => {
     expect(kq).toContain('mau.tuongSinh.map')
     expect(kq.includes('slice(0, 4)')).toBe(false)
     const dong = readFileSync(path.resolve('src/components/DongNguonTongHop.tsx'), 'utf8')
-    expect(dong).toContain('Xem nguồn tham khảo')
+    expect(dong).toContain('Cách tính')
+    expect(dong.includes('Xem nguồn tham khảo')).toBe(false)
     expect(dong).toContain('Nội dung tổng hợp từ các trang lịch âm và báo điện tử.')
   })
 
@@ -85,25 +86,27 @@ describe('điều hướng 5–9', () => {
     expect(urlCachTinh('thai-tue')).toBe('/cach-tinh#thai-tue')
     expect(urlCachTinh('tam-tai')).toBe('/cach-tinh#tam-tai')
     expect(urlCachTinh('menh')).toBe('/cach-tinh#menh')
+    expect(urlCachTinh('sao', 'nam=1995&gioi=nu')).toBe('/cach-tinh?nam=1995&gioi=nu#sao')
     const xt = readFileSync(path.resolve('src/screens/ManXemThem.tsx'), 'utf8')
-    expect(xt).toContain("urlCachTinh('sao')")
-    expect(xt).toContain("urlCachTinh('thai-tue')")
-    expect(xt).toContain("urlCachTinh('tam-tai')")
-    expect(xt).toContain("urlCachTinh('menh')")
+    expect(xt).toContain("urlCachTinh('sao'")
+    expect(xt).toContain("urlCachTinh('thai-tue'")
+    expect(xt).toContain("urlCachTinh('tam-tai'")
+    expect(xt).toContain("urlCachTinh('menh'")
     expect(xt.includes('NguonButton')).toBe(false)
     expect(xt).toContain('DongNguonTongHop')
-    expect(xt).toContain('HAI_MUI')
+    expect(xt).toContain('BanDungODau')
   })
 
-  it('/cach-tinh hiện nguồn thành danh sách, không nút Nguồn', () => {
+  it('/cach-tinh không còn danh sách nguồn, có câu tham khảo chung', () => {
     const ct = readFileSync(path.resolve('src/pages/CachTinhPage.tsx'), 'utf8')
-    expect(ct).toContain('NguonDanhSach')
+    expect(ct.includes('NguonDanhSach')).toBe(false)
     expect(ct.includes('NguonButton')).toBe(false)
-    expect(ct).toContain('id="sao"')
-    expect(ct).toContain('id="thai-tue"')
-    expect(ct).toContain('id="tam-tai"')
-    expect(ct).toContain('id="menh"')
-    expect(ct.includes('Hồ Ngọc Đức (amlich)')).toBe(false)
-    expect(ct.includes('Thuật toán âm lịch:')).toBe(false)
+    expect(ct).toContain(
+      'Cách tính được tham khảo từ các trang lịch âm và báo điện tử như Xem Lịch Âm, Ngày Đẹp, CafeF,',
+    )
+    const the = readFileSync(path.resolve('src/components/CachTinhThe.tsx'), 'utf8')
+    for (const id of ['am-lich', 'sao', 'thai-tue', 'tam-tai', 'menh']) {
+      expect(the).toContain(`id="${id}"`)
+    }
   })
 })

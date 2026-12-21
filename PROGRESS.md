@@ -27,6 +27,11 @@
   - Tab Màu: Màu gốc / Bản mệnh / Tương sinh / Kết hợp theo hành địa chi; có năm sinh thì theo mệnh nạp âm; chỉ đổi màu nhấn, chữ tự chỉnh đạt ≥ 4.5:1; lưu `mau_nhan` trong draft
   - Làm mới snapshot thiệp (tem thư feed theo `7d9b5aa`/`d8f718f`, phần còn lại lệch răng cưa theo Chrome)
 
+- [x] Đợt B (mục 4, 5 của yêu cầu chủ kênh):
+  - "Bạn đứng ở đâu năm 2027" làm lại thành 3 bước kể chuyện (`BanDungODau`, `ban-va-nam-de.ts`), thêm `la_gi.hai` (kèm nguồn) cho nút Định nghĩa
+  - `/cach-tinh` làm lại thành 5 thẻ minh hoạ theo năm sinh trên URL (mặc định 1995); bỏ danh sách nguồn (xoá `NguonDanhSach`), giữ trường `nguon` trong data
+  - Dòng cuối kết quả/Xem thêm: "Cách tính"; SPEC mục 0, 5, 10 cập nhật theo quyết định này
+
 ## Test / build
 
 - `npm test`: **183/183 pass** (không chạy snapshot; có test Chrome 390×844 và 375×667 cho trang làm thiệp)

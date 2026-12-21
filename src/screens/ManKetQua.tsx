@@ -132,7 +132,7 @@ export function ManKetQua() {
 
       <p className="disclaimer card">{DISCLAIMER}</p>
 
-      <DongNguonTongHop />
+      <DongNguonTongHop search={params.toString()} />
 
       <Link
         className="btn-secondary"

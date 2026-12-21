@@ -1,7 +1,7 @@
 import { CheckCircle2, MinusCircle, AlertCircle } from 'lucide-react'
 
 type Props = {
-  nhan: 'Tốt' | 'Trung bình' | 'Xấu'
+  nhan: 'Tốt' | 'Trung bình' | 'Xấu' | 'Lưu ý'
   mucDo: 'tot' | 'trung_binh' | 'xau'
 }
 

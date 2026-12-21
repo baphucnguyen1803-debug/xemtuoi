@@ -11,17 +11,9 @@ import {
 } from '../lib/menh-mau'
 import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { danhGiaTamTai } from '../lib/tam-tai'
-import { CON_GIAP_TEN, RIG_IDS } from '../lib/rig'
-import {
-  gocTrenVong,
-  nhanQuanHe,
-  giaiThichQuanHe,
-  NHI_HOP_MUI,
-  TAM_HOP_MUI,
-  XUNG_MUI,
-  HAI_MUI,
-} from '../lib/quan-he-mui'
+import { CON_GIAP_TEN } from '../lib/rig'
 import { MucDoBadge } from '../components/MucDoBadge'
+import { BanDungODau } from '../components/BanDungODau'
 import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
 import { VongNguHanh } from '../components/VongNguHanh'
 import { MauSwatch } from '../components/MauSwatch'
@@ -45,7 +37,6 @@ export function ManXemThem() {
   const thang3 = params.get('thang3') === '1'
   const khongNho = params.get('khongNho') === '1'
   const [mo, setMo] = useState<'vong' | 'sao' | 'tam' | 'menh' | null>('vong')
-  const [giaiThich, setGiaiThich] = useState('')
 
   const lunarYear = useMemo(() => {
     if (!Number.isInteger(nam)) return null
@@ -66,9 +57,6 @@ export function ManXemThem() {
   const mau = mauHopTheoNamAm(lunarYear)
   const thaiTue = danhGiaThaiTue2027(rigId)
   const tamTai = danhGiaTamTai(rigId, 2027)
-  const q = 140
-  const cx = q
-  const cy = q
 
   function toggle(id: 'vong' | 'sao' | 'tam' | 'menh') {
     setMo((cur) => (cur === id ? null : id))
@@ -104,111 +92,12 @@ export function ManXemThem() {
         </button>
         {mo === 'vong' ? (
           <div style={{ marginTop: 16 }}>
-            <svg viewBox={`0 0 ${q * 2} ${q * 2}`} width="100%" role="img" aria-label="Vòng 12 con giáp">
-              <circle cx={cx} cy={cy} r={q - 28} fill="none" stroke="#2EC4B6" strokeWidth="2" />
-              {/* tam hợp */}
-              <polygon
-                points={TAM_HOP_MUI.map((id) => {
-                  const a = gocTrenVong(id)
-                  return `${cx + Math.cos(a) * (q - 28)},${cy + Math.sin(a) * (q - 28)}`
-                }).join(' ')}
-                fill="rgba(46,158,91,0.12)"
-                stroke="#2E9E5B"
-                strokeWidth="2"
-              />
-              {/* nhị hợp */}
-              {NHI_HOP_MUI.map((id) => {
-                const a0 = gocTrenVong('mui')
-                const a1 = gocTrenVong(id)
-                return (
-                  <line
-                    key={id}
-                    x1={cx + Math.cos(a0) * (q - 28)}
-                    y1={cy + Math.sin(a0) * (q - 28)}
-                    x2={cx + Math.cos(a1) * (q - 28)}
-                    y2={cy + Math.sin(a1) * (q - 28)}
-                    stroke="#2F6FD6"
-                    strokeWidth="3"
-                  />
-                )
-              })}
-              {/* xung — nét đứt */}
-              {XUNG_MUI.map((id) => {
-                const a0 = gocTrenVong('mui')
-                const a1 = gocTrenVong(id)
-                return (
-                  <line
-                    key={id}
-                    x1={cx + Math.cos(a0) * (q - 28)}
-                    y1={cy + Math.sin(a0) * (q - 28)}
-                    x2={cx + Math.cos(a1) * (q - 28)}
-                    y2={cy + Math.sin(a1) * (q - 28)}
-                    stroke="#E5483B"
-                    strokeWidth="3"
-                    strokeDasharray="6 4"
-                  />
-                )
-              })}
-              {/* hại — nét chấm */}
-              {HAI_MUI.map((id) => {
-                const a0 = gocTrenVong('mui')
-                const a1 = gocTrenVong(id)
-                return (
-                  <line
-                    key={`hai-${id}`}
-                    x1={cx + Math.cos(a0) * (q - 28)}
-                    y1={cy + Math.sin(a0) * (q - 28)}
-                    x2={cx + Math.cos(a1) * (q - 28)}
-                    y2={cy + Math.sin(a1) * (q - 28)}
-                    stroke="#F5A332"
-                    strokeWidth="3"
-                    strokeDasharray="2 5"
-                    strokeLinecap="round"
-                  />
-                )
-              })}
-              {RIG_IDS.map((id) => {
-                const a = gocTrenVong(id)
-                const x = cx + Math.cos(a) * (q - 28)
-                const y = cy + Math.sin(a) * (q - 28)
-                const active = id === rigId
-                const pham = danhGiaThaiTue2027(id).phamTheoVtc
-                return (
-                  <g key={id} style={{ cursor: 'pointer' }} onClick={() => setGiaiThich(giaiThichQuanHe(id))}>
-                    <circle
-                      cx={x}
-                      cy={y}
-                      r={active ? 18 : 14}
-                      fill={active ? '#F5A332' : '#FFF8EE'}
-                      stroke={pham ? '#E5483B' : '#1F3A68'}
-                      strokeWidth={pham ? 3 : 2}
-                      strokeDasharray={pham ? '4 3' : undefined}
-                    />
-                    <text
-                      x={x}
-                      y={y + 4}
-                      textAnchor="middle"
-                      fontSize="10"
-                      fontWeight="700"
-                      fill="#1F3A68"
-                    >
-                      {CON_GIAP_TEN[id]}
-                    </text>
-                  </g>
-                )
-              })}
-            </svg>
-            <p className="muted" style={{ marginTop: 8 }}>
-              Năm Mùi ở đỉnh. Chạm vào tuổi trên vòng để xem giải thích. Viền nét đứt đỏ: tuổi có nguồn ghi
-              phạm Thái Tuế. Nét chấm cam: tuổi Hại với Mùi.
+            <BanDungODau rigId={rigId} />
+            <p className="muted" style={{ marginTop: 12 }}>
+              {thaiTue.giaiThich}
             </p>
-            {giaiThich ? <p className="card" style={{ marginTop: 8 }}>{giaiThich}</p> : null}
-            <p className="muted">
-              Quan hệ của bạn: <strong>{nhanQuanHe(rigId)}</strong> — {giaiThichQuanHe(rigId)}
-            </p>
-            <p className="muted">{thaiTue.giaiThich}</p>
             <p className="disclaimer">{DISCLAIMER}</p>
-            <Link className="btn-secondary" to={urlCachTinh('thai-tue')}>
+            <Link className="btn-secondary" to={urlCachTinh('thai-tue', params.toString())}>
               Cách tính
             </Link>
           </div>
@@ -251,7 +140,7 @@ export function ManXemThem() {
               </div>
             ))}
             <p className="disclaimer">{DISCLAIMER}</p>
-            <Link className="btn-secondary" to={urlCachTinh('sao')}>
+            <Link className="btn-secondary" to={urlCachTinh('sao', params.toString())}>
               Cách tính
             </Link>
           </div>
@@ -274,7 +163,7 @@ export function ManXemThem() {
           <div style={{ marginTop: 16 }}>
             <p>{tamTai.giaiThich}</p>
             <p className="disclaimer">{DISCLAIMER}</p>
-            <Link className="btn-secondary" to={urlCachTinh('tam-tai')}>
+            <Link className="btn-secondary" to={urlCachTinh('tam-tai', params.toString())}>
               Cách tính
             </Link>
           </div>
@@ -323,14 +212,14 @@ export function ManXemThem() {
               lyDo="Hành khắc mệnh của bạn."
             />
             <p className="disclaimer">{DISCLAIMER}</p>
-            <Link className="btn-secondary" to={urlCachTinh('menh')}>
+            <Link className="btn-secondary" to={urlCachTinh('menh', params.toString())}>
               Cách tính
             </Link>
           </div>
         ) : null}
       </section>
 
-      <DongNguonTongHop />
+      <DongNguonTongHop search={params.toString()} />
 
       <Link
         className="btn-primary"

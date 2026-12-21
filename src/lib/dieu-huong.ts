@@ -49,6 +49,10 @@ export function dichQuayLai(historyState?: unknown): string | 'back' {
 
 export type MucCachTinh = 'sao' | 'thai-tue' | 'tam-tai' | 'menh'
 
-export function urlCachTinh(muc?: MucCachTinh): string {
-  return muc ? `/cach-tinh#${muc}` : '/cach-tinh'
+export type MucCachTinhDayDu = MucCachTinh | 'am-lich'
+
+/** /cach-tinh, kèm năm sinh/giới tính (query của kết quả) để ví dụ theo đúng người xem. */
+export function urlCachTinh(muc?: MucCachTinhDayDu, search?: string): string {
+  const q = search ? `?${search.replace(/^\?/, '')}` : ''
+  return `/cach-tinh${q}${muc ? `#${muc}` : ''}`
 }

@@ -12,7 +12,7 @@ Web vui cho mùa Tết Đinh Mùi 2027. Người xem nhập năm sinh, thấy m�
 
 ## 0. Bốn nguyên tắc bắt buộc (ưu tiên cao nhất)
 
-1. **Nguồn rõ ràng.** Mọi con số, bảng tra, nhận định đều có nguồn ghi tên trang và đường link. Không có nguồn thì không đưa lên web.
+1. **Nguồn rõ ràng.** Mọi con số, bảng tra, nhận định đều có nguồn ghi tên trang và đường link **trong data** (`data/tuoi-2027.json`, trường `nguon`). Không có nguồn thì không đưa lên web. *Quyết định của chủ kênh (sửa đổi):* giao diện **không hiển thị** danh sách nguồn và đường link; trang "Cách tính" chỉ ghi một câu chung về các trang đã tham khảo. Trường `nguon` vẫn giữ nguyên để kiểm tra và đối chiếu.
 2. **Không thiên kiến.** Mọi tuổi được trình bày theo cùng một khuôn câu và cùng mức chi tiết; không phóng đại tốt hay xấu; không dùng lời doạ; không gợi ý mua vật phẩm hay "giải hạn". Chỗ các nguồn không thống nhất thì nêu đủ các bên và ghi rõ nguồn nào nói gì, không tự chọn một bên.
 3. **Tính đúng.** Năm âm lịch, con giáp, tuổi mụ và mọi mốc ngày phải đúng theo lịch âm Việt Nam, có bộ kiểm thử (mục 12) chạy được bằng một lệnh.
 4. **Ghi chú tham khảo** xuất hiện ở trang kết quả, trong từng phần phân tích và ở trang "Cách tính":
@@ -32,7 +32,7 @@ Mùng 1 Tết Đinh Mùi: thứ Bảy 6/2/2027. 23 tháng Chạp: thứ Bảy 30
 | 30/1 → 20/2/2027 | Cao điểm: đẩy bài liên tục |
 
 **Nếu không kịp 28/12, giữ đúng thứ tự ưu tiên này:**
-1. Bắt buộc lên mạng 28/12: xem tuổi lớp 1 (mục 5), 3 mẫu thiệp (Trời xanh mai vàng, Bao lì xì, Tem thư), thư viện câu chúc, gửi qua Zalo/Messenger, ghi chú tham khảo, trang "Cách tính và nguồn".
+1. Bắt buộc lên mạng 28/12: xem tuổi lớp 1 (mục 5), 3 mẫu thiệp (Trời xanh mai vàng, Bao lì xì, Tem thư), thư viện câu chúc, gửi qua Zalo/Messenger, ghi chú tham khảo, trang "Cách tính".
 2. Bổ sung trước 5/1: 3 mẫu thiệp còn lại của V1, lớp 2 (3 thẻ), hình giải thích cách tính.
 3. Phần còn lại giữ lịch V1.1 và V1.2.
 
@@ -105,7 +105,7 @@ Toàn bộ bảng tra nằm trong một file `data/tuoi-2027.json`. Mỗi mục 
 
 **Lớp 2: mở khi bấm "Xem thêm"**, gồm 3 thẻ, mỗi thẻ đóng mở riêng, mở thẻ nào thì cuộn tới thẻ đó:
 
-1. **Bạn đứng ở đâu năm 2027.** Vòng 12 con giáp, năm Mùi ở đỉnh, tuổi người xem nổi bật bằng con giáp 3D của kênh. Có đường nối nhị hợp, tam giác tam hợp, đường xung, và viền nét đứt cho tuổi phạm Thái Tuế. Chạm vào mỗi đường thì hiện một câu giải thích kèm nguồn.
+1. **Bạn đứng ở đâu năm 2027.** Kể chuyện 3 bước (nút "Tiếp" hoặc vuốt; hoạt hình CSS ≤ 600 ms, tắt khi `prefers-reduced-motion`): (1) vòng 12 con giáp xếp như mặt đồng hồ, năm Mùi ở đỉnh, phóng to và toả sáng; (2) con giáp của người xem nảy lên, có vầng sáng và nhãn "Bạn"; (3) thẻ "Bạn và năm Dê" bằng lời đời thường kèm hình: tam hợp = 3 con giáp nối dải ruy băng ("hội bạn thân"), nhị hợp = 2 con giáp bắt tay ("cặp đôi hợp nhau"), xung = 2 con giáp quay lưng, đối nhau trên vòng, hại = "dễ lệch nhịp", Thái Tuế và bình thường có câu tương ứng. Mọi tuổi dùng chung một khuôn câu: "<Bạn> <quan hệ> — <kết luận ngắn>", kèm nhãn Tốt / Trung bình / Lưu ý (biểu tượng + chữ). Dưới thẻ có nút "Định nghĩa" cho thuật ngữ gốc (tam hợp, nhị hợp, xung, hại, Thái Tuế). Nút "Xem cả vòng" cho chạm từng con giáp để đọc một câu. Giữ ghi chú tham khảo.
 2. **Sao của bạn các năm tới.** Dải sao 2027–2034, mỗi năm một ô có tên sao, chữ "Tốt / Trung bình / Xấu" và chấm màu; ô năm 2027 viền đậm. Cách phân loại lấy từ nguồn, ghi rõ.
 3. **Mệnh, ngũ hành và màu hợp.**
    - Dòng đầu: "Con giáp tính theo năm sinh (Ngọ), mệnh tính theo can chi năm sinh (Canh Ngọ → Lộ Bàng Thổ). Hai người cùng tuổi Ngọ có thể khác mệnh."
@@ -219,11 +219,17 @@ Cách hoạt động:
 - Mỗi con giáp có một trang tĩnh riêng, ví dụ `/tuoi/ngo/`, với ảnh xem trước (og:image) và tiêu đề riêng. Không dùng dạng `/?tuoi=ngo`, vì Facebook và Zalo đọc ảnh xem trước từ HTML tĩnh nên mọi link dạng đó sẽ hiện cùng một ảnh. 12 ảnh xem trước dựng sẵn từ ảnh con giáp 3D.
 - Gắn UTM vào mọi link trong caption, để biết người vào từ fanpage, TikTok hay YouTube.
 
-## 10. Trang "Cách tính và nguồn"
+## 10. Trang "Cách tính"
 
-- Liệt kê từng mục ở mục 4–6: công thức hoặc quy tắc, bảng tra, nguồn (tên trang, link, ngày truy cập).
-- Ghi rõ những chỗ các nguồn khác nhau.
-- Kết bằng ghi chú tham khảo ở mục 0.
+- Mỗi mục là một thẻ minh hoạ từng bước, ví dụ theo năm sinh/giới tính trên URL (`?nam=`, `gioi=`, `truocTet=1`); thiếu thì dùng ví dụ sinh năm 1995.
+  1. Năm âm lịch và con giáp: dải lịch có mốc mùng 1 Tết; sinh trước Tết thì lùi về con giáp năm trước.
+  2. Tuổi mụ và sao chiếu mệnh: phép tính từng dòng (đếm số), vòng 9 sao có kim chỉ (hai vòng nam/nữ nếu chưa biết giới tính).
+  3. Thái Tuế: các tuổi được nhắc, ghi rõ nguồn khác nhau ở tuổi Thìn.
+  4. Tam Tai: 4 nhóm 3 con giáp và thanh 12 năm, tô 3 năm Tam Tai, đánh dấu 2027.
+  5. Mệnh và màu: con giáp → can chi → mệnh nạp âm → chấm màu.
+- Mỗi bước tối đa 2 dòng, chữ từ 17px.
+- **Không hiển thị danh sách nguồn/link.** Cuối trang một câu: "Cách tính được tham khảo từ các trang lịch âm và báo điện tử như Xem Lịch Âm, Ngày Đẹp, CafeF, Znews, VTC News, Thế Giới Di Động." và ghi chú tham khảo ở mục 0. Trường `nguon` trong data được giữ.
+- Dòng cuối trang kết quả và Xem thêm ghi "Cách tính" (dẫn tới trang này).
 
 ## 11. Kỹ thuật
 
@@ -356,7 +362,7 @@ Nhờ 3 người lớn tuổi, ít dùng web, tự làm từ đầu đến khi g
 ```
 Đọc AGENTS.md, SPEC-xem-tuoi-2027.md và .ux-profile.md trong thư mục này. Câu chúc nằm sẵn ở data/cau-chuc.json. Đây là web tĩnh "Xem tuổi 2027" + thiệp Tết con giáp của kênh Lều báo Happy, cho người dùng ít rành công nghệ, dùng điện thoại.
 
-Làm V1 theo mục 1: xem tuổi (mục 4), kết quả 2 lớp (mục 5), các màn hình và hình giải thích cách tính (mục 16), thiệp loại A và B với 6 mẫu ★ (mục 8), bộ nhận diện (mục 3), trang "Cách tính và nguồn" (mục 10), kỹ thuật (mục 11), kiểm thử (mục 12).
+Làm V1 theo mục 1: xem tuổi (mục 4), kết quả 2 lớp (mục 5), các màn hình và hình giải thích cách tính (mục 16), thiệp loại A và B với 6 mẫu ★ (mục 8), bộ nhận diện (mục 3), trang "Cách tính" (mục 10), kỹ thuật (mục 11), kiểm thử (mục 12).
 Bốn nguyên tắc ở mục 0 là bắt buộc.
 
 Trước khi code:
