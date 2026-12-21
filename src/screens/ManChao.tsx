@@ -4,6 +4,7 @@ import { RIG_IDS, CON_GIAP_TEN } from '../lib/rig'
 import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { LogoPlaceholder } from '../components/LogoPlaceholder'
 import { KhoeThiepMau } from '../components/KhoeThiepMau'
+import { DemNguocTetChip } from '../components/DemNguocTet'
 
 const LOI_ICH = [
   { icon: Sparkles, text: 'Sao chiếu mệnh 2027' },
@@ -18,6 +19,7 @@ export function ManChao() {
     <main>
       <LogoPlaceholder />
       <div className="card" style={{ marginTop: 16 }}>
+        <DemNguocTetChip />
         <h1>Xem tuổi năm 2027 và làm thiệp Tết tặng cả nhà</h1>
         <p className="muted">
           Chọn năm sinh, xem mình đứng đâu trong năm Đinh Mùi, rồi làm thiệp gửi Zalo.

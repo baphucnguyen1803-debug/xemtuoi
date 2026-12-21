@@ -1,3 +1,5 @@
+import { NhuAnh } from '../components/NhuAnh'
+import { KEY_MO_THIEP } from '../thiep/mo-thiep'
 import {
   useEffect,
   useMemo,
@@ -348,6 +350,7 @@ export function ManLamThiep() {
           ? undefined
           : { loai: loaiMau, namSinh: namSinh ?? undefined, mau: mauNhan },
     })
+    sessionStorage.setItem(KEY_MO_THIEP, '1')
     navigate('/gui-thiep')
   }
 
@@ -412,7 +415,9 @@ export function ManLamThiep() {
         <div className={`lt-xem-truoc${dangCuon ? ' dang-cuon' : ''}${dangGo ? ' dang-go' : ''}`} data-vung="xem-truoc">
           <div className="lt-anh">
             {previewUrl ? (
-              <img src={previewUrl} alt="Ảnh thiệp xem trước" />
+              <NhuAnh tiLe={kho === 'story' ? '1080 / 1920' : '1080 / 1350'}>
+                <img src={previewUrl} alt="Ảnh thiệp xem trước" />
+              </NhuAnh>
             ) : (
               <p className="muted" style={{ margin: 0 }}>
                 Đang vẽ thiệp…

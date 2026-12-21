@@ -14,6 +14,9 @@ import {
 import { canvasToJpegBlob, canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
 import { guiTrenThiep, loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
 import type { KhoThiep } from '../thiep/types'
+import { MoThiep } from '../components/MoThiep'
+import { NhuAnh } from '../components/NhuAnh'
+import { ghiNhoDaMo, nenMoThiep } from '../thiep/mo-thiep'
 
 const TEN_FILE = 'thiep-tet-2027.jpg'
 const KEY_LAM_THEM = 'xemtuoi-lam-them'
@@ -87,6 +90,15 @@ export function ManGuiThiep() {
   const inApp = isInAppBrowser()
   const iosSafari = isIosSafari()
   const [draft, setDraft] = useState(() => loadThiepDraft())
+  // Hiệu ứng mở thiệp: quyết định một lần lúc vào trang (không đọc lại khi đổi khổ/màu).
+  const [dangMo, setDangMo] = useState(() => nenMoThiep(loadThiepDraft()))
+  const khungXemTruocRef = useRef<HTMLDivElement>(null)
+  const daMoRef = useRef(dangMo)
+
+  useEffect(() => {
+    ghiNhoDaMo(draft, daMoRef.current)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -251,6 +263,14 @@ export function ManGuiThiep() {
 
   return (
     <main>
+      {dangMo ? (
+        <MoThiep
+          anhUrl={previewUrl}
+          kho={draft.kho}
+          dich={khungXemTruocRef}
+          onXong={() => setDangMo(false)}
+        />
+      ) : null}
       <Link className="btn-secondary" to="/lam-thiep">
         Quay lại
       </Link>
@@ -300,15 +320,19 @@ export function ManGuiThiep() {
             Vuông (Facebook)
           </button>
         </div>
-        {previewUrl ? (
-          <img
-            src={previewUrl}
-            alt="Ảnh thiệp Tết xem trước"
-            style={{ width: '100%', borderRadius: 12, display: 'block' }}
-          />
-        ) : (
-          <p className="muted">Đang vẽ thiệp…</p>
-        )}
+        <div ref={khungXemTruocRef}>
+          {previewUrl ? (
+            <NhuAnh rong>
+              <img
+                src={previewUrl}
+                alt="Ảnh thiệp Tết xem trước"
+                style={{ width: '100%', borderRadius: 12, display: 'block' }}
+              />
+            </NhuAnh>
+          ) : (
+            <p className="muted">Đang vẽ thiệp…</p>
+          )}
+        </div>
         <canvas ref={canvasRef} style={{ display: 'none' }} aria-hidden="true" />
         <a ref={taiRef} href={previewUrl ?? undefined} download={TEN_FILE} hidden>
           Tải ảnh thiệp

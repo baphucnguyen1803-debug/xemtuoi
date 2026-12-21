@@ -1,0 +1,766 @@
+{
+ "phien_ban": "2.0 (21/12/2026, chờ chủ kênh duyệt)",
+ "giong": {
+  "am-ap": "Ấm áp",
+  "trang-trong": "Trang trọng",
+  "vui-ve": "Vui vẻ"
+ },
+ "cau_chuc": [
+  {
+   "id": "v2-ong-ba-am-ap-1",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "ong-ba",
+   "giong": "am-ap",
+   "noi_dung": "Năm mới về, cháu chỉ mong ông bà luôn mạnh khỏe, ăn ngon ngủ yên, sáng nào cũng thức dậy với nụ cười và chiều nào cũng có con cháu quây quần bên mâm cơm ấm."
+  },
+  {
+   "id": "v2-ong-ba-am-ap-2",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "ong-ba",
+   "giong": "am-ap",
+   "noi_dung": "Cháu chúc ông bà một năm Đinh Mùi bình an, gối mỏi lưng bớt đau, mắt còn tinh để đọc báo, tai còn thính để nghe con cháu kể chuyện mỗi lần về thăm nhà."
+  },
+  {
+   "id": "v2-ong-ba-am-ap-3",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "ong-ba",
+   "giong": "am-ap",
+   "noi_dung": "Ở xa không về thường xuyên được, cháu gửi lời chúc ông bà năm mới khỏe mạnh, thảnh thơi, sống thật lâu để con cháu còn được nghe ông bà dạy bảo, được ăn món ông bà nấu."
+  },
+  {
+   "id": "v2-ong-ba-trang-trong-1",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "ong-ba",
+   "giong": "trang-trong",
+   "noi_dung": "Nhân dịp xuân Đinh Mùi 2027, con cháu kính chúc ông bà phúc thọ an khang, sức khỏe dồi dào, tinh thần minh mẫn, sống vui bên con cháu trong một năm mới thật đủ đầy."
+  },
+  {
+   "id": "v2-ong-ba-trang-trong-2",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "ong-ba",
+   "giong": "trang-trong",
+   "noi_dung": "Kính chúc ông bà năm mới sống lâu trăm tuổi, phúc như Đông Hải, thọ tỷ Nam Sơn, gia đình ta luôn được ông bà che chở và nhắc nhở để mãi sum vầy, hòa thuận."
+  },
+  {
+   "id": "v2-ong-ba-trang-trong-3",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "ong-ba",
+   "giong": "trang-trong",
+   "noi_dung": "Xuân mới đã về, con cháu kính dâng lời chúc ông bà vạn sự cát tường, thân tâm an lạc, một năm không ốm đau, không phiền muộn, mỗi ngày đều là ngày vui."
+  },
+  {
+   "id": "v2-ong-ba-vui-ve-1",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "ong-ba",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc ông bà năm mới khỏe như vận động viên, cười nhiều hơn năm ngoái, đi chợ vẫn trả giá thắng, và lì xì cho cháu thì xin cứ giữ nguyên truyền thống nhé ạ!"
+  },
+  {
+   "id": "v2-ong-ba-vui-ve-2",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "ong-ba",
+   "giong": "vui-ve",
+   "noi_dung": "Năm Đinh Mùi cháu chúc ông bà ăn được ngủ được, đi bộ được cả cây số, xem phim truyền hình không sót tập nào, và năm nào cũng là người lì xì vui nhất nhà."
+  },
+  {
+   "id": "v2-ong-ba-vui-ve-3",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "ong-ba",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc ông bà năm mới da dẻ hồng hào, lưng thẳng chân khỏe, nói chuyện vẫn hóm hỉnh như xưa, để mỗi lần cả nhà tụ họp là cả bàn lại được một trận cười giòn giã."
+  },
+  {
+   "id": "v2-bo-me-am-ap-1",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "bo-me",
+   "giong": "am-ap",
+   "noi_dung": "Con chúc bố mẹ năm mới mạnh khỏe, bớt lo toan, dành nhiều thời gian hơn cho những niềm vui của riêng mình. Cả năm vất vả vì chúng con rồi, năm nay bố mẹ cứ thong thả nhé."
+  },
+  {
+   "id": "v2-bo-me-am-ap-2",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "bo-me",
+   "giong": "am-ap",
+   "noi_dung": "Năm mới con không mong gì nhiều, chỉ mong bố mẹ luôn khỏe, ngủ ngon mỗi tối, sáng dậy thấy nhẹ nhõm, và lúc nào nhớ con thì cứ gọi, con luôn sẵn lòng nghe máy."
+  },
+  {
+   "id": "v2-bo-me-am-ap-3",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "bo-me",
+   "giong": "am-ap",
+   "noi_dung": "Cảm ơn bố mẹ đã luôn là chỗ dựa cho con suốt bao năm. Xuân Đinh Mùi này, con chúc bố mẹ bình an, vui khỏe, nhà mình lúc nào cũng ấm áp tiếng cười như ngày con còn bé."
+  },
+  {
+   "id": "v2-bo-me-trang-trong-1",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "bo-me",
+   "giong": "trang-trong",
+   "noi_dung": "Nhân dịp năm mới Đinh Mùi 2027, con kính chúc bố mẹ sức khỏe dồi dào, an khang thịnh vượng, vạn sự như ý, gia đình luôn đầm ấm, hòa thuận và đủ đầy."
+  },
+  {
+   "id": "v2-bo-me-trang-trong-2",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "bo-me",
+   "giong": "trang-trong",
+   "noi_dung": "Con kính chúc bố mẹ một năm mới bình an, mạnh khỏe, tâm an lạc, mọi dự định đều thuận lợi, và luôn tự hào về những đứa con mà bố mẹ đã dày công nuôi dạy."
+  },
+  {
+   "id": "v2-bo-me-trang-trong-3",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "bo-me",
+   "giong": "trang-trong",
+   "noi_dung": "Xuân về, con xin kính chúc bố mẹ phúc lộc dồi dào, thân tâm thư thái, sống vui sống khỏe để con cháu còn được báo hiếu và quây quần bên bố mẹ thật nhiều năm nữa."
+  },
+  {
+   "id": "v2-bo-me-vui-ve-1",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "bo-me",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc bố mẹ năm mới khỏe re, ăn Tết thả ga mà cân nặng vẫn giữ nguyên, đi du lịch nhiều hơn, và bớt hỏi con chuyện bao giờ lấy vợ, lấy chồng một chút thôi ạ!"
+  },
+  {
+   "id": "v2-bo-me-vui-ve-2",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "bo-me",
+   "giong": "vui-ve",
+   "noi_dung": "Năm Đinh Mùi con chúc bố mẹ trẻ mãi như hai mươi, cãi nhau ít hơn năm ngoái, nắm tay nhau nhiều hơn, và tài khoản tiết kiệm của nhà mình tăng đều đặn từng tháng."
+  },
+  {
+   "id": "v2-bo-me-vui-ve-3",
+   "nhom": "ong-ba-bo-me",
+   "danh_cho": "bo-me",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc bố mẹ năm mới vui như ngày cưới, khỏe như ngày đi làm đầu tiên, nấu ăn vẫn ngon nhất thế giới, và lúc nào cũng có lý do để cười tươi trong ảnh gia đình."
+  },
+  {
+   "id": "v2-vo-chong-am-ap-1",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "vo-chong",
+   "giong": "am-ap",
+   "noi_dung": "Cảm ơn mình đã cùng anh đi qua một năm có cả nắng lẫn mưa. Năm mới, chúc mình luôn khỏe, luôn cười, và mình vẫn nắm tay nhau đi tiếp như ngày đầu tiên nhé."
+  },
+  {
+   "id": "v2-vo-chong-am-ap-2",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "vo-chong",
+   "giong": "am-ap",
+   "noi_dung": "Năm mới em chúc anh bớt vất vả, công việc thuận lợi, về nhà là thấy nhẹ lòng. Dù năm nay có thế nào, nhà mình vẫn có nhau, cùng nhau vun vén mọi điều nhỏ bé."
+  },
+  {
+   "id": "v2-vo-chong-am-ap-3",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "vo-chong",
+   "giong": "am-ap",
+   "noi_dung": "Chúc người thương của em năm Đinh Mùi bình an, mạnh khỏe, mọi ước muốn đều thành. Em mong năm nay mình có thêm nhiều bữa cơm chung, nhiều chuyến đi và nhiều kỷ niệm đẹp."
+  },
+  {
+   "id": "v2-vo-chong-trang-trong-1",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "vo-chong",
+   "giong": "trang-trong",
+   "noi_dung": "Nhân dịp xuân Đinh Mùi 2027, chúc người bạn đời của tôi một năm mới an khang, sức khỏe dồi dào, sự nghiệp vững vàng và mái nhà chung luôn ấm êm, hạnh phúc."
+  },
+  {
+   "id": "v2-vo-chong-trang-trong-2",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "vo-chong",
+   "giong": "trang-trong",
+   "noi_dung": "Năm mới chúc mình vạn sự như ý, thân tâm an lạc, mọi kế hoạch đều hanh thông. Cảm ơn mình đã luôn đồng hành, chia sẻ và cùng xây dựng gia đình nhỏ của chúng ta."
+  },
+  {
+   "id": "v2-vo-chong-trang-trong-3",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "vo-chong",
+   "giong": "trang-trong",
+   "noi_dung": "Xuân mới về, chúc chồng (vợ) yêu luôn khỏe mạnh, bình an, công việc thuận buồm xuôi gió, gia đình mình năm nay thêm nhiều niềm vui, tiếng cười và may mắn."
+  },
+  {
+   "id": "v2-vo-chong-vui-ve-1",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "vo-chong",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc chồng (vợ) năm mới lương tăng, cân giảm, bớt cằn nhằn, tăng nụ cười, và nhớ rằng người đẹp nhất nhà vẫn là người đang đọc tấm thiệp này đây!"
+  },
+  {
+   "id": "v2-vo-chong-vui-ve-2",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "vo-chong",
+   "giong": "vui-ve",
+   "noi_dung": "Năm Đinh Mùi chúc mình ăn Tết thật no, ngủ thật đã, rửa bát thì chia đôi công bằng, và năm nào cũng yêu nhau như hồi mới quen, không bớt đi một chút nào."
+  },
+  {
+   "id": "v2-vo-chong-vui-ve-3",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "vo-chong",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc bạn đời năm mới phát tài phát lộc, ví luôn dày, tính luôn hiền, nấu ăn luôn ngon, và đặc biệt là chuyển khoản cho người kia đều đặn mỗi tháng nhé!"
+  },
+  {
+   "id": "v2-nguoi-yeu-am-ap-1",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "nguoi-yeu",
+   "giong": "am-ap",
+   "noi_dung": "Năm mới đến rồi, chúc người thương luôn khỏe, luôn bình an, làm gì cũng thuận lợi. Mong năm nay mình có thêm thật nhiều ngày bên nhau và nhiều kỷ niệm để nhớ."
+  },
+  {
+   "id": "v2-nguoi-yeu-am-ap-2",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "nguoi-yeu",
+   "giong": "am-ap",
+   "noi_dung": "Chúc em (anh) một năm Đinh Mùi thật nhiều niềm vui, bớt đi những ngày mệt mỏi. Dù bận rộn đến đâu, mình vẫn luôn ở đây để lắng nghe và cùng nhau cố gắng nhé."
+  },
+  {
+   "id": "v2-nguoi-yeu-am-ap-3",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "nguoi-yeu",
+   "giong": "am-ap",
+   "noi_dung": "Xuân này là xuân đầu tiên (hoặc thêm một xuân nữa) mình đón cùng nhau. Chúc người thương năm mới an yên, hạnh phúc, và mình vẫn mãi là điều bình yên của nhau."
+  },
+  {
+   "id": "v2-nguoi-yeu-trang-trong-1",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "nguoi-yeu",
+   "giong": "trang-trong",
+   "noi_dung": "Nhân dịp năm mới 2027, chúc người thương sức khỏe dồi dào, học tập và công việc đều thuận lợi, mọi dự định đều thành công, một năm thật an khang và hạnh phúc."
+  },
+  {
+   "id": "v2-nguoi-yeu-trang-trong-2",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "nguoi-yeu",
+   "giong": "trang-trong",
+   "noi_dung": "Chúc em (anh) năm mới vạn sự như ý, thân tâm an lạc, gặp nhiều may mắn trên mọi chặng đường. Cảm ơn vì đã luôn ở bên và cùng nhau đi qua những ngày đã cũ."
+  },
+  {
+   "id": "v2-nguoi-yeu-trang-trong-3",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "nguoi-yeu",
+   "giong": "trang-trong",
+   "noi_dung": "Xuân Đinh Mùi về, chúc người thương của tôi một năm bình an, khỏe mạnh, gặt hái nhiều thành tựu, và tình cảm của chúng ta ngày càng vững vàng, trọn vẹn."
+  },
+  {
+   "id": "v2-nguoi-yeu-vui-ve-1",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "nguoi-yeu",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc người yêu năm mới xinh (đẹp trai) hơn năm cũ, ăn Tết mà không lên cân, đi chơi đâu cũng có ảnh đẹp, và người duy nhất được lì xì nhiều nhất chính là anh (em) đây!"
+  },
+  {
+   "id": "v2-nguoi-yeu-vui-ve-2",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "nguoi-yeu",
+   "giong": "vui-ve",
+   "noi_dung": "Năm mới chúc em (anh) bớt dỗi, bớt hờn, tăng nụ cười, tăng tin nhắn chúc ngủ ngon, và nhớ rằng món quà Tết quý nhất năm nay chính là người đang gửi thiệp này."
+  },
+  {
+   "id": "v2-nguoi-yeu-vui-ve-3",
+   "nhom": "vo-chong-nguoi-yeu",
+   "danh_cho": "nguoi-yeu",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc người thương năm Đinh Mùi hiền như chú dê con, may mắn như bốc thăm trúng thưởng, và mỗi lần giận nhau thì làm lành nhanh hơn tốc độ mạng 5G nhé!"
+  },
+  {
+   "id": "v2-ban-be-am-ap-1",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "ban-be",
+   "giong": "am-ap",
+   "noi_dung": "Một năm nữa lại qua, cảm ơn bạn đã luôn ở đó mỗi khi mình cần. Năm mới chúc bạn khỏe mạnh, bình an, làm gì cũng suôn sẻ và luôn giữ được nụ cười thật tươi."
+  },
+  {
+   "id": "v2-ban-be-am-ap-2",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "ban-be",
+   "giong": "am-ap",
+   "noi_dung": "Chúc bạn của mình năm Đinh Mùi nhiều niềm vui, ít lo âu, công việc thuận lợi, gia đình êm ấm. Năm nay nhất định mình phải hẹn nhau cà phê nhiều hơn năm ngoái nhé."
+  },
+  {
+   "id": "v2-ban-be-am-ap-3",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "ban-be",
+   "giong": "am-ap",
+   "noi_dung": "Năm mới mong bạn có thật nhiều sức khỏe để theo đuổi những điều mình thích, có những người thương bên cạnh, và luôn biết rằng lúc nào cũng có mình ủng hộ bạn."
+  },
+  {
+   "id": "v2-ban-be-trang-trong-1",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "ban-be",
+   "giong": "trang-trong",
+   "noi_dung": "Nhân dịp xuân Đinh Mùi 2027, chúc bạn và gia đình an khang thịnh vượng, sức khỏe dồi dào, công việc thăng tiến, một năm mới thật nhiều thành công và hạnh phúc."
+  },
+  {
+   "id": "v2-ban-be-trang-trong-2",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "ban-be",
+   "giong": "trang-trong",
+   "noi_dung": "Chúc bạn năm mới vạn sự như ý, mọi dự định đều hanh thông, gặp nhiều quý nhân trên đường đi, và tình bạn của chúng ta vẫn bền chặt như bao năm qua."
+  },
+  {
+   "id": "v2-ban-be-trang-trong-3",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "ban-be",
+   "giong": "trang-trong",
+   "noi_dung": "Xuân mới đến, chúc bạn thân tâm an lạc, gia đạo bình yên, sự nghiệp vững vàng, sống một năm thật trọn vẹn với những điều mình đã chọn và mình yêu quý."
+  },
+  {
+   "id": "v2-ban-be-vui-ve-1",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "ban-be",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc bạn năm mới tiền vào như nước, tiền ra nhỏ giọt, ăn Tết không mập, ngủ dậy không muộn, và nhớ là đi đâu chơi thì phải rủ mình theo cùng đấy nhé!"
+  },
+  {
+   "id": "v2-ban-be-vui-ve-2",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "ban-be",
+   "giong": "vui-ve",
+   "noi_dung": "Năm Đinh Mùi chúc bạn sếp thương, đồng nghiệp quý, người yêu chiều, crush nhắn lại, và mỗi lần mở ví ra là thấy tiền tự sinh sôi nảy nở như mầm xuân."
+  },
+  {
+   "id": "v2-ban-be-vui-ve-3",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "ban-be",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc bạn năm mới may mắn đến mức đi đường nhặt được tiền, ăn gì cũng ngon, mặc gì cũng đẹp, và chuyện buồn năm cũ thì cho đi theo giao thừa luôn khỏi quay lại."
+  },
+  {
+   "id": "v2-anh-chi-em-am-ap-1",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "anh-chi-em",
+   "giong": "am-ap",
+   "noi_dung": "Anh (chị, em) ơi, năm mới chúc mình luôn khỏe mạnh, công việc thuận lợi, gia đình nhỏ êm ấm. Dù mỗi người một nơi, mình vẫn mãi là anh chị em một nhà, có gì cứ gọi nhau."
+  },
+  {
+   "id": "v2-anh-chi-em-am-ap-2",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "anh-chi-em",
+   "giong": "am-ap",
+   "noi_dung": "Chúc anh chị em nhà mình năm Đinh Mùi bình an, sum vầy, ai cũng khỏe, ai cũng vui. Mong năm nay cả nhà có thêm nhiều dịp tụ họp, ăn chung bữa cơm như hồi còn nhỏ."
+  },
+  {
+   "id": "v2-anh-chi-em-am-ap-3",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "anh-chi-em",
+   "giong": "am-ap",
+   "noi_dung": "Năm mới chúc anh (chị, em) bớt vất vả, đạt được điều mình mong, và luôn nhớ rằng phía sau lúc nào cũng có gia đình ủng hộ, không bao giờ phải một mình đâu."
+  },
+  {
+   "id": "v2-anh-chi-em-trang-trong-1",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "anh-chi-em",
+   "giong": "trang-trong",
+   "noi_dung": "Nhân dịp năm mới 2027, chúc anh (chị, em) và gia đình sức khỏe dồi dào, an khang thịnh vượng, công việc hanh thông, mọi điều tốt đẹp nhất sẽ đến trong năm mới."
+  },
+  {
+   "id": "v2-anh-chi-em-trang-trong-2",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "anh-chi-em",
+   "giong": "trang-trong",
+   "noi_dung": "Chúc anh chị em năm mới vạn sự như ý, gia đạo bình an, con cái ngoan ngoãn học giỏi, và tình thân của anh chị em mình ngày càng gắn bó, sẻ chia."
+  },
+  {
+   "id": "v2-anh-chi-em-trang-trong-3",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "anh-chi-em",
+   "giong": "trang-trong",
+   "noi_dung": "Xuân Đinh Mùi về, xin chúc anh (chị, em) thân tâm an lạc, sự nghiệp vững vàng, tài lộc dồi dào, gia đình nhỏ luôn tràn ngập tiếng cười và yêu thương."
+  },
+  {
+   "id": "v2-anh-chi-em-vui-ve-1",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "anh-chi-em",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc anh (chị, em) năm mới giàu to, nhớ lì xì cho em (anh, chị) phong bao dày hơn năm ngoái, và lần họp mặt tới thì đừng tranh hết phần bánh chưng nhé!"
+  },
+  {
+   "id": "v2-anh-chi-em-vui-ve-2",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "anh-chi-em",
+   "giong": "vui-ve",
+   "noi_dung": "Năm Đinh Mùi chúc anh chị em nhà mình ai cũng phát tài, ai cũng đẹp lên, cãi nhau ít đi, chia sẻ đồ ăn nhiều hơn, và nhóm chat gia đình lúc nào cũng rôm rả."
+  },
+  {
+   "id": "v2-anh-chi-em-vui-ve-3",
+   "nhom": "anh-chi-em-ban-be",
+   "danh_cho": "anh-chi-em",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc anh (chị, em) năm mới khỏe như trâu, nhanh như ngựa, hiền như dê, và may mắn như người trúng giải đặc biệt, nhưng nhớ chia phần cho người nhà trước nha!"
+  },
+  {
+   "id": "v2-sep-am-ap-1",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "sep",
+   "giong": "am-ap",
+   "noi_dung": "Năm mới em chúc anh (chị) nhiều sức khỏe, bớt căng thẳng, có thêm thời gian cho gia đình. Cảm ơn anh (chị) đã luôn chỉ bảo và tạo điều kiện cho cả đội trong năm qua."
+  },
+  {
+   "id": "v2-sep-am-ap-2",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "sep",
+   "giong": "am-ap",
+   "noi_dung": "Chúc anh (chị) năm Đinh Mùi bình an, vui vẻ, công việc thuận lợi, mọi kế hoạch đều đạt như mong muốn. Cả nhóm luôn sẵn sàng cùng anh (chị) đi tiếp chặng đường mới."
+  },
+  {
+   "id": "v2-sep-am-ap-3",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "sep",
+   "giong": "am-ap",
+   "noi_dung": "Cảm ơn anh (chị) đã tin tưởng và đồng hành cùng em suốt năm qua. Năm mới chúc anh (chị) và gia đình mạnh khỏe, hạnh phúc, đón thật nhiều tin vui."
+  },
+  {
+   "id": "v2-sep-trang-trong-1",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "sep",
+   "giong": "trang-trong",
+   "noi_dung": "Nhân dịp xuân Đinh Mùi 2027, em kính chúc anh (chị) và gia đình sức khỏe dồi dào, an khang thịnh vượng, sự nghiệp ngày càng thăng tiến, vạn sự hanh thông."
+  },
+  {
+   "id": "v2-sep-trang-trong-2",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "sep",
+   "giong": "trang-trong",
+   "noi_dung": "Kính chúc anh (chị) một năm mới thành công rực rỡ, mọi quyết định đều sáng suốt, công ty ngày càng phát triển, và đội ngũ luôn đoàn kết, gắn bó cùng nhau."
+  },
+  {
+   "id": "v2-sep-trang-trong-3",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "sep",
+   "giong": "trang-trong",
+   "noi_dung": "Xuân mới về, em xin gửi lời chúc anh (chị) thân tâm an lạc, gia đạo bình yên, mọi dự án đều thuận lợi, gặt hái được nhiều thành tựu trong năm 2027."
+  },
+  {
+   "id": "v2-sep-vui-ve-1",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "sep",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc sếp năm mới khỏe mạnh, vui tính, ký duyệt nhanh, họp ngắn gọn, và quan trọng nhất là thưởng Tết thì cứ mạnh tay như tinh thần năm mới nhé ạ!"
+  },
+  {
+   "id": "v2-sep-vui-ve-2",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "sep",
+   "giong": "vui-ve",
+   "noi_dung": "Năm Đinh Mùi em chúc sếp tài lộc đầy nhà, dự án nào cũng về đích sớm, khách hàng nào cũng dễ thương, và deadline thì nhẹ nhàng như gió xuân ạ."
+  },
+  {
+   "id": "v2-sep-vui-ve-3",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "sep",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc sếp năm mới hiền như dê, bền như trâu, nhanh như ngựa, ít nhắn tin lúc nửa đêm, và luôn tự hào vì có một đội ngũ chăm chỉ như chúng em ạ!"
+  },
+  {
+   "id": "v2-dong-nghiep-am-ap-1",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "dong-nghiep",
+   "giong": "am-ap",
+   "noi_dung": "Cảm ơn bạn đã luôn hỗ trợ mình trong công việc suốt năm qua. Năm mới chúc bạn khỏe mạnh, vui vẻ, công việc nhẹ nhàng hơn và có thêm thời gian cho bản thân."
+  },
+  {
+   "id": "v2-dong-nghiep-am-ap-2",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "dong-nghiep",
+   "giong": "am-ap",
+   "noi_dung": "Chúc đồng nghiệp thân yêu năm Đinh Mùi bình an, gia đình hạnh phúc, mọi việc đều thuận lợi. Năm nay mình lại cùng nhau làm việc thật vui và hiệu quả nhé."
+  },
+  {
+   "id": "v2-dong-nghiep-am-ap-3",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "dong-nghiep",
+   "giong": "am-ap",
+   "noi_dung": "Năm mới mong bạn luôn giữ được năng lượng tích cực, gặp nhiều cơ hội tốt, và mỗi ngày đi làm đều có lý do để cười. Rất vui vì được làm việc cùng bạn."
+  },
+  {
+   "id": "v2-dong-nghiep-trang-trong-1",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "dong-nghiep",
+   "giong": "trang-trong",
+   "noi_dung": "Nhân dịp năm mới 2027, chúc bạn và gia đình sức khỏe dồi dào, an khang thịnh vượng, công việc thăng tiến, gặt hái nhiều thành công trong năm Đinh Mùi."
+  },
+  {
+   "id": "v2-dong-nghiep-trang-trong-2",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "dong-nghiep",
+   "giong": "trang-trong",
+   "noi_dung": "Chúc bạn năm mới vạn sự như ý, mọi kế hoạch đều hanh thông, sự nghiệp vững vàng, và chúng ta tiếp tục là những người đồng đội tin cậy của nhau."
+  },
+  {
+   "id": "v2-dong-nghiep-trang-trong-3",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "dong-nghiep",
+   "giong": "trang-trong",
+   "noi_dung": "Xuân mới về, chúc bạn thân tâm an lạc, gia đạo bình yên, công việc thuận lợi, đạt được những mục tiêu đã đặt ra và đón nhận nhiều niềm vui mới."
+  },
+  {
+   "id": "v2-dong-nghiep-vui-ve-1",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "dong-nghiep",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc bạn năm mới lương tăng, việc giảm, họp ít, nghỉ phép nhiều, máy tính không treo, và mỗi lần đặt trà sữa chung thì luôn được khao miễn phí!"
+  },
+  {
+   "id": "v2-dong-nghiep-vui-ve-2",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "dong-nghiep",
+   "giong": "vui-ve",
+   "noi_dung": "Năm Đinh Mùi chúc đồng nghiệp làm đâu xong đó, sếp khen đều đều, khách duyệt ngay lần đầu, và cuối năm nhận thưởng dày đến mức phải chụp ảnh khoe."
+  },
+  {
+   "id": "v2-dong-nghiep-vui-ve-3",
+   "nhom": "sep-dong-nghiep",
+   "danh_cho": "dong-nghiep",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc bạn năm mới sáng đi làm không kẹt xe, trưa ăn trưa ngon, chiều tan làm đúng giờ, và deadline thì luôn có người đỡ giúp như mình đây nhé!"
+  },
+  {
+   "id": "v2-khach-hang-am-ap-1",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "khach-hang",
+   "giong": "am-ap",
+   "noi_dung": "Cảm ơn anh (chị) đã tin tưởng và đồng hành cùng chúng tôi trong năm qua. Năm mới kính chúc anh (chị) và gia đình mạnh khỏe, bình an, công việc thuận lợi."
+  },
+  {
+   "id": "v2-khach-hang-am-ap-2",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "khach-hang",
+   "giong": "am-ap",
+   "noi_dung": "Chúc anh (chị) năm Đinh Mùi nhiều niềm vui, kinh doanh phát đạt, gia đình hạnh phúc. Chúng tôi mong tiếp tục được phục vụ anh (chị) thật chu đáo trong năm mới."
+  },
+  {
+   "id": "v2-khach-hang-am-ap-3",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "khach-hang",
+   "giong": "am-ap",
+   "noi_dung": "Mỗi sự ủng hộ của anh (chị) là động lực lớn với chúng tôi. Năm mới chúc anh (chị) an khang, may mắn, và mọi dự định của anh (chị) đều thành công trọn vẹn."
+  },
+  {
+   "id": "v2-khach-hang-trang-trong-1",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "khach-hang",
+   "giong": "trang-trong",
+   "noi_dung": "Nhân dịp xuân Đinh Mùi 2027, chúng tôi trân trọng gửi lời chúc anh (chị) và gia đình sức khỏe, an khang thịnh vượng, vạn sự như ý, kinh doanh hưng thịnh."
+  },
+  {
+   "id": "v2-khach-hang-trang-trong-2",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "khach-hang",
+   "giong": "trang-trong",
+   "noi_dung": "Kính chúc quý khách một năm mới thành công, tài lộc dồi dào, mọi kế hoạch đều hanh thông. Chúng tôi trân trọng sự tin tưởng và mong tiếp tục hợp tác lâu dài."
+  },
+  {
+   "id": "v2-khach-hang-trang-trong-3",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "khach-hang",
+   "giong": "trang-trong",
+   "noi_dung": "Xuân mới về, xin kính chúc anh (chị) thân tâm an lạc, sự nghiệp vững vàng, gia đạo bình yên, và năm 2027 sẽ mang đến thật nhiều cơ hội mới tốt đẹp."
+  },
+  {
+   "id": "v2-khach-hang-vui-ve-1",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "khach-hang",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc anh (chị) năm mới mua may bán đắt, khách đến nườm nượp, đơn chốt liên tục, và mỗi lần ghé chỗ chúng tôi thì luôn nhận được ưu đãi thật hời nhé!"
+  },
+  {
+   "id": "v2-khach-hang-vui-ve-2",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "khach-hang",
+   "giong": "vui-ve",
+   "noi_dung": "Năm Đinh Mùi chúc anh (chị) làm ăn phát đạt, tiền vào như nước sông Đà, may mắn như rút thăm trúng thưởng, và luôn nhớ ghé thăm chúng tôi đầu năm nhé."
+  },
+  {
+   "id": "v2-khach-hang-vui-ve-3",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "khach-hang",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc anh (chị) năm mới hiền hòa như chú dê, sung túc như đồng cỏ xanh, và ví tiền lúc nào cũng đầy như mâm ngũ quả ngày Tết ạ!"
+  },
+  {
+   "id": "v2-doi-tac-am-ap-1",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "doi-tac",
+   "giong": "am-ap",
+   "noi_dung": "Cảm ơn quý đối tác đã cùng chúng tôi đi qua một năm nhiều thử thách. Năm mới chúc anh (chị) mạnh khỏe, bình an, và chúng ta tiếp tục hợp tác thật hiệu quả."
+  },
+  {
+   "id": "v2-doi-tac-am-ap-2",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "doi-tac",
+   "giong": "am-ap",
+   "noi_dung": "Chúc anh (chị) và đội ngũ năm Đinh Mùi nhiều niềm vui, công việc thuận lợi, mọi dự án chung đều đạt kết quả tốt. Rất mong được đồng hành lâu dài cùng nhau."
+  },
+  {
+   "id": "v2-doi-tac-am-ap-3",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "doi-tac",
+   "giong": "am-ap",
+   "noi_dung": "Năm mới mong mối quan hệ hợp tác của chúng ta ngày càng bền chặt, tin cậy. Kính chúc anh (chị) và gia đình an khang, hạnh phúc, đón nhiều tin vui."
+  },
+  {
+   "id": "v2-doi-tac-trang-trong-1",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "doi-tac",
+   "giong": "trang-trong",
+   "noi_dung": "Nhân dịp năm mới 2027, chúng tôi trân trọng kính chúc quý đối tác sức khỏe, thịnh vượng, kinh doanh ngày càng phát triển, hợp tác đôi bên cùng có lợi."
+  },
+  {
+   "id": "v2-doi-tac-trang-trong-2",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "doi-tac",
+   "giong": "trang-trong",
+   "noi_dung": "Kính chúc anh (chị) một năm Đinh Mùi vạn sự hanh thông, chiến lược thành công, doanh thu tăng trưởng vững vàng, và quan hệ hợp tác của chúng ta ngày càng sâu rộng."
+  },
+  {
+   "id": "v2-doi-tac-trang-trong-3",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "doi-tac",
+   "giong": "trang-trong",
+   "noi_dung": "Xuân mới về, xin gửi lời chúc quý đối tác an khang thịnh vượng, mọi kế hoạch đều thuận lợi, và năm 2027 là năm của những thành công chung đáng nhớ."
+  },
+  {
+   "id": "v2-doi-tac-vui-ve-1",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "doi-tac",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc đối tác năm mới hợp đồng ký nhanh, thanh toán đúng hạn, dự án về đích sớm, và mỗi cuộc họp chung đều kết thúc bằng tin vui cùng nụ cười."
+  },
+  {
+   "id": "v2-doi-tac-vui-ve-2",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "doi-tac",
+   "giong": "vui-ve",
+   "noi_dung": "Năm Đinh Mùi chúc anh (chị) làm ăn lên như diều gặp gió, đơn hàng nhiều như lá mùa xuân, và chúng ta cùng nhau mở thêm thật nhiều cơ hội mới nhé!"
+  },
+  {
+   "id": "v2-doi-tac-vui-ve-3",
+   "nhom": "khach-hang-doi-tac",
+   "danh_cho": "doi-tac",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc anh (chị) năm mới phát tài, phát lộc, phát cả ý tưởng hay, và mọi cuộc gọi đến từ chúng tôi đều mang theo tin vui thay vì lời nhắc deadline!"
+  },
+  {
+   "id": "v2-con-chau-nho-am-ap-1",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-nho",
+   "giong": "am-ap",
+   "noi_dung": "Chúc con (cháu) năm mới thật khỏe mạnh, ăn ngoan chóng lớn, học được thêm nhiều điều hay và luôn vui cười hồn nhiên. Bố mẹ (ông bà) thương con nhiều lắm."
+  },
+  {
+   "id": "v2-con-chau-nho-am-ap-2",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-nho",
+   "giong": "am-ap",
+   "noi_dung": "Năm mới chúc bé luôn khỏe, ít ốm vặt, ngủ ngon mỗi tối, chơi vui mỗi ngày, có thêm nhiều bạn mới và luôn là niềm vui lớn nhất của cả nhà mình."
+  },
+  {
+   "id": "v2-con-chau-nho-am-ap-3",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-nho",
+   "giong": "am-ap",
+   "noi_dung": "Chúc con năm Đinh Mùi ngoan ngoãn, lễ phép, chăm học, biết yêu thương mọi người và luôn giữ được trái tim trong sáng, tò mò về thế giới xung quanh."
+  },
+  {
+   "id": "v2-con-chau-nho-trang-trong-1",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-nho",
+   "giong": "trang-trong",
+   "noi_dung": "Nhân dịp năm mới 2027, chúc con (cháu) mạnh khỏe, học hành tiến bộ, ngoan ngoãn lễ phép, lớn lên thành người có ích và luôn được mọi người yêu quý."
+  },
+  {
+   "id": "v2-con-chau-nho-trang-trong-2",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-nho",
+   "giong": "trang-trong",
+   "noi_dung": "Chúc con (cháu) năm mới bình an, chăm chỉ, đạt nhiều thành tích trong học tập, biết vâng lời ông bà cha mẹ, và mỗi ngày đều trưởng thành thêm một chút."
+  },
+  {
+   "id": "v2-con-chau-nho-trang-trong-3",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-nho",
+   "giong": "trang-trong",
+   "noi_dung": "Xuân Đinh Mùi về, chúc con (cháu) hay ăn chóng lớn, học giỏi chăm ngoan, luôn vui vẻ và mang thật nhiều tiếng cười đến cho cả gia đình."
+  },
+  {
+   "id": "v2-con-chau-nho-vui-ve-1",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-nho",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc con (cháu) năm mới ăn nhiều mau lớn, cao vượt bố mẹ, được nhiều bao lì xì, nhưng nhớ là tiền lì xì thì mẹ giữ hộ cho, con nhé!"
+  },
+  {
+   "id": "v2-con-chau-nho-vui-ve-2",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-nho",
+   "giong": "vui-ve",
+   "noi_dung": "Năm Đinh Mùi chúc bé học giỏi như siêu nhân, ngoan như thiên thần, đánh răng không cần nhắc, và ngủ trưa đúng giờ để bố mẹ được nghỉ một chút xíu!"
+  },
+  {
+   "id": "v2-con-chau-nho-vui-ve-3",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-nho",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc cháu năm mới hiền như chú dê con, khỏe như chú trâu, nhanh như chú ngựa, và mỗi lần gặp ông bà là chạy ra ôm thật chặt, thơm thật kêu!"
+  },
+  {
+   "id": "v2-con-chau-lon-am-ap-1",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-lon",
+   "giong": "am-ap",
+   "noi_dung": "Con (cháu) giờ đã lớn, có cuộc sống riêng, nhưng bố mẹ (ông bà) vẫn luôn dõi theo. Năm mới chúc con khỏe mạnh, bình an, công việc thuận lợi và luôn nhớ đường về nhà."
+  },
+  {
+   "id": "v2-con-chau-lon-am-ap-2",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-lon",
+   "giong": "am-ap",
+   "noi_dung": "Chúc con năm Đinh Mùi bớt vất vả, đạt được những điều con đang theo đuổi, và dù đi đâu, làm gì cũng nhớ rằng gia đình luôn là chỗ dựa vững chắc của con."
+  },
+  {
+   "id": "v2-con-chau-lon-am-ap-3",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-lon",
+   "giong": "am-ap",
+   "noi_dung": "Năm mới bố mẹ chỉ mong con khỏe, ăn uống đầy đủ, ngủ đủ giấc, gặp được người tốt, và thỉnh thoảng gọi điện về kể chuyện cho cả nhà cùng vui."
+  },
+  {
+   "id": "v2-con-chau-lon-trang-trong-1",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-lon",
+   "giong": "trang-trong",
+   "noi_dung": "Nhân dịp xuân Đinh Mùi 2027, chúc con (cháu) sức khỏe dồi dào, sự nghiệp vững vàng, gia đình nhỏ hạnh phúc, và luôn giữ được sự tử tế, chính trực trong mọi việc."
+  },
+  {
+   "id": "v2-con-chau-lon-trang-trong-2",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-lon",
+   "giong": "trang-trong",
+   "noi_dung": "Chúc con (cháu) năm mới vạn sự như ý, công việc thăng tiến, mọi dự định đều hanh thông, và luôn là niềm tự hào của ông bà, cha mẹ cùng cả dòng họ."
+  },
+  {
+   "id": "v2-con-chau-lon-trang-trong-3",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-lon",
+   "giong": "trang-trong",
+   "noi_dung": "Xuân mới về, chúc con (cháu) thân tâm an lạc, tài lộc đủ đầy, sống một năm thật trọn vẹn và biết quý trọng những người thân yêu bên cạnh mình."
+  },
+  {
+   "id": "v2-con-chau-lon-vui-ve-1",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-lon",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc con năm mới lương cao, việc nhẹ, sếp hiền, và quan trọng nhất là năm nay dẫn người yêu về ra mắt để bố mẹ khỏi phải hỏi han mỗi dịp Tết nữa nhé!"
+  },
+  {
+   "id": "v2-con-chau-lon-vui-ve-2",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-lon",
+   "giong": "vui-ve",
+   "noi_dung": "Năm Đinh Mùi chúc con giàu lên, khỏe lên, đẹp lên, và nhớ năm nay đến lượt con lì xì cho bố mẹ rồi đấy, không được trốn đâu đấy!"
+  },
+  {
+   "id": "v2-con-chau-lon-vui-ve-3",
+   "nhom": "con-chau",
+   "danh_cho": "con-chau-lon",
+   "giong": "vui-ve",
+   "noi_dung": "Chúc cháu năm mới thành công rực rỡ, mua được nhà, đổi được xe, và mỗi lần về quê thì nhớ mang theo quà cho ông bà và cả mấy đứa em họ nữa nhé!"
+  }
+ ]
+}

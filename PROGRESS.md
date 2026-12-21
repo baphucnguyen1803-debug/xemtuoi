@@ -39,9 +39,14 @@
   - Trang kết quả: thanh "Làm thiệp Tết" cố định, nội dung chừa cao thanh + 16px, `scroll-margin-bottom` cho tiêu đề mục
   - Test trình duyệt mới `tests/review-ui-trinh-duyet.test.ts` (375×667, 360, 12 tuổi)
 
+- [x] Đợt sang trọng:
+  - Mở thiệp ~1,2s khi vào /gui-thiep sau "Xem thiệp" (bao lì xì → nắp mở → thiệp trượt và phóng to vào khung → pháo hoa ≤ 40 hạt); chạm để bỏ qua; chỉ chạy 1 lần cho mỗi thiệp (đổi khổ/màu nhấn không tính); giảm chuyển động thì không dựng
+  - Ánh nhũ vàng chạy chéo (CSS mask) chỉ trên khung xem trước, thẻ kem có vân giấy (SVG nhiễu 0.05), nút chính bóng mềm + nảy scale(0.98)
+  - Trang đầu: "Còn N ngày đến Tết Đinh Mùi" (giờ Việt Nam, mùng 1 Tết 6/2/2027; từ ngày đó: "Năm mới Đinh Mùi 2027")
+
 ## Test / build
 
-- `npm test`: **220/220 pass** (không chạy snapshot; có test Chrome 390×844 và 375×667 cho trang làm thiệp)
+- `npm test`: **243/243 pass** (không chạy snapshot; có test Chrome 390×844 và 375×667 cho trang làm thiệp)
 - `npm run test:snapshot`: chạy khi `THIEP_SNAPSHOT=1`; thiếu Chrome thì skip
 - `npm run build:pages`: OK — `dist/index.html` tiền tố `/xemtuoi/`, có `404.html` + `.nojekyll`
 - `vite build` + `check-data-mau`: OK
