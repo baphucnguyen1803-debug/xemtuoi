@@ -34,7 +34,7 @@
 
 ## Test / build
 
-- `npm test`: **183/183 pass** (không chạy snapshot; có test Chrome 390×844 và 375×667 cho trang làm thiệp)
+- `npm test`: **208/208 pass** (không chạy snapshot; có test Chrome 390×844 và 375×667 cho trang làm thiệp)
 - `npm run test:snapshot`: chạy khi `THIEP_SNAPSHOT=1`; thiếu Chrome thì skip
 - `npm run build:pages`: OK — `dist/index.html` tiền tố `/xemtuoi/`, có `404.html` + `.nojekyll`
 - `vite build` + `check-data-mau`: OK

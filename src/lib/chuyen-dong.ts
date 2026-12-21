@@ -8,7 +8,7 @@ export function giamChuyenDong(): boolean {
 /** true khi phần tử đã hiện trong màn hình (chỉ báo 1 lần). Không có IntersectionObserver → true ngay. */
 export function useDaThay<T extends Element>(): [RefObject<T | null>, boolean] {
   const ref = useRef<T | null>(null)
-  const [thay, setThay] = useState(() => typeof IntersectionObserver === 'undefined')
+  const [thay, setThay] = useState(() => typeof IntersectionObserver === 'undefined' || giamChuyenDong())
   useEffect(() => {
     const el = ref.current
     if (thay || !el) return
