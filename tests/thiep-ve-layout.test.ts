@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { giaoNhau, layoutThiepVe, trongSafe, type Rect } from '../src/thiep/thiep-ve-layout'
+import { LE_NGANG, giaoNhau, layoutThiepVe, trongSafe, type Rect } from '../src/thiep/thiep-ve-layout'
 import { MAU_THIEP_V1, type MauThiepId } from '../src/thiep/types'
 
 const TEN_40 = [...'Nguyễn Thị Mai Anh Hương Lan Quỳnh Dao thêm chữ'].slice(0, 40).join('')
@@ -98,4 +98,35 @@ describe('layout thiệp không chồng khối', () => {
     })
   }
   }
+
+  it('lề ngang an toàn: Đông Hồ, Gốm lam, Lụa thêu, Mai đào ngày Tết chừa ≥ 90px mỗi bên', () => {
+    for (const id of ['dong-ho', 'gom-lam', 'lua-theu', 'son-mai'] as const) {
+      expect(LE_NGANG[id], id).toBeGreaterThanOrEqual(90)
+    }
+  })
+
+  for (const mau of MAU_THIEP_V1.filter((m) => m.id !== 'cau-doi' && m.id !== 'tem-thu')) {
+    it(`${mau.id}: tên 40 ký tự + lời 180 ký tự + chữ ký 40 ký tự nằm trong lề ngang ${LE_NGANG[mau.id]}px`, () => {
+      const le = LE_NGANG[mau.id]
+      const layout = layoutThiepVe({ mau: mau.id, gui: TEN_40, tu: TEN_40, loiChuc: LOI_180 })
+      for (const id of ['gui', 'loi', 'ky']) {
+        const r = layout.rects.find((x) => x.id === id)!
+        expect(r.x, `${id} trái`).toBeGreaterThanOrEqual(le - 0.5)
+        expect(r.x + r.w, `${id} phải`).toBeLessThanOrEqual(1080 - le + 0.5)
+      }
+      for (const k of [layout.to, layout.wish, layout.from!]) {
+        expect(k.x).toBeGreaterThanOrEqual(le - 0.5)
+        expect(k.x + k.w).toBeLessThanOrEqual(1080 - le + 0.5)
+      }
+    })
+  }
+
+  it('tên 40 ký tự xuống dòng và giữ cỡ chữ ≥ 50% cỡ tên ngắn (mọi mẫu)', () => {
+    for (const m of MAU_THIEP_V1.filter((x) => x.id !== 'cau-doi' && x.id !== 'tem-thu')) {
+      const dai = layoutThiepVe({ mau: m.id, gui: TEN_40, tu: '', loiChuc: 'Chúc ông bà mạnh khỏe.' })
+      const ngan = layoutThiepVe({ mau: m.id, gui: 'Mẹ', tu: '', loiChuc: 'Chúc ông bà mạnh khỏe.' })
+      expect(dai.to.lines?.length, m.id).toBeGreaterThanOrEqual(2)
+      expect(dai.to.size, m.id).toBeGreaterThanOrEqual(ngan.to.size * 0.5)
+    }
+  })
 })

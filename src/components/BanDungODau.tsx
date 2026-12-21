@@ -7,6 +7,7 @@ import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { CON_GIAP_TEN, RIG_IDS, type RigId } from '../lib/rig'
 import { gocTrenVong } from '../lib/quan-he-mui'
 import { cauQuanHeVoiBan, tuoiTheoQuanHe, type KieuQuanHe } from '../lib/quan-he-dia-chi'
+import { giamChuyenDong } from '../lib/chuyen-dong'
 import { quanHeDoiThuong, type KieuHinh, type NhanDoiThuong } from '../lib/ban-va-nam-de'
 
 const SO_BUOC = 3
@@ -243,8 +244,22 @@ export function BanDungODau({ rigId }: { rigId: RigId }) {
   const [chon, setChon] = useState<RigId | null>(null)
   const [loc, setLoc] = useState<KieuQuanHe | null>(null)
   const cham = useRef<{ x: number; y: number } | null>(null)
+  const vongRef = useRef<HTMLDivElement>(null)
   const tenBan = CON_GIAP_TEN[rigId]
   const qh = quanHeDoiThuong(rigId)
+
+  /** Chạm chip mà vòng không nằm trọn trong màn hình thì cuộn mượt đưa vòng vào giữa (giảm chuyển động: cuộn tức thì). */
+  function duaVongVaoGiua() {
+    const el = vongRef.current
+    if (!el || typeof el.scrollIntoView !== 'function') return
+    const r = el.getBoundingClientRect()
+    if (r.top >= 0 && r.bottom <= window.innerHeight) return
+    el.scrollIntoView({ block: 'center', behavior: giamChuyenDong() ? 'auto' : 'smooth' })
+  }
+  function chamChip(kieu: KieuQuanHe) {
+    setLoc((cur) => (cur === kieu ? null : kieu))
+    duaVongVaoGiua()
+  }
 
   function tiep() {
     setBuoc((b) => Math.min(SO_BUOC - 1, b + 1))
@@ -272,6 +287,16 @@ export function BanDungODau({ rigId }: { rigId: RigId }) {
     return (
       <div className="bd">
         <h3 className="bd-tieu-de">Cả vòng 12 con giáp</h3>
+        <div ref={vongRef}>
+          <Vong
+            rigId={rigId}
+            noiBat={rigId}
+            chon={chon}
+            loc={loc}
+            onChon={setChon}
+            onNen={() => setLoc(null)}
+          />
+        </div>
         <p className="bd-chu">Chạm một nhóm để xem tuổi nào hợp hay xung với bạn.</p>
         <div className="bd-chip-hang" role="group" aria-label="Lọc theo quan hệ với tuổi của bạn">
           {CHIP_QUAN_HE.map((c) => (
@@ -280,7 +305,7 @@ export function BanDungODau({ rigId }: { rigId: RigId }) {
               type="button"
               className={`bd-chip bd-chip-${c.kieu}`}
               aria-pressed={loc === c.kieu}
-              onClick={() => setLoc((cur) => (cur === c.kieu ? null : c.kieu))}
+              onClick={() => chamChip(c.kieu)}
             >
               <span className="bd-chip-cham" aria-hidden="true" />
               <span>
@@ -290,14 +315,6 @@ export function BanDungODau({ rigId }: { rigId: RigId }) {
             </button>
           ))}
         </div>
-        <Vong
-          rigId={rigId}
-          noiBat={rigId}
-          chon={chon}
-          loc={loc}
-          onChon={setChon}
-          onNen={() => setLoc(null)}
-        />
         <div className="bd-the" aria-live="polite">
           {chon ? (
             <p className="bd-cau">{cauQuanHeVoiBan(rigId, chon)}</p>

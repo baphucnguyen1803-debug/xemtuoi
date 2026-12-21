@@ -1,5 +1,5 @@
 /** @vitest-environment jsdom */
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { MemoryRouter } from 'react-router-dom'
@@ -85,6 +85,77 @@ describe('Bạn đứng ở đâu: 3 bước', () => {
     for (const m of khoi.matchAll(/animation:[^;]*?(\d+)ms[^;]*?(?:(\d+)ms)?;/g)) {
       expect(Number(m[1])).toBeLessThanOrEqual(600)
     }
+  })
+})
+
+describe('Xem cả vòng: vòng ở trên, chip lọc bên dưới, cuộn vòng vào giữa', () => {
+  async function moVong() {
+    const h = await dung(<BanDungODau rigId="hoi" />)
+    await bam(h, 'Tiếp')
+    await bam(h, 'Tiếp')
+    await bam(h, 'Xem cả vòng')
+    return h
+  }
+  const chipHoiBan = (h: HTMLElement) =>
+    [...h.querySelectorAll<HTMLButtonElement>('.bd-chip')].find((b) => b.textContent?.includes('Hội bạn thân'))!
+
+  it('vòng ngay dưới tiêu đề, hàng chip nằm bên dưới vòng', async () => {
+    const h = await moVong()
+    const tieuDe = h.querySelector('.bd-tieu-de')!
+    const vong = h.querySelector('.bd-vong')!
+    const chip = h.querySelector('.bd-chip-hang')!
+    expect(tieuDe.compareDocumentPosition(vong) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(vong.compareDocumentPosition(chip) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    // không có đoạn nào chen giữa tiêu đề và vòng
+    expect(tieuDe.nextElementSibling?.contains(vong)).toBe(true)
+  })
+
+  function gia(rect: { top: number; bottom: number }, giam: boolean) {
+    const goi: Array<ScrollIntoViewOptions | undefined> = []
+    Element.prototype.scrollIntoView = function (o?: boolean | ScrollIntoViewOptions) {
+      goi.push(o as ScrollIntoViewOptions)
+    }
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
+      () => ({ ...rect, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0, toJSON() {} }) as DOMRect,
+    )
+    window.matchMedia = ((q: string) => ({
+      matches: giam && q.includes('prefers-reduced-motion'),
+      media: q,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+      onchange: null,
+      dispatchEvent: () => false,
+    })) as typeof window.matchMedia
+    return goi
+  }
+
+  it('chạm chip khi vòng nằm ngoài màn hình: cuộn mượt để vòng vào giữa', async () => {
+    const h = await moVong()
+    const goi = gia({ top: -120, bottom: 400 }, false)
+    await act(async () => {
+      chipHoiBan(h).click()
+    })
+    expect(goi).toEqual([{ block: 'center', behavior: 'smooth' }])
+    vi.restoreAllMocks()
+  })
+
+  it('giảm chuyển động: cuộn tức thì; vòng đã nằm trọn trong màn hình: không cuộn', async () => {
+    const h = await moVong()
+    const goi = gia({ top: -50, bottom: 300 }, true)
+    await act(async () => {
+      chipHoiBan(h).click()
+    })
+    expect(goi).toEqual([{ block: 'center', behavior: 'auto' }])
+    goi.length = 0
+    vi.restoreAllMocks()
+    const g2 = gia({ top: 20, bottom: Math.max(100, window.innerHeight - 20) }, false)
+    await act(async () => {
+      chipHoiBan(h).click()
+    })
+    expect(g2).toEqual([])
+    vi.restoreAllMocks()
   })
 })
 

@@ -92,6 +92,25 @@ const TITLE_STORY: Record<MauThiepId, number> = {
   'mai-nam-bo': 124,
 }
 
+/**
+ * Lề an toàn ngang (px, khổ 1080) của mỗi mẫu: Gửi…, lời chúc, chữ ký không vượt vào đây.
+ * Bốn mẫu có khung / hoạ tiết sát mép (Đông Hồ, Gốm lam, Lụa thêu, Sơn mài) chừa ≥ 90px mỗi bên.
+ */
+export const LE_NGANG: Record<MauThiepId, number> = {
+  'bao-li-xi': 40,
+  'cau-doi': 48,
+  'giao-thua': 48,
+  'kinh-lup': 48,
+  'tem-thu': 48,
+  'troi-xanh-mai-vang': 48,
+  'son-mai': 90,
+  'dong-ho': 90,
+  'hoi-an': 48,
+  'gom-lam': 90,
+  'lua-theu': 90,
+  'mai-nam-bo': 48,
+}
+
 const BAO_KHUNG = { left: 82, right: 940, top: 104, bottom: 1425, imgW: 1024, imgH: 1536 }
 const FOOT_H = 76
 const GIAP_MIN_STORY = 380
@@ -158,7 +177,11 @@ function catDongDai(line: string, maxW: number, fontPx: number, kind: FontKind, 
   return parts
 }
 
-/** Co tới min; nếu vẫn tràn thì xuống dòng. `giuMin` thì không co dưới min, từ dài bị cắt dòng. */
+/**
+ * Tên dài: xuống dòng TRƯỚC khi thu nhỏ nhiều. Chỉ co nhẹ (tới 70% cỡ gốc) để giữ một dòng; vẫn không
+ * vừa thì xuống dòng ở cỡ đó (tối đa 2 dòng), và chỉ co tiếp khi một từ quá rộng hoặc quá 2 dòng.
+ * `giuMin` thì không co dưới min, từ dài bị cắt dòng.
+ */
 function fitVaWrap(
   text: string,
   size: number,
@@ -168,18 +191,18 @@ function fitVaWrap(
   measure: MeasureVe,
   giuMin = false,
 ): { size: number; lines: string[] } {
-  let s = fit(text, size, min, maxW, kind, measure)
-  let lines = [text]
-  if (measure(text, s, kind) <= maxW) return { size: s, lines }
-  lines = wrap(text, maxW, s, kind, measure)
+  const sanNhe = Math.max(min, Math.round((size * 0.7) / 2) * 2)
+  let s = size
+  while (s > sanNhe && measure(text, s, kind) > maxW) s -= 2
+  if (measure(text, s, kind) <= maxW) return { size: s, lines: [text] }
+  let lines = wrap(text, maxW, s, kind, measure)
+  const vua = () => lines.every((line) => measure(line, s, kind) <= maxW)
   const day = giuMin ? min : 16
-  while (lines.some((line) => measure(line, s, kind) > maxW) && s > day) {
+  while ((lines.length > 2 || !vua()) && s > day) {
     s -= 2
     lines = wrap(text, maxW, s, kind, measure)
   }
-  if (giuMin && lines.some((line) => measure(line, s, kind) > maxW)) {
-    lines = lines.flatMap((line) => catDongDai(line, maxW, s, kind, measure))
-  }
+  if (giuMin && !vua()) lines = lines.flatMap((line) => catDongDai(line, maxW, s, kind, measure))
   return { size: s, lines }
 }
 
@@ -255,7 +278,7 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
   const ve2 = nfc(input.ve2 || 'Vạn Sự Như Ý')
 
   const frame = mau === 'bao-li-xi' ? khungBaoLiXi(w, h) : null
-  const inset = mau === 'bao-li-xi' ? 40 : 48
+  const inset = LE_NGANG[mau]
   const safeX = frame ? frame.x + inset : inset
   const safeR = frame ? frame.x + frame.w - inset : w - inset
   const safeW = safeR - safeX
@@ -488,8 +511,9 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
   // Vùng an toàn của cả thiệp: chân thiệp được phép nằm dưới khối chữ.
   const safeDay = frame ? frame.y + frame.h - 40 : h - 24
   const safeTren = frame ? frame.y + 24 : 24
-  const safeTrai = frame ? frame.x + 24 : 24
-  const safePhai = frame ? frame.x + frame.w - 24 : w - 24
+  const leMep = LE_NGANG[mau] > 48 ? LE_NGANG[mau] : 24
+  const safeTrai = frame ? frame.x + 24 : leMep
+  const safePhai = frame ? frame.x + frame.w - 24 : w - leMep
 
   const safe = rect('safe', safeTrai, safeTren, safePhai - safeTrai, safeDay - safeTren)
 

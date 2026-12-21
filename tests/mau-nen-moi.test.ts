@@ -19,7 +19,7 @@ const PHONG_CACH_MONG: Record<MauThiepId, string> = {
   'kinh-lup': 'hien-dai',
   'giao-thua': 'sang-trong',
   'tem-thu': 'hien-dai',
-  'son-mai': 'sang-trong',
+  'son-mai': 'truyen-thong',
   'dong-ho': 'truyen-thong',
   'hoi-an': 'sang-trong',
   'gom-lam': 'hien-dai',

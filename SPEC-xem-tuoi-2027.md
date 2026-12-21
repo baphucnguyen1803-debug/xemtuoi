@@ -173,7 +173,7 @@ Có **hai loại thiệp**:
 
 | Mẫu | Phong cách | Nền |
 |---|---|---|
-| Sơn mài | Sang trọng | Kem, cành mai vàng và lồng đèn đỏ ở góc trên, bao lì xì và đồng xu ở góc dưới |
+| Mai đào ngày Tết (id `son-mai`) | Truyền thống | Kem, cành mai vàng và lồng đèn đỏ ở góc trên, bao lì xì và đồng xu ở góc dưới |
 | Tranh Đông Hồ | Truyền thống | Giấy điệp, viền đen, hoa đào, mây và sen |
 | Đèn lồng Hội An | Sang trọng | Nền tối hoàng hôn, hàng đèn lồng, phố cổ Hội An (chữ vàng kem, có bảng đỡ chữ) |
 | Gốm lam | Hiện đại | Kem, hoa văn xanh lam trên gốm |

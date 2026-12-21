@@ -501,6 +501,7 @@ export function ManLamThiep() {
                 key={m.id}
                 type="button"
                 className="lt-o lt-o-mau"
+                title={m.ten}
                 aria-pressed={mau === m.id}
                 data-mau={m.id}
                 onClick={() => setMau(m.id)}
@@ -512,11 +513,9 @@ export function ManLamThiep() {
                       <Check size={18} strokeWidth={3} />
                     </span>
                   )}
-                </span>
-                <span className="lt-o-ten">
-                  {m.ten}
                   {m.moi && <span className="lt-moi">Mới</span>}
                 </span>
+                <span className="lt-o-ten">{m.ten}</span>
               </button>
             ))}
           </div>

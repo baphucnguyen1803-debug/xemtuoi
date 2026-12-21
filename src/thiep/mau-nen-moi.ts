@@ -1,5 +1,5 @@
 /**
- * Sáu mẫu nền mới (Sơn mài, Tranh Đông Hồ, Đèn lồng Hội An, Gốm lam, Lụa thêu, Mai vàng Nam Bộ).
+ * Sáu mẫu nền mới (Mai đào ngày Tết [id son-mai], Tranh Đông Hồ, Đèn lồng Hội An, Gốm lam, Lụa thêu, Mai vàng Nam Bộ).
  * Cùng bố cục với mẫu "Trời xanh mai vàng": tiêu đề 2 dòng → con giáp → Gửi… → lời chúc → chữ ký → chân thiệp.
  * Chỉ khác: ảnh nền (đã xử lý sẵn cho 2 khổ, xem scripts/gen-nen-moi.mjs), vùng an toàn phía trên,
  * màu chữ (đạt ≥ 4.5:1 với nền), lớp đỡ sau con giáp, và (nền tối) bảng đỡ chữ.

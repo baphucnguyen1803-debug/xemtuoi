@@ -59,7 +59,7 @@ export const MAU_THIEP_V1: Array<{
   { id: 'kinh-lup', ten: 'Kính lúp may mắn', sao: true, phong_cach: 'hien-dai', moi: false },
   { id: 'giao-thua', ten: 'Giao thừa', sao: true, phong_cach: 'sang-trong', moi: false },
   { id: 'tem-thu', ten: 'Tem thư', sao: true, phong_cach: 'hien-dai', moi: false },
-  { id: 'son-mai', ten: 'Sơn mài', sao: false, phong_cach: 'sang-trong', moi: true },
+  { id: 'son-mai', ten: 'Mai đào ngày Tết', sao: false, phong_cach: 'truyen-thong', moi: true },
   { id: 'dong-ho', ten: 'Tranh Đông Hồ', sao: false, phong_cach: 'truyen-thong', moi: true },
   { id: 'hoi-an', ten: 'Đèn lồng Hội An', sao: false, phong_cach: 'sang-trong', moi: true },
   { id: 'gom-lam', ten: 'Gốm lam', sao: false, phong_cach: 'hien-dai', moi: true },

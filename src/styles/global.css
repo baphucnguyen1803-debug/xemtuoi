@@ -369,7 +369,7 @@ a {
 }
 
 .lt-luoi-mau {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -377,17 +377,18 @@ a {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
-/* Ô chọn mẫu thiệp: dải trang trí phía trên của nền (3:1) + tên; 2 cột để 12 mẫu vừa một màn hình */
+/* Ô chọn mẫu thiệp: dải trang trí phía trên của nền (3:1) + tên 1 dòng; 3 cột để 12 mẫu vừa một màn hình */
 .lt-o-mau {
-  padding: 6px 6px 8px;
-  gap: 6px;
+  padding: 5px 5px 6px;
+  gap: 4px;
   min-height: 48px;
 }
 
 .lt-o-anh {
   position: relative;
   display: block;
-  width: min(100%, 120px);
+  width: 100%;
+  max-width: 120px;
   aspect-ratio: 3 / 1;
   border-radius: 8px;
   overflow: hidden;
@@ -401,28 +402,35 @@ a {
 }
 
 .lt-o-ten {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 4px 6px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   text-align: center;
 }
 
+/* Nhãn "Mới": tag nhỏ ở góc trên phải của thumbnail */
 .lt-moi {
-  padding: 0 8px;
-  border-radius: 8px;
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  padding: 0 6px;
+  border-radius: 6px;
   background: var(--orange);
   color: var(--navy);
   font-size: 16px;
   font-weight: 800;
-  line-height: 1.4;
+  line-height: 20px;
 }
 
+/* Dấu tick đang chọn ở góc trên trái, nhường góc phải cho nhãn "Mới" */
 .lt-o-mau .lt-dang-tick {
   position: absolute;
   top: 3px;
-  right: 3px;
+  left: 3px;
+  right: auto;
 }
 
 /* Bộ lọc phong cách: chữ trắng trên nền navy khi chọn, xuống dòng chứ không vuốt ngang */

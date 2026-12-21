@@ -80,7 +80,7 @@ const KIEM_LUOI = `async () => {
     const luoi = document.querySelector('#bang-' + id + ' [class^="lt-luoi"]')
     if (luoi.scrollWidth > luoi.clientWidth + 1) sai.push(ten + ': lưới cuộn ngang')
   }
-  await ghi('Mẫu', 'mau', 2, 6, 12)
+  await ghi('Mẫu', 'mau', 3, 4, 12)
   // Mỗi ô: dải trên 3:1 + tên bên dưới; ô đang chọn có tick; cả bảng Mẫu không cao hơn một màn hình
   document.querySelector('#tab-mau').click()
   await new Promise((r) => setTimeout(r, 80))
@@ -89,13 +89,21 @@ const KIEM_LUOI = `async () => {
     const ti = a.width / a.height
     if (Math.abs(ti - 3) > 0.05) sai.push('Mẫu ' + o.textContent.trim() + ': dải ' + Math.round(a.width) + 'x' + Math.round(a.height) + ' không phải 3:1')
     if (a.width > 130) sai.push('Mẫu ' + o.textContent.trim() + ': dải rộng ' + Math.round(a.width))
-    if (!o.querySelector('.lt-o-ten').textContent.trim()) sai.push('Mẫu thiếu tên')
+    const ten = o.querySelector('.lt-o-ten')
+    if (!ten.textContent.trim()) sai.push('Mẫu thiếu tên')
+    if (ten.getBoundingClientRect().height > 28) sai.push('Mẫu ' + ten.textContent + ': tên quá 1 dòng')
+    if (o.getAttribute('title') !== ten.textContent) sai.push('Mẫu ' + ten.textContent + ': thiếu title đầy đủ')
+    const moi = o.querySelector('.lt-moi')
+    if (moi) {
+      const m = moi.getBoundingClientRect()
+      if (m.right > a.right + 0.5 || m.top < a.top - 0.5 || m.right < a.right - 8) sai.push('Mẫu ' + ten.textContent + ': nhãn Mới không ở góc trên phải thumbnail')
+      if (m.bottom > a.bottom + 0.5) sai.push('Mẫu ' + ten.textContent + ': nhãn Mới tràn khỏi thumbnail')
+    }
   }
   if (document.querySelectorAll('#bang-mau .lt-o-mau[aria-pressed="true"] .lt-dang-tick').length !== 1) sai.push('Mẫu đang chọn thiếu tick')
   const caoMau = document.getElementById('bang-mau').getBoundingClientRect().height
-  // Điện thoại phổ thông (cao ≥ 800): vừa một màn hình; máy thấp (iPhone SE): không quá 1,2 màn hình
-  const gioiHan = window.innerHeight >= 800 ? window.innerHeight : window.innerHeight * 1.2
-  if (caoMau > gioiHan) sai.push('Tab Mẫu cao ' + Math.round(caoMau) + ' > ' + Math.round(gioiHan))
+  // 12 mẫu + hàng chip lọc cao không quá một màn hình
+  if (caoMau > window.innerHeight) sai.push('Tab Mẫu cao ' + Math.round(caoMau) + ' > màn hình ' + window.innerHeight)
   document.querySelector('#tab-mau').click()
   for (const b of document.querySelectorAll('#bang-mau .lt-loc-nut')) {
     const r = b.getBoundingClientRect()

@@ -63,6 +63,11 @@
   - Bỏ khổ Vuông 1080×1350: chỉ còn Dọc 1080×1920. Xoá nút Dọc/Vuông ở trang làm thiệp và trang gửi, trường `kho` khỏi bản nháp (bản nháp cũ có `kho = feed` vẫn đọc được, trường bị bỏ), nhánh feed trong layout/veThiep/MoThiep, 6 file `nen-*-feed.webp`, 24 ảnh snapshot feed, `cau-doi-layout.ts` (mã chết) và test của nó; `gen-nen-moi.mjs` chỉ ra 1080×1920. Xem trước cao 44vh ở màn ≥ 720px (trước 42vh); màn thấp giữ 30vh
   - Tab Mẫu: lưới 2 cột; mỗi ô là dải trên 3:1 của ảnh nền (rộng tối đa 120px) + tên bên dưới, nhãn "Mới" cạnh tên, tick + viền dày khi chọn; chip lọc phong cách giữ nguyên. `npm run gen:thiep-mau` cắt dải 360×120 thẳng từ `public/nen-thiep` (không cần Chrome); 12 mẫu cao 754px ở 390×844 (vừa một màn hình), 772px ở 375×667 (≈1,16 màn)
   - Trang gửi: trong Zalo/Facebook chỉ còn ảnh to, nút "Tải ảnh về" và dòng "Nếu không tải được: nhấn giữ ảnh → Lưu ảnh"; bỏ hướng dẫn "Mở bằng trình duyệt" (hình + chữ), bỏ nút Gửi thiệp và Sao chép link ở chế độ này
+- [x] Đợt D (B2) — sửa 4 điểm sau review c3607c0:
+  - Lề an toàn ngang theo mẫu (`LE_NGANG` trong `thiep-ve-layout.ts`): Đông Hồ, Gốm lam, Lụa thêu, Mai đào ngày Tết ≥ 90px mỗi bên. Gửi…, lời chúc, chữ ký nằm trong lề; tên dài co nhẹ (tối đa còn 70% cỡ gốc) rồi xuống dòng trước khi co tiếp. Test: tên 40 ký tự ở 10 mẫu có chữ (trừ Câu đối và Tem thư, bố cục riêng) không chạm lề
+  - Tab Mẫu: lưới 3 cột; "Mới" là tag nhỏ ở góc trên phải thumbnail; tên 1 dòng, cắt bằng dấu ba chấm, `title` đầy đủ; 12 mẫu + chip lọc ≤ 1 màn hình 390×844 và 375×667
+  - Xem cả vòng: vòng ngay dưới tiêu đề, chip lọc bên dưới vòng; chạm chip khi vòng không nằm trọn trong màn hình thì cuộn mượt đưa vòng vào giữa (giảm chuyển động: cuộn tức thì)
+  - Mẫu `son-mai` đổi tên hiển thị thành "Mai đào ngày Tết", phong cách Truyền thống (id giữ nguyên)
 - [x] Đợt sang trọng:
   - Mở thiệp ~1,2s khi vào /gui-thiep sau "Xem thiệp" (bao lì xì → nắp mở → thiệp trượt và phóng to vào khung → pháo hoa ≤ 40 hạt); chạm để bỏ qua; chỉ chạy 1 lần cho mỗi thiệp (đổi khổ/màu nhấn không tính); giảm chuyển động thì không dựng
   - Ánh nhũ vàng chạy chéo (CSS mask) chỉ trên khung xem trước, thẻ kem có vân giấy (SVG nhiễu 0.05), nút chính bóng mềm + nảy scale(0.98)
