@@ -71,6 +71,12 @@
 - [x] Đợt D (C) — 2 điểm UI trang kết quả / Xem thêm:
   - "Cách tính" thành nút phụ `.nut-cach-tinh` (nền trắng, viền teal 1,5px, bo như nút Xem thêm, icon máy tính + chữ đậm navy + mũi tên ›, cao ≥ 48px, full rộng, cách nút "Xem thêm về tuổi của bạn" 8px, có trạng thái nhấn và focus ring); dòng "Nội dung tổng hợp…" xuống dưới nút
   - Xem cả vòng, chip "Thái Tuế 2027": tuổi người xem chỉ sáng khi thuộc danh sách phạm (Mùi, Sửu, Tý, Tuất); không phạm thì icon mờ như các tuổi khác, chỉ giữ nhãn "Bạn", kèm dòng dưới vòng ("Tuổi Thân không phạm Thái Tuế 2027." / "Tuổi Sửu xung Thái Tuế 2027."). Tam hợp, nhị hợp, xung, hại vẫn lấy tuổi người xem làm tâm. Thìn (chỉ VTC News ghi) không sáng, dòng dưới ghi rõ nguồn
+- [x] Đợt E, phần 1 — chân thiệp chỉ còn logo + "Theo dõi Lều báo Happy" (bỏ dòng link); dựng lại 3 thiệp mẫu trang đầu và snapshot
+- [x] Đợt E, phần 2 — Ảnh hồ sơ tuổi 2027:
+  - `src/anh-tuoi/veAnhTuoi.ts` + `du-lieu-anh-tuoi.ts` (chép từ `xemtuoi-assets/anh-tuoi`, đối chiếu `mau-tham-chieu.jpg`: khớp bố cục)
+  - Trang `/anh-tuoi` nhận cùng tham số với `/ket-qua` (đọc chung bằng `docThamSoKetQua`); tham số sai → LinkKetQuaSai. Ô "Tên của bạn" ≤ 30 ký tự, trống thì ghi "Bạn", vẽ lại sau khi ngừng gõ 300ms; tên chỉ ở state, không lên URL/storage/analytics
+  - Nút chính "Tải ảnh về" (`ho-so-tuoi-2027.jpg`); logic tải/chia sẻ tách thành hook `useTaiAnhVe` dùng chung với trang Gửi thiệp; dưới nút có "Làm thiệp Tết" và "Follow fanpage Lều báo Happy"
+  - Trang kết quả: thanh dính đáy có "Tải ảnh tuổi của tôi" (chính) + "Làm thiệp Tết" (phụ)
 - [x] Đợt sang trọng:
   - Mở thiệp ~1,2s khi vào /gui-thiep sau "Xem thiệp" (bao lì xì → nắp mở → thiệp trượt và phóng to vào khung → pháo hoa ≤ 40 hạt); chạm để bỏ qua; chỉ chạy 1 lần cho mỗi thiệp (đổi khổ/màu nhấn không tính); giảm chuyển động thì không dựng
   - Ánh nhũ vàng chạy chéo (CSS mask) chỉ trên khung xem trước, thẻ kem có vân giấy (SVG nhiễu 0.05), nút chính bóng mềm + nảy scale(0.98)

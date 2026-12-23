@@ -61,7 +61,7 @@ describe('điều hướng 5–9', () => {
     expect(header).toContain("pathname === '/'")
   })
 
-  it('mục 9: kết quả có sticky Làm thiệp Tết, không nút trùng cuối trang', () => {
+  it('mục 9: kết quả có sticky Tải ảnh tuổi + Làm thiệp Tết, không nút trùng cuối trang', () => {
     const kq = readFileSync(path.resolve('src/screens/ManKetQua.tsx'), 'utf8')
     expect(kq).toContain('sticky-cta')
     expect(kq).toContain('Làm thiệp Tết')

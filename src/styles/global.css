@@ -94,6 +94,18 @@ body {
   box-shadow: 0 -4px 12px rgba(31, 58, 104, 0.12);
 }
 
+/* Ảnh hồ sơ tuổi xem trước: cao vừa phải để nút Tải ảnh về hiện ngay dưới */
+.anh-tuoi-khung {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: min(52vh, 520px);
+}
+
+.anh-tuoi-khung .nhu {
+  height: 100%;
+}
+
 /* Nội dung chừa chỗ cho thanh dính đáy (cao đo bằng JS) + 16px */
 .page-with-sticky {
   padding-bottom: calc(var(--cta-bar, 88px) + 16px);

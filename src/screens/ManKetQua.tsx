@@ -1,13 +1,8 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { Pencil } from 'lucide-react'
-import {
-  canChiNam,
-  lunarYearFromBirth,
-  rigIdFromLunarYear,
-  tenConGiap,
-  tuoiMu,
-} from '../lib/amlich'
-import { saoChieuMenh, type GioiTinh } from '../lib/sao-chieu-menh'
+import { canChiNam, rigIdFromLunarYear, tenConGiap, tuoiMu } from '../lib/amlich'
+import { docThamSoKetQua } from '../lib/tham-so-ket-qua'
+import { saoChieuMenh } from '../lib/sao-chieu-menh'
 import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { danhGiaTamTai } from '../lib/tam-tai'
 import { mauHopTheoNamAm } from '../lib/menh-mau'
@@ -23,28 +18,17 @@ import { ThanhDinhDay } from '../components/ThanhDinhDay'
 const DISCLAIMER =
   'Nội dung theo quan niệm dân gian, chỉ nhằm mục đích tham khảo thông tin, không phải lời khuyên.'
 
-function parseGioi(raw: string | null): GioiTinh | null {
-  if (raw === 'nam' || raw === 'nu') return raw
-  return null
-}
-
 /** M2 lớp 1 — pattern: result summary (page-patterns). */
 export function ManKetQua() {
   const [params] = useSearchParams()
-  const nam = Number(params.get('nam'))
-  const gioi = parseGioi(params.get('gioi'))
-  const truocTet = params.get('truocTet')
-  const thang3 = params.get('thang3') === '1'
   const khongNho = params.get('khongNho') === '1'
+  const tham = docThamSoKetQua(params)
 
-  if (!gioi || !Number.isInteger(nam) || nam < 1930 || nam > 2026) {
+  if (!tham) {
     return <LinkKetQuaSai />
   }
 
-  const lunarYear = lunarYearFromBirth({
-    solarYear: nam,
-    beforeTet: thang3 || khongNho ? false : truocTet === '1',
-  })
+  const { nam, gioi, namAm: lunarYear } = tham
   const rigId = rigIdFromLunarYear(lunarYear)
   const { canChi } = canChiNam(lunarYear)
   const tMu = tuoiMu(lunarYear, 2027)
@@ -148,7 +132,18 @@ export function ManKetQua() {
       <DongNguonTongHop search={params.toString()} />
 
       <ThanhDinhDay className="sticky-cta">
-        <Link className="btn-primary" to="/lam-thiep" style={{ textDecoration: 'none', marginTop: 0 }}>
+        <Link
+          className="btn-primary"
+          to={`/anh-tuoi?${params.toString()}`}
+          style={{ textDecoration: 'none', marginTop: 0 }}
+        >
+          Tải ảnh tuổi của tôi
+        </Link>
+        <Link
+          className="btn-secondary"
+          to="/lam-thiep"
+          style={{ width: '100%', marginTop: 8, display: 'flex' }}
+        >
           Làm thiệp Tết
         </Link>
       </ThanhDinhDay>

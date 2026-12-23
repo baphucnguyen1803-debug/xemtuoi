@@ -56,10 +56,17 @@ describe('A1. Trang kết quả: ít nút, rõ thứ bậc', () => {
     )
   }
 
-  it('đúng 1 nút chính (Làm thiệp Tết) và 1 nút phụ (Xem thêm về tuổi của bạn)', async () => {
+  it('thanh dính đáy: nút chính Tải ảnh tuổi của tôi + nút phụ Làm thiệp Tết; cuối trang còn nút phụ Xem thêm', async () => {
     const h = await ketQua()
-    expect([...h.querySelectorAll('.btn-primary')].map((b) => b.textContent)).toEqual(['Làm thiệp Tết'])
-    expect([...h.querySelectorAll('.btn-secondary')].map((b) => b.textContent)).toEqual([
+    expect([...h.querySelectorAll('.btn-primary')].map((b) => b.textContent)).toEqual(['Tải ảnh tuổi của tôi'])
+    const bar = h.querySelector('.sticky-cta')!
+    expect([...bar.querySelectorAll('a')].map((b) => b.textContent)).toEqual([
+      'Tải ảnh tuổi của tôi',
+      'Làm thiệp Tết',
+    ])
+    expect(bar.querySelector('.btn-primary')?.getAttribute('href')).toBe('/anh-tuoi?nam=1995&gioi=nam&truocTet=0')
+    expect([...h.querySelectorAll('.btn-secondary')].map((b) => b.textContent).sort()).toEqual([
+      'Làm thiệp Tết',
       'Xem thêm về tuổi của bạn',
     ])
   })

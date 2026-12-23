@@ -2,15 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { LIEN_KET, laUrlHttps } from '../config/lien-ket'
 import { cauChucData } from '../lib/cau-chuc'
-import {
-  isAbortError,
-  isInAppBrowser,
-  isIosSafari,
-  isNotAllowedError,
-  textChiaSeHienThi,
-  textChiaSeThiep,
-  urlChiaSeThiep,
-} from '../lib/chia-se'
+import { textChiaSeHienThi, textChiaSeThiep, urlChiaSeThiep } from '../lib/chia-se'
+import { useTaiAnhVe } from '../lib/use-tai-anh-ve'
 import { canvasToJpegBlob, canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
 import { guiTrenThiep, loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
 import { MoThiep } from '../components/MoThiep'
@@ -31,16 +24,10 @@ function loiTuViet(loi: string): boolean {
 export function ManGuiThiep() {
   const navigate = useNavigate()
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const fileRef = useRef<File | null>(null)
-  const blobUrlRef = useRef<string | null>(null)
-  const taiRef = useRef<HTMLAnchorElement>(null)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [sanSang, setSanSang] = useState(false)
-  const [loi, setLoi] = useState('')
-  const [toast, setToast] = useState('')
-  const [huongDanLuu, setHuongDanLuu] = useState(false)
-  const inApp = isInAppBrowser()
-  const iosSafari = isIosSafari()
+  const { taiRef, loi, setLoi, toast, setToast, huongDanLuu, inApp, iosSafari, datAnh, chiaSe, taiAnhVe } =
+    useTaiAnhVe({ tenFile: TEN_FILE, tieuDe: 'Thiệp Tết Đinh Mùi 2027', vanBan: textChiaSeThiep() })
   const [draft] = useState(() => loadThiepDraft())
   // Hiệu ứng mở thiệp: quyết định một lần lúc vào trang (không đọc lại khi đổi khổ/màu).
   const [dangMo, setDangMo] = useState(() => nenMoThiep(loadThiepDraft()))
@@ -57,7 +44,7 @@ export function ManGuiThiep() {
     if (!canvas || !draft) return
     let cancelled = false
     let objectUrl: string | null = null
-    fileRef.current = null
+    datAnh(null, null)
     setSanSang(false)
     ;(async () => {
       try {
@@ -75,10 +62,8 @@ export function ManGuiThiep() {
         if (cancelled) return
         try {
           const blob = await canvasToJpegBlob(canvas, 0.9)
-          const file = new File([blob], TEN_FILE, { type: 'image/jpeg' })
           objectUrl = URL.createObjectURL(blob)
-          fileRef.current = file
-          blobUrlRef.current = objectUrl
+          datAnh(blob, objectUrl)
           setPreviewUrl(objectUrl)
           setSanSang(true)
         } catch {
@@ -91,83 +76,10 @@ export function ManGuiThiep() {
     })()
     return () => {
       cancelled = true
-      fileRef.current = null
-      blobUrlRef.current = null
+      datAnh(null, null)
       if (objectUrl) URL.revokeObjectURL(objectUrl)
     }
-  }, [draft])
-
-  useEffect(() => {
-    if (!toast) return
-    const t = window.setTimeout(() => setToast(''), 2800)
-    return () => window.clearTimeout(t)
-  }, [toast])
-
-  function taiFileSan() {
-    const a = taiRef.current
-    const url = blobUrlRef.current
-    if (!a || !url) return
-    a.href = url
-    a.download = TEN_FILE
-    a.click()
-  }
-
-  function taiKhiKhongShareDuoc() {
-    taiFileSan()
-    setToast('Đã tải ảnh, gửi qua Zalo/Messenger nhé')
-  }
-
-  function baoKhongShareDuoc(e: unknown) {
-    if (isAbortError(e)) return
-    if (isNotAllowedError(e)) {
-      setHuongDanLuu(true)
-      setLoi('Nhấn giữ ảnh → Lưu ảnh')
-      return
-    }
-    // Không hiện message gốc của trình duyệt (thường tiếng Anh).
-    taiKhiKhongShareDuoc()
-  }
-
-  function coTheShareFile(file: File): boolean {
-    return typeof navigator.share === 'function' && navigator.canShare?.({ files: [file] }) === true
-  }
-
-  /** Gửi thiệp: navigator.share là lệnh async đầu tiên khi máy share được file. */
-  function chiaSe() {
-    const file = fileRef.current
-    if (!file) return
-    if (!coTheShareFile(file)) {
-      taiKhiKhongShareDuoc()
-      return
-    }
-    const dangShare = navigator.share({
-      files: [file],
-      title: 'Thiệp Tết Đinh Mùi 2027',
-      text: textChiaSeThiep(),
-    })
-    void dangShare.catch(baoKhongShareDuoc)
-  }
-
-  /** Tải ảnh: Android/desktop tải file; chỉ iPhone/iPad Safari mở share sheet. */
-  function taiAnhVe() {
-    const file = fileRef.current
-    if (!file) return
-    if (iosSafari && coTheShareFile(file)) {
-      const dangShare = navigator.share({
-        files: [file],
-        title: 'Thiệp Tết Đinh Mùi 2027',
-        text: textChiaSeThiep(),
-      })
-      void dangShare.catch(baoKhongShareDuoc)
-      return
-    }
-    if (iosSafari) {
-      setHuongDanLuu(true)
-      setLoi('Nhấn giữ ảnh → Lưu ảnh')
-      return
-    }
-    taiFileSan()
-  }
+  }, [draft, datAnh])
 
   async function saoChepLink() {
     try {
