@@ -97,49 +97,139 @@ describe.skipIf(!CHROME)('Đợt E, phần 4 (trình duyệt): dễ dùng hơn',
     }
   }, 60000)
 
+  /** Số đo trước khi sửa (9c949d3): ảnh xem trước và chiều cao vùng dính trên cùng. */
+  const CU = {
+    '360x640': { rong: 77, cao: 138, dinh: 304 },
+    '375x667': { rong: 81, cao: 144, dinh: 310 },
+    '390x844': { rong: 162, cao: 288, dinh: 454 },
+  } as const
+
+  async function vaoLamThiep(w: number, h: number) {
+    await page.setViewport({ width: w, height: h, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
+    await page.goto(`${origin}/`, { waitUntil: 'networkidle0', timeout: 60000 })
+    await page.evaluate(() => sessionStorage.clear())
+    await page.goto(`${origin}/lam-thiep`, { waitUntil: 'networkidle0', timeout: 60000 })
+    await page.waitForSelector('[data-vung="xem-truoc"] img', { timeout: 20000 })
+    await doi(300)
+  }
+
   for (const [w, h] of [
-    [360, 740],
+    [360, 640],
     [375, 667],
     [390, 844],
   ] as const) {
-    it(`làm thiệp ${w}×${h}: Gửi / Từ ngay dưới ảnh xem trước, nhìn thấy được, ô ≥ 48px, không tràn ngang`, async () => {
-      await page.setViewport({ width: w, height: h, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
-      await page.goto(`${origin}/`, { waitUntil: 'networkidle0', timeout: 60000 })
-      await page.evaluate(() => sessionStorage.clear())
-      await page.goto(`${origin}/lam-thiep`, { waitUntil: 'networkidle0', timeout: 60000 })
-      await page.waitForSelector('[data-vung="xem-truoc"] img', { timeout: 20000 })
+    it(`làm thiệp ${w}×${h}: ảnh bên trái (~40–55% bề ngang), Gửi / Từ chồng nhau bên phải, ảnh to hơn và vùng dính không cao hơn trước`, async () => {
+      await vaoLamThiep(w, h)
       const k = (await page.evaluate(`(() => {
         const r = (s) => document.querySelector(s).getBoundingClientRect()
-        const xt = r('[data-vung="xem-truoc"]'), hang = r('[data-vung="ten-nguoi"]'), tabs = r('.lt-tabs'), gui = r('#gui'), tu = r('#tu')
+        const xt = r('[data-vung="xem-truoc"]'), anh = r('[data-vung="xem-truoc"] img'), hang = r('[data-vung="ten-nguoi"]')
+        const gui = r('#gui'), tu = r('#tu'), dinh = r('.lt-dinh'), tabs = r('.lt-tabs')
+        const nhanGui = r('label[for="gui"]'), nhanTu = r('label[for="tu"]')
         const bar = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Xem thiệp').parentElement.getBoundingClientRect()
-        const nhanGui = r('label[for="gui"]')
+        const hangDinh = r('.lt-hang-dinh')
+        const dong = [...document.querySelectorAll('.lt-tab')].map((t) => { const g = document.createRange(); g.selectNodeContents(t); return g.getClientRects().length })
         return {
-          duoiAnh: hang.top - xt.bottom,
-          truocTab: tabs.top - hang.bottom,
-          caoO: [Math.round(gui.height), Math.round(tu.height)],
-          cungHang: Math.round(gui.top) === Math.round(tu.top),
-          trongMan: gui.left >= 0 && tu.right <= window.innerWidth,
-          khongDe: gui.right <= tu.left,
-          nhanTrenO: nhanGui.bottom <= gui.top + 1,
-          dinhBottom: tabs.bottom,
-          barTop: bar.top,
+          anh: [anh.width, anh.height],
+          tiLe: xt.width / hangDinh.width,
+          ben: hang.left >= xt.right - 0.5,
+          chong: tu.top >= gui.bottom && Math.abs(tu.left - gui.left) < 1 && Math.abs(tu.width - gui.width) < 1,
+          nhanTrenO: nhanGui.bottom <= gui.top + 1 && nhanTu.bottom <= tu.top + 1,
+          caoO: [gui.height, tu.height],
+          rongO: gui.width,
+          trongMan: gui.left >= 0 && gui.right <= window.innerWidth,
+          dinh: dinh.height,
+          conLai: bar.top - dinh.bottom,
           vh: window.innerHeight,
           ngang: document.documentElement.scrollWidth > window.innerWidth,
-          cuonDuoc: document.documentElement.scrollHeight,
           tab: [...document.querySelectorAll('.lt-tabs [role="tab"]')].map((t) => t.textContent.trim()),
+          tabRong: tabs.width,
+          cotTab: getComputedStyle(document.querySelector('.lt-tabs')).gridTemplateColumns.split(' ').length,
+          dong,
+          taoTab: [...document.querySelectorAll('.lt-tab')].map((t) => t.getBoundingClientRect().width),
         }
       })()`)) as Record<string, any>
-      expect(k.duoiAnh).toBeGreaterThanOrEqual(0)
-      expect(k.duoiAnh).toBeLessThanOrEqual(16)
-      expect(k.truocTab).toBeGreaterThanOrEqual(0)
+      const cu = CU[`${w}x${h}` as keyof typeof CU]
+      expect(k.anh[0], 'ảnh rộng hơn trước').toBeGreaterThan(cu.rong)
+      expect(k.anh[1], 'ảnh cao hơn trước').toBeGreaterThan(cu.cao)
+      expect(k.dinh, 'vùng dính không cao hơn trước').toBeLessThanOrEqual(cu.dinh)
+      expect(k.tiLe).toBeGreaterThan(0.38)
+      expect(k.tiLe).toBeLessThan(0.55)
+      expect(k.ben && k.chong && k.nhanTrenO && k.trongMan).toBe(true)
       for (const c of k.caoO) expect(c).toBeGreaterThanOrEqual(48)
-      expect(k.cungHang && k.trongMan && k.khongDe && k.nhanTrenO).toBe(true)
+      expect(k.rongO).toBeGreaterThanOrEqual(130)
       expect(k.ngang).toBe(false)
       expect(k.tab).toEqual(['Mẫu', 'Con giáp', 'Màu', 'Lời chúc'])
-      // vùng dính trên + thanh dưới còn chừa ít nhất 25% màn hình cho lựa chọn
-      expect(k.barTop - k.dinhBottom).toBeGreaterThanOrEqual(k.vh * 0.25)
+      expect(k.cotTab).toBe(4)
+      expect(new Set(k.taoTab.map((x: number) => Math.round(x))).size).toBe(1)
+      // chữ trong tab nằm trên 1 dòng khi đủ chỗ (từ 375px)
+      if (w >= 375) expect(k.dong).toEqual([1, 1, 1, 1])
+      // vẫn chừa ≥ 25% màn hình cho lựa chọn
+      expect(k.conLai).toBeGreaterThanOrEqual(k.vh * 0.25)
     }, 60000)
   }
+
+  it('nhắc điền ô Gửi: ảnh xem trước giữ nguyên kích thước, không thu nhỏ', async () => {
+    for (const [w, h] of [
+      [360, 640],
+      [390, 844],
+    ] as const) {
+      await vaoLamThiep(w, h)
+      const do_ = () =>
+        page.evaluate(() => {
+          const r = document.querySelector('[data-vung="xem-truoc"] img')!.getBoundingClientRect()
+          const k = document.querySelector('[data-vung="xem-truoc"]')!.getBoundingClientRect()
+          return [r.width, r.height, k.width, k.height]
+        })
+      const truoc = await do_()
+      await page.evaluate(() => {
+        ;[...document.querySelectorAll('button')].find((b) => b.textContent!.trim() === 'Xem thiệp')!.click()
+      })
+      await doi(700)
+      expect(await page.evaluate(() => !!document.querySelector('.lt-nhac')), `${w}`).toBe(true)
+      expect(await page.evaluate(() => document.activeElement?.id)).toBe('gui')
+      const sau = await do_()
+      for (let i = 0; i < 4; i++)
+        expect(Math.abs(sau[i] - truoc[i]), `${w}×${h} số đo ${i}`).toBeLessThanOrEqual(0.5)
+      // gõ vào ô Gửi cũng không thu nhỏ
+      await page.keyboard.type('Bà')
+      await doi(500)
+      const goTen = await do_()
+      for (let i = 0; i < 4; i++) expect(Math.abs(goTen[i] - truoc[i])).toBeLessThanOrEqual(0.5)
+      expect(await page.evaluate(() => !!document.querySelector('.lt-nhac'))).toBe(false)
+    }
+  }, 90000)
+
+  it('trang không có nút Quay lại: thẻ nằm dưới logo góc phải ở 360px và 390px', async () => {
+    for (const w of [360, 390]) {
+      await page.setViewport({ width: w, height: 800, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
+      for (const duong of ['/ket-qua?nam=abc&gioi=nam', '/khong-co-trang-nay', '/gui-thiep']) {
+        await page.goto(`${origin}/`, { waitUntil: 'networkidle0', timeout: 60000 })
+        await page.evaluate(() => sessionStorage.clear())
+        await page.goto(`${origin}${duong}`, { waitUntil: 'networkidle0', timeout: 60000 })
+        const k = (await page.evaluate(`(() => {
+          const logo = document.querySelector('.header-logo').getBoundingClientRect()
+          const the = document.querySelector('main.card').getBoundingClientRect()
+          const tieuDe = document.querySelector('main.card h1, main.card p').getBoundingClientRect()
+          return { logoDay: logo.bottom, theTren: the.top, chuTren: tieuDe.top, ngang: document.documentElement.scrollWidth > window.innerWidth,
+            h1: document.querySelector('main.card h1')?.textContent ?? '', nut: [...document.querySelectorAll('main.card a')].map((a) => a.textContent) }
+        })()`)) as {
+          logoDay: number
+          theTren: number
+          chuTren: number
+          ngang: boolean
+          h1: string
+          nut: string[]
+        }
+        expect(k.theTren, `${w} ${duong}`).toBeGreaterThanOrEqual(k.logoDay + 8)
+        expect(k.chuTren).toBeGreaterThan(k.logoDay)
+        expect(k.ngang).toBe(false)
+        if (duong === '/khong-co-trang-nay') {
+          expect(k.h1).toBe('Không tìm thấy trang này')
+          expect(k.nut).toEqual(['Về trang đầu'])
+        }
+      }
+    }
+  }, 120000)
 
   it('làm thiệp 375×667: Xem thiệp khi Gửi trống → nhắc, focus ô Gửi; Vẫn xem thiệp mở trang gửi', async () => {
     await page.setViewport({ width: 375, height: 667, deviceScaleFactor: 1, isMobile: true, hasTouch: true })

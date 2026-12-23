@@ -9,6 +9,11 @@ export function textChiaSeThiep(): string {
   return `Làm thiệp Tết con giáp tặng người thân: ${urlChiaSeThiep()}`
 }
 
+/** Lời kèm khi chia sẻ ảnh hồ sơ tuổi. */
+export function textChiaSeAnhTuoi(): string {
+  return `Hồ sơ tuổi 2027 của tôi. Xem tuổi của bạn tại: ${siteUrl()}`
+}
+
 /** Chữ hiện trên trang: bỏ phần ?utm_… Link sao chép vẫn giữ UTM. */
 export function textChiaSeHienThi(): string {
   return `Làm thiệp Tết con giáp tặng người thân: ${siteUrl()}/`

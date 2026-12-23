@@ -104,3 +104,10 @@
 
 
 - [ ] Chủ kênh duyệt nội dung `tuoi-2027.json`
+- [x] Đợt E, sửa sau review 9c949d3:
+  - /anh-tuoi: nút Tải khoá ngay từ phím gõ đầu tiên ("Đang chuẩn bị ảnh…"), chỉ mở khi ảnh đã vẽ đúng tên đang gõ
+  - Thẻ ở trang "Không tìm thấy", LinkKetQuaSai và "Chưa có thiệp" nằm dưới logo góc phải (`.main-duoi-logo`)
+  - Tab làm thiệp: 4 cột đều nhau; "Con giáp", "Lời chúc" một dòng từ 375px
+  - Làm thiệp trên điện thoại: ảnh xem trước bên trái, Gửi / Từ chồng nhau bên phải; ảnh to hơn, vùng dính không cao hơn; focus ô Gửi không thu nhỏ ảnh. Lời nhắc rút gọn "Bạn chưa điền ô “Gửi”." để vừa cột phải
+  - Lời kèm khi chia sẻ ảnh tuổi: "Hồ sơ tuổi 2027 của tôi. Xem tuổi của bạn tại: <siteUrl>"
+  - data: `quan_he_12_con_giap` ghi nguồn xung/hại (Thế Giới Di Động), nhị hợp "quy tắc cổ truyền, chưa có link nguồn"

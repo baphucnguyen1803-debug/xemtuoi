@@ -86,6 +86,12 @@ export type Tuoi2027Data = {
     nguon: NguonMot
     nguon_doi_chieu?: NguonMot[]
   }
+  quan_he_12_con_giap: {
+    ghi_chu: string
+    nhi_hop: { nguon_ghi_chu: string }
+    xung: { nguon: NguonMot }
+    hai: { nguon: NguonMot }
+  }
   nap_am_60: {
     bang: NapAmDong[]
     nguon: NguonMot

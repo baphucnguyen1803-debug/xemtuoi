@@ -64,6 +64,11 @@ body {
   text-decoration: none;
 }
 
+.main-duoi-logo {
+  /* trang không có nút Quay lại: đẩy thẻ xuống dưới logo góc phải (cao tới ~56px) */
+  margin-top: 48px;
+}
+
 .header-logo img {
   display: block;
   height: auto;
@@ -277,44 +282,56 @@ a {
   background: var(--sky);
 }
 
+/* Ảnh xem trước bên trái (khoảng 40–52% bề ngang), Gửi / Từ chồng nhau bên phải */
+.lt-hang-dinh {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
 .lt-xem-truoc {
+  --lt-h: 38vh;
   position: relative;
-  height: 36vh;
+  box-sizing: border-box;
+  height: var(--lt-h);
+  /* chiều rộng theo tỉ lệ 9:16 của ảnh + lề 8px mỗi bên */
+  width: calc((var(--lt-h) - 16px) * 0.5625 + 16px);
   padding: 8px;
   display: flex;
   align-items: stretch;
-  gap: 8px;
   overflow: hidden;
   background: var(--white);
   border-radius: var(--radius-card);
   transition: height 0.18s ease;
 }
 
+/* Gõ ở ô khác (năm sinh, lời tự viết) thì thu nhỏ để chừa chỗ cho bàn phím. Gửi / Từ không thu nhỏ. */
 .lt-xem-truoc.dang-go {
-  height: 20vh;
+  --lt-h: 22vh;
 }
 
-/* Màn thấp (iPhone SE…): xem trước thấp hơn, thu thêm khi cuộn trong vùng chọn */
+/* Màn thấp (iPhone SE…): thấp hơn, thu thêm khi cuộn trong vùng chọn */
 @media (max-height: 720px) {
   .lt-xem-truoc {
-    height: 24vh;
+    --lt-h: 35vh;
   }
 
   .lt-xem-truoc.dang-cuon {
-    height: 18vh;
+    --lt-h: 26vh;
   }
 
   .lt-xem-truoc.dang-go {
-    height: 18vh;
+    --lt-h: 22vh;
   }
 }
 
-/* Gửi / Từ ngay dưới ảnh xem trước: hai ô cạnh nhau, nhãn nhìn thấy được */
+/* Gửi / Từ chồng nhau bên phải ảnh xem trước, nhãn nhìn thấy được */
 .lt-ten {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
 }
 
 .lt-ten label {
@@ -342,24 +359,23 @@ a {
 }
 
 .lt-nhac {
-  margin-top: 8px;
-  padding: 8px 12px;
-  border: 2px solid var(--orange);
-  border-radius: var(--radius-card);
-  background: var(--cream);
-}
-
-.lt-nhac p {
-  margin: 0 0 8px;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.lt-nhac .btn-secondary {
-  width: 100%;
-  font-family: inherit;
-  min-height: 48px;
   margin: 0;
+  padding: 4px 8px;
+  border: 2px solid var(--orange);
+  border-radius: 12px;
+  background: var(--cream);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lt-van-xem {
+  width: 100%;
+  min-height: 48px;
+  margin: 4px 0 0;
+  padding: 4px 8px;
+  font-family: inherit;
+  line-height: 1.15;
 }
 
 .lt-nhac-ten {
@@ -409,14 +425,14 @@ a {
 
 .lt-tabs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
   margin-top: 8px;
 }
 
 .lt-tab {
   min-height: 48px;
-  padding: 4px 2px;
+  padding: 4px 0;
   border: 2px solid var(--teal);
   border-radius: var(--radius-btn);
   background: var(--white);

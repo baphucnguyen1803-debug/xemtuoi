@@ -447,6 +447,7 @@ export function ManLamThiep() {
       ) : null}
 
       <div className="lt-dinh" data-vung="dinh">
+        <div className="lt-hang-dinh">
         <div className={`lt-xem-truoc${dangCuon ? ' dang-cuon' : ''}${dangGo ? ' dang-go' : ''}`} data-vung="xem-truoc">
           <div className="lt-anh">
             {previewUrl ? (
@@ -477,9 +478,13 @@ export function ManLamThiep() {
               onPaste={(e) => onTenPaste(e, setGui)}
               onFocus={(e) => e.target.select()}
               className="lt-o-nhap"
-              {...oNhap}
             />
           </div>
+          {nhacGui ? (
+            <p className="lt-nhac" role="alert" id="nhac-gui">
+              Bạn chưa điền ô “Gửi”.
+            </p>
+          ) : null}
           <div>
             <label htmlFor="tu">Từ</label>
             <input
@@ -494,18 +499,15 @@ export function ManLamThiep() {
               onPaste={(e) => onTenPaste(e, setTu)}
               onFocus={(e) => e.target.select()}
               className="lt-o-nhap"
-              {...oNhap}
             />
           </div>
-        </div>
-        {nhacGui ? (
-          <div className="lt-nhac" role="alert" id="nhac-gui">
-            <p>Bạn chưa điền ô “Gửi”. Điền tên người nhận để thiệp có lời gửi riêng.</p>
-            <button type="button" className="btn-secondary" onClick={() => xemThiep(true)}>
+          {nhacGui ? (
+            <button type="button" className="btn-secondary lt-van-xem" onClick={() => xemThiep(true)}>
               Vẫn xem thiệp
             </button>
-          </div>
-        ) : null}
+          ) : null}
+        </div>
+        </div>
         {canhBaoTen ? (
           <p role="alert" className="lt-nhac-ten">
             {canhBaoTen}

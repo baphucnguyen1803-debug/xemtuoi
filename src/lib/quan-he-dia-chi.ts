@@ -4,7 +4,9 @@
  * - Hội bạn thân (tam hợp): 4 nhóm lấy từ data (tam_tai.nhom[].members), mỗi nhóm cách nhau 4 địa chi.
  * - Cặp đôi hợp (nhị hợp), Đối nhau (xung), Hại: quy tắc cố định của 12 địa chi,
  *   tính từ thứ tự địa chi và đối chiếu bằng test với quan_he_mui trong data (Mùi: nhị hợp Ngọ,
- *   xung Sửu, hại Tý). Bảng cho các tuổi khác là mở rộng cùng quy tắc; chờ chủ kênh duyệt nguồn.
+ *   xung Sửu, hại Tý). Bảng cho các tuổi khác là mở rộng cùng quy tắc.
+ *   Nguồn ghi trong data/tuoi-2027.json › quan_he_12_con_giap: xung và hại theo Thế Giới Di Động;
+ *   nhị hợp là quy tắc cổ truyền, chưa có link nguồn (chủ kênh đã duyệt).
  * - Thái Tuế 2027: tuổi trong thai_tue_2027.pho_bien (không tính Thìn, nguồn chưa thống nhất).
  */
 

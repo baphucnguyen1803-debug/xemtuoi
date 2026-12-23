@@ -517,3 +517,15 @@ describe('Quan hệ giữa 12 con giáp (quan-he-dia-chi)', () => {
     }
   })
 })
+
+describe('nguồn của bảng quan hệ 12 con giáp (data)', () => {
+  it('xung và hại ghi nguồn Thế Giới Di Động; nhị hợp ghi quy tắc cổ truyền, chưa có link nguồn', () => {
+    const q = tuoiData.quan_he_12_con_giap
+    const link = 'https://www.thegioididong.com/hoi-dap/hai-thai-tue-la-gi-1603023'
+    expect(q.xung.nguon.link).toBe(link)
+    expect(q.hai.nguon.link).toBe(link)
+    expect(q.xung.nguon.ten).toContain('Thế Giới Di Động')
+    expect(q.nhi_hop.nguon_ghi_chu).toBe('quy tắc cổ truyền, chưa có link nguồn')
+    expect('nguon' in q.nhi_hop).toBe(false)
+  })
+})

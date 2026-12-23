@@ -15,6 +15,8 @@ import { mauHopTheoNamAm } from '../src/lib/menh-mau'
 import { tuoiMu } from '../src/lib/amlich'
 
 const lanVe: Array<{ ten: string }> = []
+/** địa chỉ blob → tên đã vẽ vào ảnh đó */
+const urlTen = new Map<string, string>()
 
 vi.mock('../src/anh-tuoi/veAnhTuoi', () => ({
   ANH_TUOI_W: 1080,
@@ -22,13 +24,15 @@ vi.mock('../src/anh-tuoi/veAnhTuoi', () => ({
   TEN_TOI_DA: 30,
   veAnhTuoi: async (canvas: HTMLCanvasElement, d: { ten: string }) => {
     lanVe.push({ ten: d.ten })
+    canvas.dataset.ten = d.ten
     canvas.width = 1080
     canvas.height = 1920
   },
 }))
 
 vi.mock('../src/thiep/veThiep', () => ({
-  canvasToJpegBlob: async () => new Blob(['jpeg'], { type: 'image/jpeg' }),
+  canvasToJpegBlob: async (canvas: HTMLCanvasElement) =>
+    Object.assign(new Blob(['jpeg'], { type: 'image/jpeg' }), { ten: canvas.dataset.ten ?? '' }),
   canvasToJpegDataUrl: () => 'data:image/jpeg;base64,xx',
 }))
 
@@ -75,7 +79,13 @@ beforeEach(() => {
   localStorage?.clear?.()
   if (!('createObjectURL' in URL))
     (URL as unknown as { createObjectURL: () => string }).createObjectURL = () => 'blob:x'
-  URL.createObjectURL = () => 'blob:anh-tuoi'
+  // địa chỉ ảnh ghi kèm tên đã vẽ vào ảnh, để biết file tải về mang tên nào
+  urlTen.clear()
+  URL.createObjectURL = (b: Blob) => {
+    const u = `blob:anh-tuoi/${urlTen.size + 1}`
+    urlTen.set(u, (b as Blob & { ten?: string }).ten ?? '')
+    return u
+  }
   URL.revokeObjectURL = () => {}
 })
 
@@ -242,7 +252,83 @@ describe('trang /anh-tuoi', () => {
     await act(async () => {
       h.querySelector<HTMLButtonElement>('.btn-primary')!.click()
     })
-    expect(tai).toBe('ho-so-tuoi-2027.jpg|blob:anh-tuoi')
+    expect(tai).toMatch(/^ho-so-tuoi-2027\.jpg\|blob:anh-tuoi\/\d+$/)
+    expect(urlTen.get(tai.split('|')[1])).toBe('')
+  })
+
+  it('gõ tên rồi bấm Tải ngay: nút khoá từ phím đầu, không bao giờ tải ảnh mang tên cũ', async () => {
+    // (veAnhTuoi giả vẽ tức thì; khoá phải đến từ so sánh tên đang gõ với tên đã vẽ)
+    const h = await ve(DUONG)
+    await cho(400)
+    const o = h.querySelector<HTMLInputElement>('#ten-anh-tuoi')!
+    const nut = () => h.querySelector<HTMLButtonElement>('.btn-primary')!
+    const dl = h.querySelector<HTMLAnchorElement>('a[download]')!
+    const tai: string[] = []
+    dl.click = function (this: HTMLAnchorElement) {
+      tai.push(this.getAttribute('href') ?? '')
+    }
+    const go = async (v: string) => {
+      await act(async () => {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(o, v)
+        o.dispatchEvent(new Event('input', { bubbles: true }))
+      })
+    }
+    expect(nut().disabled).toBe(false)
+    expect(nut().textContent).toBe('Tải ảnh về')
+    // phím đầu tiên: khoá ngay, trước cả mốc 300ms
+    await go('H')
+    expect(nut().disabled).toBe(true)
+    expect(nut().textContent).toBe('Đang chuẩn bị ảnh…')
+    await act(async () => {
+      nut().click()
+    })
+    expect(tai).toEqual([])
+    await go('Hồng Phúc')
+    await cho(150)
+    expect(nut().disabled).toBe(true)
+    // ảnh mới xong: mở lại, và file tải về là ảnh mới
+    await cho(600)
+    expect(nut().disabled).toBe(false)
+    expect(nut().textContent).toBe('Tải ảnh về')
+    await act(async () => {
+      nut().click()
+    })
+    expect(tai.map((u) => urlTen.get(u))).toEqual(['Hồng Phúc'])
+    // gõ thêm một chữ: lại khoá; không có lần tải nào mang tên cũ
+    await go('Hồng Phúc A')
+    expect(nut().disabled).toBe(true)
+    await act(async () => {
+      nut().click()
+    })
+    expect(tai).toHaveLength(1)
+    await cho(600)
+    expect(nut().disabled).toBe(false)
+    await act(async () => {
+      nut().click()
+    })
+    expect(urlTen.get(tai.at(-1)!)).toBe('Hồng Phúc A')
+  })
+
+  it('gõ rồi xoá về đúng tên cũ trong 300ms: nút mở lại ngay với ảnh cũ', async () => {
+    const h = await ve(DUONG)
+    await cho(400)
+    const o = h.querySelector<HTMLInputElement>('#ten-anh-tuoi')!
+    const go = async (v: string) => {
+      await act(async () => {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(o, v)
+        o.dispatchEvent(new Event('input', { bubbles: true }))
+      })
+    }
+    await go('X')
+    expect(h.querySelector<HTMLButtonElement>('.btn-primary')!.disabled).toBe(true)
+    await go('')
+    expect(h.querySelector<HTMLButtonElement>('.btn-primary')!.disabled).toBe(false)
+  })
+
+  it('lời kèm khi chia sẻ: "Hồ sơ tuổi 2027 của tôi. Xem tuổi của bạn tại: <siteUrl>"', async () => {
+    const { textChiaSeAnhTuoi } = await import('../src/lib/chia-se')
+    const { siteUrl } = await import('../src/lib/duong-dan')
+    expect(textChiaSeAnhTuoi()).toBe(`Hồ sơ tuổi 2027 của tôi. Xem tuổi của bạn tại: ${siteUrl()}`)
   })
 
   it('Tên không lên URL, sessionStorage, localStorage hay cookie', async () => {

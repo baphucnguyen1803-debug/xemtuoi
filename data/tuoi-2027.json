@@ -292,6 +292,26 @@
       }
     ]
   },
+  "quan_he_12_con_giap": {
+    "ghi_chu": "Nguồn của bảng quan hệ cho cả 12 tuổi trên vòng \"Xem cả vòng\". Bảng được tính từ thứ tự 12 địa chi (src/lib/quan-he-dia-chi.ts) và đối chiếu với quan_he_mui. Tam hợp lấy từ tam_tai.nhom.",
+    "nhi_hop": {
+      "nguon_ghi_chu": "quy tắc cổ truyền, chưa có link nguồn"
+    },
+    "xung": {
+      "nguon": {
+        "ten": "Thế Giới Di Động — Hại Thái Tuế là gì?",
+        "link": "https://www.thegioididong.com/hoi-dap/hai-thai-tue-la-gi-1603023",
+        "ngay_truy_cap": "2026-12-23"
+      }
+    },
+    "hai": {
+      "nguon": {
+        "ten": "Thế Giới Di Động — Hại Thái Tuế là gì?",
+        "link": "https://www.thegioididong.com/hoi-dap/hai-thai-tue-la-gi-1603023",
+        "ngay_truy_cap": "2026-12-23"
+      }
+    }
+  },
   "nap_am_60": {
     "ghi_chu": "Mỗi cặp can chi liền nhau chung một nạp âm. Một số trang viết \"Lô Trung Hỏa\" thay cho \"Lư Trung Hỏa\".",
     "bang": [

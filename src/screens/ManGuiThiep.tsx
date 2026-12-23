@@ -108,7 +108,7 @@ export function ManGuiThiep() {
 
   if (!draft) {
     return (
-      <main className="card">
+      <main className="card main-duoi-logo">
         <p>Chưa có thiệp. Bạn làm thiệp trước nhé.</p>
         <Link className="btn-primary" to="/lam-thiep" style={{ textDecoration: 'none' }}>
           Làm thiệp Tết

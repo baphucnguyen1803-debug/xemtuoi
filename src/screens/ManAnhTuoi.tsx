@@ -5,7 +5,7 @@ import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
 import { NhuAnh } from '../components/NhuAnh'
 import { duLieuAnhTuoi } from '../anh-tuoi/du-lieu-anh-tuoi'
 import { ANH_TUOI_H, ANH_TUOI_W, TEN_TOI_DA, veAnhTuoi } from '../anh-tuoi/veAnhTuoi'
-import { textChiaSeThiep } from '../lib/chia-se'
+import { textChiaSeAnhTuoi } from '../lib/chia-se'
 import { docThamSoKetQua } from '../lib/tham-so-ket-qua'
 import { useTaiAnhVe } from '../lib/use-tai-anh-ve'
 import { canvasToJpegBlob, canvasToJpegDataUrl } from '../thiep/veThiep'
@@ -29,12 +29,16 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: 'nam' | 
   const [ten, setTen] = useState('')
   const [tenVe, setTenVe] = useState('')
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
-  const [sanSang, setSanSang] = useState(false)
+  /** Tên mà ảnh đang hiển thị / sẵn sàng tải được vẽ bằng. null = đang vẽ. */
+  const [anhSanCho, setAnhSanCho] = useState<string | null>(null)
   const { taiRef, loi, setLoi, toast, huongDanLuu, inApp, iosSafari, datAnh, taiAnhVe } = useTaiAnhVe({
     tenFile: TEN_FILE,
     tieuDe: 'Hồ sơ tuổi 2027',
-    vanBan: textChiaSeThiep(),
+    vanBan: textChiaSeAnhTuoi(),
   })
+
+  // Chỉ tải được khi ảnh đã vẽ đúng tên đang gõ: khoá ngay từ phím đầu tiên, mở lại khi ảnh mới xong.
+  const sanSang = anhSanCho !== null && anhSanCho === ten
 
   // Ngừng gõ 300ms mới vẽ lại.
   useEffect(() => {
@@ -48,7 +52,7 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: 'nam' | 
     let huy = false
     let objectUrl: string | null = null
     datAnh(null, null)
-    setSanSang(false)
+    setAnhSanCho(null)
     ;(async () => {
       try {
         await veAnhTuoi(canvas, duLieuAnhTuoi({ ten: tenVe, namAm, gioi }))
@@ -60,7 +64,7 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: 'nam' | 
           objectUrl = URL.createObjectURL(blob)
           datAnh(blob, objectUrl)
           setPreviewUrl(objectUrl)
-          setSanSang(true)
+          setAnhSanCho(tenVe)
         } catch {
           setPreviewUrl(canvasToJpegDataUrl(canvas, 0.92))
         }
