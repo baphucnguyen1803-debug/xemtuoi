@@ -803,6 +803,11 @@ a {
   margin: 0 0 8px;
 }
 
+.bd-ket-qua {
+  /* đủ chỗ cho 2 dòng kết quả, để hàng chip bên dưới không nhảy khi đổi câu */
+  min-height: 96px;
+}
+
 .bd-the {
   margin-top: 12px;
   padding: 12px;

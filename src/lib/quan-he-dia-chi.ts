@@ -87,6 +87,24 @@ export function cauThaiTueCuaBan(id: RigId): string {
   return `Tuổi ${ten} ${kieu} Thái Tuế 2027.`
 }
 
+/** Dòng dưới vòng khi chọn một chip: kết quả của chip đó cho tuổi người xem. */
+export function cauChipCuaBan(ban: RigId, kieu: KieuQuanHe): string {
+  if (kieu === 'thai-tue') return cauThaiTueCuaBan(ban)
+  const ten = CON_GIAP_TEN[ban]
+  const ds = (ids: RigId[]) => ids.map((id) => CON_GIAP_TEN[id]).join(' và ')
+  const khac = tuoiTheoQuanHe(ban, kieu).filter((id) => id !== ban)
+  switch (kieu) {
+    case 'tam-hop':
+      return `Hội bạn thân của tuổi ${ten}: ${ds(khac)} (tam hợp).`
+    case 'nhi-hop':
+      return `Cặp đôi hợp của tuổi ${ten}: ${ds(khac)} (nhị hợp).`
+    case 'xung':
+      return `Tuổi ${ten} đối nhau với tuổi ${ds(khac)} (xung).`
+    default:
+      return `Tuổi ${ten} dễ lệch nhịp với tuổi ${ds(khac)} (hại).`
+  }
+}
+
 /** Một câu: quan hệ của tuổi người xem với con giáp vừa chạm, kèm lưu ý Thái Tuế nếu có. */
 export function cauQuanHeVoiBan(ban: RigId, khac: RigId): string {
   const k = quanHeGiua(ban, khac)

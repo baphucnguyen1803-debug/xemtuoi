@@ -1,4 +1,12 @@
 /**
+ * Đo lượt xem bằng Vercel Web Analytics chỉ chạy trên bản Vercel. Bản GitHub Pages (build-pages.mjs)
+ * đặt VITE_ANALYTICS=off vì /_vercel/insights/script.js không có trên Pages (404).
+ */
+export function coDoLuotXem(): boolean {
+  return import.meta.env.VITE_ANALYTICS !== 'off'
+}
+
+/**
  * beforeSend cho Vercel Web Analytics: bỏ query string
  * (không gửi năm sinh / tham số URL).
  */

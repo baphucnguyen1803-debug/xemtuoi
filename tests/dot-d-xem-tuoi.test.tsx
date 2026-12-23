@@ -7,7 +7,7 @@ import { BanDungODau } from '../src/components/BanDungODau'
 import { CachTinhPage } from '../src/pages/CachTinhPage'
 import { ManKetQua } from '../src/screens/ManKetQua'
 import { viDuCachTinh, viTriBanTrenThanh, viTriTrenThanh } from '../src/lib/cach-tinh-vi-du'
-import { cauQuanHeVoiBan, cauThaiTueCuaBan, quanHeGiua, tuoiTheoQuanHe, type KieuQuanHe } from '../src/lib/quan-he-dia-chi'
+import { cauChipCuaBan, cauQuanHeVoiBan, cauThaiTueCuaBan, quanHeGiua, tuoiTheoQuanHe, type KieuQuanHe } from '../src/lib/quan-he-dia-chi'
 import { CON_GIAP_TEN, RIG_IDS, type RigId } from '../src/lib/rig'
 import { tuoiData } from '../src/lib/tuoi-data'
 
@@ -411,6 +411,37 @@ describe('A4. Xem cả vòng: chip lọc quan hệ', () => {
       chip(h, 'Thái Tuế 2027').click()
     })
     expect(icon(h, 'than').className).toContain('bd-ban')
+  })
+
+  it('câu kết quả hiện ngay dưới vòng, thay câu gợi ý; chip bên dưới câu kết quả', async () => {
+    const h = await vong('thin')
+    const vongEl = h.querySelector('.bd-vong')!
+    const kq = h.querySelector('.bd-ket-qua')!
+    const chips = h.querySelector('.bd-chip-hang')!
+    expect(vongEl.nextElementSibling).toBe(kq)
+    expect(kq.compareDocumentPosition(chips) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    // chưa chọn: gợi ý "Chạm một nhóm…"
+    expect(kq.textContent).toContain('Chạm một nhóm')
+    expect(kq.querySelector('.bd-cau-ban')).toBeNull()
+    await act(async () => {
+      chip(h, 'Thái Tuế 2027').click()
+    })
+    expect(kq.textContent).not.toContain('Chạm một nhóm')
+    expect(kq.querySelector('.bd-cau-ban')?.textContent).toContain('Tuổi Thìn')
+    expect(h.querySelectorAll('.bd-ket-qua')).toHaveLength(1)
+    // bỏ chip: quay về gợi ý
+    await act(async () => {
+      chip(h, 'Thái Tuế 2027').click()
+    })
+    expect(kq.textContent).toContain('Chạm một nhóm')
+  })
+
+  it('mỗi chip có câu kết quả cho tuổi người xem (tam hợp, nhị hợp, xung, hại, Thái Tuế)', () => {
+    expect(cauChipCuaBan('hoi', 'tam-hop')).toBe('Hội bạn thân của tuổi Hợi: Mão và Mùi (tam hợp).')
+    expect(cauChipCuaBan('hoi', 'nhi-hop')).toBe('Cặp đôi hợp của tuổi Hợi: Dần (nhị hợp).')
+    expect(cauChipCuaBan('hoi', 'xung')).toBe('Tuổi Hợi đối nhau với tuổi Tỵ (xung).')
+    expect(cauChipCuaBan('hoi', 'hai')).toBe('Tuổi Hợi dễ lệch nhịp với tuổi Thân (hại).')
+    expect(cauChipCuaBan('hoi', 'thai-tue')).toBe('Tuổi Hợi không phạm Thái Tuế 2027.')
   })
 
   it('chạm một con giáp: hiện đúng 1 câu quan hệ với tuổi người xem', async () => {

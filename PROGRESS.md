@@ -77,6 +77,10 @@
   - Trang `/anh-tuoi` nhận cùng tham số với `/ket-qua` (đọc chung bằng `docThamSoKetQua`); tham số sai → LinkKetQuaSai. Ô "Tên của bạn" ≤ 30 ký tự, trống thì ghi "Bạn", vẽ lại sau khi ngừng gõ 300ms; tên chỉ ở state, không lên URL/storage/analytics
   - Nút chính "Tải ảnh về" (`ho-so-tuoi-2027.jpg`); logic tải/chia sẻ tách thành hook `useTaiAnhVe` dùng chung với trang Gửi thiệp; dưới nút có "Làm thiệp Tết" và "Follow fanpage Lều báo Happy"
   - Trang kết quả: thanh dính đáy có "Tải ảnh tuổi của tôi" (chính) + "Làm thiệp Tết" (phụ)
+- [x] Đợt E, phần 3 — sửa lỗi:
+  - Route `*`: "Không tìm thấy trang này" + nút "Về trang đầu"
+  - Bản GitHub Pages không nạp Vercel Analytics (`VITE_ANALYTICS=off` trong `build-pages.mjs`; `main.tsx` nạp động khi bật). Việc chọn công cụ đo lượt xem thay thế ghi ở TODO-THAY.md
+  - Xem cả vòng: câu kết quả (mỗi chip một câu cho tuổi người xem, hoặc câu của con giáp vừa chạm) nằm ngay dưới vòng, thay câu gợi ý; chip xuống dưới. Nhãn "Bạn" của 6 con giáp sát hai bên (Thìn, Mão, Tỵ, Tuất, Dậu, Hợi) đặt phía trong vòng, cách mép thẻ ≥ 8px ở 360/375/390px
 - [x] Đợt sang trọng:
   - Mở thiệp ~1,2s khi vào /gui-thiep sau "Xem thiệp" (bao lì xì → nắp mở → thiệp trượt và phóng to vào khung → pháo hoa ≤ 40 hạt); chạm để bỏ qua; chỉ chạy 1 lần cho mỗi thiệp (đổi khổ/màu nhấn không tính); giảm chuyển động thì không dựng
   - Ánh nhũ vàng chạy chéo (CSS mask) chỉ trên khung xem trước, thẻ kem có vân giấy (SVG nhiễu 0.05), nút chính bóng mềm + nảy scale(0.98)

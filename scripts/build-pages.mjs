@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 process.env.VITE_BASE = '/xemtuoi/'
+// Pages không có /_vercel/insights/script.js: không nạp Vercel Analytics (xem TODO-THAY.md).
+process.env.VITE_ANALYTICS = 'off'
 process.env.VITE_SITE_URL = 'https://baphucnguyen1803-debug.github.io/xemtuoi'
 
 function run(cmd, args) {

@@ -6,7 +6,7 @@ import { MucDoBadge } from './MucDoBadge'
 import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { CON_GIAP_TEN, RIG_IDS, type RigId } from '../lib/rig'
 import { gocTrenVong } from '../lib/quan-he-mui'
-import { cauQuanHeVoiBan, cauThaiTueCuaBan, laTuoiThaiTue, tuoiTheoQuanHe, type KieuQuanHe } from '../lib/quan-he-dia-chi'
+import { cauChipCuaBan, cauQuanHeVoiBan, laTuoiThaiTue, tuoiTheoQuanHe, type KieuQuanHe } from '../lib/quan-he-dia-chi'
 import { giamChuyenDong } from '../lib/chuyen-dong'
 import { quanHeDoiThuong, type KieuHinh, type NhanDoiThuong } from '../lib/ban-va-nam-de'
 
@@ -115,7 +115,13 @@ function viTriNhan(goc: number, nhan: string): CSSProperties {
   const theoX = Math.abs(ux) > 0.01 ? (nuaCanh + nuaRong) / Math.abs(ux) : Infinity
   const theoY = Math.abs(uy) > 0.01 ? (nuaCanh + nuaCao) / Math.abs(uy) : Infinity
   const d = Math.min(theoX, theoY)
-  return { left: `calc(50% + ${(d * ux).toFixed(1)}px)`, top: `calc(50% + ${(d * uy).toFixed(1)}px)` }
+  // Con giáp sát hai bên (Thìn, Mão, Tỵ, Tuất, Dậu, Hợi): nhãn đặt phía trong vòng, nếu để phía ngoài
+  // thì thò sát hoặc ra khỏi mép thẻ trên điện thoại hẹp. Phía trong là khoảng trống giữa vòng.
+  const huong = Math.abs(ux) >= 0.85 ? -1 : 1
+  return {
+    left: `calc(50% + ${(huong * d * ux).toFixed(1)}px)`,
+    top: `calc(50% + ${(huong * d * uy).toFixed(1)}px)`,
+  }
 }
 
 type VongProps = {
@@ -300,8 +306,22 @@ export function BanDungODau({ rigId }: { rigId: RigId }) {
             onChon={setChon}
             onNen={() => setLoc(null)}
           />
+          {/* Kết quả ngay dưới vòng: chip đang chọn, hoặc con giáp vừa chạm; chưa chọn gì thì là gợi ý */}
+          <div className="bd-the bd-ket-qua" aria-live="polite">
+            {loc ? (
+              <p className="bd-cau bd-cau-ban" data-ban={loc}>
+                {cauChipCuaBan(rigId, loc)}
+              </p>
+            ) : null}
+            {chon ? <p className="bd-cau">{cauQuanHeVoiBan(rigId, chon)}</p> : null}
+            {!loc && !chon ? (
+              <p className="bd-chu" style={{ marginBottom: 0 }}>
+                Chạm một nhóm để xem tuổi nào hợp hay xung với bạn. Chạm một con giáp để đọc quan hệ của tuổi đó
+                với bạn.
+              </p>
+            ) : null}
+          </div>
         </div>
-        <p className="bd-chu">Chạm một nhóm để xem tuổi nào hợp hay xung với bạn.</p>
         <div className="bd-chip-hang" role="group" aria-label="Lọc theo quan hệ với tuổi của bạn">
           {CHIP_QUAN_HE.map((c) => (
             <button
@@ -318,16 +338,6 @@ export function BanDungODau({ rigId }: { rigId: RigId }) {
               </span>
             </button>
           ))}
-        </div>
-        <div className="bd-the" aria-live="polite">
-          {loc === 'thai-tue' ? <p className="bd-cau bd-cau-ban" data-ban="thai-tue">{cauThaiTueCuaBan(rigId)}</p> : null}
-          {chon ? (
-            <p className="bd-cau">{cauQuanHeVoiBan(rigId, chon)}</p>
-          ) : (
-            <p className="bd-chu" style={{ marginBottom: 0 }}>
-              Chạm một con giáp để đọc quan hệ của tuổi đó với bạn.
-            </p>
-          )}
         </div>
         <div className="bd-nut">
           <button type="button" className="btn-secondary" onClick={() => setXemVong(false)}>

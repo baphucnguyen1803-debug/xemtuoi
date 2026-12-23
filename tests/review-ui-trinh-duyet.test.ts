@@ -93,6 +93,10 @@ const KIEM_NHAN = `() => {
     const r = n.getBoundingClientRect()
     hinh.forEach((h, i) => { if (giao(r, h)) loi.push('nhãn "' + n.textContent + '" đè con giáp thứ ' + i) })
     if (r.left < 0 || r.right > window.innerWidth) loi.push('nhãn tràn màn hình ' + Math.round(r.left) + '..' + Math.round(r.right))
+    // Nhãn cách mép thẻ chứa nó ít nhất 8px (kể cả Thìn, Tuất sát hai bên)
+    const the = n.closest('.card') || n.closest('.bd')
+    const t = the.getBoundingClientRect()
+    if (r.left - t.left < 8 || t.right - r.right < 8) loi.push('nhãn "' + n.textContent + '" cách mép thẻ ' + Math.round(r.left - t.left) + '/' + Math.round(t.right - r.right) + 'px')
   }
   // con giáp (hình tròn) không đè nhau, kể cả con được phóng to
   for (let i = 0; i < hinh.length; i++) for (let j = i + 1; j < hinh.length; j++) {
