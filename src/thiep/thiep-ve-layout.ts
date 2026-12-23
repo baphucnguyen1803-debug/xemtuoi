@@ -1,6 +1,9 @@
-import { tenMienTrenThiep } from '../lib/duong-dan'
 import { THIEP_W, THIEP_H, type MauThiepId } from './types'
 import { NEN_MOI } from './mau-nen-moi'
+
+/** Chữ cạnh logo ở chân thiệp. */
+export const CHU_CHAN_THIEP = 'Theo dõi Lều báo Happy'
+export const CO_CHU_CHAN = 32
 
 export type Rect = { id: string; x: number; y: number; w: number; h: number }
 
@@ -294,8 +297,8 @@ export function layoutThiepVe(input: ThiepVeInput, measure: MeasureVe = measureG
     contentMax = gapPhai - gapTrai - 48
   }
 
-  const footerDomain = nfc(`Làm thiệp tại ${tenMienTrenThiep()}`)
-  const footerTextW = measure(footerDomain, 26, 'bvp')
+  const chuChan = nfc(CHU_CHAN_THIEP)
+  const footerTextW = measure(chuChan, CO_CHU_CHAN, 'bvp')
   const logoBoxW = Math.round((52 * 1011) / 365) + 40
   const footerW = footerTextW + 20 + logoBoxW
   let footerBottomGap = mau === 'tem-thu' ? 96 : 54

@@ -1,7 +1,7 @@
 import { poseThiep, urlConGiapAnh, urlNenThiep } from '../lib/con-giap-anh'
 import { mauNhanChoMau, rgba, type MauNhanVe } from './mau-nhan'
-import { assetUrl, tenMienTrenThiep } from '../lib/duong-dan'
-import { layoutThiepVe, type FontKind, type MeasureVe, type ThiepVeLayout } from './thiep-ve-layout'
+import { assetUrl } from '../lib/duong-dan'
+import { CHU_CHAN_THIEP, CO_CHU_CHAN, layoutThiepVe, type FontKind, type MeasureVe, type ThiepVeLayout } from './thiep-ve-layout'
 import { THIEP_W, THIEP_H, type MauThiepId, type ThiepInput } from './types'
 import { cauHinhNenMoi, type KhoiChu } from './mau-nen-moi'
 
@@ -207,10 +207,10 @@ function vienNgoai(ctx: Ctx, cx: number, cy: number, r: number, rings: Array<[nu
 }
 
 async function veChanThiep(ctx: Ctx, w: number, mauChu: string, footerY: number, nenChan?: string) {
-  const domain = nfc(tenMienTrenThiep())
-  const nhan = nfc(`Làm thiệp tại ${domain}`)
-  const fontPx = 26
-  setFont(ctx, 600, fontPx, BVP)
+  // Chân ảnh chỉ có logo và lời kêu gọi theo dõi (chủ kênh chốt 23/12/2026), không ghi link.
+  const nhan = nfc(CHU_CHAN_THIEP)
+  const fontPx = CO_CHU_CHAN
+  setFont(ctx, 700, fontPx, BVP)
   const textW = ctx.measureText(nhan).width
   let logo: HTMLImageElement | null = null
   try {
@@ -242,26 +242,26 @@ async function veChanThiep(ctx: Ctx, w: number, mauChu: string, footerY: number,
   ctx.shadowColor = 'rgba(0,0,0,0.12)'
   ctx.shadowBlur = 10
   ctx.shadowOffsetY = 2
-  roundRect(ctx, x0 + textW + gap, boxY, boxW, boxH, 18)
+  roundRect(ctx, x0, boxY, boxW, boxH, 18)
   ctx.fillStyle = '#FFF7E8'
   ctx.fill()
   ctx.restore()
 
-  if (logo) ctx.drawImage(logo, x0 + textW + gap + padX, boxY + padY, logoW, logoH)
+  if (logo) ctx.drawImage(logo, x0 + padX, boxY + padY, logoW, logoH)
   else {
     setFont(ctx, 700, 28, BVP)
     ctx.fillStyle = '#051A3D'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.fillText('Happy', x0 + textW + gap + boxW / 2, midY)
+    ctx.fillText('Happy', x0 + boxW / 2, midY)
   }
 
-  setFont(ctx, 600, fontPx, BVP)
+  setFont(ctx, 700, fontPx, BVP)
   ctx.fillStyle = mauChu
   ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
   ctx.letterSpacing = '0px'
-  ctx.fillText(nhan, x0, midY)
+  ctx.fillText(nhan, x0 + boxW + gap, midY)
 }
 
 function veLien(
