@@ -13,7 +13,7 @@ function timChrome(): string | null {
 const CHROME = timChrome()
 const doi = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-/** Trang làm thiệp ở màn thấp: mọi lựa chọn ở 5 tab bấm được, xem trước vẫn thấy. */
+/** Trang làm thiệp ở màn thấp: mọi lựa chọn ở 4 tab bấm được, xem trước vẫn thấy. */
 const KIEM_BAM_DUOC = `async () => {
   const doi = (ms) => new Promise((r) => setTimeout(r, ms))
   const sai = []
@@ -22,10 +22,10 @@ const KIEM_BAM_DUOC = `async () => {
   const thanh = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Xem thiệp').parentElement
   const caoXemTruoc = () => khung().getBoundingClientRect().height
 
-  // Xem trước ≤ 30vh khi chưa cuộn
+  // Xem trước ≤ 24vh khi chưa cuộn (chừa chỗ cho hai ô Gửi / Từ dưới ảnh)
   window.scrollTo(0, 0)
   await doi(300)
-  if (caoXemTruoc() > vh * 0.3 + 1) sai.push('xem trước ' + Math.round(caoXemTruoc()) + ' > 30vh (' + Math.round(vh * 0.3) + ')')
+  if (caoXemTruoc() > vh * 0.24 + 1) sai.push('xem trước ' + Math.round(caoXemTruoc()) + ' > 24vh (' + Math.round(vh * 0.24) + ')')
 
   // Padding đáy = cao thanh + 16
   const main = document.querySelector('main')
@@ -58,13 +58,13 @@ const KIEM_BAM_DUOC = `async () => {
       if (!diem || !(diem === e || e.contains(diem) || (e.closest('label') && e.closest('label').contains(diem)))) sai.push(nhan + ': bị che bởi ' + (diem ? diem.tagName + '.' + diem.className : 'không có'))
       // xem trước vẫn thấy
       const x = khung().getBoundingClientRect()
-      if (x.top < 0 || x.bottom > dayThanh || x.height < 0.2 * vh - 1) sai.push(nhan + ': xem trước mất ' + Math.round(x.top) + '..' + Math.round(x.bottom))
+      if (x.top < 0 || x.bottom > dayThanh || x.height < 0.17 * vh - 1) sai.push(nhan + ': xem trước mất ' + Math.round(x.top) + '..' + Math.round(x.bottom))
     }
   }
   return sai
 }`
 
-/** Cuộn trong vùng chọn → xem trước thu còn ~22vh. */
+/** Cuộn trong vùng chọn → xem trước thu còn ~18vh. */
 const KIEM_THU_NHO = `async () => {
   const doi = (ms) => new Promise((r) => setTimeout(r, ms))
   const vh = window.innerHeight
@@ -135,7 +135,7 @@ describe.skipIf(!CHROME)('đợt review UI: màn thấp, nhãn vòng, thanh dín
     await server?.close()
   })
 
-  it('làm thiệp 375×667: xem trước ≤ 30vh, mọi lựa chọn ở 5 tab bấm được và không bị thanh che', async () => {
+  it('làm thiệp 375×667: xem trước ≤ 24vh, mọi lựa chọn ở 4 tab bấm được và không bị thanh che', async () => {
     await page.setViewport({ width: 375, height: 667, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
     await page.goto(`${origin}/lam-thiep`, { waitUntil: 'networkidle0', timeout: 60000 })
     await page.waitForSelector('[data-vung="xem-truoc"] img', { timeout: 20000 })
@@ -143,7 +143,7 @@ describe.skipIf(!CHROME)('đợt review UI: màn thấp, nhãn vòng, thanh dín
     expect(sai).toEqual([])
   }, 90000)
 
-  it('làm thiệp 375×667: cuộn trong vùng chọn thì xem trước thu còn ~22vh, về đầu trang thì trả lại', async () => {
+  it('làm thiệp 375×667: cuộn trong vùng chọn thì xem trước thu còn ~18vh, về đầu trang thì trả lại', async () => {
     await page.setViewport({ width: 375, height: 667, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
     await page.goto(`${origin}/lam-thiep`, { waitUntil: 'networkidle0', timeout: 60000 })
     await page.waitForSelector('[data-vung="xem-truoc"] img', { timeout: 20000 })
@@ -155,21 +155,21 @@ describe.skipIf(!CHROME)('đợt review UI: màn thấp, nhãn vòng, thanh dín
       cuonDuoc: boolean
     }
     expect(k.cuonDuoc).toBe(true)
-    expect(k.truoc).toBeLessThanOrEqual(k.vh * 0.3 + 1)
-    expect(k.sau).toBeLessThanOrEqual(k.vh * 0.22 + 1)
-    expect(k.sau).toBeGreaterThanOrEqual(k.vh * 0.2)
-    expect(k.veLai).toBeLessThanOrEqual(k.vh * 0.3 + 1)
+    expect(k.truoc).toBeLessThanOrEqual(k.vh * 0.24 + 1)
+    expect(k.sau).toBeLessThanOrEqual(k.vh * 0.18 + 1)
+    expect(k.sau).toBeGreaterThanOrEqual(k.vh * 0.17)
+    expect(k.veLai).toBeLessThanOrEqual(k.vh * 0.24 + 1)
   }, 60000)
 
-  it('làm thiệp 390×844: màn cao: xem trước 44vh (dùng chỗ nút đổi khổ đã bỏ)', async () => {
+  it('làm thiệp 390×844: màn cao: xem trước 36vh (chừa chỗ cho Gửi / Từ dưới ảnh)', async () => {
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
     await page.goto(`${origin}/lam-thiep`, { waitUntil: 'networkidle0', timeout: 60000 })
     await page.waitForSelector('[data-vung="xem-truoc"] img', { timeout: 20000 })
     const h = await page.evaluate(
       () => document.querySelector('[data-vung="xem-truoc"]')!.getBoundingClientRect().height / window.innerHeight,
     )
-    expect(h).toBeGreaterThan(0.43)
-    expect(h).toBeLessThan(0.45)
+    expect(h).toBeGreaterThan(0.35)
+    expect(h).toBeLessThan(0.37)
   }, 60000)
 
   for (const w of [375, 360]) {

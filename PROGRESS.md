@@ -81,6 +81,12 @@
   - Route `*`: "Không tìm thấy trang này" + nút "Về trang đầu"
   - Bản GitHub Pages không nạp Vercel Analytics (`VITE_ANALYTICS=off` trong `build-pages.mjs`; `main.tsx` nạp động khi bật). Việc chọn công cụ đo lượt xem thay thế ghi ở TODO-THAY.md
   - Xem cả vòng: câu kết quả (mỗi chip một câu cho tuổi người xem, hoặc câu của con giáp vừa chạm) nằm ngay dưới vòng, thay câu gợi ý; chip xuống dưới. Nhãn "Bạn" của 6 con giáp sát hai bên (Thìn, Mão, Tỵ, Tuất, Dậu, Hợi) đặt phía trong vòng, cách mép thẻ ≥ 8px ở 360/375/390px
+- [x] Đợt E, phần 4 — dễ dùng hơn:
+  - `/nam-sinh/thang`: mọi lựa chọn cùng kiểu nút viền (≥ 56px); "Tôi không nhớ" là link nhỏ ở cuối trang
+  - Làm thiệp: ô Gửi / Từ nằm ngay dưới ảnh xem trước (trong vùng dính), bỏ tab "Tên" (còn 4 tab). Xem trước thu còn 36vh (màn cao) / 24vh (màn thấp) để chừa chỗ. Bấm Xem thiệp khi Gửi trống → focus ô Gửi, hiện nhắc, thêm nút phụ "Vẫn xem thiệp"
+  - Tab Lời chúc: bỏ cấp "Cụ thể hơn" (lọc theo nhóm + giọng văn); Giọng văn là một hàng 3 chip (không icon)
+  - "Năm sinh người nhận" chuyển lên đầu tab Con giáp: nhập đủ 4 chữ số thì tự chọn con giáp (năm âm = năm nhập, kèm câu nhắc ngày mùng 1 Tết để người sinh tháng 1–2 chọn lại), gợi ý màu theo mệnh nạp âm ở tab Màu. Mở lại từ bản nháp không ghi đè con giáp đã chọn
+  - Đổi tên hiển thị mẫu (giữ id): Trời xanh, Mai đào, Đông Hồ, Hội An, Mai Nam Bộ
 - [x] Đợt sang trọng:
   - Mở thiệp ~1,2s khi vào /gui-thiep sau "Xem thiệp" (bao lì xì → nắp mở → thiệp trượt và phóng to vào khung → pháo hoa ≤ 40 hạt); chạm để bỏ qua; chỉ chạy 1 lần cho mỗi thiệp (đổi khổ/màu nhấn không tính); giảm chuyển động thì không dựng
   - Ánh nhũ vàng chạy chéo (CSS mask) chỉ trên khung xem trước, thẻ kem có vân giấy (SVG nhiễu 0.05), nút chính bóng mềm + nảy scale(0.98)

@@ -53,16 +53,16 @@ export const MAU_THIEP_V1: Array<{
   /** Mẫu mới thêm: hiện nhãn "Mới" trên ô chọn. */
   moi: boolean
 }> = [
-  { id: 'troi-xanh-mai-vang', ten: 'Trời xanh mai vàng', sao: true, phong_cach: 'hien-dai', moi: false },
+  { id: 'troi-xanh-mai-vang', ten: 'Trời xanh', sao: true, phong_cach: 'hien-dai', moi: false },
   { id: 'cau-doi', ten: 'Câu đối', sao: true, phong_cach: 'truyen-thong', moi: false },
   { id: 'bao-li-xi', ten: 'Bao lì xì', sao: true, phong_cach: 'truyen-thong', moi: false },
   { id: 'kinh-lup', ten: 'Kính lúp may mắn', sao: true, phong_cach: 'hien-dai', moi: false },
   { id: 'giao-thua', ten: 'Giao thừa', sao: true, phong_cach: 'sang-trong', moi: false },
   { id: 'tem-thu', ten: 'Tem thư', sao: true, phong_cach: 'hien-dai', moi: false },
-  { id: 'son-mai', ten: 'Mai đào ngày Tết', sao: false, phong_cach: 'truyen-thong', moi: true },
-  { id: 'dong-ho', ten: 'Tranh Đông Hồ', sao: false, phong_cach: 'truyen-thong', moi: true },
-  { id: 'hoi-an', ten: 'Đèn lồng Hội An', sao: false, phong_cach: 'sang-trong', moi: true },
+  { id: 'son-mai', ten: 'Mai đào', sao: false, phong_cach: 'truyen-thong', moi: true },
+  { id: 'dong-ho', ten: 'Đông Hồ', sao: false, phong_cach: 'truyen-thong', moi: true },
+  { id: 'hoi-an', ten: 'Hội An', sao: false, phong_cach: 'sang-trong', moi: true },
   { id: 'gom-lam', ten: 'Gốm lam', sao: false, phong_cach: 'hien-dai', moi: true },
   { id: 'lua-theu', ten: 'Lụa thêu', sao: false, phong_cach: 'sang-trong', moi: true },
-  { id: 'mai-nam-bo', ten: 'Mai vàng Nam Bộ', sao: false, phong_cach: 'hien-dai', moi: true },
+  { id: 'mai-nam-bo', ten: 'Mai Nam Bộ', sao: false, phong_cach: 'hien-dai', moi: true },
 ]

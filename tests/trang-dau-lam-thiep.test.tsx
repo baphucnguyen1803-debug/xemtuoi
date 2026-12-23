@@ -122,7 +122,6 @@ describe('trang đầu và làm thiệp', () => {
       loiChuc: '',
     })
     await ve('/lam-thiep')
-    await moTab('Tên')
     const gui = document.querySelector('#gui') as HTMLInputElement
     const tu = document.querySelector('#tu') as HTMLInputElement
     expect(gui.value).toBe('Mẹ yêu')
@@ -222,10 +221,10 @@ describe('tự chọn nhóm lời chúc', () => {
 })
 
 describe('bố cục làm thiệp', () => {
-  it('5 tab, chỉ 1 bảng mở một lúc', async () => {
+  it('4 tab (không còn tab Tên), chỉ 1 bảng mở một lúc', async () => {
     await ve('/lam-thiep')
     const tabs = [...document.querySelectorAll('[role="tablist"][aria-label="Các phần của thiệp"] [role="tab"]')]
-    expect(tabs.map((t) => t.textContent)).toEqual(['Mẫu', 'Con giáp', 'Màu', 'Tên', 'Lời chúc'])
+    expect(tabs.map((t) => t.textContent)).toEqual(['Mẫu', 'Con giáp', 'Màu', 'Lời chúc'])
     for (const t of tabs) {
       await act(async () => {
         ;(t as HTMLButtonElement).click()
@@ -263,7 +262,7 @@ describe('bố cục làm thiệp', () => {
 })
 
 describe('bước lời chúc 2 cấp', () => {
-  it('cấp 1 là 6 thẻ có icon; cấp 2 là thanh Cụ thể hơn', async () => {
+  it('nhóm là 6 thẻ có icon; không còn cấp Cụ thể hơn', async () => {
     await ve('/lam-thiep')
     await moTab('Lời chúc')
     const the = [...document.querySelectorAll('button.lt-the')]
@@ -276,9 +275,8 @@ describe('bước lời chúc 2 cấp', () => {
       'Con cháu',
     ])
     for (const b of the) expect(b.querySelector('svg'), b.textContent ?? '').toBeTruthy()
-    expect(document.body.textContent).toContain('Cụ thể hơn')
-    const seg = document.querySelector('.lt-seg')
-    expect([...seg!.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Tất cả', 'Ông bà', 'Bố mẹ'])
+    expect(document.body.textContent).not.toContain('Cụ thể hơn')
+    expect(document.querySelector('.lt-seg')).toBeNull()
   })
 
   it('câu có sẵn: 3 câu, câu theo tuổi đứng đầu có nhãn Hợp tuổi', async () => {
@@ -295,20 +293,19 @@ describe('bước lời chúc 2 cấp', () => {
     expect(document.body.textContent).toMatch(/\d+\/180/)
   })
 
-  it('hàng Giọng văn: 3 nút có icon, mặc định Ấm áp, đổi giọng thì danh sách đổi, câu theo tuổi vẫn đứng đầu', async () => {
+  it('hàng Giọng văn: 3 chip một hàng, mặc định Ấm áp, đổi giọng thì danh sách đổi, câu theo tuổi vẫn đứng đầu', async () => {
     await ve('/lam-thiep')
     await moTab('Lời chúc')
     const nhom = document.querySelector('[role="group"][aria-label="Giọng văn"]')!
     const nutGiong = [...nhom.querySelectorAll('button')]
     expect(nutGiong.map((b) => b.textContent)).toEqual(['Ấm áp', 'Trang trọng', 'Vui vẻ'])
-    for (const b of nutGiong) {
-      expect(b.querySelector('svg'), b.textContent ?? '').toBeTruthy()
-      expect(b.getBoundingClientRect).toBeTruthy()
-    }
+    expect(nhom.className).toContain('lt-loc')
+    for (const b of nutGiong) expect(b.className).toContain('lt-loc-nut')
     expect(nutGiong.map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false'])
-    // vị trí: sau "Cụ thể hơn", trước tab Câu có sẵn
+    // vị trí: sau lưới nhóm, trước tab Câu có sẵn
     const thuTu = [...document.querySelectorAll('h2, h3, .lt-tab-loi')].map((e) => e.textContent)
-    expect(thuTu.indexOf('Giọng văn')).toBeGreaterThan(thuTu.indexOf('Cụ thể hơn'))
+    expect(thuTu.indexOf('Giọng văn')).toBeGreaterThan(thuTu.indexOf('Gửi cho ai?'))
+    expect(thuTu.indexOf('Giọng văn')).toBeLessThan(thuTu.findIndex((t) => t?.includes('Câu có sẵn')))
 
     const doc = () => [...document.querySelectorAll('#bang-co-san [role="radio"]')].map((b) => b.textContent ?? '')
     const amAp = doc()
@@ -332,7 +329,6 @@ describe('bước lời chúc 2 cấp', () => {
 
   it('web tự chọn nhóm theo tên thì hiện dòng Đã chọn theo tên · Đổi', async () => {
     await ve('/lam-thiep')
-    await moTab('Tên')
     const gui = document.querySelector('#gui') as HTMLInputElement
     await act(async () => {
       goTen(gui, 'Sếp Hùng')
@@ -366,14 +362,21 @@ describe('tab Màu', () => {
     expect(document.body.textContent).toContain('Theo quan niệm ngũ hành dân gian, chỉ để tham khảo.')
   })
 
-  it('nhập năm sinh thì gợi ý theo mệnh nạp âm', async () => {
+  it('nhập năm sinh (ở tab Con giáp) thì tab Màu gợi ý theo mệnh nạp âm', async () => {
     await ve('/lam-thiep')
-    await moTab('Màu')
+    await moTab('Con giáp')
     const o = document.querySelector('#nam-sinh-nhan') as HTMLInputElement
     await act(async () => {
       goTen(o, '1990')
     })
+    await moTab('Màu')
     expect(document.body.textContent).toContain('Theo mệnh Lộ Bàng Thổ')
+  })
+
+  it('tab Màu không còn ô năm sinh', async () => {
+    await ve('/lam-thiep')
+    expect(document.querySelector('#bang-mau-nhan #nam-sinh-nhan')).toBeNull()
+    expect(document.querySelector('#bang-giap #nam-sinh-nhan')).toBeTruthy()
   })
 
   it('chọn bảng màu thì thiệp vẽ với màu nhấn và draft giữ khi quay lại', async () => {
@@ -387,6 +390,9 @@ describe('tab Màu', () => {
     })
     await cho(200)
     expect(lanVe.at(-1)?.mauNhan).toHaveLength(3)
+    await act(async () => {
+      goTen(document.querySelector('#gui') as HTMLInputElement, 'Bố mẹ')
+    })
     await act(async () => {
       nut('Xem thiệp')!.click()
     })
@@ -488,7 +494,9 @@ describe('dáng con giáp', () => {
       dangNut()[4].click()
     })
     expect(dangDangChon()).toEqual(['Nhảy cẫng'])
-    saveThiepDraft({ ...JSON.parse(sessionStorage.getItem('xemtuoi-thiep-draft') ?? '{}') })
+    await act(async () => {
+      goTen(document.querySelector('#gui') as HTMLInputElement, 'Bố mẹ')
+    })
     // mô phỏng xemThiep(): lưu draft qua nút Xem thiệp
     const xem = [...document.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Xem thiệp') as HTMLButtonElement
     await act(async () => {
@@ -516,5 +524,131 @@ describe('dáng con giáp', () => {
     await ve('/lam-thiep')
     await moTab('Con giáp')
     expect(dangDangChon()).toEqual(['Nhảy cẫng'])
+  })
+})
+
+describe('Gửi / Từ ngay dưới ảnh xem trước', () => {
+  it('hai ô nằm sau ảnh xem trước và trước hàng tab; nhãn nhìn thấy được', async () => {
+    await ve('/lam-thiep')
+    const xemTruoc = document.querySelector('[data-vung="xem-truoc"]')!
+    const hang = document.querySelector('[data-vung="ten-nguoi"]')!
+    const tabs = document.querySelector('.lt-tabs')!
+    expect(xemTruoc.nextElementSibling).toBe(hang)
+    expect(hang.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(document.querySelector('label[for="gui"]')?.textContent).toBe('Gửi')
+    expect(document.querySelector('label[for="tu"]')?.textContent).toBe('Từ')
+    // cùng nằm trong vùng dính trên cùng
+    expect(hang.closest('[data-vung="dinh"]')).toBeTruthy()
+  })
+
+  it('bấm Xem thiệp khi Gửi trống: không chuyển trang, focus ô Gửi, hiện nhắc và nút Vẫn xem thiệp', async () => {
+    await ve('/lam-thiep')
+    expect(document.querySelector('.lt-nhac')).toBeNull()
+    await act(async () => {
+      nut('Xem thiệp')!.click()
+    })
+    expect(document.querySelector('.lt-nhac')?.textContent).toContain('chưa điền ô “Gửi”')
+    expect(document.activeElement).toBe(document.querySelector('#gui'))
+    expect(document.querySelector('#gui')?.getAttribute('aria-invalid')).toBe('true')
+    expect(sessionStorage.getItem('xemtuoi-thiep-draft')).toBeNull()
+    expect(nut('Vẫn xem thiệp')?.className).toContain('btn-secondary')
+    // điền tên thì lời nhắc biến mất
+    await act(async () => {
+      goTen(document.querySelector('#gui') as HTMLInputElement, 'Bà')
+    })
+    expect(document.querySelector('.lt-nhac')).toBeNull()
+  })
+
+  it('Vẫn xem thiệp: lưu bản nháp với Gửi trống và sang trang gửi', async () => {
+    await ve('/lam-thiep')
+    await act(async () => {
+      nut('Xem thiệp')!.click()
+    })
+    await act(async () => {
+      nut('Vẫn xem thiệp')!.click()
+    })
+    const draft = JSON.parse(sessionStorage.getItem('xemtuoi-thiep-draft') ?? 'null')
+    expect(draft?.gui).toBe('')
+  })
+
+  it('đã điền Gửi thì Xem thiệp lưu bản nháp ngay, không nhắc', async () => {
+    await ve('/lam-thiep')
+    await act(async () => {
+      goTen(document.querySelector('#gui') as HTMLInputElement, 'Ông bà')
+    })
+    await act(async () => {
+      nut('Xem thiệp')!.click()
+    })
+    expect(document.querySelector('.lt-nhac')).toBeNull()
+    expect(JSON.parse(sessionStorage.getItem('xemtuoi-thiep-draft')!).gui).toBe('Ông bà')
+  })
+})
+
+describe('năm sinh người nhận ở tab Con giáp', () => {
+  const giapDangChon = () =>
+    [...document.querySelectorAll('#bang-giap .lt-luoi-giap button[aria-pressed="true"]')].map((b) => b.textContent)
+
+  it('ô năm sinh nằm đầu tab Con giáp, trước lưới 12 con giáp', async () => {
+    await ve('/lam-thiep')
+    const o = document.querySelector('#bang-giap #nam-sinh-nhan')!
+    const luoi = document.querySelector('#bang-giap .lt-luoi-giap')!
+    expect(o.compareDocumentPosition(luoi) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('nhập năm sinh thì tự chọn con giáp theo Tết âm lịch, kèm câu nhắc Tết', async () => {
+    await ve('/lam-thiep')
+    await moTab('Con giáp')
+    expect(giapDangChon()).toEqual(['Mùi'])
+    const o = document.querySelector('#nam-sinh-nhan') as HTMLInputElement
+    // 1990 Canh Ngọ, 1995 Ất Hợi, 2000 Canh Thìn
+    for (const [nam, con] of [
+      ['1990', 'Ngọ'],
+      ['1995', 'Hợi'],
+      ['2000', 'Thìn'],
+    ] as const) {
+      await act(async () => {
+        goTen(o, nam)
+      })
+      expect(giapDangChon(), nam).toEqual([con])
+    }
+    const ghi = document.querySelector('#nam-sinh-nhan-ghi-chu')!.textContent!
+    expect(ghi).toContain('Đã chọn tuổi Thìn')
+    expect(ghi).toMatch(/Mùng 1 Tết năm 2000 là \d+\/\d+/)
+    expect(ghi).toContain('Gợi ý màu theo mệnh')
+    await cho(200)
+    expect(lanVe.at(-1)?.rigId).toBe('thin')
+  })
+
+  it('chọn lại con giáp bằng tay thì giữ lựa chọn; nhập dở (3 chữ số) chưa đổi', async () => {
+    await ve('/lam-thiep')
+    await moTab('Con giáp')
+    const o = document.querySelector('#nam-sinh-nhan') as HTMLInputElement
+    await act(async () => {
+      goTen(o, '199')
+    })
+    expect(giapDangChon()).toEqual(['Mùi'])
+    await act(async () => {
+      goTen(o, '1996')
+    })
+    expect(giapDangChon()).toEqual(['Tý'])
+    await act(async () => {
+      nut('Dần')!.click()
+    })
+    expect(giapDangChon()).toEqual(['Dần'])
+  })
+
+  it('mở lại từ bản nháp có năm sinh: không ghi đè con giáp đã chọn', async () => {
+    saveThiepDraft({
+      mau: 'troi-xanh-mai-vang',
+      rigId: 'dan',
+      gui: 'Bà',
+      tu: '',
+      loiChuc: '',
+      mau_nhan: { loai: 'ban-menh', namSinh: 1990, mau: ['#1f3a68', '#2ec4b6', '#f5a332'] },
+    })
+    await ve('/lam-thiep')
+    await moTab('Con giáp')
+    expect(giapDangChon()).toEqual(['Dần'])
+    expect((document.querySelector('#nam-sinh-nhan') as HTMLInputElement).value).toBe('1990')
   })
 })

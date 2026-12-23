@@ -57,7 +57,7 @@ describe.skipIf(!CHROME)('đợt C: giọng văn, dáng, mẫu nền (trình duy
     [360, 740],
     [375, 667],
   ]) {
-    it(`giọng văn ${w}×${h}: 3 nút ≥ 48px, chữ ≥ 16px, không tràn ngang, bấm được và đổi danh sách`, async () => {
+    it(`giọng văn ${w}×${h}: 3 chip một hàng, ≥ 48px, chữ ≥ 16px, không tràn ngang, bấm được và đổi danh sách`, async () => {
       await vao(w, h)
       await moTab('Lời chúc')
       const k = await page.evaluate(() => {
@@ -67,8 +67,8 @@ describe.skipIf(!CHROME)('đợt C: giọng văn, dáng, mẫu nền (trình duy
         return {
           ten: nut.map((b) => b.textContent),
           cao: nut.map((b) => Math.round(b.getBoundingClientRect().height)),
-          font: nut.map((b) => parseFloat(getComputedStyle(b.querySelector('span')!).fontSize)),
-          icon: nut.map((b) => !!b.querySelector('svg')),
+          font: nut.map((b) => parseFloat(getComputedStyle(b).fontSize)),
+          motHang: new Set(nut.map((b) => Math.round(b.getBoundingClientRect().top))).size === 1,
           trong: r.left >= 0 && r.right <= window.innerWidth,
           ngang: document.documentElement.scrollWidth <= window.innerWidth,
           tran: nut.map((b) => b.scrollWidth <= b.clientWidth + 1),
@@ -77,7 +77,7 @@ describe.skipIf(!CHROME)('đợt C: giọng văn, dáng, mẫu nền (trình duy
       expect(k.ten).toEqual(['Ấm áp', 'Trang trọng', 'Vui vẻ'])
       for (const c of k.cao) expect(c).toBeGreaterThanOrEqual(48)
       for (const f of k.font) expect(f).toBeGreaterThanOrEqual(16)
-      expect(k.icon).toEqual([true, true, true])
+      expect(k.motHang).toBe(true)
       expect(k.trong).toBe(true)
       expect(k.ngang).toBe(true)
       expect(k.tran).toEqual([true, true, true])
@@ -248,8 +248,10 @@ describe.skipIf(!CHROME)('đợt C: giọng văn, dáng, mẫu nền (trình duy
     // Trang gửi: ảnh tải về (blob) đổi theo dáng
     await bamDang('Nhảy cẫng')
     await doi(600)
-    await page.evaluate(() => {
+    await page.evaluate(async () => {
       ;[...document.querySelectorAll('button')].find((b) => b.textContent!.trim() === 'Xem thiệp')!.click()
+      await new Promise((r) => setTimeout(r, 150))
+      ;[...document.querySelectorAll('button')].find((b) => b.textContent!.trim() === 'Vẫn xem thiệp')?.click()
     })
     await page.waitForSelector('[data-vung="mo-thiep"]', { timeout: 3000 }).catch(() => null)
     await page.waitForFunction(() => !document.querySelector('[data-vung="mo-thiep"]') && !!document.querySelector('.nhu img'), { timeout: 20000 })
@@ -276,8 +278,10 @@ describe.skipIf(!CHROME)('đợt C: giọng văn, dáng, mẫu nền (trình duy
     // đổi sang Cúi chào, xem lại: ảnh tải về khác
     await bamDang('Cúi chào')
     await doi(600)
-    await page.evaluate(() => {
+    await page.evaluate(async () => {
       ;[...document.querySelectorAll('button')].find((b) => b.textContent!.trim() === 'Xem thiệp')!.click()
+      await new Promise((r) => setTimeout(r, 150))
+      ;[...document.querySelectorAll('button')].find((b) => b.textContent!.trim() === 'Vẫn xem thiệp')?.click()
     })
     await page.waitForFunction(() => !!document.querySelector('.nhu img'), { timeout: 20000 })
     await doi(300)

@@ -45,7 +45,7 @@ afterEach(() => {
   host = null
 })
 
-const chip = () => [...document.querySelectorAll<HTMLButtonElement>('.lt-loc-nut')]
+const chip = () => [...document.querySelectorAll<HTMLButtonElement>('#bang-mau .lt-loc-nut')]
 const o = () => [...document.querySelectorAll<HTMLButtonElement>('.lt-luoi-mau .lt-o')]
 const ten = (b: Element) => b.querySelector('.lt-o-ten')?.textContent
 const chipDangChon = () =>
@@ -93,18 +93,18 @@ describe('tab Mẫu: lọc theo phong cách', () => {
   })
 
   it('đổi chip không làm mất mẫu đang chọn, kể cả khi mẫu đó bị ẩn', async () => {
-    // mặc định: Trời xanh mai vàng (hiện đại)
+    // mặc định: Trời xanh (hiện đại)
     const dangChon = () => document.querySelector('.lt-loc-dang strong')?.textContent
-    expect(dangChon()).toBe('Trời xanh mai vàng')
+    expect(dangChon()).toBe('Trời xanh')
     await bam(chip().find((b) => b.textContent === 'Truyền thống')!)
     expect(o().some((b) => b.getAttribute('aria-pressed') === 'true')).toBe(false)
-    expect(dangChon()).toBe('Trời xanh mai vàng')
+    expect(dangChon()).toBe('Trời xanh')
     await cho()
     const luc = lanVe.length
     await bam(chip().find((b) => b.textContent === 'Hiện đại')!)
     await cho()
     const chon = o().filter((b) => b.getAttribute('aria-pressed') === 'true')
-    expect(chon.map(ten)).toEqual(['Trời xanh mai vàng'])
+    expect(chon.map(ten)).toEqual(['Trời xanh'])
     expect(chon[0].querySelector('.lt-dang-tick svg')).toBeTruthy()
     // đổi bộ lọc không vẽ lại thiệp với mẫu khác
     expect(lanVe.slice(luc).every((l) => l.mau === 'troi-xanh-mai-vang')).toBe(true)
@@ -112,7 +112,7 @@ describe('tab Mẫu: lọc theo phong cách', () => {
 
   it('chọn mẫu trong danh sách đã lọc thì đổi mẫu; tick chỉ ở mẫu đang chọn', async () => {
     await bam(chip().find((b) => b.textContent === 'Sang trọng')!)
-    const hoiAn = o().find((b) => ten(b) === 'Đèn lồng Hội An')!
+    const hoiAn = o().find((b) => ten(b) === 'Hội An')!
     await bam(hoiAn)
     await cho()
     expect(lanVe.at(-1)?.mau).toBe('hoi-an')
@@ -120,13 +120,13 @@ describe('tab Mẫu: lọc theo phong cách', () => {
       o()
         .filter((b) => b.querySelector('.lt-dang-tick'))
         .map(ten),
-    ).toEqual(['Đèn lồng Hội An'])
+    ).toEqual(['Hội An'])
     await bam(chip()[0])
     expect(
       o()
         .filter((b) => b.getAttribute('aria-pressed') === 'true')
         .map(ten),
-    ).toEqual(['Đèn lồng Hội An'])
+    ).toEqual(['Hội An'])
   })
 
   it('ô mẫu có ảnh thumbnail thật, nhãn Mới chỉ ở 6 mẫu mới', () => {

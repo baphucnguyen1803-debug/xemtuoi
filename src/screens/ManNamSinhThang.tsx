@@ -36,6 +36,8 @@ export function ManNamSinhThang() {
     navigate(`/ket-qua?${q.toString()}`)
   }
 
+  const nutVien = { width: '100%', minHeight: 56, fontSize: 18, fontFamily: 'inherit', marginTop: 8 } as const
+
   return (
     <main>
       <Link className="btn-secondary" to={urlNamSinh(nam, gioi)}>
@@ -48,7 +50,8 @@ export function ManNamSinhThang() {
         </p>
         <button
           type="button"
-          className="btn-primary"
+          className="btn-secondary"
+          style={{ ...nutVien, marginTop: 0 }}
           onClick={() => goKetQua({ thang3TroDi: true })}
         >
           Tôi sinh từ tháng 3 trở đi
@@ -63,23 +66,27 @@ export function ManNamSinhThang() {
         </p>
         <button
           type="button"
-          className="btn-primary"
+          className="btn-secondary"
+          style={{ ...nutVien, marginTop: 0 }}
           onClick={() => goKetQua({ beforeTet: true })}
         >
           Sinh trước Tết
         </button>
         <button
           type="button"
-          className="btn-primary"
-          style={{ background: 'var(--teal)', color: 'var(--navy)' }}
+          className="btn-secondary"
+          style={nutVien}
           onClick={() => goKetQua({ beforeTet: false })}
         >
           Sinh từ mùng 1 Tết trở đi
         </button>
+      </div>
+
+      <div style={{ textAlign: 'center', marginTop: 8 }}>
         <button
           type="button"
-          className="btn-secondary"
-          style={{ width: '100%', marginTop: 12 }}
+          className="link-nho"
+          style={{ background: 'none', border: 'none', cursor: 'pointer', font: 'inherit', fontWeight: 700 }}
           onClick={() => goKetQua({ khongNho: true })}
         >
           Tôi không nhớ

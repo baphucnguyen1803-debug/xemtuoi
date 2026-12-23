@@ -60,8 +60,10 @@ describe.skipIf(!CHROME)('sang trọng: hiệu ứng trong trình duyệt', () =
     await page.goto(`${origin}/lam-thiep`, { waitUntil: 'networkidle0', timeout: 60000 })
     await page.waitForSelector('[data-vung="xem-truoc"] img', { timeout: 20000 })
     const t0 = Date.now()
-    await page.evaluate(() => {
+    await page.evaluate(async () => {
       ;[...document.querySelectorAll('button')].find((b) => b.textContent!.trim() === 'Xem thiệp')!.click()
+      await new Promise((r) => setTimeout(r, 150))
+      ;[...document.querySelectorAll('button')].find((b) => b.textContent!.trim() === 'Vẫn xem thiệp')?.click()
     })
     await page.waitForSelector('[data-vung="mo-thiep"]', { timeout: 2000 })
     // lớp phủ có đủ: bao lì xì, nắp, thiệp, canvas pháo hoa, chữ hướng dẫn
@@ -86,8 +88,10 @@ describe.skipIf(!CHROME)('sang trọng: hiệu ứng trong trình duyệt', () =
       ;[...document.querySelectorAll('a')].find((a) => a.textContent!.trim() === 'Quay lại')!.click()
     })
     await page.waitForSelector('[data-vung="xem-truoc"] img', { timeout: 20000 })
-    await page.evaluate(() => {
+    await page.evaluate(async () => {
       ;[...document.querySelectorAll('button')].find((b) => b.textContent!.trim() === 'Xem thiệp')!.click()
+      await new Promise((r) => setTimeout(r, 150))
+      ;[...document.querySelectorAll('button')].find((b) => b.textContent!.trim() === 'Vẫn xem thiệp')?.click()
     })
     await page.waitForSelector('canvas', { timeout: 5000 })
     await doi(500)

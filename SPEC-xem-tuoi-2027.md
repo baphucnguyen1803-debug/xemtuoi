@@ -158,7 +158,7 @@ Có **hai loại thiệp**:
 
 | # | Mẫu | Mô tả |
 |---|---|---|
-| 1 ★ | Trời xanh mai vàng | Nền xanh trời của kênh, cành mai vàng, con giáp 3D ở giữa |
+| 1 ★ | Trời xanh (id `troi-xanh-mai-vang`) | Nền xanh trời của kênh, cành mai vàng, con giáp 3D ở giữa |
 | 2 ★ | Câu đối | Hai dải câu đối hai bên, lấy từ `cau_doi` trong `data/cau-chuc.json`; con giáp ở giữa; dòng Gửi/Từ phía dưới |
 | 3 ★ | Bao lì xì | Thiệp hình bao lì xì, viền navy và cam, con giáp trên nắp |
 | 4 ★ | Kính lúp may mắn | Khung kính lúp, dấu hiệu nhận diện của kênh, soi vào con giáp; dòng "Soi vận may 2027" |
@@ -173,12 +173,12 @@ Có **hai loại thiệp**:
 
 | Mẫu | Phong cách | Nền |
 |---|---|---|
-| Mai đào ngày Tết (id `son-mai`) | Truyền thống | Kem, cành mai vàng và lồng đèn đỏ ở góc trên, bao lì xì và đồng xu ở góc dưới |
-| Tranh Đông Hồ | Truyền thống | Giấy điệp, viền đen, hoa đào, mây và sen |
-| Đèn lồng Hội An | Sang trọng | Nền tối hoàng hôn, hàng đèn lồng, phố cổ Hội An (chữ vàng kem, có bảng đỡ chữ) |
+| Mai đào (id `son-mai`) | Truyền thống | Kem, cành mai vàng và lồng đèn đỏ ở góc trên, bao lì xì và đồng xu ở góc dưới |
+| Đông Hồ | Truyền thống | Giấy điệp, viền đen, hoa đào, mây và sen |
+| Hội An | Sang trọng | Nền tối hoàng hôn, hàng đèn lồng, phố cổ Hội An (chữ vàng kem, có bảng đỡ chữ) |
 | Gốm lam | Hiện đại | Kem, hoa văn xanh lam trên gốm |
 | Lụa thêu | Sang trọng | Lụa vàng, hoa đào và mai thêu |
-| Mai vàng Nam Bộ | Hiện đại | Trời xanh, cành mai vàng, bao lì xì, pháo giấy |
+| Mai Nam Bộ | Hiện đại | Trời xanh, cành mai vàng, bao lì xì, pháo giấy |
 
 Ảnh nền mỗi mẫu có một bản dựng sẵn 1080×1920 (`scripts/gen-nen-moi.mjs`); phần trang trí trên và dưới giữ nguyên tỉ lệ, chỉ vùng trơn ở giữa được giãn hoặc cắt. Tab "Mẫu" có chip lọc Tất cả · Truyền thống · Hiện đại · Sang trọng (khi hơn 6 mẫu); lọc không đổi mẫu đang chọn.
 

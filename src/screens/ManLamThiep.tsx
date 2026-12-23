@@ -10,9 +10,10 @@ import {
   type ReactNode,
 } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Award, Baby, Briefcase, Check, Handshake, Heart, Smile, Users, type LucideIcon } from 'lucide-react'
+import { Baby, Briefcase, Check, Handshake, Heart, Smile, Users, type LucideIcon } from 'lucide-react'
 import { NutQuayLai } from '../components/NutQuayLai'
 import { RIG_IDS, CON_GIAP_TEN, type RigId } from '../lib/rig'
+import { rigIdFromLunarYear, tetSolarDate } from '../lib/amlich'
 import {
   DANG_THIEP,
   dangMacDinhTheoMau,
@@ -64,21 +65,14 @@ function measureApprox(text: string, fontPx: number, _w: 400 | 700): number {
   return w
 }
 
-type TabId = 'mau' | 'giap' | 'mau-nhan' | 'ten' | 'loi'
+type TabId = 'mau' | 'giap' | 'mau-nhan' | 'loi'
 
 const TABS: Array<{ id: TabId; ten: string }> = [
   { id: 'mau', ten: 'Mẫu' },
   { id: 'giap', ten: 'Con giáp' },
   { id: 'mau-nhan', ten: 'Màu' },
-  { id: 'ten', ten: 'Tên' },
   { id: 'loi', ten: 'Lời chúc' },
 ]
-
-const ICON_GIONG: Record<GiongVan, LucideIcon> = {
-  'am-ap': Heart,
-  'trang-trong': Award,
-  'vui-ve': Smile,
-}
 
 const ICON_NHOM: Record<string, LucideIcon> = {
   'ong-ba-bo-me': Users,
@@ -153,7 +147,6 @@ export function ManLamThiep() {
   const [nguoiChonNhom, setNguoiChonNhom] = useState(false)
   const [nhomTheoTen, setNhomTheoTen] = useState(false)
   const [moLuoiNhom, setMoLuoiNhom] = useState(false)
-  const [danhCho, setDanhCho] = useState('tat-ca')
   const [giong, setGiong] = useState<GiongVan>(init.giong)
   const [loiChuc, setLoiChuc] = useState(init.loiChuc)
   const [tuViet, setTuViet] = useState(init.tuViet)
@@ -170,6 +163,8 @@ export function ManLamThiep() {
   const [caoThanh, setCaoThanh] = useState(88)
   const thanhRef = useRef<HTMLDivElement>(null)
   const [canFocusGui, setCanFocusGui] = useState(false)
+  /** Đã bấm Xem thiệp khi ô Gửi còn trống: nhắc điền, kèm nút Vẫn xem thiệp. */
+  const [nhacGui, setNhacGui] = useState(false)
   const previewCanvasRef = useRef<HTMLCanvasElement>(null)
   const mocBangRef = useRef<HTMLDivElement>(null)
 
@@ -208,15 +203,14 @@ export function ManLamThiep() {
     if (sessionStorage.getItem('xemtuoi-lam-them') !== '1') return
     sessionStorage.removeItem('xemtuoi-lam-them')
     setToast('Thiệp mới — nhập tên người nhận')
-    setTab('ten')
     setCanFocusGui(true)
   }, [])
 
   useEffect(() => {
-    if (!canFocusGui || tab !== 'ten') return
+    if (!canFocusGui) return
     document.getElementById('gui')?.focus()
     setCanFocusGui(false)
-  }, [canFocusGui, tab])
+  }, [canFocusGui])
 
   useEffect(() => {
     if (!toast) return
@@ -231,7 +225,6 @@ export function ManLamThiep() {
       if (!id) return
       setNhomId(id)
       setNhomTheoTen(true)
-      setDanhCho('tat-ca')
       setHienThemCau(false)
     }, 400)
     return () => window.clearTimeout(t)
@@ -242,34 +235,44 @@ export function ManLamThiep() {
   const goiY = useMemo(() => goiYBangMau(rigId, namSinh), [rigId, namSinh])
   const mauNhan = useMemo(() => mauCuaBang(loaiMau, rigId, namSinh), [loaiMau, rigId, namSinh])
   const mauNhanKhoa = mauNhan?.join(',') ?? ''
+  const tetNamSinh = useMemo(() => {
+    if (!namSinh) return null
+    try {
+      return tetSolarDate(namSinh)
+    } catch {
+      return null
+    }
+  }, [namSinh])
 
-  const danhChoTrongNhom = useMemo(() => {
-    const set = new Set(
-      cauChucData.cau_chuc.filter((c) => c.nhom === nhomId).map((c) => c.danh_cho),
-    )
-    return [...set]
-  }, [nhomId])
+  // Nhập năm sinh hợp lệ thì tự chọn con giáp của năm âm đó (mặc định sinh sau Tết).
+  // Không chạy lúc mở lại từ bản nháp: giữ con giáp đã chọn trước đó.
+  const namSinhTruoc = useRef(namSinh)
+  useEffect(() => {
+    if (namSinh && namSinh !== namSinhTruoc.current) setRigId(rigIdFromLunarYear(namSinh))
+    namSinhTruoc.current = namSinh
+  }, [namSinh])
+
+  // Có tên rồi thì bỏ lời nhắc
+  useEffect(() => {
+    if (gui.trim()) setNhacGui(false)
+  }, [gui])
 
   const danhSachCau = useMemo(() => {
-    const base = locCauChuc({
-      nhomId,
-      danhCho: danhCho === 'tat-ca' ? undefined : danhCho,
-      giong,
-    })
+    const base = locCauChuc({ nhomId, giong })
     const rieng = cauChucTheoConGiap(rigId)
     if (!rieng) return base
     return [
       {
         id: `giap-${rieng.id}`,
         nhom: nhomId,
-        danh_cho: danhCho === 'tat-ca' ? 'ban-be' : danhCho,
+        danh_cho: 'ban-be',
         chu_de: rieng.chu_de,
         noi_dung: rieng.noi_dung,
         _rieng: true as const,
       },
       ...base,
     ]
-  }, [nhomId, danhCho, giong, rigId])
+  }, [nhomId, giong, rigId])
 
   const loiHienThi =
     loiChuc ||
@@ -353,7 +356,6 @@ export function ManLamThiep() {
     setNhomTheoTen(false)
     setMoLuoiNhom(false)
     setNhomId(id)
-    setDanhCho('tat-ca')
     setHienThemCau(false)
   }
 
@@ -362,8 +364,13 @@ export function ManLamThiep() {
     setTuViet(true)
   }
 
-  function xemThiep() {
+  function xemThiep(boQuaGui = false) {
     if (loiQuaDai) return
+    if (!boQuaGui && !gui.trim()) {
+      setNhacGui(true)
+      document.getElementById('gui')?.focus()
+      return
+    }
     saveThiepDraft({
       mau,
       rigId,
@@ -453,6 +460,65 @@ export function ManLamThiep() {
             )}
           </div>
         </div>
+        <div className="lt-ten" data-vung="ten-nguoi">
+          <div>
+            <label htmlFor="gui">Gửi</label>
+            <input
+              id="gui"
+              value={gui}
+              maxLength={MAX_TEN}
+              placeholder="VD: Bố mẹ"
+              aria-describedby={nhacGui ? 'nhac-gui' : undefined}
+              aria-invalid={nhacGui}
+              onChange={(e) => {
+                setGui(e.target.value)
+                setCanhBaoTen('')
+              }}
+              onPaste={(e) => onTenPaste(e, setGui)}
+              onFocus={(e) => e.target.select()}
+              className="lt-o-nhap"
+              {...oNhap}
+            />
+          </div>
+          <div>
+            <label htmlFor="tu">Từ</label>
+            <input
+              id="tu"
+              value={tu}
+              maxLength={MAX_TEN}
+              placeholder="VD: Phúc"
+              onChange={(e) => {
+                setTu(e.target.value)
+                setCanhBaoTen('')
+              }}
+              onPaste={(e) => onTenPaste(e, setTu)}
+              onFocus={(e) => e.target.select()}
+              className="lt-o-nhap"
+              {...oNhap}
+            />
+          </div>
+        </div>
+        {nhacGui ? (
+          <div className="lt-nhac" role="alert" id="nhac-gui">
+            <p>Bạn chưa điền ô “Gửi”. Điền tên người nhận để thiệp có lời gửi riêng.</p>
+            <button type="button" className="btn-secondary" onClick={() => xemThiep(true)}>
+              Vẫn xem thiệp
+            </button>
+          </div>
+        ) : null}
+        {canhBaoTen ? (
+          <p role="alert" className="lt-nhac-ten">
+            {canhBaoTen}
+          </p>
+        ) : MAX_TEN - [...gui].length <= 5 && [...gui].length > 0 ? (
+          <p role="status" className="lt-nhac-ten">
+            {NHAC_TEN_DAI}
+          </p>
+        ) : MAX_TEN - [...tu].length <= 5 && [...tu].length > 0 ? (
+          <p role="status" className="lt-nhac-ten">
+            {NHAC_TEN_DAI}
+          </p>
+        ) : null}
         <div className="lt-tabs" role="tablist" aria-label="Các phần của thiệp">
           {TABS.map((t) => (
             <button
@@ -525,7 +591,51 @@ export function ManLamThiep() {
       {bang(
         'giap',
         <>
-          <h2 style={{ fontSize: 18, margin: '0 0 8px' }}>Con giáp người nhận</h2>
+          <label htmlFor="nam-sinh-nhan" style={{ fontWeight: 600, display: 'block' }}>
+            Năm sinh người nhận (nếu biết)
+          </label>
+          <input
+            id="nam-sinh-nhan"
+            value={namSinhRaw}
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={4}
+            placeholder="VD: 1960"
+            onChange={(e) => setNamSinhRaw(e.target.value.replace(/\D/g, '').slice(0, 4))}
+            aria-describedby="nam-sinh-nhan-ghi-chu"
+            style={inputStyle}
+            {...oNhap}
+          />
+          {namSinhSai ? (
+            <p role="alert" style={{ color: 'var(--navy)', fontSize: 16, margin: '8px 0 0' }}>
+              Bạn nhập năm sinh 4 chữ số, ví dụ 1960.
+            </p>
+          ) : null}
+          <div id="nam-sinh-nhan-ghi-chu" aria-live="polite" style={{ margin: '8px 0 0' }}>
+            {namSinh && tetNamSinh ? (
+              <>
+                <p style={{ margin: 0 }}>
+                  Đã chọn tuổi <strong>{CON_GIAP_TEN[rigIdFromLunarYear(namSinh)]}</strong>. Mùng 1 Tết năm{' '}
+                  {namSinh} là {tetNamSinh.day}/{tetNamSinh.month}. Sinh trước ngày đó thì chọn con giáp của
+                  năm trước.
+                </p>
+                {goiY.menhTen ? (
+                  <p style={{ margin: '4px 0 0' }}>
+                    Gợi ý màu theo mệnh {goiY.menhTen}.{' '}
+                    <button type="button" className="lt-link" onClick={() => moTab('mau-nhan')}>
+                      Xem màu
+                    </button>
+                  </p>
+                ) : null}
+              </>
+            ) : (
+              <p className="muted" style={{ margin: 0 }}>
+                Nhập năm sinh để tự chọn con giáp và gợi ý màu.
+              </p>
+            )}
+          </div>
+
+          <h2 style={{ fontSize: 18, margin: '16px 0 8px' }}>Con giáp người nhận</h2>
           <div className="lt-luoi-giap">
             {RIG_IDS.map((id) => (
               <button
@@ -616,90 +726,9 @@ export function ManLamThiep() {
               </button>
             ))}
           </div>
-          <label htmlFor="nam-sinh-nhan" style={{ fontWeight: 600, display: 'block', marginTop: 12 }}>
-            Năm sinh người nhận (nếu biết)
-          </label>
-          <input
-            id="nam-sinh-nhan"
-            value={namSinhRaw}
-            inputMode="numeric"
-            autoComplete="off"
-            maxLength={4}
-            placeholder="VD: 1960"
-            onChange={(e) => setNamSinhRaw(e.target.value.replace(/\D/g, '').slice(0, 4))}
-            aria-describedby="nam-sinh-nhan-ghi-chu"
-            style={inputStyle}
-            {...oNhap}
-          />
-          {namSinhSai ? (
-            <p role="alert" style={{ color: 'var(--navy)', fontSize: 16, margin: '8px 0 0' }}>
-              Bạn nhập năm sinh 4 chữ số, ví dụ 1960.
-            </p>
-          ) : null}
-          <p id="nam-sinh-nhan-ghi-chu" className="muted" style={{ margin: '8px 0 0' }}>
+          <p className="muted" style={{ margin: '8px 0 0' }}>
             Theo quan niệm ngũ hành dân gian, chỉ để tham khảo.
           </p>
-        </>,
-      )}
-
-      {bang(
-        'ten',
-        <>
-          <label htmlFor="gui" style={{ fontWeight: 600 }}>
-            Gửi
-          </label>
-          <input
-            id="gui"
-            value={gui}
-            maxLength={MAX_TEN}
-            placeholder="VD: Bố mẹ"
-            onChange={(e) => {
-              setGui(e.target.value)
-              setCanhBaoTen('')
-            }}
-            onPaste={(e) => onTenPaste(e, setGui)}
-            onFocus={(e) => e.target.select()}
-            style={inputStyle}
-            {...oNhap}
-          />
-          <p className="muted">
-            {[...gui].length}/{MAX_TEN}
-          </p>
-          {MAX_TEN - [...gui].length <= 5 && [...gui].length > 0 ? (
-            <p role="status" className="muted">
-              {NHAC_TEN_DAI}
-            </p>
-          ) : null}
-          <label htmlFor="tu" style={{ fontWeight: 600, display: 'block', marginTop: 12 }}>
-            Từ
-          </label>
-          <input
-            id="tu"
-            value={tu}
-            maxLength={MAX_TEN}
-            placeholder="VD: Phúc"
-            onChange={(e) => {
-              setTu(e.target.value)
-              setCanhBaoTen('')
-            }}
-            onPaste={(e) => onTenPaste(e, setTu)}
-            onFocus={(e) => e.target.select()}
-            style={inputStyle}
-            {...oNhap}
-          />
-          <p className="muted">
-            {[...tu].length}/{MAX_TEN}
-          </p>
-          {MAX_TEN - [...tu].length <= 5 && [...tu].length > 0 ? (
-            <p role="status" className="muted">
-              {NHAC_TEN_DAI}
-            </p>
-          ) : null}
-          {canhBaoTen ? (
-            <p role="alert" style={{ color: 'var(--red)', fontSize: 16 }}>
-              {canhBaoTen}
-            </p>
-          ) : null}
         </>,
       )}
 
@@ -738,56 +767,22 @@ export function ManLamThiep() {
             </div>
           )}
 
-          {danhChoTrongNhom.length > 1 ? (
-            <>
-              <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>Cụ thể hơn</h3>
-              <div className="lt-seg" role="group" aria-label="Cụ thể hơn">
-                <button
-                  type="button"
-                  aria-pressed={danhCho === 'tat-ca'}
-                  onClick={() => {
-                    setDanhCho('tat-ca')
-                    setHienThemCau(false)
-                  }}
-                >
-                  Tất cả
-                </button>
-                {danhChoTrongNhom.map((id) => (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={danhCho === id}
-                    onClick={() => {
-                      setDanhCho(id)
-                      setHienThemCau(false)
-                    }}
-                  >
-                    {cauChucData.danh_cho[id] ?? id}
-                  </button>
-                ))}
-              </div>
-            </>
-          ) : null}
-
           <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>Giọng văn</h3>
-          <div className="lt-seg lt-seg-icon" role="group" aria-label="Giọng văn">
-            {GIONG_VAN.map((g) => {
-              const Icon = ICON_GIONG[g.id]
-              return (
-                <button
-                  key={g.id}
-                  type="button"
-                  aria-pressed={giong === g.id}
-                  onClick={() => {
-                    setGiong(g.id)
-                    setHienThemCau(false)
-                  }}
-                >
-                  <Icon size={20} aria-hidden="true" />
-                  <span>{g.ten}</span>
-                </button>
-              )
-            })}
+          <div className="lt-loc lt-loc-giong" role="group" aria-label="Giọng văn">
+            {GIONG_VAN.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                className="lt-loc-nut"
+                aria-pressed={giong === g.id}
+                onClick={() => {
+                  setGiong(g.id)
+                  setHienThemCau(false)
+                }}
+              >
+                {g.ten}
+              </button>
+            ))}
           </div>
 
           <div className="lt-tab-loi" role="tablist" aria-label="Cách chọn lời chúc" style={{ marginTop: 16 }}>
@@ -954,7 +949,7 @@ export function ManLamThiep() {
           type="button"
           className="btn-primary"
           style={{ marginTop: 0 }}
-          onClick={xemThiep}
+          onClick={() => xemThiep()}
           disabled={loiQuaDai}
           aria-disabled={loiQuaDai}
         >
