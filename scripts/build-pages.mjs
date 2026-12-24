@@ -13,6 +13,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 process.env.VITE_BASE = '/xemtuoi/'
 // Pages không có /_vercel/insights/script.js: không nạp Vercel Analytics (xem TODO-THAY.md).
 process.env.VITE_ANALYTICS = 'off'
+// Google Analytics 4: mã đo công khai (src/lib/ga.ts).
+process.env.VITE_GA_ID = 'G-1M0QQEJKTK'
 process.env.VITE_SITE_URL = 'https://baphucnguyen1803-debug.github.io/xemtuoi'
 
 function run(cmd, args) {

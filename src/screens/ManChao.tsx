@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Sparkles, Shield, Palette, Gift, BadgeCheck } from 'lucide-react'
 import { RIG_IDS, CON_GIAP_TEN } from '../lib/rig'
 import { urlNamSinh } from '../lib/dieu-huong'
+import { coGa } from '../lib/ga'
 import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { LogoPlaceholder } from '../components/LogoPlaceholder'
 import { KhoeThiepMau } from '../components/KhoeThiepMau'
@@ -108,9 +109,14 @@ export function ManChao() {
             aria-hidden="true"
             style={{ flexShrink: 0, marginTop: 2, color: 'var(--green)' }}
           />
-          <span>Miễn phí, không cần đăng ký, không lưu thông tin của bạn.</span>
+          <span>Miễn phí, không cần đăng ký, không lưu tên và năm sinh của bạn.</span>
         </p>
       </div>
+      {coGa() ? (
+        <p className="muted" style={{ margin: '16px 0 0', textAlign: 'center' }}>
+          Web dùng Google Analytics để đếm lượt xem.
+        </p>
+      ) : null}
     </main>
   )
 }

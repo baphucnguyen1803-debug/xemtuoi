@@ -1,14 +1,15 @@
 /**
  * Content-Security-Policy cho bản GitHub Pages (index.html + 404.html).
+ * Các tên miền Google chỉ để Google Analytics 4 chạy (src/lib/ga.ts).
  * Pages không đặt được header nên dùng thẻ meta. Không áp dụng cho dev server và bản Vercel.
  */
 export const CSP_PAGES = [
   "default-src 'self'",
-  "script-src 'self' 'wasm-unsafe-eval'",
+  "script-src 'self' 'wasm-unsafe-eval' https://*.googletagmanager.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self'",
-  "connect-src 'self' blob: data:",
+  "connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",

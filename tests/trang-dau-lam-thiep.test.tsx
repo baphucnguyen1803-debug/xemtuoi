@@ -73,7 +73,7 @@ describe('trang đầu và làm thiệp', () => {
     const xem = [...document.querySelectorAll('a')].find((a) => a.textContent === 'Xem tuổi 2027')
     expect(lam?.getAttribute('href')).toBe('/lam-thiep')
     expect(xem?.getAttribute('href')).toBe('/nam-sinh')
-    expect(document.body.textContent).toContain('Miễn phí, không cần đăng ký, không lưu thông tin')
+    expect(document.body.textContent).toContain('Miễn phí, không cần đăng ký, không lưu tên và năm sinh của bạn.')
   })
 
   it('ô chọn mẫu dùng ảnh thu nhỏ, không phải ô màu', async () => {

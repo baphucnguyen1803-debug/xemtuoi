@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { LIEN_KET, laUrlHttps } from '../config/lien-ket'
 import { cauChucData } from '../lib/cau-chuc'
 import { textChiaSeThiep, urlChiaSeThiep } from '../lib/chia-se'
+import { guiSuKien } from '../lib/ga'
 import { useTaiAnhVe } from '../lib/use-tai-anh-ve'
 import { canvasToJpegBlob, canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
 import { guiTrenThiep, loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
@@ -85,9 +86,20 @@ export function ManGuiThiep() {
     try {
       await navigator.clipboard.writeText(urlChiaSeThiep())
       setToast('Đã sao chép')
+      guiSuKien('sao_chep_link')
     } catch {
       setLoi('Không sao chép được link.')
     }
+  }
+
+  function bamGuiThiep() {
+    chiaSe()
+    guiSuKien('gui_thiep')
+  }
+
+  function bamTaiThiep() {
+    taiAnhVe()
+    guiSuKien('tai_thiep')
   }
 
   function lamThemThiep() {
@@ -154,7 +166,7 @@ export function ManGuiThiep() {
 
       {inApp ? (
         <>
-          <button type="button" className="btn-primary" onClick={taiAnhVe} disabled={!sanSang}>
+          <button type="button" className="btn-primary" onClick={bamTaiThiep} disabled={!sanSang}>
             {sanSang ? 'Tải ảnh về' : 'Đang chuẩn bị ảnh…'}
           </button>
           <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
@@ -163,14 +175,14 @@ export function ManGuiThiep() {
         </>
       ) : (
         <>
-          <button type="button" className="btn-primary" onClick={chiaSe} disabled={!sanSang}>
+          <button type="button" className="btn-primary" onClick={bamGuiThiep} disabled={!sanSang}>
             {sanSang ? 'Gửi thiệp' : 'Đang chuẩn bị ảnh…'}
           </button>
           <button
             type="button"
             className="btn-secondary"
             style={{ width: '100%', marginTop: 8, minHeight: 56 }}
-            onClick={taiAnhVe}
+            onClick={bamTaiThiep}
             disabled={!sanSang}
           >
             {sanSang ? 'Tải ảnh về' : 'Đang chuẩn bị ảnh…'}
@@ -203,6 +215,7 @@ export function ManGuiThiep() {
           <a
             className="btn-secondary"
             href={LIEN_KET.fanpage}
+            onClick={() => guiSuKien('mo_fanpage')}
             target="_blank"
             rel="noopener noreferrer"
             style={{ width: '100%', minHeight: 48 }}

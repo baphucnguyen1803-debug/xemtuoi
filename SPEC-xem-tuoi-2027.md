@@ -4,7 +4,7 @@ Bản 3.2 · 18/12/2026 · logo góc dưới thiệp; nối thư viện câu ch�
 
 Web vui cho mùa Tết Đinh Mùi 2027. Người xem nhập năm sinh, thấy mình "đứng ở đâu" trong vòng 12 con giáp năm 2027 (theo quan niệm dân gian), rồi tự làm thiệp chúc Tết có con giáp 3D của kênh, tên người gửi, tên người nhận, tải về gửi qua Zalo hoặc Messenger.
 
-**Mục tiêu:** làm cho vui, tạo tương tác và kéo follow cho fanpage Lều báo Happy. **Web không lưu bất kỳ dữ liệu nào của người dùng.**
+**Mục tiêu:** làm cho vui, tạo tương tác và kéo follow cho fanpage Lều báo Happy. **Web không lưu tên và năm sinh của người dùng.**
 
 > Cách dùng file: đặt vào thư mục gốc project mới, mở Cursor (hoặc Claude Code) và dán prompt ở mục 17.
 
@@ -46,7 +46,7 @@ Không lên mạng nếu bộ kiểm thử ở mục 12 chưa qua hết, dù ph�
 | Ghi chú tên miền | Tên miền in trên thiệp nên khớp tên kênh để người nhận dễ nhớ. Có thể mua tên miền riêng theo tên kênh trước 28/12; không bắt buộc |
 | Ngày sinh | Hỏi năm sinh. Ai sinh tháng 1–2 dương lịch thì hỏi thêm ngày, vì sinh trước Tết âm lịch năm đó vẫn thuộc con giáp năm trước |
 | Mệnh | Có hiện mệnh nạp âm |
-| Dữ liệu người dùng | Không lưu, không gửi đi đâu. Đo lường bằng Vercel Web Analytics, chỉ nhận con giáp, giới tính, mẫu thiệp đã chọn |
+| Dữ liệu người dùng | Tên, lời chúc, năm sinh, giới tính: không lưu, không gửi đi đâu. Đếm lượt xem bằng Google Analytics 4 (bản GitHub Pages), chỉ nhận đường dẫn trang, 3 tham số utm và tên sự kiện |
 | Phân công | Cursor dựng web. Claude chuẩn bị dữ liệu có nguồn, thư viện câu chúc, ảnh con giáp 3D, bản thiết kế các mẫu thiệp, và soát nội dung |
 
 ---
@@ -249,7 +249,7 @@ Cách hoạt động:
 - Vite + React + TypeScript (hoặc Next.js xuất tĩnh), xuất trang tĩnh, không máy chủ, không cơ sở dữ liệu. File hướng dẫn cho Cursor: `AGENTS.md` ở thư mục gốc (trỏ tới SPEC và `.ux-profile.md`).
 - three.js cho con giáp 3D, dùng lại `rigCore.ts`.
 - Thư viện âm lịch: bản mã nguồn mở theo thuật toán Hồ Ngọc Đức.
-- Vercel Web Analytics (không cookie). Sự kiện: `xem_ket_qua`, `mo_dung_o_dau`, `chon_mau_thiep`, `tai_thiep`, `chia_se`, `thiep_ca_nha`, `bam_follow`. Không có tên, không có ngày sinh trong sự kiện.
+- Bản GitHub Pages: Google Analytics 4 (có cookie `_ga`), mã đặt qua `VITE_GA_ID`. Sự kiện: `xem_ket_qua`, `tai_anh_tuoi`, `tai_thiep`, `gui_thiep`, `sao_chep_link`, `mo_fanpage`. Không có tên, lời chúc, năm sinh, giới tính trong sự kiện. Bản Vercel: Vercel Web Analytics (không cookie), chỉ đếm lượt xem.
 - Làm cho điện thoại trước. Thử trên iPhone Safari, Android Chrome, trình duyệt trong Zalo và Facebook.
 - **Tải theo nhu cầu:** three.js và mô hình 3D chỉ tải khi tới màn hình kết quả (tách gói code), không nằm trong lần tải đầu.
 - **Máy cũ:** chạy được trên iOS 14 trở lên và Android Chrome 90 trở lên (đặt mức build tương ứng).

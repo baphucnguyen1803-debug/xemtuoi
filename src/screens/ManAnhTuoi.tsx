@@ -6,6 +6,7 @@ import { NhuAnh } from '../components/NhuAnh'
 import { duLieuAnhTuoi } from '../anh-tuoi/du-lieu-anh-tuoi'
 import { ANH_TUOI_H, ANH_TUOI_W, TEN_TOI_DA, veAnhTuoi } from '../anh-tuoi/veAnhTuoi'
 import { textChiaSeAnhTuoi } from '../lib/chia-se'
+import { guiSuKien } from '../lib/ga'
 import { docThamSoKetQua } from '../lib/tham-so-ket-qua'
 import { useTaiAnhVe } from '../lib/use-tai-anh-ve'
 import { canvasToJpegBlob, canvasToJpegDataUrl } from '../thiep/veThiep'
@@ -81,6 +82,11 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: 'nam' | 
     }
   }, [tenVe, namAm, gioi, datAnh, setLoi])
 
+  function bamTaiAnh() {
+    taiAnhVe()
+    guiSuKien('tai_anh_tuoi')
+  }
+
   return (
     <main>
       <Link className="btn-secondary" to={`/ket-qua?${search}`}>
@@ -137,7 +143,7 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: 'nam' | 
         </a>
       </div>
 
-      <button type="button" className="btn-primary" onClick={taiAnhVe} disabled={!sanSang}>
+      <button type="button" className="btn-primary" onClick={bamTaiAnh} disabled={!sanSang}>
         {sanSang ? 'Tải ảnh về' : 'Đang chuẩn bị ảnh…'}
       </button>
       {inApp ? (
@@ -166,6 +172,7 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: 'nam' | 
         <a
           className="btn-secondary"
           href={LIEN_KET.fanpage}
+          onClick={() => guiSuKien('mo_fanpage')}
           target="_blank"
           rel="noopener noreferrer"
           style={{ width: '100%', marginTop: 8, minHeight: 48, display: 'flex' }}

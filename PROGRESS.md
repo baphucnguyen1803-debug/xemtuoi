@@ -131,3 +131,11 @@
   - Chữ kêu gọi: /gui-thiep "Theo dõi kênh "Lều báo Happy"" + nút "Mở fanpage Facebook"; /anh-tuoi nút "Theo dõi kênh "Lều báo Happy"". Web không còn chữ "Follow", "tử vi tháng"
   - Chip con giáp là năm âm lịch: chọn chip thì bỏ bước hỏi tháng, vào `/ket-qua?...&truocTet=0&amLich=1`; gõ tay vẫn hỏi tháng. `amLich=1` đi theo sang /anh-tuoi, /xem-them, /cach-tinh; cả hai chỗ đọc tham số (`tham-so-ket-qua.ts`, `cach-tinh-vi-du.ts`) đều dùng thẳng năm âm
   - Chính tả "hoà", "hoạ" trong data; giữ "Bách Hóa Xanh", id, khoá, link
+
+- [x] Đợt F, phần 4 (Google Analytics 4 cho bản Pages):
+  - `src/lib/ga.ts` + `DoLuotXem`: nạp gtag.js bằng code trong bundle, 1 giây sau khi trang tải xong; không có `VITE_GA_ID` thì không nạp gì, bị chặn thì web vẫn chạy
+  - Địa chỉ gửi đi chỉ còn đường dẫn và 3 tham số utm; mỗi lần đổi đường dẫn một `page_view`, đổi Nam | Nữ không tính
+  - Cấu hình và địa chỉ sạch phải `set` TRƯỚC lệnh `js`: gtag.js tự gửi một `page_view` ngay ở lệnh `js`, chưa đọc `config`; nếu không sẽ lộ tham số trên URL và đếm đôi
+  - 6 sự kiện không kèm tham số: `xem_ket_qua`, `tai_anh_tuoi`, `tai_thiep`, `gui_thiep`, `sao_chep_link`, `mo_fanpage`
+  - CSP bản Pages thêm các tên miền Google Analytics; trang đầu ghi "không lưu tên và năm sinh của bạn" và "Web dùng Google Analytics để đếm lượt xem."
+  - `tests/rieng-tu-trinh-duyet.test.ts` chạy gtag.js thật, chặn mọi lần gửi số liệu và soát từng request

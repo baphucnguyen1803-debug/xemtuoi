@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowLeftRight, Mars, Venus } from 'lucide-react'
 import { canChiNam, rigIdFromLunarYear, tenConGiap, tuoiMu } from '../lib/amlich'
@@ -7,6 +8,7 @@ import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { danhGiaTamTai } from '../lib/tam-tai'
 import { mauHopTheoNamAm } from '../lib/menh-mau'
 import { urlNamSinh, urlSuaNamSinh } from '../lib/dieu-huong'
+import { guiSuKien } from '../lib/ga'
 import { MucDoBadge } from '../components/MucDoBadge'
 import { ConGiapView } from '../components/ConGiapView'
 import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
@@ -22,6 +24,12 @@ const DISCLAIMER =
 export function ManKetQua() {
   const [params, setParams] = useSearchParams()
   const tham = docThamSoKetQua(params)
+  const hopLe = tham !== null
+
+  // Một lần mỗi khi vào trang; đổi Nam | Nữ không tính lại.
+  useEffect(() => {
+    if (hopLe) guiSuKien('xem_ket_qua')
+  }, [hopLe])
 
   if (!tham) {
     return <LinkKetQuaSai />
