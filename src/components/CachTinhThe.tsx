@@ -87,7 +87,9 @@ export function TheAmLich({ vd }: { vd: ViDuCachTinh }) {
       </div>
       <p className="ct-ghi">
         {caNhan
-          ? vd.khongNho
+          ? vd.amLich
+            ? `Bạn chọn năm âm lịch ${namSinh}: tuổi ${CON_GIAP_TEN[vd.rigId]}.`
+            : vd.khongNho
             ? `Bạn chưa nhớ tháng sinh, nên tính theo năm dương lịch ${namSinh}: tuổi ${CON_GIAP_TEN[vd.rigId]}.`
             : `Bạn sinh năm ${namSinh}, ${vd.truocTet ? 'trước' : 'từ'} mùng 1 Tết: tuổi ${CON_GIAP_TEN[vd.rigId]}.`
           : 'Sinh trước mùng 1 Tết thì lùi về con giáp của năm trước.'}

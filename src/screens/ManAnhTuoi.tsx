@@ -170,7 +170,7 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: 'nam' | 
           rel="noopener noreferrer"
           style={{ width: '100%', marginTop: 8, minHeight: 48, display: 'flex' }}
         >
-          Follow fanpage Lều báo Happy
+          Theo dõi kênh &quot;Lều báo Happy&quot;
         </a>
       ) : null}
     </main>

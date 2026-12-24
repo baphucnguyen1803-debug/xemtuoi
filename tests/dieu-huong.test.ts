@@ -32,7 +32,7 @@ describe('điều hướng 5–9', () => {
     expect(m1).toContain('useSearchParams')
     expect(m1).toContain('urlNamSinhThang')
     expect(m1).toContain('replaceState')
-    expect(m1).toContain('urlNamSinh(nam, gioiTinh, giap)')
+    expect(m1).toContain('urlNamSinh(nam, gioiTinh, giap, tuChip)')
     const thang = readFileSync(path.resolve('src/screens/ManNamSinhThang.tsx'), 'utf8')
     expect(thang).toContain('urlNamSinh(nam, gioi)')
     const app = readFileSync(path.resolve('src/App.tsx'), 'utf8')

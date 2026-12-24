@@ -27,7 +27,7 @@ export function CachTinhPage() {
       <div className="card" style={{ marginTop: 16 }}>
         <h1>Cách tính</h1>
         {vd.caNhan ? (
-          <p className="ct-dan">Các ví dụ dưới đây tính theo năm sinh {vd.namSinh} của bạn.</p>
+          <p className="ct-dan">Các ví dụ dưới đây tính theo {vd.amLich ? 'năm âm lịch' : 'năm sinh'} {vd.namSinh} của bạn.</p>
         ) : (
           <p className="ct-dan">
             Các ví dụ dưới đây tính cho người sinh năm {vd.namSinh}.{' '}

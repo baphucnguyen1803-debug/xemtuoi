@@ -6,7 +6,7 @@ import { saoChieuMenh } from '../lib/sao-chieu-menh'
 import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { danhGiaTamTai } from '../lib/tam-tai'
 import { mauHopTheoNamAm } from '../lib/menh-mau'
-import { urlSuaNamSinh } from '../lib/dieu-huong'
+import { urlNamSinh, urlSuaNamSinh } from '../lib/dieu-huong'
 import { MucDoBadge } from '../components/MucDoBadge'
 import { ConGiapView } from '../components/ConGiapView'
 import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
@@ -21,14 +21,14 @@ const DISCLAIMER =
 /** M2 lớp 1 — pattern: result summary (page-patterns). */
 export function ManKetQua() {
   const [params, setParams] = useSearchParams()
-  const khongNho = params.get('khongNho') === '1'
   const tham = docThamSoKetQua(params)
 
   if (!tham) {
     return <LinkKetQuaSai />
   }
 
-  const { nam, gioi, namAm: lunarYear } = tham
+  const { nam, amLich, gioi, namAm: lunarYear } = tham
+  const khongNho = !amLich && params.get('khongNho') === '1'
   const rigId = rigIdFromLunarYear(lunarYear)
   const { canChi } = canChiNam(lunarYear)
   const tMu = tuoiMu(lunarYear, 2027)
@@ -37,7 +37,7 @@ export function ManKetQua() {
   const tamTai = danhGiaTamTai(rigId, 2027)
   const mau = mauHopTheoNamAm(lunarYear)
 
-  /** Chỉ đổi gioi trên URL, giữ nam, truocTet, thang3, khongNho; thay mục lịch sử và không cuộn trang. */
+  /** Chỉ đổi gioi trên URL, giữ nam, truocTet, thang3, khongNho, amLich; thay mục lịch sử và không cuộn trang. */
   function doiGioi(moi: 'nam' | 'nu') {
     if (moi === gioi) return
     const tiep = new URLSearchParams(params)
@@ -53,7 +53,7 @@ export function ManKetQua() {
           Tuổi {tenConGiap(lunarYear)} · {canChi} {lunarYear}
         </h1>
         <p className="muted kq-sinh-nam">
-          Sinh năm {nam} (dương lịch)
+          {amLich ? `Năm âm lịch ${nam}` : `Sinh năm ${nam} (dương lịch)`}
         </p>
         <div className="kq-gioi" role="group" aria-label="Giới tính">
           {(
@@ -75,7 +75,7 @@ export function ManKetQua() {
         </div>
         <Link
           className="btn-secondary kq-xem-nguoi-khac"
-          to={urlSuaNamSinh(nam, gioi)}
+          to={amLich ? urlNamSinh(null, gioi) : urlSuaNamSinh(nam, gioi)}
         >
           <ArrowLeftRight size={20} aria-hidden="true" />
           Xem tuổi người khác

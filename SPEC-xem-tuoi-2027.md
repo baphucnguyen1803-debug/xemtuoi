@@ -228,7 +228,7 @@ Cách hoạt động:
 
 ## 9. Kéo người xem về kênh (không thu thập dữ liệu)
 
-- Dưới thiệp: nút Follow fanpage Lều báo Happy, câu mời "Follow để xem tử vi tháng của tuổi bạn". Nút "Xem clip 12 con giáp" chỉ hiện khi đã có link playlist; link trống thì không hiện nút.
+- Dưới thiệp: tiêu đề Theo dõi kênh "Lều báo Happy", nút "Mở fanpage Facebook". Nút "Xem clip 12 con giáp" chỉ hiện khi đã có link playlist; link trống thì không hiện nút.
 - Mỗi con giáp có một trang tĩnh riêng, ví dụ `/tuoi/ngo/`, với ảnh xem trước (og:image) và tiêu đề riêng. Không dùng dạng `/?tuoi=ngo`, vì Facebook và Zalo đọc ảnh xem trước từ HTML tĩnh nên mọi link dạng đó sẽ hiện cùng một ảnh. 12 ảnh xem trước dựng sẵn từ ảnh con giáp 3D.
 - Gắn UTM vào mọi link trong caption, để biết người vào từ fanpage, TikTok hay YouTube.
 

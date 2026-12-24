@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Mars, Venus } from 'lucide-react'
-import { parseGiap, parseGioi, parseNamSinh, urlNamSinh, urlNamSinhThang } from '../lib/dieu-huong'
+import { parseGiap, parseGioi, parseNamSinh, urlKetQuaAmLich, urlNamSinh, urlNamSinhThang } from '../lib/dieu-huong'
 import { namTheoConGiap } from '../lib/nam-theo-con-giap'
 import { CON_GIAP_TEN } from '../lib/rig'
 import { duongDanTrongApp } from '../lib/duong-dan'
@@ -15,6 +15,11 @@ export function ManNamSinh() {
   const [namSinh, setNamSinh] = useState(() => {
     const n = parseNamSinh(params.get('nam'))
     return n != null ? String(n) : (params.get('nam') ?? '')
+  })
+  /** Năm trong ô lấy từ chip (năm âm lịch). Gõ tay thì là năm dương, vẫn hỏi tháng. */
+  const [tuChip, setTuChip] = useState(() => {
+    const n = parseNamSinh(params.get('nam'))
+    return params.get('amLich') === '1' && giap != null && n != null && namTheoConGiap(giap).includes(n)
   })
   const [gioiTinh, setGioiTinh] = useState<GioiTinh | null>(() => parseGioi(params.get('gioi')))
   const [loi, setLoi] = useState('')
@@ -47,11 +52,11 @@ export function ManNamSinh() {
 
   function onXemTuoi() {
     if (!validateNam() || !gioiTinh) return
-    // Gắn năm + giới tính lên URL M1 trước khi sang bước Tết,
+    // Gắn năm + giới tính lên URL M1 trước khi sang bước sau,
     // để nút Back của điện thoại quay về form còn nguyên dữ liệu.
-    const m1 = urlNamSinh(nam, gioiTinh, giap)
+    const m1 = urlNamSinh(nam, gioiTinh, giap, tuChip)
     window.history.replaceState(window.history.state, '', duongDanTrongApp(m1))
-    navigate(urlNamSinhThang(nam, gioiTinh))
+    navigate(tuChip ? urlKetQuaAmLich(nam, gioiTinh) : urlNamSinhThang(nam, gioiTinh))
   }
 
   return (
@@ -69,9 +74,10 @@ export function ManNamSinh() {
                   key={n}
                   type="button"
                   className="lt-loc-nut"
-                  aria-pressed={namSinh === String(n)}
+                  aria-pressed={tuChip && namSinh === String(n)}
                   onClick={() => {
                     setNamSinh(String(n))
+                    setTuChip(true)
                     setLoi('')
                   }}
                 >
@@ -79,7 +85,7 @@ export function ManNamSinh() {
                 </button>
               ))}
             </div>
-            <p className="muted">Bạn sinh tháng 1–2, trước Tết? Hãy gõ năm dương lịch vào ô dưới.</p>
+            <p className="muted">Năm tính theo âm lịch.</p>
           </>
         ) : null}
         <label htmlFor="nam-sinh" style={{ display: 'block', fontWeight: 600, marginBottom: 8 }}>
@@ -92,7 +98,10 @@ export function ManNamSinh() {
           maxLength={4}
           value={namSinh}
           onFocus={(e) => e.target.select()}
-          onChange={(e) => setNamSinh(e.target.value.replace(/\D/g, '').slice(0, 4))}
+          onChange={(e) => {
+            setNamSinh(e.target.value.replace(/\D/g, '').slice(0, 4))
+            setTuChip(false)
+          }}
           aria-describedby={loi ? 'loi-nam' : undefined}
           style={{
             width: '100%',

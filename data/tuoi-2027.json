@@ -107,7 +107,7 @@
       "Kế Đô": {
         "muc_do": "xau",
         "nhan": "Xấu",
-        "giai_thich": "Theo dân gian, sao chủ về điều tiếng và lo nghĩ; đi làm xa có thể có lợi nhưng nên giữ hòa khí trong nhà. Được cho là nặng hơn với nữ."
+        "giai_thich": "Theo dân gian, sao chủ về điều tiếng và lo nghĩ; đi làm xa có thể có lợi nhưng nên giữ hoà khí trong nhà. Được cho là nặng hơn với nữ."
       },
       "Thái Âm": {
         "muc_do": "tot",
@@ -117,7 +117,7 @@
       "Mộc Đức": {
         "muc_do": "tot",
         "nhan": "Tốt",
-        "giai_thich": "Theo dân gian, sao chủ về hòa thuận và bình an, gia đạo êm ấm, có người giúp. Tốt cho cả nam và nữ."
+        "giai_thich": "Theo dân gian, sao chủ về hoà thuận và bình an, gia đạo êm ấm, có người giúp. Tốt cho cả nam và nữ."
       }
     },
     "khac_biet_nguon": "Có trang xếp Vân Hớn là sao xấu (ngaydep.com gọi là \"tai tinh\"); web theo cách xếp của xemlicham.com và ghi chú điểm khác này.",
@@ -1089,7 +1089,7 @@
       "bạc ánh": "#C9CED6",
       "đồng": "#B87333"
     },
-    "ghi_chu_ma_mau": "Mã màu chỉ để vẽ ô màu minh họa trên web, không phải màu chuẩn của nguồn.",
+    "ghi_chu_ma_mau": "Mã màu chỉ để vẽ ô màu minh hoạ trên web, không phải màu chuẩn của nguồn.",
     "vong_sinh": [
       "kim>thuy",
       "thuy>moc",
@@ -1168,7 +1168,7 @@
     },
     "tam_tai": {
       "tieu_de": "Tam Tai là gì?",
-      "noi_dung": "\"Tam\" là ba, \"tai\" là tai họa. Theo dân gian, đây là ba năm liền nên đi chậm: giữ việc đang làm, hoãn việc lớn mới. Mỗi nhóm ba con giáp gặp một lần, 12 năm lặp lại.",
+      "noi_dung": "\"Tam\" là ba, \"tai\" là tai hoạ. Theo dân gian, đây là ba năm liền nên đi chậm: giữ việc đang làm, hoãn việc lớn mới. Mỗi nhóm ba con giáp gặp một lần, 12 năm lặp lại.",
       "nguon": {
         "ten": "Xem Lịch Âm (xemlicham.com) — Sao hạn 2027",
         "link": "https://www.xemlicham.com/sao-han/2027",

@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Calculator, ChevronDown } from 'lucide-react'
-import { canChiNam, lunarYearFromBirth, rigIdFromLunarYear } from '../lib/amlich'
-import { daiSao, type GioiTinh } from '../lib/sao-chieu-menh'
+import { canChiNam, rigIdFromLunarYear } from '../lib/amlich'
+import { daiSao } from '../lib/sao-chieu-menh'
 import {
   mauHopTheoNamAm,
   napAmTuNamAm,
@@ -10,6 +10,7 @@ import {
   NGU_HANH_TEN,
   cauQuanHeNamThuong,
 } from '../lib/menh-mau'
+import { docThamSoKetQua } from '../lib/tham-so-ket-qua'
 import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { danhGiaTamTai } from '../lib/tam-tai'
 import { CON_GIAP_TEN } from '../lib/rig'
@@ -24,32 +25,14 @@ import { urlCachTinh } from '../lib/dieu-huong'
 const DISCLAIMER =
   'Nội dung theo quan niệm dân gian, chỉ nhằm mục đích tham khảo thông tin, không phải lời khuyên.'
 
-function parseGioi(raw: string | null): GioiTinh | null {
-  if (raw === 'nam' || raw === 'nu') return raw
-  return null
-}
-
 /** M3 lớp 2 — pattern: accordion detail cards (surfaces/page-patterns). */
 export function ManXemThem() {
   const [params] = useSearchParams()
-  const nam = Number(params.get('nam'))
-  const gioi = parseGioi(params.get('gioi'))
-  const truocTet = params.get('truocTet')
-  const thang3 = params.get('thang3') === '1'
-  const khongNho = params.get('khongNho') === '1'
   const [mo, setMo] = useState<'vong' | 'sao' | 'tam' | 'menh' | null>('vong')
 
-  const lunarYear = useMemo(() => {
-    if (!Number.isInteger(nam)) return null
-    return lunarYearFromBirth({
-      solarYear: nam,
-      beforeTet: thang3 || khongNho ? false : truocTet === '1',
-    })
-  }, [nam, truocTet, thang3, khongNho])
-
-  if (!gioi || lunarYear == null || !Number.isInteger(nam) || nam < 1930 || nam > 2026) {
-    return <LinkKetQuaSai />
-  }
+  const tham = docThamSoKetQua(params)
+  if (!tham) return <LinkKetQuaSai />
+  const { gioi, namAm: lunarYear } = tham
 
   const rigId = rigIdFromLunarYear(lunarYear)
   const { canChi } = canChiNam(lunarYear)

@@ -198,7 +198,7 @@ export function ManGuiThiep() {
       ) : null}
 
       <div className="card" style={{ marginTop: 16 }}>
-        <p>Follow để xem tử vi tháng của tuổi bạn</p>
+        <h2 style={{ fontSize: 20, margin: '0 0 8px' }}>Theo dõi kênh &quot;Lều báo Happy&quot;</h2>
         {laUrlHttps(LIEN_KET.fanpage) ? (
           <a
             className="btn-secondary"
@@ -207,7 +207,7 @@ export function ManGuiThiep() {
             rel="noopener noreferrer"
             style={{ width: '100%', minHeight: 48 }}
           >
-            Follow fanpage Lều báo Happy
+            Mở fanpage Facebook
           </a>
         ) : null}
         {laUrlHttps(LIEN_KET.playlist12ConGiap) ? (

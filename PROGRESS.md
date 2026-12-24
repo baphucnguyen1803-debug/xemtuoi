@@ -127,3 +127,7 @@
   - /gui-thiep: bỏ dòng chữ chứa link dài, giữ nút "Sao chép link mời làm thiệp"
   - Chính tả "Hoả", "Thuỷ", "khoẻ" trong data và 3 ảnh thiệp mẫu trang đầu (dựng lại); không đổi id và khoá
 
+- [x] Đợt F, phần 3 (chủ kênh chốt):
+  - Chữ kêu gọi: /gui-thiep "Theo dõi kênh "Lều báo Happy"" + nút "Mở fanpage Facebook"; /anh-tuoi nút "Theo dõi kênh "Lều báo Happy"". Web không còn chữ "Follow", "tử vi tháng"
+  - Chip con giáp là năm âm lịch: chọn chip thì bỏ bước hỏi tháng, vào `/ket-qua?...&truocTet=0&amLich=1`; gõ tay vẫn hỏi tháng. `amLich=1` đi theo sang /anh-tuoi, /xem-them, /cach-tinh; cả hai chỗ đọc tham số (`tham-so-ket-qua.ts`, `cach-tinh-vi-du.ts`) đều dùng thẳng năm âm
+  - Chính tả "hoà", "hoạ" trong data; giữ "Bách Hóa Xanh", id, khoá, link

@@ -2,15 +2,18 @@ import { lunarYearFromBirth } from './amlich'
 import type { GioiTinh } from './sao-chieu-menh'
 
 export type ThamSoKetQua = {
-  /** Năm sinh dương lịch. */
+  /** Năm trên URL: năm sinh dương lịch, hoặc năm âm lịch khi amLich. */
   nam: number
+  /** true = người dùng chọn chip năm âm lịch, không hỏi tháng. */
+  amLich: boolean
   gioi: GioiTinh
-  /** Năm âm lịch đã tính (trước Tết, tháng 3 trở đi, "không nhớ"). */
+  /** Năm âm lịch đã tính (chọn thẳng năm âm, trước Tết, tháng 3 trở đi, "không nhớ"). */
   namAm: number
 }
 
 /**
- * Đọc tham số dùng chung của /ket-qua, /xem-them, /anh-tuoi: nam, gioi, truocTet, thang3, khongNho.
+ * Đọc tham số dùng chung của /ket-qua, /xem-them, /anh-tuoi: nam, gioi, truocTet, thang3, khongNho, amLich.
+ * amLich=1: `nam` đã là năm âm lịch, dùng thẳng, không xét trước/sau Tết.
  * Trả về null khi thiếu hoặc sai (trang gọi LinkKetQuaSai).
  */
 export function docThamSoKetQua(params: URLSearchParams): ThamSoKetQua | null {
@@ -18,11 +21,12 @@ export function docThamSoKetQua(params: URLSearchParams): ThamSoKetQua | null {
   const g = params.get('gioi')
   const gioi: GioiTinh | null = g === 'nam' || g === 'nu' ? g : null
   if (!gioi || !Number.isInteger(nam) || nam < 1930 || nam > 2026) return null
+  const amLich = params.get('amLich') === '1'
   const thang3 = params.get('thang3') === '1'
   const khongNho = params.get('khongNho') === '1'
   const namAm = lunarYearFromBirth({
     solarYear: nam,
-    beforeTet: thang3 || khongNho ? false : params.get('truocTet') === '1',
+    beforeTet: amLich || thang3 || khongNho ? false : params.get('truocTet') === '1',
   })
-  return { nam, gioi, namAm }
+  return { nam, amLich, gioi, namAm }
 }

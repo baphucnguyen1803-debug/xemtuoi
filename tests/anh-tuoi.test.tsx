@@ -221,15 +221,15 @@ describe('trang /anh-tuoi', () => {
     expect(lanVe.at(-1)?.ten).toBe('Hồng Phúc')
   })
 
-  it('nút chính Tải ảnh về (sau khi ảnh sẵn sàng), rồi Làm thiệp Tết và Follow fanpage', async () => {
+  it('nút chính Tải ảnh về (sau khi ảnh sẵn sàng), rồi Làm thiệp Tết và Theo dõi kênh', async () => {
     const h = await ve(DUONG)
     await cho(400)
     expect([...h.querySelectorAll('.btn-primary')].map((b) => b.textContent)).toEqual(['Tải ảnh về'])
     const sau = [...h.querySelectorAll('a.btn-secondary')].map((a) => a.textContent)
-    expect(sau).toEqual(['Quay lại', 'Làm thiệp Tết', 'Follow fanpage Lều báo Happy'])
+    expect(sau).toEqual(['Quay lại', 'Làm thiệp Tết', 'Theo dõi kênh "Lều báo Happy"'])
     const dl = h.querySelector<HTMLAnchorElement>('a[download]')!
     expect(dl.getAttribute('download')).toBe('ho-so-tuoi-2027.jpg')
-    // Nút tải nằm trước Làm thiệp Tết và Follow
+    // Nút tải nằm trước Làm thiệp Tết và Theo dõi kênh
     const nut = h.querySelector('.btn-primary')!
     const lam = [...h.querySelectorAll('a')].find((a) => a.textContent === 'Làm thiệp Tết')!
     expect(nut.compareDocumentPosition(lam) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()

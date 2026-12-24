@@ -15,6 +15,8 @@ export type ViDuCachTinh = {
   caNhan: boolean
   namSinh: number
   gioi: GioiTinh | null
+  /** namSinh là năm âm lịch người xem chọn thẳng (không biết tháng). */
+  amLich: boolean
   /** Người xem sinh trước mùng 1 Tết của năm dương lịch đó. */
   truocTet: boolean
   /** Người xem chọn "sinh từ tháng 3 trở đi". */
@@ -46,7 +48,8 @@ export function viDuCachTinh(params: URLSearchParams): ViDuCachTinh {
   const namSinh = caNhan ? nam : NAM_VI_DU
   const g = params.get('gioi')
   const gioi: GioiTinh | null = caNhan && (g === 'nam' || g === 'nu') ? g : null
-  const khongRo = params.get('thang3') === '1' || params.get('khongNho') === '1'
+  const amLich = caNhan && params.get('amLich') === '1'
+  const khongRo = amLich || params.get('thang3') === '1' || params.get('khongNho') === '1'
   const truocTet = caNhan && !khongRo && params.get('truocTet') === '1'
   const lunarYear = lunarYearFromBirth({ solarYear: namSinh, beforeTet: truocTet })
   const tm = tuoiMu(lunarYear, 2027)
@@ -55,10 +58,11 @@ export function viDuCachTinh(params: URLSearchParams): ViDuCachTinh {
     caNhan,
     namSinh,
     gioi,
+    amLich,
     truocTet,
-    thang3: caNhan && params.get('thang3') === '1',
-    khongNho: caNhan && params.get('thang3') !== '1' && params.get('khongNho') === '1',
-    bietThang: caNhan && !khongRo2(params) && (params.get('thang3') === '1' || params.get('truocTet') != null),
+    thang3: caNhan && !amLich && params.get('thang3') === '1',
+    khongNho: caNhan && !amLich && params.get('thang3') !== '1' && params.get('khongNho') === '1',
+    bietThang: caNhan && !amLich && !khongRo2(params) && (params.get('thang3') === '1' || params.get('truocTet') != null),
     lunarYear,
     rigId: rigIdFromLunarYear(lunarYear),
     canChi: canChiNam(lunarYear).canChi,
@@ -95,7 +99,7 @@ export function viTriTrenThanh(nam: number, ngay: number, thang: number): number
 
 /**
  * Chấm "Bạn" trên thanh năm: giữa khoảng thời gian người xem đã chọn.
- * Trước Tết: 1/1 → mùng 1 Tết; từ Tết: mùng 1 Tết → 28/2; từ tháng 3: 1/3 → 31/12; không nhớ: không có.
+ * Trước Tết: 1/1 → mùng 1 Tết; từ Tết: mùng 1 Tết → 28/2; từ tháng 3: 1/3 → 31/12; không nhớ hoặc chọn thẳng năm âm: không có.
  */
 export function viTriBanTrenThanh(vd: ViDuCachTinh): number | null {
   if (!vd.caNhan || vd.khongNho || !vd.bietThang) return null
