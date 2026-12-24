@@ -79,7 +79,11 @@ describe('có VITE_GA_ID', () => {
     await ve('/ket-qua?nam=1987&gioi=nu&truocTet=0&amLich=1')
     expect(lenh().map((l) => l[0])).toEqual(['set', 'set', 'js', 'config', 'event', 'event'])
     expect(lenh()[0][1]).toEqual(CAU_HINH)
-    expect(lenh()[1][1]).toEqual({ page_location: `${location.origin}/ket-qua`, page_referrer: '' })
+    expect(lenh()[1][1]).toEqual({
+      page_location: `${location.origin}/ket-qua`,
+      page_referrer: '',
+      page_title: 'Kết quả xem tuổi 2027 · Lều báo Happy',
+    })
     expect(lenh()[3].slice(1)).toEqual(['G-THU123', CAU_HINH])
     expect(suKien()).toEqual(['page_view', 'xem_ket_qua'])
     expect(theGtag()).toHaveLength(0)
@@ -102,7 +106,10 @@ describe('có VITE_GA_ID', () => {
     ).toEqual({
       page_location: `${location.origin}/xem-them`,
       page_referrer: `${location.origin}/ket-qua`,
+      page_title: 'Xem thêm về tuổi · Lều báo Happy',
     })
+    // Tiêu đề mới phải đặt trước page_view của trang đó
+    expect(lenh().slice(-2).map((l) => l[0])).toEqual(['set', 'event'])
     expect(JSON.stringify(lenh())).not.toMatch(/nam=|gioi=|giap=/)
   })
 

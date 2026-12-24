@@ -5,6 +5,7 @@ import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { tieuDeTrang } from '../src/lib/tieu-de'
 import puppeteer, { type Browser, type HTTPRequest, type Page } from 'puppeteer-core'
 
 const CHROME =
@@ -305,7 +306,7 @@ describe.skipIf(!CHROME)('riêng tư: đi hết luồng trên bản build Pages'
     // Máy không có mạng thì không có gì để kiểm ở đây; hai ca trên vẫn kiểm đủ phần của web.
     if (!gtagTaiDuoc) return ctx.skip()
     const ds = suKienGa()
-    if (process.env.XEM_GA) console.log(ds.map((s) => [s.en, s.dl, s.dr].join(' | ')).join('\n'))
+    if (process.env.XEM_GA) console.log(ds.map((s) => [s.en, s.dl, s.dr, s.dt].join(' | ')).join('\n'))
     const ten = new Set(ds.map((s) => s.en))
     for (const t of [
       'page_view',
@@ -320,6 +321,8 @@ describe.skipIf(!CHROME)('riêng tư: đi hết luồng trên bản build Pages'
       expect([...ten]).toContain(t)
     for (const s of ds) {
       expect(s.dl.startsWith(`${origin}${GOC}`)).toBe(true)
+      // Tiêu đề gửi đi đúng là của trang trong địa chỉ, không phải của trang trước hay sau
+      expect(s.dt).toBe(tieuDeTrang(new URL(s.dl).pathname.replace(GOC, '/')))
       for (const u of [s.dl, s.dr].filter(Boolean)) {
         const khoa = [...new URL(u).searchParams.keys()]
         expect(khoa.filter((k) => !['utm_source', 'utm_medium', 'utm_campaign'].includes(k))).toEqual([])

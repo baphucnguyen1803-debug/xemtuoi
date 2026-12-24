@@ -1,11 +1,16 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { xemTrang } from '../lib/ga'
+import { tieuDeTrang } from '../lib/tieu-de'
 
-/** Gửi page_view khi đổi đường dẫn. Đặt trước <Routes> để chạy trước sự kiện của từng trang. */
+/**
+ * Khi đổi đường dẫn: đặt tiêu đề trang rồi mới gửi page_view, để lượt xem mang đúng tiêu đề.
+ * Đặt trước <Routes> để chạy trước sự kiện của từng trang.
+ */
 export function DoLuotXem() {
   const { pathname } = useLocation()
   useEffect(() => {
+    document.title = tieuDeTrang(pathname)
     xemTrang()
   }, [pathname])
   return null

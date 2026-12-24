@@ -59,9 +59,12 @@ function gtag(..._thamSo: unknown[]) {
   w.dataLayer.push(arguments)
 }
 
-/** Đặt địa chỉ sạch cho mọi sự kiện sau đó, kể cả sự kiện GA tự gửi. */
+/**
+ * Đặt địa chỉ sạch và tiêu đề cho mọi sự kiện sau đó, kể cả sự kiện GA tự gửi.
+ * Phải ghi rõ tiêu đề: gtag.js tải sau 1 giây, tự đọc document.title lúc đó có thể đã là của trang kế tiếp.
+ */
 function datDiaChi() {
-  gtag('set', { page_location: trangHienTai, page_referrer: trangTruoc })
+  gtag('set', { page_location: trangHienTai, page_referrer: trangTruoc, page_title: document.title })
 }
 
 function taiGtag() {
@@ -79,7 +82,7 @@ function henTaiGtag() {
   else window.addEventListener('load', hen, { once: true })
 }
 
-/** Gọi mỗi khi đổi đường dẫn. Chỉ đổi query (vd công tắc Nam | Nữ) thì không tính lượt xem mới. */
+/** Gọi mỗi khi đổi đường dẫn, sau khi đã đặt document.title. Chỉ đổi query (vd công tắc Nam | Nữ) thì không tính lượt xem mới. */
 export function xemTrang() {
   if (!coGa()) return
   const moi = lamSachUrl(window.location.href)

@@ -139,3 +139,4 @@
   - 6 sự kiện không kèm tham số: `xem_ket_qua`, `tai_anh_tuoi`, `tai_thiep`, `gui_thiep`, `sao_chep_link`, `mo_fanpage`
   - CSP bản Pages thêm các tên miền Google Analytics; trang đầu ghi "không lưu tên và năm sinh của bạn" và "Web dùng Google Analytics để đếm lượt xem."
   - `tests/rieng-tu-trinh-duyet.test.ts` chạy gtag.js thật, chặn mọi lần gửi số liệu và soát từng request
+  - Tiêu đề riêng cho từng trang (`src/lib/tieu-de.ts`), chỉ theo đường dẫn; `DoLuotXem` đổi tiêu đề trước rồi mới gửi `page_view`, kèm `page_title` để không lẫn tên trang khi chuyển trang nhanh. Thêm trang mới thì thêm tiêu đề, test sẽ báo nếu thiếu
