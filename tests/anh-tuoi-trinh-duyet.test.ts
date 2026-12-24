@@ -85,6 +85,50 @@ describe.skipIf(!CHROME)('Ảnh hồ sơ tuổi (trình duyệt)', () => {
     expect(kq.sai).toEqual([])
   }, 240000)
 
+  it('tên 2–3 dòng: dấu của dòng dưới không chạm chân chữ dòng trên; dòng tuổi mụ ở trên khung kem (y < 680)', async () => {
+    await page.setViewport({ width: 1200, height: 900 })
+    await page.goto(`${origin}/`, { waitUntil: 'networkidle0', timeout: 60000 })
+    const kq = (await page.evaluate(`(async () => {
+      const ve = await import('/src/anh-tuoi/veAnhTuoi.ts')
+      const dl = await import('/src/anh-tuoi/du-lieu-anh-tuoi.ts')
+      const TEN = ['Nguyễn Bá Hồng Phúc', 'Trương Mỹ Ỷ Lệ Quyên', 'Đỗ Nguyễn Hoàng Ngọc Ẩn Ỹ', 'Ấ Ỗ Ệ Ổ Ữ Ặ Ỳ Ý Ẫ Ằ Ề']
+      const sai = []
+      const thongKe = []
+      const ghi = []
+      const goc = CanvasRenderingContext2D.prototype.fillText
+      CanvasRenderingContext2D.prototype.fillText = function (t, x, y) {
+        const m = this.measureText(t)
+        ghi.push({ t, y, font: this.font, tren: y - m.actualBoundingBoxAscent, duoi: y + m.actualBoundingBoxDescent })
+        return goc.apply(this, [t, x, y])
+      }
+      const canvas = document.createElement('canvas')
+      for (const ten of TEN) {
+        for (let k = 0; k < 12; k++) {
+          const namAm = 1990 + k
+          for (const gioi of ['nam', 'nu']) {
+            ghi.length = 0
+            await ve.veAnhTuoi(canvas, dl.duLieuAnhTuoi({ ten, namAm, gioi }))
+            const nhan = ten + '/' + namAm + '/' + gioi
+            const dong = ghi.filter((g) => g.font.includes('Playfair') && g.t !== 'HỒ SƠ TUỔI 2027')
+            for (let i = 1; i < dong.length; i++) {
+              const hở = dong[i].tren - dong[i - 1].duoi
+              if (hở < 4) sai.push(nhan + ': dòng ' + (i + 1) + ' chạm dòng trên (hở ' + Math.round(hở) + 'px)')
+            }
+            const mu = ghi.find((g) => g.t.includes('tuổi mụ'))
+            if (!mu) sai.push(nhan + ': không thấy dòng tuổi mụ')
+            else if (mu.duoi >= 680) sai.push(nhan + ': dòng tuổi mụ xuống y=' + Math.round(mu.duoi))
+            if (dong.length > 3) sai.push(nhan + ': ' + dong.length + ' dòng tên')
+            thongKe.push(dong.length)
+          }
+        }
+      }
+      CanvasRenderingContext2D.prototype.fillText = goc
+      return { sai, coNhieuDong: thongKe.some((n) => n >= 2) }
+    })()`)) as { sai: string[]; coNhieuDong: boolean }
+    expect(kq.sai).toEqual([])
+    expect(kq.coNhieuDong).toBe(true)
+  }, 240000)
+
   it('trang /anh-tuoi 390×844: xem trước hiện, nút Tải ảnh về nằm trong màn hình đầu, không tràn ngang, ô tên ≥ 48px', async () => {
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
     await page.goto(`${origin}/anh-tuoi?nam=1995&gioi=nam&truocTet=0`, {

@@ -323,4 +323,58 @@ describe.skipIf(!CHROME)('Đợt E, phần 4 (trình duyệt): dễ dùng hơn',
     expect(page.url()).not.toContain('2000')
     expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('2000')
   }, 60000)
+
+  it('kết quả 360 và 390: công tắc Nam | Nữ cao ≥ 44px, nền navy chữ trắng khi chọn, khung bo 14px; bấm Nữ không cuộn trang', async () => {
+    for (const w of [360, 390]) {
+      await page.setViewport({ width: w, height: 800, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
+      await page.goto(`${origin}/ket-qua?nam=1995&gioi=nam&truocTet=0`, {
+        waitUntil: 'networkidle0',
+        timeout: 60000,
+      })
+      const dau = (await page.evaluate(`(() => {
+        const g = document.querySelector('.kq-gioi'), nut = [...g.querySelectorAll('button')]
+        const c = getComputedStyle(nut[0])
+        const xem = [...document.querySelectorAll('a')].find((a) => a.textContent.trim() === 'Xem tuổi người khác')
+        const gr = g.getBoundingClientRect(), xr = xem.getBoundingClientRect()
+        const the = g.closest('.card').getBoundingClientRect()
+        return {
+          cao: nut.map((b) => Math.round(b.getBoundingClientRect().height)),
+          chon: [c.backgroundColor, c.color],
+          khung: getComputedStyle(g).borderRadius,
+          xemRong: Math.round(xr.width), theRong: Math.round(the.width),
+          xemDuoi: xr.top >= gr.bottom, xemCao: Math.round(xr.height),
+          xemVien: getComputedStyle(xem).borderTopWidth,
+          ngang: document.documentElement.scrollWidth > innerWidth,
+        }
+      })()`)) as Record<string, any>
+      for (const c of dau.cao) expect(c).toBeGreaterThanOrEqual(44)
+      expect(dau.chon).toEqual(['rgb(31, 58, 104)', 'rgb(255, 255, 255)'])
+      expect(dau.khung).toBe('14px')
+      expect(dau.xemDuoi).toBe(true)
+      expect(dau.xemCao).toBeGreaterThanOrEqual(48)
+      expect(dau.xemRong).toBeGreaterThan(dau.theRong - 60)
+      expect(dau.ngang).toBe(false)
+      // cuộn xuống rồi bấm Nữ: vị trí cuộn giữ nguyên
+      await page.evaluate(() => window.scrollTo(0, 120))
+      await doi(200)
+      const y0 = await page.evaluate(() => window.scrollY)
+      await page.evaluate(() => {
+        ;[...document.querySelectorAll('.kq-gioi button')]
+          .find((b) => b.textContent!.trim() === 'Nữ')!
+          .click()
+      })
+      await doi(400)
+      const sau = (await page.evaluate(
+        `({ y: scrollY, url: location.search, nu: [...document.querySelectorAll('.kq-gioi button')].map((b) => b.getAttribute('aria-pressed')), len: history.length })`,
+      )) as {
+        y: number
+        url: string
+        nu: string[]
+        len: number
+      }
+      expect(sau.y).toBe(y0)
+      expect(sau.url).toBe('?nam=1995&gioi=nu&truocTet=0')
+      expect(sau.nu).toEqual(['false', 'true'])
+    }
+  }, 90000)
 })

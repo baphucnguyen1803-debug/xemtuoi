@@ -2199,3 +2199,49 @@ button.bd-muc:focus-visible {
 .ct-xem-khac .acc-mo {
   transform: rotate(180deg);
 }
+
+/* Trang kết quả: công tắc Nam | Nữ và nút Xem tuổi người khác */
+.kq-gioi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 4px;
+  border-radius: 14px;
+  /* xanh nhạt: màu xanh trời của kênh trộn với trắng */
+  background: color-mix(in srgb, var(--sky) 35%, var(--white));
+}
+
+.kq-gioi button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kq-gioi button[aria-pressed='true'] {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.kq-gioi button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.kq-xem-nguoi-khac {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 18px;
+}

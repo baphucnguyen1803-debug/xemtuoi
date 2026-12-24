@@ -57,7 +57,7 @@ export function ManNamSinh() {
         Quay lại
       </Link>
       <div className="card" style={{ marginTop: 16 }}>
-        <h1>Năm sinh của bạn</h1>
+        <h1>Nhập năm sinh</h1>
         <label htmlFor="nam-sinh" style={{ display: 'block', fontWeight: 600, marginBottom: 8 }}>
           Năm sinh
         </label>
@@ -67,6 +67,7 @@ export function ManNamSinh() {
           pattern="[0-9]*"
           maxLength={4}
           value={namSinh}
+          onFocus={(e) => e.target.select()}
           onChange={(e) => setNamSinh(e.target.value.replace(/\D/g, '').slice(0, 4))}
           aria-describedby={loi ? 'loi-nam' : undefined}
           style={{
@@ -123,7 +124,7 @@ export function ManNamSinh() {
         ) : null}
       </div>
       <button type="button" className="btn-primary" onClick={onXemTuoi}>
-        Xem tuổi của tôi
+        Xem tuổi
       </button>
     </main>
   )

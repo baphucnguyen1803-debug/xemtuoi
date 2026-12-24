@@ -226,7 +226,7 @@ export async function veAnhTuoi(canvas: HTMLCanvasElement, d: AnhTuoiDuLieu): Pr
     dong = xuongDong(ctx, ten, rongTen)
     if (dong.length <= (co > 70 ? 2 : 3) && dong.every((t) => ctx.measureText(t).width <= rongTen)) break
   }
-  const cao = co * 1.2
+  const cao = co * 1.45
   let y = 140 + 40 + co * 0.95
   if (dong.length === 1) y += 40
   for (const t of dong) {

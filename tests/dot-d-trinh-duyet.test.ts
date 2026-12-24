@@ -38,7 +38,7 @@ describe.skipIf(!CHROME)('Đợt D (trình duyệt): trang kết quả, Cách t�
     await server?.close()
   })
 
-  it('kết quả 390×844: màn đầu có đúng 1 nút nền đậm và tối đa 1 nút viền; Định nghĩa là icon 48px', async () => {
+  it('kết quả 390×844: màn đầu có đúng 1 nút nền đậm và tối đa 2 nút viền (Xem tuổi người khác, Làm thiệp Tết); Định nghĩa là icon 48px', async () => {
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
     await page.goto(`${origin}/ket-qua?nam=1995&gioi=nam&truocTet=0`, {
       waitUntil: 'networkidle0',
@@ -54,7 +54,7 @@ describe.skipIf(!CHROME)('Đợt D (trình duyệt): trang kết quả, Cách t�
       return { dam: dam.length, vien: vien.length, nho, ngang: document.documentElement.scrollWidth > window.innerWidth }
     })()`)) as { dam: number; vien: number; nho: number[][]; ngang: boolean }
     expect(kq.dam).toBe(1)
-    expect(kq.vien).toBeLessThanOrEqual(1)
+    expect(kq.vien).toBeLessThanOrEqual(2) // chủ kênh đồng ý thêm nút Xem tuổi người khác
     expect(kq.nho.length).toBeGreaterThanOrEqual(2)
     for (const [w, h] of kq.nho) {
       expect(w).toBeGreaterThanOrEqual(48)

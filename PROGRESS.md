@@ -111,3 +111,9 @@
   - Làm thiệp trên điện thoại: ảnh xem trước bên trái, Gửi / Từ chồng nhau bên phải; ảnh to hơn, vùng dính không cao hơn; focus ô Gửi không thu nhỏ ảnh. Lời nhắc rút gọn "Bạn chưa điền ô “Gửi”." để vừa cột phải
   - Lời kèm khi chia sẻ ảnh tuổi: "Hồ sơ tuổi 2027 của tôi. Xem tuổi của bạn tại: <siteUrl>"
   - data: `quan_he_12_con_giap` ghi nguồn xung/hại (Thế Giới Di Động), nhị hợp "quy tắc cổ truyền, chưa có link nguồn"
+- [x] Đợt E, sửa sau test iPhone:
+  - Ảnh tuổi: giãn dòng tên 1,45 lần cỡ chữ (trước 1,2) để dấu dòng dưới không đè chân chữ dòng trên; dòng tuổi mụ vẫn trên khung kem (y < 680)
+  - Trang kết quả: bỏ "Sửa năm sinh"; thêm công tắc Nam | Nữ (chỉ đổi `gioi` trên URL, replace, không cuộn) và nút viền "Xem tuổi người khác". `ScrollToTop` chỉ cuộn khi đổi đường dẫn hoặc #hash, không cuộn khi chỉ đổi query
+  - Trang nhập năm sinh: tiêu đề "Nhập năm sinh", nút "Xem tuổi", chạm ô năm sinh thì bôi đen sẵn
+  - Màn đầu trang kết quả nay có tối đa 2 nút viền (chủ kênh đồng ý)
+

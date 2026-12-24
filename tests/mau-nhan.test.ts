@@ -42,7 +42,7 @@ describe('tương phản màu nhấn', () => {
         }
       }
     }
-  })
+  }, 30000) // nặng; chạy song song với test trình duyệt có thể quá 5s mặc định
 
   it('du3Mau luôn ra 3 màu', () => {
     expect(du3Mau(['#2E9E5B'])).toHaveLength(3)

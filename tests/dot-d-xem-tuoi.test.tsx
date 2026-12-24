@@ -68,6 +68,7 @@ describe('A1. Trang kết quả: ít nút, rõ thứ bậc', () => {
     expect([...h.querySelectorAll('.btn-secondary')].map((b) => b.textContent).sort()).toEqual([
       'Làm thiệp Tết',
       'Xem thêm về tuổi của bạn',
+      'Xem tuổi người khác',
     ])
   })
 
@@ -91,12 +92,17 @@ describe('A1. Trang kết quả: ít nút, rõ thứ bậc', () => {
     expect(document.querySelector('[role="dialog"]')?.textContent).toContain('Tam Tai là gì?')
   })
 
-  it('"Sửa năm sinh" là link chữ có icon Pencil, trỏ về trang nhập; "Cách tính" là link có icon Calculator', async () => {
+  it('thẻ đầu trang: không còn "Sửa năm sinh"; có "Xem tuổi người khác" (nút viền, icon) trỏ về trang nhập; "Cách tính" là link có icon Calculator', async () => {
     const h = await ketQua()
-    const sua = [...h.querySelectorAll('a')].find((a) => a.textContent?.trim() === 'Sửa năm sinh')!
-    expect(sua.className).toContain('link-nho')
+    expect([...h.querySelectorAll('a')].some((a) => a.textContent?.includes('Sửa năm sinh'))).toBe(false)
+    const sua = [...h.querySelectorAll('a')].find((a) => a.textContent?.trim() === 'Xem tuổi người khác')!
+    expect(sua.className).toContain('btn-secondary')
     expect(sua.querySelector('svg')).toBeTruthy()
     expect(sua.getAttribute('href')).toBe('/nam-sinh?nam=1995&gioi=nam')
+    // nằm dưới công tắc Nam | Nữ, trong thẻ đầu trang
+    const congTac = h.querySelector('.kq-gioi')!
+    expect(congTac.compareDocumentPosition(sua) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(sua.closest('.card')).toBe(congTac.closest('.card'))
     const ct = [...h.querySelectorAll('a')].find((a) => a.textContent?.trim() === 'Cách tính')!
     expect(ct.className).toContain('nut-cach-tinh')
     expect(ct.querySelectorAll('svg')).toHaveLength(2) // máy tính + mũi tên ›

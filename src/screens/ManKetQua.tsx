@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom'
-import { Pencil } from 'lucide-react'
+import { ArrowLeftRight, Mars, Venus } from 'lucide-react'
 import { canChiNam, rigIdFromLunarYear, tenConGiap, tuoiMu } from '../lib/amlich'
 import { docThamSoKetQua } from '../lib/tham-so-ket-qua'
 import { saoChieuMenh } from '../lib/sao-chieu-menh'
@@ -20,7 +20,7 @@ const DISCLAIMER =
 
 /** M2 lớp 1 — pattern: result summary (page-patterns). */
 export function ManKetQua() {
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const khongNho = params.get('khongNho') === '1'
   const tham = docThamSoKetQua(params)
 
@@ -37,6 +37,14 @@ export function ManKetQua() {
   const tamTai = danhGiaTamTai(rigId, 2027)
   const mau = mauHopTheoNamAm(lunarYear)
 
+  /** Chỉ đổi gioi trên URL, giữ nam, truocTet, thang3, khongNho; thay mục lịch sử và không cuộn trang. */
+  function doiGioi(moi: 'nam' | 'nu') {
+    if (moi === gioi) return
+    const tiep = new URLSearchParams(params)
+    tiep.set('gioi', moi)
+    setParams(tiep, { replace: true, preventScrollReset: true })
+  }
+
   return (
     <main className="page-with-sticky">
       <div className="card" style={{ textAlign: 'center' }}>
@@ -47,9 +55,30 @@ export function ManKetQua() {
         <p className="muted" style={{ marginBottom: 0 }}>
           Sinh năm {nam} (dương lịch)
         </p>
-        <Link className="link-nho" to={urlSuaNamSinh(nam, gioi)}>
-          <Pencil size={18} aria-hidden="true" />
-          Sửa năm sinh
+        <div className="kq-gioi" role="group" aria-label="Giới tính">
+          {(
+            [
+              ['nam', 'Nam', Mars],
+              ['nu', 'Nữ', Venus],
+            ] as const
+          ).map(([id, ten, Icon]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={gioi === id}
+              onClick={() => doiGioi(id)}
+            >
+              <Icon size={20} strokeWidth={2.4} aria-hidden="true" />
+              {ten}
+            </button>
+          ))}
+        </div>
+        <Link
+          className="btn-secondary kq-xem-nguoi-khac"
+          to={urlSuaNamSinh(nam, gioi)}
+        >
+          <ArrowLeftRight size={20} aria-hidden="true" />
+          Xem tuổi người khác
         </Link>
         {khongNho ? (
           <p className="muted" role="note">

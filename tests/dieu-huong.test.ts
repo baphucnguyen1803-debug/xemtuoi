@@ -13,12 +13,13 @@ import {
 } from '../src/lib/dieu-huong'
 
 describe('điều hướng 5–9', () => {
-  it('mục 5: Sửa năm sinh giữ nam + gioi trên URL M1', () => {
+  it('mục 5: Xem tuổi người khác giữ nam + gioi trên URL M1', () => {
     expect(urlSuaNamSinh(1990, 'nam')).toBe('/nam-sinh?nam=1990&gioi=nam')
     expect(urlNamSinh(1990, 'nu')).toContain('nam=1990')
     expect(urlNamSinh(1990, 'nu')).toContain('gioi=nu')
     const kq = readFileSync(path.resolve('src/screens/ManKetQua.tsx'), 'utf8')
-    expect(kq).toContain('Sửa năm sinh')
+    expect(kq).toContain('Xem tuổi người khác')
+    expect(kq).not.toContain('Sửa năm sinh')
     expect(kq).toContain('urlSuaNamSinh')
     expect(kq.includes('>Quay lại<')).toBe(false)
   })
