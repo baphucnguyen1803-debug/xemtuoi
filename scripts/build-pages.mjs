@@ -3,9 +3,10 @@
  * Không chạy check-lien-ket; bản Pages vẫn dùng cùng cấu hình link kênh.
  */
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, existsSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { chenCsp } from './csp-pages.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -37,6 +38,8 @@ if (!existsSync(path.join(dist, 'index.html'))) {
   console.error('[build:pages] Thiếu dist/index.html')
   process.exit(1)
 }
+const trangChinh = path.join(dist, 'index.html')
+writeFileSync(trangChinh, chenCsp(readFileSync(trangChinh, 'utf8')))
 copyFileSync(path.join(dist, 'index.html'), path.join(dist, '404.html'))
 writeFileSync(path.join(dist, '.nojekyll'), '')
 

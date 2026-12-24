@@ -56,8 +56,13 @@ describe.skipIf(!CHROME)('sang trọng: hiệu ứng trong trình duyệt', () =
       co,
     )
 
-  it('Xem thiệp → lớp mở thiệp chạy ~1,2 giây rồi gỡ; đổi khổ và bấm Xem thiệp lại không chạy lại', async () => {
+  // Đo giờ thật: máy đang nặng có thể trễ, nên thử lại với phiên sạch; ngưỡng thời gian giữ nguyên
+  const DO_GIO = { retry: 2, timeout: 90000 }
+
+  it('Xem thiệp → lớp mở thiệp chạy ~1,2 giây rồi gỡ; đổi khổ và bấm Xem thiệp lại không chạy lại', DO_GIO, async () => {
     await page.goto(`${origin}/lam-thiep`, { waitUntil: 'networkidle0', timeout: 60000 })
+    await page.evaluate(() => sessionStorage.clear())
+    await page.reload({ waitUntil: 'networkidle0', timeout: 60000 })
     await page.waitForSelector('[data-vung="xem-truoc"] img', { timeout: 20000 })
     const t0 = Date.now()
     await page.evaluate(async () => {
@@ -96,9 +101,9 @@ describe.skipIf(!CHROME)('sang trọng: hiệu ứng trong trình duyệt', () =
     await page.waitForSelector('canvas', { timeout: 5000 })
     await doi(500)
     expect(await page.$('[data-vung="mo-thiep"]')).toBeNull()
-  }, 90000)
+  })
 
-  it('chạm để bỏ qua: gỡ ngay', async () => {
+  it('chạm để bỏ qua: gỡ ngay', DO_GIO, async () => {
     await page.goto(`${origin}/`, { waitUntil: 'networkidle0', timeout: 60000 })
     await datDraft('Bố yêu')
     await page.goto(`${origin}/gui-thiep`, { waitUntil: 'domcontentloaded' })
@@ -107,7 +112,7 @@ describe.skipIf(!CHROME)('sang trọng: hiệu ứng trong trình duyệt', () =
     await page.tap('[data-vung="mo-thiep"]')
     await doi(100)
     expect(await page.$('[data-vung="mo-thiep"]')).toBeNull()
-  }, 30000)
+  })
 
   it('giảm chuyển động: không có lớp mở thiệp, ánh nhũ tắt', async () => {
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])

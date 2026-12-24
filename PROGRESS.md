@@ -116,4 +116,8 @@
   - Trang kết quả: bỏ "Sửa năm sinh"; thêm công tắc Nam | Nữ (chỉ đổi `gioi` trên URL, replace, không cuộn) và nút viền "Xem tuổi người khác". `ScrollToTop` chỉ cuộn khi đổi đường dẫn hoặc #hash, không cuộn khi chỉ đổi query
   - Trang nhập năm sinh: tiêu đề "Nhập năm sinh", nút "Xem tuổi", chạm ô năm sinh thì bôi đen sẵn
   - Màn đầu trang kết quả nay có tối đa 2 nút viền (chủ kênh đồng ý)
+- [x] Đợt F, phần 1 (riêng tư):
+  - `index.html`: `<meta name="referrer" content="strict-origin">` ngay sau charset, năm sinh trên URL không đi kèm request khác
+  - Bản Pages (index.html + 404.html): thẻ Content-Security-Policy, chèn ở `scripts/build-pages.mjs` từ `scripts/csp-pages.mjs`; `check-pages-base` dừng build nếu thiếu. Dev server và bản Vercel không có
+  - `tests/rieng-tu-trinh-duyet.test.ts`: build như Pages rồi đi hết luồng (cả mô hình 3D): không lộ tên, không gọi máy chủ ngoài, referer không có `nam=`
 
