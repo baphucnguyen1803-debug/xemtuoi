@@ -30,7 +30,7 @@
         "ngay_truy_cap": "2026-12-18"
       }
     ],
-    "ghi_chu": "Có trang ghi nhầm năm 2027 mệnh Hỏa (Thiên Thượng Hỏa); theo bảng 60 hoa giáp, Đinh Mùi 1967/2027 là Thiên Hà Thủy."
+    "ghi_chu": "Có trang ghi nhầm năm 2027 mệnh Hoả (Thiên Thượng Hoả); theo bảng 60 hoa giáp, Đinh Mùi 1967/2027 là Thiên Hà Thuỷ."
   },
   "tet": {
     "bat_dau_duong": "2027-02-06",
@@ -72,7 +72,7 @@
       "8": "Thái Bạch",
       "0": "Thuỷ Diệu"
     },
-    "phan_loai_theo": "xemlicham.com: tốt = Thái Dương, Thái Âm, Mộc Đức; trung bình = Thổ Tú, Thủy Diệu, Vân Hớn; xấu = La Hầu, Thái Bạch, Kế Đô.",
+    "phan_loai_theo": "xemlicham.com: tốt = Thái Dương, Thái Âm, Mộc Đức; trung bình = Thổ Tú, Thuỷ Diệu, Vân Hớn; xấu = La Hầu, Thái Bạch, Kế Đô.",
     "sao": {
       "La Hầu": {
         "muc_do": "xau",
@@ -97,12 +97,12 @@
       "Thái Dương": {
         "muc_do": "tot",
         "nhan": "Tốt",
-        "giai_thich": "Theo dân gian, sao chủ về công việc và tài lộc, đi xa gặp may. Hợp nam hơn; nữ nên giữ sức khỏe."
+        "giai_thich": "Theo dân gian, sao chủ về công việc và tài lộc, đi xa gặp may. Hợp nam hơn; nữ nên giữ sức khoẻ."
       },
       "Vân Hớn": {
         "muc_do": "trung_binh",
         "nhan": "Trung bình",
-        "giai_thich": "Theo dân gian, sao chủ về sức khỏe và chuyện tranh chấp; nên giữ nếp cũ hơn là mở việc mới. Nam nữ như nhau."
+        "giai_thich": "Theo dân gian, sao chủ về sức khoẻ và chuyện tranh chấp; nên giữ nếp cũ hơn là mở việc mới. Nam nữ như nhau."
       },
       "Kế Đô": {
         "muc_do": "xau",
@@ -112,7 +112,7 @@
       "Thái Âm": {
         "muc_do": "tot",
         "nhan": "Tốt",
-        "giai_thich": "Theo dân gian, sao chủ về danh tiếng và tin vui, việc làm và tiền bạc thuận. Tốt cho cả nam và nữ; nữ nên giữ sức khỏe."
+        "giai_thich": "Theo dân gian, sao chủ về danh tiếng và tin vui, việc làm và tiền bạc thuận. Tốt cho cả nam và nữ; nữ nên giữ sức khoẻ."
       },
       "Mộc Đức": {
         "muc_do": "tot",
@@ -313,7 +313,7 @@
     }
   },
   "nap_am_60": {
-    "ghi_chu": "Mỗi cặp can chi liền nhau chung một nạp âm. Một số trang viết \"Lô Trung Hỏa\" thay cho \"Lư Trung Hỏa\".",
+    "ghi_chu": "Mỗi cặp can chi liền nhau chung một nạp âm. Một số trang viết \"Lô Trung Hoả\" thay cho \"Lư Trung Hoả\".",
     "bang": [
       {
         "stt": 1,
@@ -344,7 +344,7 @@
           1926,
           1986
         ],
-        "nap_am": "Lư Trung Hỏa",
+        "nap_am": "Lư Trung Hoả",
         "nghia": "Lửa trong lò",
         "hanh": "hoa"
       },
@@ -355,7 +355,7 @@
           1927,
           1987
         ],
-        "nap_am": "Lư Trung Hỏa",
+        "nap_am": "Lư Trung Hoả",
         "nghia": "Lửa trong lò",
         "hanh": "hoa"
       },
@@ -432,7 +432,7 @@
           1934,
           1994
         ],
-        "nap_am": "Sơn Đầu Hỏa",
+        "nap_am": "Sơn Đầu Hoả",
         "nghia": "Lửa trên núi",
         "hanh": "hoa"
       },
@@ -443,7 +443,7 @@
           1935,
           1995
         ],
-        "nap_am": "Sơn Đầu Hỏa",
+        "nap_am": "Sơn Đầu Hoả",
         "nghia": "Lửa trên núi",
         "hanh": "hoa"
       },
@@ -454,7 +454,7 @@
           1936,
           1996
         ],
-        "nap_am": "Giản Hạ Thủy",
+        "nap_am": "Giản Hạ Thuỷ",
         "nghia": "Nước dưới khe",
         "hanh": "thuy"
       },
@@ -465,7 +465,7 @@
           1937,
           1997
         ],
-        "nap_am": "Giản Hạ Thủy",
+        "nap_am": "Giản Hạ Thuỷ",
         "nghia": "Nước dưới khe",
         "hanh": "thuy"
       },
@@ -542,7 +542,7 @@
           1944,
           2004
         ],
-        "nap_am": "Tuyền Trung Thủy",
+        "nap_am": "Tuyền Trung Thuỷ",
         "nghia": "Nước giữa suối",
         "hanh": "thuy"
       },
@@ -553,7 +553,7 @@
           1945,
           2005
         ],
-        "nap_am": "Tuyền Trung Thủy",
+        "nap_am": "Tuyền Trung Thuỷ",
         "nghia": "Nước giữa suối",
         "hanh": "thuy"
       },
@@ -586,7 +586,7 @@
           1948,
           2008
         ],
-        "nap_am": "Tích Lịch Hỏa",
+        "nap_am": "Tích Lịch Hoả",
         "nghia": "Lửa sấm sét",
         "hanh": "hoa"
       },
@@ -597,7 +597,7 @@
           1949,
           2009
         ],
-        "nap_am": "Tích Lịch Hỏa",
+        "nap_am": "Tích Lịch Hoả",
         "nghia": "Lửa sấm sét",
         "hanh": "hoa"
       },
@@ -630,7 +630,7 @@
           1952,
           2012
         ],
-        "nap_am": "Trường Lưu Thủy",
+        "nap_am": "Trường Lưu Thuỷ",
         "nghia": "Nước chảy dài",
         "hanh": "thuy"
       },
@@ -641,7 +641,7 @@
           1953,
           2013
         ],
-        "nap_am": "Trường Lưu Thủy",
+        "nap_am": "Trường Lưu Thuỷ",
         "nghia": "Nước chảy dài",
         "hanh": "thuy"
       },
@@ -674,7 +674,7 @@
           1956,
           2016
         ],
-        "nap_am": "Sơn Hạ Hỏa",
+        "nap_am": "Sơn Hạ Hoả",
         "nghia": "Lửa dưới chân núi",
         "hanh": "hoa"
       },
@@ -685,7 +685,7 @@
           1957,
           2017
         ],
-        "nap_am": "Sơn Hạ Hỏa",
+        "nap_am": "Sơn Hạ Hoả",
         "nghia": "Lửa dưới chân núi",
         "hanh": "hoa"
       },
@@ -762,7 +762,7 @@
           1964,
           2024
         ],
-        "nap_am": "Phú Đăng Hỏa",
+        "nap_am": "Phú Đăng Hoả",
         "nghia": "Lửa ngọn đèn",
         "hanh": "hoa"
       },
@@ -773,7 +773,7 @@
           1965,
           2025
         ],
-        "nap_am": "Phú Đăng Hỏa",
+        "nap_am": "Phú Đăng Hoả",
         "nghia": "Lửa ngọn đèn",
         "hanh": "hoa"
       },
@@ -784,7 +784,7 @@
           1966,
           2026
         ],
-        "nap_am": "Thiên Hà Thủy",
+        "nap_am": "Thiên Hà Thuỷ",
         "nghia": "Nước trên trời",
         "hanh": "thuy"
       },
@@ -795,7 +795,7 @@
           1967,
           2027
         ],
-        "nap_am": "Thiên Hà Thủy",
+        "nap_am": "Thiên Hà Thuỷ",
         "nghia": "Nước trên trời",
         "hanh": "thuy"
       },
@@ -872,7 +872,7 @@
           1974,
           2034
         ],
-        "nap_am": "Đại Khê Thủy",
+        "nap_am": "Đại Khê Thuỷ",
         "nghia": "Nước khe lớn",
         "hanh": "thuy"
       },
@@ -883,7 +883,7 @@
           1975,
           2035
         ],
-        "nap_am": "Đại Khê Thủy",
+        "nap_am": "Đại Khê Thuỷ",
         "nghia": "Nước khe lớn",
         "hanh": "thuy"
       },
@@ -916,7 +916,7 @@
           1978,
           2038
         ],
-        "nap_am": "Thiên Thượng Hỏa",
+        "nap_am": "Thiên Thượng Hoả",
         "nghia": "Lửa trên trời",
         "hanh": "hoa"
       },
@@ -927,7 +927,7 @@
           1979,
           2039
         ],
-        "nap_am": "Thiên Thượng Hỏa",
+        "nap_am": "Thiên Thượng Hoả",
         "nghia": "Lửa trên trời",
         "hanh": "hoa"
       },
@@ -960,7 +960,7 @@
           1982,
           2042
         ],
-        "nap_am": "Đại Hải Thủy",
+        "nap_am": "Đại Hải Thuỷ",
         "nghia": "Nước biển lớn",
         "hanh": "thuy"
       },
@@ -971,7 +971,7 @@
           1983,
           2043
         ],
-        "nap_am": "Đại Hải Thủy",
+        "nap_am": "Đại Hải Thuỷ",
         "nghia": "Nước biển lớn",
         "hanh": "thuy"
       }
@@ -1107,7 +1107,7 @@
     "khac_biet_nguon": "Màu tính theo mệnh nạp âm của năm sinh, không theo con giáp. Một số trang còn chỉnh màu theo từng năm hoặc thêm nhóm \"màu hao khí\"; web chỉ dùng quy tắc chung.",
     "nguon": [
       {
-        "ten": "Bách Hóa Xanh — Bảng màu phong thủy cho các mạng mệnh",
+        "ten": "Bách Hóa Xanh — Bảng màu phong thuỷ cho các mạng mệnh",
         "link": "https://www.bachhoaxanh.com/kinh-nghiem-hay/chi-tiet-bang-mau-phong-thuy-cho-cac-mang-menh-1366141",
         "ngay_truy_cap": "2026-12-18"
       },
@@ -1186,18 +1186,18 @@
     },
     "tuong_sinh": {
       "tieu_de": "Tương sinh là gì?",
-      "noi_dung": "Là hai hành nuôi nhau theo vòng: Kim sinh Thủy, Thủy sinh Mộc, Mộc sinh Hỏa, Hỏa sinh Thổ, Thổ sinh Kim.",
+      "noi_dung": "Là hai hành nuôi nhau theo vòng: Kim sinh Thuỷ, Thuỷ sinh Mộc, Mộc sinh Hoả, Hoả sinh Thổ, Thổ sinh Kim.",
       "nguon": {
-        "ten": "Bách Hóa Xanh — Bảng màu phong thủy cho các mạng mệnh",
+        "ten": "Bách Hóa Xanh — Bảng màu phong thuỷ cho các mạng mệnh",
         "link": "https://www.bachhoaxanh.com/kinh-nghiem-hay/chi-tiet-bang-mau-phong-thuy-cho-cac-mang-menh-1366141",
         "ngay_truy_cap": "2026-12-18"
       }
     },
     "tuong_khac": {
       "tieu_de": "Tương khắc là gì?",
-      "noi_dung": "Là hai hành chế ngự nhau: Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim, Kim khắc Mộc.",
+      "noi_dung": "Là hai hành chế ngự nhau: Mộc khắc Thổ, Thổ khắc Thuỷ, Thuỷ khắc Hoả, Hoả khắc Kim, Kim khắc Mộc.",
       "nguon": {
-        "ten": "Bách Hóa Xanh — Bảng màu phong thủy cho các mạng mệnh",
+        "ten": "Bách Hóa Xanh — Bảng màu phong thuỷ cho các mạng mệnh",
         "link": "https://www.bachhoaxanh.com/kinh-nghiem-hay/chi-tiet-bang-mau-phong-thuy-cho-cac-mang-menh-1366141",
         "ngay_truy_cap": "2026-12-18"
       }

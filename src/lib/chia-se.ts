@@ -14,11 +14,6 @@ export function textChiaSeAnhTuoi(): string {
   return `Hồ sơ tuổi 2027 của tôi. Xem tuổi của bạn tại: ${siteUrl()}`
 }
 
-/** Chữ hiện trên trang: bỏ phần ?utm_… Link sao chép vẫn giữ UTM. */
-export function textChiaSeHienThi(): string {
-  return `Làm thiệp Tết con giáp tặng người thân: ${siteUrl()}/`
-}
-
 export function isInAppBrowser(ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''): boolean {
   return /FBAN|FBAV|FB_IAB|Messenger|Zalo|ZALO|Line\//i.test(ua)
 }

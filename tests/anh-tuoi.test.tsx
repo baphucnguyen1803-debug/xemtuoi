@@ -99,13 +99,7 @@ afterEach(() => {
 /** Mỗi tuổi một năm âm liên tiếp 1990–2001 (đủ 12 con giáp). */
 const NAM_12 = Array.from({ length: 12 }, (_, i) => 1990 + i)
 
-const chinhTa = (t: string) =>
-  t
-    .normalize('NFC')
-    .replace(/Hỏa/g, 'Hoả')
-    .replace(/hỏa/g, 'hoả')
-    .replace(/Thủy/g, 'Thuỷ')
-    .replace(/thủy/g, 'Thuỷ')
+const chinhTa = (t: string) => t.normalize('NFC')
 
 describe('dữ liệu ảnh khớp trang kết quả: 12 tuổi × nam/nữ', () => {
   for (const nam of NAM_12) {

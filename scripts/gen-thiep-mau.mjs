@@ -37,7 +37,7 @@ const MAU = [
 ]
 
 const LOI =
-  'Con chúc bố mẹ năm mới mạnh khỏe, bớt lo toan, dành nhiều thời gian hơn cho những niềm vui của riêng mình.'
+  'Con chúc bố mẹ năm mới mạnh khoẻ, bớt lo toan, dành nhiều thời gian hơn cho những niềm vui của riêng mình.'
 
 function timChrome() {
   if (process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH)) return process.env.CHROME_PATH

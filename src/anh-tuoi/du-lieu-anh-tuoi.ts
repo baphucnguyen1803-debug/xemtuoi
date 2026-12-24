@@ -42,9 +42,6 @@ export type AnhTuoiDuLieu = {
   xung: { id: RigId; ten: string }
 }
 
-/** Cùng một ảnh phải viết một kiểu dấu: Hoả, Thuỷ. */
-const chinhTa = (t: string) => t.normalize('NFC').replace(/Hỏa/g, 'Hoả').replace(/hỏa/g, 'hoả').replace(/Thủy/g, 'Thuỷ').replace(/thủy/g, 'thuỷ')
-
 const mucTu = (m: string): MucAnh => (m === 'xau' ? 'luu_y' : (m as MucAnh))
 
 export function duLieuAnhTuoi(opts: { ten: string; namAm: number; gioi: GioiTinh }): AnhTuoiDuLieu {
@@ -64,7 +61,7 @@ export function duLieuAnhTuoi(opts: { ten: string; namAm: number; gioi: GioiTinh
     canChi: canChiNam(namAm).canChi,
     namAm,
     tuoiMu: tMu,
-    menh: { ten: chinhTa(mau.menhTen), nghia: chinhTa(mau.menhNghia), hanh: mau.hanh },
+    menh: { ten: mau.menhTen, nghia: mau.menhNghia, hanh: mau.hanh },
     sao: { ten: sao.ten, ngan: SAO_NGAN[sao.ten] ?? '', muc: mucTu(sao.mucDo) },
     thaiTue: {
       ten: tt.phamPhoBien

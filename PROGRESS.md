@@ -120,4 +120,10 @@
   - `index.html`: `<meta name="referrer" content="strict-origin">` ngay sau charset, năm sinh trên URL không đi kèm request khác
   - Bản Pages (index.html + 404.html): thẻ Content-Security-Policy, chèn ở `scripts/build-pages.mjs` từ `scripts/csp-pages.mjs`; `check-pages-base` dừng build nếu thiếu. Dev server và bản Vercel không có
   - `tests/rieng-tu-trinh-duyet.test.ts`: build như Pages rồi đi hết luồng (cả mô hình 3D): không lộ tên, không gọi máy chủ ngoài, referer không có `nam=`
+- [x] Đợt F, phần 2 (giao diện):
+  - Nút và ô nhập dùng phông của trang (trước ra Arial); chữ thường 500, tiêu đề, tên mục và strong 700, nút 600
+  - Trang kết quả: ảnh con giáp 120px, giảm khoảng trống; màn đầu 390×844 thấy Sao, Thái Tuế và đầu mục Tam Tai với cả 12 con giáp. Nút (i) nhìn thấy 32px, vùng chạm 44px (chủ kênh chốt)
+  - Trang đầu: chạm con giáp mở `/nam-sinh?giap=<id>`, có chip các năm 1930–2026 của con đó; vẫn gõ tay được
+  - /gui-thiep: bỏ dòng chữ chứa link dài, giữ nút "Sao chép link mời làm thiệp"
+  - Chính tả "Hoả", "Thuỷ", "khoẻ" trong data và 3 ảnh thiệp mẫu trang đầu (dựng lại); không đổi id và khoá
 

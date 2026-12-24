@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Sparkles, Shield, Palette, Gift, BadgeCheck } from 'lucide-react'
 import { RIG_IDS, CON_GIAP_TEN } from '../lib/rig'
+import { urlNamSinh } from '../lib/dieu-huong'
 import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { LogoPlaceholder } from '../components/LogoPlaceholder'
 import { KhoeThiepMau } from '../components/KhoeThiepMau'
@@ -37,7 +38,7 @@ export function ManChao() {
         <KhoeThiepMau />
         <div className="zodiac-grid" aria-label="12 con giáp">
           {RIG_IDS.map((id) => (
-            <Link key={id} to="/nam-sinh" className="zodiac-tile zodiac-tile--link">
+            <Link key={id} to={urlNamSinh(null, null, id)} className="zodiac-tile zodiac-tile--link">
               <img
                 src={urlConGiapAnh(id, 'nhun_mung')}
                 alt=""

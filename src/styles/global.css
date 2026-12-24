@@ -22,6 +22,23 @@
   font-family: var(--font);
   font-size: 18px;
   line-height: 1.45;
+  font-weight: 500;
+}
+
+/* Ô nhập và nút của trình duyệt mặc định dùng Arial: lấy phông của trang */
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* Chữ thường 500; tiêu đề, tên mục và strong 700 (không dùng "bolder" để khỏi thành 900) */
+h1,
+h2,
+h3,
+strong,
+b {
   font-weight: 700;
 }
 
@@ -909,6 +926,7 @@ a {
 
 .bd-dn-hang {
   display: flex;
+  min-height: 44px;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
@@ -1863,17 +1881,29 @@ button.bd-muc:focus-visible {
 
 /* ——— Nút Định nghĩa (icon Info) và hộp giải thích dưới đáy ——— */
 .la-gi-nut {
-  flex: 0 0 48px;
-  width: 48px;
-  height: 48px;
+  /* vùng chạm 44px, lề âm để chỉ chiếm chỗ bằng vòng 32px nhìn thấy */
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin: -6px;
   display: inline-grid;
   place-items: center;
   padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.la-gi-vong {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
   border: 2px solid var(--teal);
   border-radius: 50%;
   background: var(--white);
-  color: var(--navy);
-  cursor: pointer;
 }
 
 .la-gi-nut:focus-visible {
@@ -1886,7 +1916,7 @@ button.bd-muc:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 48px;
+  min-height: 32px;
 }
 
 .muc-tieu-de > strong {
@@ -2224,7 +2254,7 @@ button.bd-muc:focus-visible {
   color: var(--navy);
   font: inherit;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -2243,5 +2273,56 @@ button.bd-muc:focus-visible {
   width: 100%;
   gap: 8px;
   margin-top: 8px;
+  font-size: 18px;
+}
+
+/* Trang kết quả gọn: màn đầu 390×844 thấy Sao, Thái Tuế và đầu mục Tam Tai */
+.kq > .card,
+.kq-muc > .card {
+  padding: 10px 16px;
+}
+
+.kq h1 {
+  margin: 6px 0 0;
+}
+
+.kq-sinh-nam {
+  margin: 0;
+}
+
+.kq .kq-gioi {
+  margin-top: 6px;
+}
+
+.kq-muc {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.kq-dong {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.kq-giai-thich {
+  margin: 4px 0 0;
+  line-height: 1.4;
+}
+
+/* Trang nhập năm sinh: các năm của con giáp vừa chọn ở trang đầu */
+.ns-chip-nam {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ns-chip-nam .lt-loc-nut {
+  padding: 6px 4px;
   font-size: 18px;
 }

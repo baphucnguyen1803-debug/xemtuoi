@@ -3,7 +3,6 @@ import {
   isAbortError,
   isInAppBrowser,
   isIosSafari,
-  textChiaSeHienThi,
   textChiaSeThiep,
   urlChiaSeThiep,
 } from '../src/lib/chia-se'
@@ -23,8 +22,6 @@ describe('chiaSe', () => {
   })
 
   it('chữ hiển thị bỏ UTM, link sao chép vẫn giữ UTM', () => {
-    expect(textChiaSeHienThi()).not.toContain('utm_')
-    expect(textChiaSeHienThi()).toContain('Làm thiệp Tết con giáp')
     expect(urlChiaSeThiep()).toContain('utm_source=thiep')
   })
 

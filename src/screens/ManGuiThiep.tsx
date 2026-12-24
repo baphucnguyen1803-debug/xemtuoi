@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { LIEN_KET, laUrlHttps } from '../config/lien-ket'
 import { cauChucData } from '../lib/cau-chuc'
-import { textChiaSeHienThi, textChiaSeThiep, urlChiaSeThiep } from '../lib/chia-se'
+import { textChiaSeThiep, urlChiaSeThiep } from '../lib/chia-se'
 import { useTaiAnhVe } from '../lib/use-tai-anh-ve'
 import { canvasToJpegBlob, canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
 import { guiTrenThiep, loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
@@ -180,9 +180,6 @@ export function ManGuiThiep() {
               Mẹo: trong bảng chia sẻ, chọn Lưu hình ảnh.
             </p>
           ) : null}
-          <p className="muted" style={{ marginTop: 8, fontSize: 14 }}>
-            {textChiaSeHienThi()}
-          </p>
           <button
             type="button"
             className="btn-secondary"

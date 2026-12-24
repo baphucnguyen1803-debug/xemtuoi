@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Mars, Venus } from 'lucide-react'
-import { parseGioi, parseNamSinh, urlNamSinh, urlNamSinhThang } from '../lib/dieu-huong'
+import { parseGiap, parseGioi, parseNamSinh, urlNamSinh, urlNamSinhThang } from '../lib/dieu-huong'
+import { namTheoConGiap } from '../lib/nam-theo-con-giap'
+import { CON_GIAP_TEN } from '../lib/rig'
 import { duongDanTrongApp } from '../lib/duong-dan'
 import type { GioiTinh } from '../lib/sao-chieu-menh'
 
-/** M1 — pattern: form wizard step (forms). Query ?nam=&gioi= điền sẵn. */
+/** M1 — pattern: form wizard step (forms). Query ?nam=&gioi= điền sẵn; ?giap= hiện các năm của con giáp. */
 export function ManNamSinh() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
+  const giap = parseGiap(params.get('giap'))
   const [namSinh, setNamSinh] = useState(() => {
     const n = parseNamSinh(params.get('nam'))
     return n != null ? String(n) : (params.get('nam') ?? '')
@@ -46,7 +49,7 @@ export function ManNamSinh() {
     if (!validateNam() || !gioiTinh) return
     // Gắn năm + giới tính lên URL M1 trước khi sang bước Tết,
     // để nút Back của điện thoại quay về form còn nguyên dữ liệu.
-    const m1 = urlNamSinh(nam, gioiTinh)
+    const m1 = urlNamSinh(nam, gioiTinh, giap)
     window.history.replaceState(window.history.state, '', duongDanTrongApp(m1))
     navigate(urlNamSinhThang(nam, gioiTinh))
   }
@@ -57,7 +60,28 @@ export function ManNamSinh() {
         Quay lại
       </Link>
       <div className="card" style={{ marginTop: 16 }}>
-        <h1>Nhập năm sinh</h1>
+        <h1>{giap ? `Tuổi ${CON_GIAP_TEN[giap]} sinh năm nào?` : 'Nhập năm sinh'}</h1>
+        {giap ? (
+          <>
+            <div className="ns-chip-nam" role="group" aria-label={`Các năm sinh tuổi ${CON_GIAP_TEN[giap]}`}>
+              {namTheoConGiap(giap).map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  className="lt-loc-nut"
+                  aria-pressed={namSinh === String(n)}
+                  onClick={() => {
+                    setNamSinh(String(n))
+                    setLoi('')
+                  }}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+            <p className="muted">Bạn sinh tháng 1–2, trước Tết? Hãy gõ năm dương lịch vào ô dưới.</p>
+          </>
+        ) : null}
         <label htmlFor="nam-sinh" style={{ display: 'block', fontWeight: 600, marginBottom: 8 }}>
           Năm sinh
         </label>

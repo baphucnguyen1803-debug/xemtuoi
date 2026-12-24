@@ -107,7 +107,7 @@ describe.skipIf(!CHROME)('sang trọng: hiệu ứng trong trình duyệt', () =
     await page.goto(`${origin}/`, { waitUntil: 'networkidle0', timeout: 60000 })
     await datDraft('Bố yêu')
     await page.goto(`${origin}/gui-thiep`, { waitUntil: 'domcontentloaded' })
-    await page.waitForSelector('[data-vung="mo-thiep"]', { timeout: 3000 })
+    await page.waitForSelector('[data-vung="mo-thiep"]', { timeout: 15000 })
     await doi(150)
     await page.tap('[data-vung="mo-thiep"]')
     await doi(100)

@@ -14,7 +14,7 @@ export function tenMucLaGi(tieuDe: string): string {
 
 /**
  * Nút tròn nhỏ (icon Info) đặt cạnh tiêu đề mục; bấm mở hộp giải thích dưới đáy.
- * Đọc tieu_de / noi_dung từ la_gi trong data. Vùng chạm 48px, nhãn đọc: "Định nghĩa: <mục>".
+ * Đọc tieu_de / noi_dung từ la_gi trong data. Vòng nhìn thấy 32px, vùng chạm 44px, nhãn đọc: "Định nghĩa: <mục>".
  */
 export function LaGiButton({ muc }: Props) {
   const [mo, setMo] = useState(false)
@@ -33,7 +33,9 @@ export function LaGiButton({ muc }: Props) {
         aria-label={`Định nghĩa: ${tenMucLaGi(tieu_de)}`}
         onClick={() => setMo(true)}
       >
-        <Info size={22} aria-hidden="true" />
+        <span className="la-gi-vong">
+          <Info size={18} aria-hidden="true" />
+        </span>
       </button>
       <HopGiaiThich mo={mo} onDong={dong} tieuDe={tieu_de} idTieuDe={`${id}-tieu-de`} nutMo={nut}>
         <p>{noi_dung}</p>

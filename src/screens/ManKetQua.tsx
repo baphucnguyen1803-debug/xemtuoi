@@ -46,13 +46,13 @@ export function ManKetQua() {
   }
 
   return (
-    <main className="page-with-sticky">
+    <main className="page-with-sticky kq">
       <div className="card" style={{ textAlign: 'center' }}>
-        <ConGiapView id={rigId} size={180} />
-        <h1 style={{ marginTop: 12 }}>
+        <ConGiapView id={rigId} size={120} />
+        <h1>
           Tuổi {tenConGiap(lunarYear)} · {canChi} {lunarYear}
         </h1>
-        <p className="muted" style={{ marginBottom: 0 }}>
+        <p className="muted kq-sinh-nam">
           Sinh năm {nam} (dương lịch)
         </p>
         <div className="kq-gioi" role="group" aria-label="Giới tính">
@@ -88,13 +88,13 @@ export function ManKetQua() {
         ) : null}
       </div>
 
-      <ul style={{ listStyle: 'none', padding: 0, margin: '16px 0', display: 'grid', gap: 8 }}>
+      <ul className="kq-muc">
         <li className="card">
           <div className="muc-tieu-de">
             <strong>Sao chiếu mệnh 2027</strong>
             <LaGiButton muc="sao_chieu_menh" />
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 4 }}>
+          <div className="kq-dong">
             <span>{sao.ten}</span>
             <MucDoBadge nhan={sao.nhan} mucDo={sao.mucDo} />
           </div>
@@ -104,11 +104,11 @@ export function ManKetQua() {
             <strong>Thái Tuế 2027</strong>
             <LaGiButton muc="thai_tue" />
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 4 }}>
+          <div className="kq-dong">
             <span>{thaiTue.tomTat}</span>
             <MucDoBadge nhan={thaiTue.nhan} mucDo={thaiTue.mucDo} />
           </div>
-          <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
+          <p className="muted kq-giai-thich">
             {thaiTue.giaiThich}
           </p>
         </li>
@@ -117,7 +117,7 @@ export function ManKetQua() {
             <strong>Tam Tai</strong>
             <LaGiButton muc="tam_tai" />
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 4 }}>
+          <div className="kq-dong">
             <span>{tamTai.gapTamTai ? 'Đang trong chu kỳ' : 'Không gặp năm này'}</span>
             <MucDoBadge nhan={tamTai.nhan} mucDo={tamTai.mucDo} />
           </div>

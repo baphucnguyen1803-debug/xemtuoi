@@ -164,7 +164,7 @@ describe('Đợt B: số liệu trang Cách tính', () => {
     for (const a of h.querySelectorAll('a')) expect(a.getAttribute('href')?.startsWith('/')).toBe(true)
   }
 
-  it('1995 nam: Ất Hợi, 33 tuổi mụ, dư 6 → Vân Hớn, Sơn Đầu Hỏa… theo bảng 60', async () => {
+  it('1995 nam: Ất Hợi, 33 tuổi mụ, dư 6 → Vân Hớn, Sơn Đầu Hoả… theo bảng 60', async () => {
     giamChuyenDong(true)
     const h = await trang('nam=1995&gioi=nam')
     const t = h.textContent!
@@ -174,7 +174,7 @@ describe('Đợt B: số liệu trang Cách tính', () => {
     expect(t).toContain('Vòng sao của nam (bạn): Vân Hớn')
     expect(h.querySelectorAll('.ct-vong').length).toBe(1)
     expect(t).toContain('Can chi: Ất Hợi')
-    expect(t).toContain('Mệnh: Sơn Đầu Hỏa')
+    expect(t).toContain('Mệnh: Sơn Đầu Hoả')
     expect(t).toContain('Nguồn khác nhau ở tuổi Thìn')
     // chỉ nhóm của Hợi (Hợi-Mão-Mùi): Tỵ 2025, Ngọ 2026, Mùi 2027; 3 nhóm còn lại ẩn
     expect(t).toContain('Tam Tai 2025–2027')

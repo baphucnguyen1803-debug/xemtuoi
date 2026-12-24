@@ -5,7 +5,7 @@
   "chu_de": {
     "an_nhien": "Cuộc sống an nhiên",
     "cong_viec": "Công việc thuận lợi",
-    "suc_khoe": "Sức khỏe đầy đủ",
+    "suc_khoe": "Sức khoẻ đầy đủ",
     "gia_dinh": "Gia đình hạnh phúc",
     "thang_tien": "Sự nghiệp thăng tiến"
   },
@@ -58,7 +58,7 @@
         "suc_khoe",
         "gia_dinh"
       ],
-      "noi_dung": "Cháu chúc ông bà năm mới thật nhiều sức khỏe, ăn ngon ngủ yên, sống vui sống khỏe bên con cháu."
+      "noi_dung": "Cháu chúc ông bà năm mới thật nhiều sức khoẻ, ăn ngon ngủ yên, sống vui sống khoẻ bên con cháu."
     },
     {
       "id": "n1-02",
@@ -78,7 +78,7 @@
         "suc_khoe",
         "gia_dinh"
       ],
-      "noi_dung": "Chúc ông bà sống lâu trăm tuổi, thân thể khỏe mạnh, để con cháu còn được về nghe ông bà kể chuyện ngày xưa."
+      "noi_dung": "Chúc ông bà sống lâu trăm tuổi, thân thể khoẻ mạnh, để con cháu còn được về nghe ông bà kể chuyện ngày xưa."
     },
     {
       "id": "n1-04",
@@ -99,7 +99,7 @@
         "an_nhien",
         "gia_dinh"
       ],
-      "noi_dung": "Chúc ông bà năm mới mạnh chân khỏe tay, lòng thanh thản, con cháu sum vầy, phúc lộc đầy nhà."
+      "noi_dung": "Chúc ông bà năm mới mạnh chân khoẻ tay, lòng thanh thản, con cháu sum vầy, phúc lộc đầy nhà."
     },
     {
       "id": "n1-06",
@@ -119,7 +119,7 @@
         "suc_khoe",
         "an_nhien"
       ],
-      "noi_dung": "Con chúc bố mẹ năm mới mạnh khỏe, bớt lo toan, dành nhiều thời gian hơn cho những niềm vui của riêng mình."
+      "noi_dung": "Con chúc bố mẹ năm mới mạnh khoẻ, bớt lo toan, dành nhiều thời gian hơn cho những niềm vui của riêng mình."
     },
     {
       "id": "n1-08",
@@ -129,7 +129,7 @@
         "gia_dinh",
         "suc_khoe"
       ],
-      "noi_dung": "Cảm ơn bố mẹ một năm vất vả vì con. Năm mới con chúc bố mẹ luôn an vui, khỏe mạnh và thật hạnh phúc."
+      "noi_dung": "Cảm ơn bố mẹ một năm vất vả vì con. Năm mới con chúc bố mẹ luôn an vui, khoẻ mạnh và thật hạnh phúc."
     },
     {
       "id": "n1-09",
@@ -152,7 +152,7 @@
         "cong_viec",
         "gia_dinh"
       ],
-      "noi_dung": "Con chúc bố mẹ năm mới đầy đủ sức khỏe, mọi việc hanh thông, nhà mình năm nào cũng đông đủ quây quần."
+      "noi_dung": "Con chúc bố mẹ năm mới đầy đủ sức khoẻ, mọi việc hanh thông, nhà mình năm nào cũng đông đủ quây quần."
     },
     {
       "id": "n1-11",
@@ -162,7 +162,7 @@
         "suc_khoe",
         "gia_dinh"
       ],
-      "noi_dung": "Năm mới con chỉ mong bố mẹ luôn khỏe, luôn cười, và cho con được báo hiếu nhiều hơn năm cũ."
+      "noi_dung": "Năm mới con chỉ mong bố mẹ luôn khoẻ, luôn cười, và cho con được báo hiếu nhiều hơn năm cũ."
     },
     {
       "id": "n1-12",
@@ -183,7 +183,7 @@
         "gia_dinh",
         "an_nhien"
       ],
-      "noi_dung": "Năm mới chúc mình luôn khỏe, luôn cười, cùng nhau giữ cho tổ ấm nhỏ này mãi ấm áp và bình yên."
+      "noi_dung": "Năm mới chúc mình luôn khoẻ, luôn cười, cùng nhau giữ cho tổ ấm nhỏ này mãi ấm áp và bình yên."
     },
     {
       "id": "n2-02",
@@ -204,7 +204,7 @@
         "thang_tien",
         "gia_dinh"
       ],
-      "noi_dung": "Chúc người bạn đời năm mới sức khỏe dồi dào, sự nghiệp vững vàng, mãi là chỗ dựa bình yên của cả nhà."
+      "noi_dung": "Chúc người bạn đời năm mới sức khoẻ dồi dào, sự nghiệp vững vàng, mãi là chỗ dựa bình yên của cả nhà."
     },
     {
       "id": "n2-04",
@@ -215,7 +215,7 @@
         "suc_khoe",
         "gia_dinh"
       ],
-      "noi_dung": "Xuân này mình cùng nhau sống chậm hơn, thương nhau nhiều hơn. Chúc mình an nhiên, khỏe mạnh, mọi việc như ý."
+      "noi_dung": "Xuân này mình cùng nhau sống chậm hơn, thương nhau nhiều hơn. Chúc mình an nhiên, khoẻ mạnh, mọi việc như ý."
     },
     {
       "id": "n2-05",
@@ -244,7 +244,7 @@
         "suc_khoe",
         "cong_viec"
       ],
-      "noi_dung": "Năm mới, chúc người thương luôn khỏe mạnh, làm việc gì cũng suôn sẻ, và năm nào cũng có nhau đón Tết."
+      "noi_dung": "Năm mới, chúc người thương luôn khoẻ mạnh, làm việc gì cũng suôn sẻ, và năm nào cũng có nhau đón Tết."
     },
     {
       "id": "n2-08",
@@ -275,7 +275,7 @@
         "suc_khoe",
         "an_nhien"
       ],
-      "noi_dung": "Chúc người thương năm mới công việc thăng tiến, sức khỏe đầy đủ, còn phần bình yên cứ để mình lo."
+      "noi_dung": "Chúc người thương năm mới công việc thăng tiến, sức khoẻ đầy đủ, còn phần bình yên cứ để mình lo."
     },
     {
       "id": "n2-11",
@@ -285,7 +285,7 @@
         "suc_khoe",
         "an_nhien"
       ],
-      "noi_dung": "Năm mới mình chỉ mong người thương luôn vui, luôn khỏe, và mình vẫn được nắm tay người thật lâu."
+      "noi_dung": "Năm mới mình chỉ mong người thương luôn vui, luôn khoẻ, và mình vẫn được nắm tay người thật lâu."
     },
     {
       "id": "n2-12",
@@ -306,7 +306,7 @@
         "cong_viec",
         "gia_dinh"
       ],
-      "noi_dung": "Chúc bạn năm mới sức khỏe dồi dào, công việc thuận buồm xuôi gió, gia đình hạnh phúc, tiền vào đều tay."
+      "noi_dung": "Chúc bạn năm mới sức khoẻ dồi dào, công việc thuận buồm xuôi gió, gia đình hạnh phúc, tiền vào đều tay."
     },
     {
       "id": "n3-02",
@@ -317,7 +317,7 @@
         "suc_khoe",
         "thang_tien"
       ],
-      "noi_dung": "Một năm qua cảm ơn bạn đã luôn ở đó. Năm mới chúc bạn an nhiên, vui khỏe và gặt hái thật nhiều thành công."
+      "noi_dung": "Một năm qua cảm ơn bạn đã luôn ở đó. Năm mới chúc bạn an nhiên, vui khoẻ và gặt hái thật nhiều thành công."
     },
     {
       "id": "n3-03",
@@ -328,7 +328,7 @@
         "cong_viec",
         "gia_dinh"
       ],
-      "noi_dung": "Chúc anh chị em nhà mình năm mới đều khỏe, đều vui, làm ăn thuận lợi, Tết nào cũng đông đủ quây quần."
+      "noi_dung": "Chúc anh chị em nhà mình năm mới đều khoẻ, đều vui, làm ăn thuận lợi, Tết nào cũng đông đủ quây quần."
     },
     {
       "id": "n3-04",
@@ -349,7 +349,7 @@
         "suc_khoe",
         "gia_dinh"
       ],
-      "noi_dung": "Chúc bạn xuân Đinh Mùi sự nghiệp thăng tiến, sức khỏe bền bỉ, và gia đình nhỏ luôn đầy ắp tiếng cười."
+      "noi_dung": "Chúc bạn xuân Đinh Mùi sự nghiệp thăng tiến, sức khoẻ bền bỉ, và gia đình nhỏ luôn đầy ắp tiếng cười."
     },
     {
       "id": "n3-06",
@@ -360,7 +360,7 @@
         "gia_dinh",
         "suc_khoe"
       ],
-      "noi_dung": "Chúc anh chị năm mới vạn sự như ý, công việc hanh thông, các cháu chăm ngoan, cả nhà bình an mạnh khỏe."
+      "noi_dung": "Chúc anh chị năm mới vạn sự như ý, công việc hanh thông, các cháu chăm ngoan, cả nhà bình an mạnh khoẻ."
     },
     {
       "id": "n3-07",
@@ -371,7 +371,7 @@
         "cong_viec",
         "thang_tien"
       ],
-      "noi_dung": "Chúc em năm mới thật nhiều sức khỏe, làm gì cũng suôn sẻ và luôn vững vàng trên con đường em đã chọn."
+      "noi_dung": "Chúc em năm mới thật nhiều sức khoẻ, làm gì cũng suôn sẻ và luôn vững vàng trên con đường em đã chọn."
     },
     {
       "id": "n3-08",
@@ -382,7 +382,7 @@
         "suc_khoe",
         "gia_dinh"
       ],
-      "noi_dung": "Năm mới chúc bạn bớt bận rộn, thêm thảnh thơi, túi tiền rủng rỉnh và những người bạn thương đều khỏe mạnh."
+      "noi_dung": "Năm mới chúc bạn bớt bận rộn, thêm thảnh thơi, túi tiền rủng rỉnh và những người bạn thương đều khoẻ mạnh."
     },
     {
       "id": "n3-09",
@@ -394,7 +394,7 @@
         "cong_viec",
         "suc_khoe"
       ],
-      "noi_dung": "Chúc bạn một năm mới bình yên mà rực rỡ: việc nhà êm ấm, việc công thuận lợi, sức khỏe luôn đầy đủ."
+      "noi_dung": "Chúc bạn một năm mới bình yên mà rực rỡ: việc nhà êm ấm, việc công thuận lợi, sức khoẻ luôn đầy đủ."
     },
     {
       "id": "n3-10",
@@ -414,7 +414,7 @@
         "an_nhien",
         "gia_dinh"
       ],
-      "noi_dung": "Chúc anh chị em mình năm mới sức khỏe như ý, tài lộc dồi dào, ai cũng có một bến bình yên để trở về."
+      "noi_dung": "Chúc anh chị em mình năm mới sức khoẻ như ý, tài lộc dồi dào, ai cũng có một bến bình yên để trở về."
     },
     {
       "id": "n3-12",
@@ -435,7 +435,7 @@
         "gia_dinh",
         "thang_tien"
       ],
-      "noi_dung": "Kính chúc năm mới dồi dào sức khỏe, gia đình hạnh phúc, tiếp tục dẫn dắt cả tập thể đến nhiều thành công mới."
+      "noi_dung": "Kính chúc năm mới dồi dào sức khoẻ, gia đình hạnh phúc, tiếp tục dẫn dắt cả tập thể đến nhiều thành công mới."
     },
     {
       "id": "n4-02",
@@ -455,7 +455,7 @@
         "suc_khoe",
         "thang_tien"
       ],
-      "noi_dung": "Kính chúc năm Đinh Mùi sức khỏe bền bỉ, tinh thần luôn vững vàng, sự nghiệp ngày càng thăng tiến."
+      "noi_dung": "Kính chúc năm Đinh Mùi sức khoẻ bền bỉ, tinh thần luôn vững vàng, sự nghiệp ngày càng thăng tiến."
     },
     {
       "id": "n4-04",
@@ -485,7 +485,7 @@
         "suc_khoe",
         "gia_dinh"
       ],
-      "noi_dung": "Năm mới kính chúc thật nhiều sức khỏe để tiếp tục truyền lửa cho mọi người, và luôn có thời gian bên gia đình."
+      "noi_dung": "Năm mới kính chúc thật nhiều sức khoẻ để tiếp tục truyền lửa cho mọi người, và luôn có thời gian bên gia đình."
     },
     {
       "id": "n4-07",
@@ -505,7 +505,7 @@
         "thang_tien",
         "gia_dinh"
       ],
-      "noi_dung": "Cảm ơn bạn đã luôn sát cánh cùng cả nhóm. Năm mới chúc bạn khỏe mạnh, thăng tiến và gia đình luôn an vui."
+      "noi_dung": "Cảm ơn bạn đã luôn sát cánh cùng cả nhóm. Năm mới chúc bạn khoẻ mạnh, thăng tiến và gia đình luôn an vui."
     },
     {
       "id": "n4-09",
@@ -527,7 +527,7 @@
         "suc_khoe",
         "an_nhien"
       ],
-      "noi_dung": "Chúc bạn xuân Đinh Mùi sự nghiệp vững bước đi lên, sức khỏe dồi dào, nhà cửa bình an."
+      "noi_dung": "Chúc bạn xuân Đinh Mùi sự nghiệp vững bước đi lên, sức khoẻ dồi dào, nhà cửa bình an."
     },
     {
       "id": "n4-11",
@@ -557,7 +557,7 @@
         "suc_khoe",
         "gia_dinh"
       ],
-      "noi_dung": "Kính chúc Quý khách năm mới an khang thịnh vượng, sức khỏe dồi dào, gia đình hạnh phúc, vạn sự như ý."
+      "noi_dung": "Kính chúc Quý khách năm mới an khang thịnh vượng, sức khoẻ dồi dào, gia đình hạnh phúc, vạn sự như ý."
     },
     {
       "id": "n5-02",
@@ -588,7 +588,7 @@
         "gia_dinh",
         "cong_viec"
       ],
-      "noi_dung": "Năm mới kính chúc Quý khách và gia đình mạnh khỏe, an vui, công việc thuận buồm xuôi gió."
+      "noi_dung": "Năm mới kính chúc Quý khách và gia đình mạnh khoẻ, an vui, công việc thuận buồm xuôi gió."
     },
     {
       "id": "n5-05",
@@ -628,7 +628,7 @@
         "suc_khoe",
         "cong_viec"
       ],
-      "noi_dung": "Trân trọng cảm ơn sự đồng hành của Quý đối tác. Kính chúc năm mới sức khỏe, thịnh vượng và hợp tác dài lâu."
+      "noi_dung": "Trân trọng cảm ơn sự đồng hành của Quý đối tác. Kính chúc năm mới sức khoẻ, thịnh vượng và hợp tác dài lâu."
     },
     {
       "id": "n5-09",
@@ -660,7 +660,7 @@
         "suc_khoe",
         "an_nhien"
       ],
-      "noi_dung": "Kính chúc Quý khách một mùa xuân ấm áp bên gia đình, một năm mới khỏe mạnh và nhiều niềm vui."
+      "noi_dung": "Kính chúc Quý khách một mùa xuân ấm áp bên gia đình, một năm mới khoẻ mạnh và nhiều niềm vui."
     },
     {
       "id": "n5-12",
@@ -679,7 +679,7 @@
       "chu_de": [
         "suc_khoe"
       ],
-      "noi_dung": "Chúc con năm mới hay ăn chóng lớn, chăm ngoan học giỏi, lúc nào cũng vui tươi, khỏe mạnh."
+      "noi_dung": "Chúc con năm mới hay ăn chóng lớn, chăm ngoan học giỏi, lúc nào cũng vui tươi, khoẻ mạnh."
     },
     {
       "id": "n6-02",
@@ -689,7 +689,7 @@
         "suc_khoe",
         "gia_dinh"
       ],
-      "noi_dung": "Chúc cháu năm mới thật khỏe, học hành tiến bộ, biết thương ông bà, cha mẹ và luôn giữ nụ cười hồn nhiên."
+      "noi_dung": "Chúc cháu năm mới thật khoẻ, học hành tiến bộ, biết thương ông bà, cha mẹ và luôn giữ nụ cười hồn nhiên."
     },
     {
       "id": "n6-03",
@@ -707,7 +707,7 @@
       "chu_de": [
         "suc_khoe"
       ],
-      "noi_dung": "Chúc cháu xuân Đinh Mùi ngoan ngoãn, mạnh khỏe, chăm chỉ như chú dê nhỏ chăm đi tìm cỏ non."
+      "noi_dung": "Chúc cháu xuân Đinh Mùi ngoan ngoãn, mạnh khoẻ, chăm chỉ như chú dê nhỏ chăm đi tìm cỏ non."
     },
     {
       "id": "n6-05",
@@ -728,7 +728,7 @@
         "suc_khoe",
         "thang_tien"
       ],
-      "noi_dung": "Chúc cháu năm mới học giỏi, sống tử tế, lớn lên khỏe mạnh và thành người có ích."
+      "noi_dung": "Chúc cháu năm mới học giỏi, sống tử tế, lớn lên khoẻ mạnh và thành người có ích."
     },
     {
       "id": "n6-07",
@@ -739,7 +739,7 @@
         "suc_khoe",
         "gia_dinh"
       ],
-      "noi_dung": "Chúc con năm mới công việc thuận lợi, sức khỏe đầy đủ, bận đến đâu cũng nhớ về nhà ăn bữa cơm với bố mẹ."
+      "noi_dung": "Chúc con năm mới công việc thuận lợi, sức khoẻ đầy đủ, bận đến đâu cũng nhớ về nhà ăn bữa cơm với bố mẹ."
     },
     {
       "id": "n6-08",
@@ -760,7 +760,7 @@
         "cong_viec",
         "suc_khoe"
       ],
-      "noi_dung": "Chúc các con, các cháu năm mới bình an, gia đình nhỏ êm ấm, làm ăn thuận lợi, sức khỏe dồi dào."
+      "noi_dung": "Chúc các con, các cháu năm mới bình an, gia đình nhỏ êm ấm, làm ăn thuận lợi, sức khoẻ dồi dào."
     },
     {
       "id": "n6-10",
@@ -790,7 +790,7 @@
         "suc_khoe",
         "gia_dinh"
       ],
-      "noi_dung": "Năm mới chỉ mong con khỏe mạnh, vui vẻ, và cả nhà mình năm nào cũng đông đủ bên mâm cơm ngày Tết."
+      "noi_dung": "Năm mới chỉ mong con khoẻ mạnh, vui vẻ, và cả nhà mình năm nào cũng đông đủ bên mâm cơm ngày Tết."
     }
   ],
   "theo_con_giap": [
@@ -810,7 +810,7 @@
         "suc_khoe",
         "cong_viec"
       ],
-      "noi_dung": "Chúc người tuổi Sửu năm mới bền bỉ, chăm chỉ, làm đâu được đó, sức khỏe luôn vững vàng."
+      "noi_dung": "Chúc người tuổi Sửu năm mới bền bỉ, chăm chỉ, làm đâu được đó, sức khoẻ luôn vững vàng."
     },
     {
       "id": "dan",
@@ -854,7 +854,7 @@
         "cong_viec",
         "suc_khoe"
       ],
-      "noi_dung": "Chúc người tuổi Ngọ năm mới mã đáo thành công, đi đến đâu cũng thuận lợi, sức khỏe dẻo dai bền bỉ."
+      "noi_dung": "Chúc người tuổi Ngọ năm mới mã đáo thành công, đi đến đâu cũng thuận lợi, sức khoẻ dẻo dai bền bỉ."
     },
     {
       "id": "mui",

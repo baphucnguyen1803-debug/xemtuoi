@@ -1,4 +1,5 @@
 import type { GioiTinh } from './sao-chieu-menh'
+import { isRigId, type RigId } from './rig'
 
 export function parseGioi(raw: string | null): GioiTinh | null {
   if (raw === 'nam' || raw === 'nu') return raw
@@ -12,9 +13,18 @@ export function parseNamSinh(raw: string | null): number | null {
   return n
 }
 
-/** URL M1 điền sẵn năm + giới tính. */
-export function urlNamSinh(nam?: number | string | null, gioi?: GioiTinh | null): string {
+export function parseGiap(raw: string | null): RigId | null {
+  return raw && isRigId(raw) ? raw : null
+}
+
+/** URL M1 điền sẵn năm + giới tính; giap: hiện sẵn các năm của con giáp đó. */
+export function urlNamSinh(
+  nam?: number | string | null,
+  gioi?: GioiTinh | null,
+  giap?: RigId | null,
+): string {
   const p = new URLSearchParams()
+  if (giap) p.set('giap', giap)
   if (nam != null && String(nam).length > 0) p.set('nam', String(nam))
   if (gioi) p.set('gioi', gioi)
   const q = p.toString()

@@ -38,7 +38,7 @@ describe.skipIf(!CHROME)('Đợt D (trình duyệt): trang kết quả, Cách t�
     await server?.close()
   })
 
-  it('kết quả 390×844: màn đầu có đúng 1 nút nền đậm và tối đa 2 nút viền (Xem tuổi người khác, Làm thiệp Tết); Định nghĩa là icon 48px', async () => {
+  it('kết quả 390×844: màn đầu có đúng 1 nút nền đậm và tối đa 2 nút viền (Xem tuổi người khác, Làm thiệp Tết); thấy Sao, Thái Tuế, đầu mục Tam Tai; Định nghĩa nhìn thấy 32px, vùng chạm 44px', async () => {
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
     await page.goto(`${origin}/ket-qua?nam=1995&gioi=nam&truocTet=0`, {
       waitUntil: 'networkidle0',
@@ -57,10 +57,51 @@ describe.skipIf(!CHROME)('Đợt D (trình duyệt): trang kết quả, Cách t�
     expect(kq.vien).toBeLessThanOrEqual(2) // chủ kênh đồng ý thêm nút Xem tuổi người khác
     expect(kq.nho.length).toBeGreaterThanOrEqual(2)
     for (const [w, h] of kq.nho) {
-      expect(w).toBeGreaterThanOrEqual(48)
-      expect(h).toBeGreaterThanOrEqual(48)
+      expect(w).toBeGreaterThanOrEqual(44)
+      expect(h).toBeGreaterThanOrEqual(44)
     }
+    const vong = await page.$$eval('.la-gi-vong', (e) => e.map((x) => [x.getBoundingClientRect().width, x.getBoundingClientRect().height]))
+    for (const v of vong) expect(v).toEqual([32, 32])
     expect(kq.ngang).toBe(false)
+  }, 90000)
+
+  it('kết quả 390×844, đủ 12 con giáp: Sao, Thái Tuế và đầu mục Tam Tai nằm trên thanh dính đáy; ảnh con giáp 120px', async () => {
+    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
+    for (let nam = 1984; nam < 1996; nam++) {
+      await page.goto(`${origin}/ket-qua?nam=${nam}&gioi=nam&truocTet=0`, { waitUntil: 'domcontentloaded', timeout: 60000 })
+      await page.waitForSelector('.kq-muc')
+      await page.evaluate(() => document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => r(null)))))
+      const k = await page.evaluate(() => ({
+        dau: [...document.querySelectorAll('.muc-tieu-de')].map((e) => e.getBoundingClientRect().bottom),
+        thaiTue: document.querySelectorAll('.kq-muc > li')[1].getBoundingClientRect().bottom,
+        thanh: document.querySelector('.sticky-cta')!.getBoundingClientRect().top,
+        anh: document.querySelector('[aria-label^="Con giáp"]')!.getBoundingClientRect().width,
+      }))
+      expect(k.dau).toHaveLength(3)
+      expect(k.thaiTue, String(nam)).toBeLessThanOrEqual(k.thanh)
+      expect(k.dau[2], String(nam)).toBeLessThanOrEqual(k.thanh)
+      expect(k.anh).toBe(120)
+    }
+  }, 90000)
+
+  it('360 và 390: nút và ô nhập dùng phông của trang; chữ thường 500, tiêu đề và strong 700, nút 600; không tràn ngang', async () => {
+    for (const w of [360, 390]) {
+      await page.setViewport({ width: w, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
+      for (const duong of ['/', '/nam-sinh?giap=mao', '/ket-qua?nam=1987&gioi=nu&truocTet=0', '/lam-thiep', '/anh-tuoi?nam=1987&gioi=nu&truocTet=0']) {
+        await page.goto(`${origin}${duong}`, { waitUntil: 'networkidle0', timeout: 60000 })
+        const k = await page.evaluate(() => {
+          const dam = (q: string) => [...new Set([...document.querySelectorAll(q)].map((e) => getComputedStyle(e).fontWeight))]
+          return {
+            la: [...document.querySelectorAll('button, input, textarea, select')].filter((e) => !getComputedStyle(e).fontFamily.includes('Be Vietnam Pro')).length,
+            than: getComputedStyle(document.body).fontWeight,
+            de: dam('h1, h2, strong'),
+            nut: dam('.btn-primary, .btn-secondary'),
+            ngang: document.documentElement.scrollWidth > window.innerWidth,
+          }
+        })
+        expect(k, `${w} ${duong}`).toEqual({ la: 0, than: '500', de: ['700'], nut: ['600'], ngang: false })
+      }
+    }
   }, 90000)
 
   it('nút "Cách tính" 390×844: nút phụ full rộng, viền teal 1,5px, cao ≥ 44px, cách nút Xem thêm 8px, có mũi tên', async () => {
