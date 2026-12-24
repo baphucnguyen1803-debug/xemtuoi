@@ -81,7 +81,12 @@ describe.skipIf(!CHROME)('riêng tư: đi hết luồng trên bản build Pages'
     await new Promise<void>((ok) => server.listen(0, '127.0.0.1', ok))
     origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
 
-    browser = await puppeteer.launch({ executablePath: CHROME!, headless: true, args: ['--no-sandbox'] })
+    browser = await puppeteer.launch({
+      executablePath: CHROME!,
+      headless: true,
+      // Máy CI không có GPU: bật WebGL phần mềm để mô hình 3D vẫn dựng thật
+      args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+    })
     page = await browser.newPage()
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
     // Bấm "Tải ảnh về" thật nhưng không ghi file ra máy chạy test
@@ -135,7 +140,7 @@ describe.skipIf(!CHROME)('riêng tư: đi hết luồng trên bản build Pages'
       () =>
         !!document.querySelector('[aria-label^="Con giáp"] canvas') &&
         !document.querySelector('[aria-label^="Con giáp"] img'),
-      { timeout: 30000 },
+      { timeout: 90000 },
     )
     expect(await page.$('[aria-label^="Con giáp"] [role="alert"]')).toBeNull()
 
@@ -161,7 +166,7 @@ describe.skipIf(!CHROME)('riêng tư: đi hết luồng trên bản build Pages'
     await page.waitForSelector('.nhu img', { timeout: 20000 })
     await page.waitForNetworkIdle({ timeout: 20000 })
     expect(loiCsp).toEqual([])
-  }, 180000)
+  }, 300000)
 
   it('không yêu cầu nào chứa tên người dùng (URL, referer, nội dung gửi)', () => {
     expect(goi.length).toBeGreaterThan(20)
