@@ -124,6 +124,12 @@ body {
   height: min(52vh, 520px);
 }
 
+/* Chưa chọn giới tính: có thêm công tắc phía trên, ảnh thấp lại để nút Tải vẫn nằm trong màn hình đầu */
+.kq-gioi ~ .anh-tuoi-khung {
+  margin-top: 16px;
+  height: calc(min(52vh, 520px) - 72px);
+}
+
 .anh-tuoi-khung .nhu {
   height: 100%;
 }
@@ -854,6 +860,68 @@ a {
   cursor: pointer;
 }
 
+/* ——— Vòng ngũ hành kiểu mặt la bàn ——— */
+.nh {
+  max-width: 440px;
+  margin: 16px auto 0;
+}
+
+.nh > svg {
+  display: block;
+  width: calc(100% + 16px);
+  margin: 0 -8px;
+  filter: drop-shadow(0 8px 14px rgb(31 58 104 / 28%));
+}
+
+.nh-chay {
+  stroke-dasharray: 1 15;
+  animation: nh-chay 900ms linear infinite;
+}
+
+@keyframes nh-chay {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nh-chay {
+    animation: none;
+  }
+}
+
+.nh-chu-thich {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.nh-chu-thich > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nh-cau {
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-card);
+  background: var(--cream-dam);
+  text-align: center;
+}
+
+.nh-cau strong {
+  display: block;
+  font-size: 22px;
+}
+
 /* ——— "Bạn đứng ở đâu năm 2027": 3 bước kể chuyện ——— */
 .bd {
   font-size: 18px;
@@ -1581,6 +1649,11 @@ button.bd-muc:focus-visible {
   margin: 0;
 }
 
+/* .ct-anh tự căn giữa bằng margin auto: trong hàng có chữ thì bỏ, để ảnh và chữ đi liền nhau ở giữa ô */
+.ct-buoc .ct-anh {
+  margin: 0;
+}
+
 .ct-cham {
   display: flex;
   flex-wrap: wrap;
@@ -2261,6 +2334,12 @@ button.bd-muc:focus-visible {
 .kq-gioi button[aria-pressed='true'] {
   background: var(--navy);
   color: var(--white);
+}
+
+/* Chưa chọn: hai nút trắng có bóng để thấy là bấm được */
+.kq-gioi-cho button {
+  background: var(--white);
+  box-shadow: 0 1px 3px rgb(31 58 104 / 30%);
 }
 
 .kq-gioi button:focus-visible {

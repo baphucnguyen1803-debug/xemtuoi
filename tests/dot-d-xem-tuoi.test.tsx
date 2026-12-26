@@ -98,7 +98,7 @@ describe('A1. Trang kết quả: ít nút, rõ thứ bậc', () => {
     const sua = [...h.querySelectorAll('a')].find((a) => a.textContent?.trim() === 'Xem tuổi người khác')!
     expect(sua.className).toContain('btn-secondary')
     expect(sua.querySelector('svg')).toBeTruthy()
-    expect(sua.getAttribute('href')).toBe('/nam-sinh?nam=1995&gioi=nam')
+    expect(sua.getAttribute('href')).toBe('/nam-sinh?nam=1995')
     // nằm dưới công tắc Nam | Nữ, trong thẻ đầu trang
     const congTac = h.querySelector('.kq-gioi')!
     expect(congTac.compareDocumentPosition(sua) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()

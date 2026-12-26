@@ -258,10 +258,26 @@ export async function veAnhTuoi(canvas: HTMLCanvasElement, d: AnhTuoiDuLieu): Pr
   chu(ctx, d.menh.ten, X + 28, Y + 114, { w: 800, s: 46, mau: NAVY, rong: trong })
   chu(ctx, d.menh.nghia, X + 28, Y + 168, { w: 500, s: 30, mau: NAVY, rong: trong })
   the(ctx, X2, Y, cot, 220, 'Sao chiếu mệnh')
-  nhan(ctx, d.sao.muc, X2 + cot - 24, Y + 18)
-  chu(ctx, d.sao.ten, X2 + 28, Y + 114, { w: 800, s: 46, mau: NAVY, rong: trong })
-  font(ctx, 500, 28)
-  haiDong(ctx, d.sao.ngan, trong).forEach((t, i) => chu(ctx, t, X2 + 28, Y + 158 + i * 36, { w: 500, s: 28, mau: NAVY }))
+  if (d.sao.length === 1) {
+    const [sao] = d.sao
+    nhan(ctx, sao.muc, X2 + cot - 24, Y + 18)
+    chu(ctx, sao.ten, X2 + 28, Y + 114, { w: 800, s: 46, mau: NAVY, rong: trong })
+    font(ctx, 500, 28)
+    haiDong(ctx, sao.ngan, trong).forEach((t, i) => chu(ctx, t, X2 + 28, Y + 158 + i * 36, { w: 500, s: 28, mau: NAVY }))
+  } else {
+    // Chưa chọn Nam | Nữ: ghi sao của cả hai, mỗi dòng một nhãn
+    const rong = trong - 178
+    let co = 34
+    for (; co > 24; co--) {
+      font(ctx, 800, co)
+      if (d.sao.every((s) => ctx.measureText(`${s.gioi}: ${s.ten}`).width <= rong)) break
+    }
+    d.sao.forEach((sao, i) => {
+      const y = Y + 112 + i * 64
+      nhan(ctx, sao.muc, X2 + cot - 24, y - 34)
+      chu(ctx, `${sao.gioi}: ${sao.ten}`, X2 + 28, y, { w: 800, s: co, mau: NAVY, rong })
+    })
+  }
 
   // Hàng 2: Thái Tuế | Tam Tai
   Y += 220 + G

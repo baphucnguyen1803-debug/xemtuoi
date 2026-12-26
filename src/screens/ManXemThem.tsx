@@ -2,19 +2,20 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Calculator, ChevronDown } from 'lucide-react'
 import { canChiNam, rigIdFromLunarYear } from '../lib/amlich'
-import { daiSao } from '../lib/sao-chieu-menh'
+import { daiSao, TEN_GIOI, type GioiTinh } from '../lib/sao-chieu-menh'
 import {
   mauHopTheoNamAm,
   napAmTuNamAm,
   NAM_2027_MENH,
-  NGU_HANH_TEN,
   cauQuanHeNamThuong,
 } from '../lib/menh-mau'
+import { useDoiGioi } from '../lib/use-doi-gioi'
 import { docThamSoKetQua } from '../lib/tham-so-ket-qua'
 import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { danhGiaTamTai } from '../lib/tam-tai'
 import { CON_GIAP_TEN } from '../lib/rig'
 import { MucDoBadge } from '../components/MucDoBadge'
+import { ChonGioi } from '../components/ChonGioi'
 import { BanDungODau } from '../components/BanDungODau'
 import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
 import { VongNguHanh } from '../components/VongNguHanh'
@@ -30,17 +31,23 @@ export function ManXemThem() {
   const [params] = useSearchParams()
   const [mo, setMo] = useState<'vong' | 'sao' | 'tam' | 'menh' | null>('vong')
 
+  const doiGioi = useDoiGioi()
   const tham = docThamSoKetQua(params)
   if (!tham) return <LinkKetQuaSai />
   const { gioi, namAm: lunarYear } = tham
 
   const rigId = rigIdFromLunarYear(lunarYear)
   const { canChi } = canChiNam(lunarYear)
-  const saoDai = daiSao(lunarYear, gioi, 2027, 2034)
+  const dsGioi: GioiTinh[] = gioi ? [gioi] : ['nam', 'nu']
+  const saoDai = dsGioi.map((g) => ({ g, dong: daiSao(lunarYear, g, 2027, 2034) }))
   const nap = napAmTuNamAm(lunarYear)
   const mau = mauHopTheoNamAm(lunarYear)
   const thaiTue = danhGiaThaiTue2027(rigId)
   const tamTai = danhGiaTamTai(rigId, 2027)
+
+  /** "Thuỷ khắc Hoả" + "Theo dân gian, …" */
+  const [quanHe, conLai] = cauQuanHeNamThuong(nap.hanh).split(': ')
+  const giaiThichQuanHe = conLai.charAt(0).toUpperCase() + conLai.slice(1)
 
   function toggle(id: 'vong' | 'sao' | 'tam' | 'menh') {
     setMo((cur) => (cur === id ? null : id))
@@ -101,25 +108,27 @@ export function ManXemThem() {
         </button>
         {mo === 'sao' ? (
           <div style={{ marginTop: 16, display: 'grid', gap: 8 }}>
-            {saoDai.map((row) => (
+            <ChonGioi gioi={gioi} onChon={doiGioi} />
+            {saoDai[0].dong.map((row, i) => (
               <div
                 key={row.nam}
                 style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: 8,
                   padding: 12,
                   borderRadius: 12,
                   background: 'var(--cream)',
                   border: row.nam === 2027 ? '3px solid var(--navy)' : '2px solid var(--teal)',
                 }}
               >
-                <div>
-                  <strong>{row.nam}</strong>
-                  <div className="muted">{row.sao.ten}</div>
-                </div>
-                <MucDoBadge nhan={row.sao.nhan} mucDo={row.sao.mucDo} />
+                <strong>{row.nam}</strong>
+                {saoDai.map(({ g, dong }) => (
+                  <div key={g} className="kq-dong">
+                    <span>
+                      {gioi ? null : `${TEN_GIOI[g]}: `}
+                      {dong[i].sao.ten}
+                    </span>
+                    <MucDoBadge nhan={dong[i].sao.nhan} mucDo={dong[i].sao.mucDo} />
+                  </div>
+                ))}
               </div>
             ))}
             <p className="disclaimer">{DISCLAIMER}</p>
@@ -173,15 +182,10 @@ export function ManXemThem() {
               {nap.nghia ? `, ${nap.nghia.toLowerCase()}` : ''}). Hai người cùng tuổi{' '}
               {CON_GIAP_TEN[rigId]} có thể khác mệnh.
             </p>
-            <p className="muted" style={{ marginTop: 8 }}>
-              Cam = mệnh của bạn ({NGU_HANH_TEN[nap.hanh]}). Xanh dương = năm 2027 (
-              {NAM_2027_MENH.ten}).
-            </p>
-            <div style={{ margin: '12px 0' }}>
-              <VongNguHanh hanhBan={nap.hanh} hanhNam={NAM_2027_MENH.hanh} />
-            </div>
-            <p style={{ fontSize: 18 }}>
-              {cauQuanHeNamThuong(nap.hanh)}
+            <VongNguHanh hanhBan={nap.hanh} hanhNam={NAM_2027_MENH.hanh} />
+            <p className="nh-cau">
+              <strong>{quanHe}</strong>
+              {giaiThichQuanHe}
             </p>
             <MauHang tieuDe="Màu bản mệnh" mau={mau.banMenh} lyDo="Cùng hành với mệnh của bạn." />
             <MauHang
@@ -194,7 +198,7 @@ export function ManXemThem() {
               mau={mau.hanChe}
               lyDo="Hành khắc mệnh của bạn."
             />
-            <p className="disclaimer">{DISCLAIMER}</p>
+            <p className="disclaimer" style={{ marginTop: 16 }}>{DISCLAIMER}</p>
             <Link className="link-cach-tinh" to={urlCachTinh('menh', params.toString())}>
               <Calculator size={20} aria-hidden="true" />
               Cách tính

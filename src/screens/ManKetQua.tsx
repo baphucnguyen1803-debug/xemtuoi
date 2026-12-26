@@ -1,15 +1,17 @@
 import { useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowLeftRight, Mars, Venus } from 'lucide-react'
+import { ArrowLeftRight } from 'lucide-react'
 import { canChiNam, rigIdFromLunarYear, tenConGiap, tuoiMu } from '../lib/amlich'
 import { docThamSoKetQua } from '../lib/tham-so-ket-qua'
-import { saoChieuMenh } from '../lib/sao-chieu-menh'
+import { saoChieuMenh, TEN_GIOI, type GioiTinh } from '../lib/sao-chieu-menh'
 import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { danhGiaTamTai } from '../lib/tam-tai'
 import { mauHopTheoNamAm } from '../lib/menh-mau'
-import { urlNamSinh, urlSuaNamSinh } from '../lib/dieu-huong'
+import { urlNamSinh } from '../lib/dieu-huong'
 import { guiSuKien } from '../lib/ga'
+import { useDoiGioi } from '../lib/use-doi-gioi'
 import { MucDoBadge } from '../components/MucDoBadge'
+import { ChonGioi } from '../components/ChonGioi'
 import { ConGiapView } from '../components/ConGiapView'
 import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
 import { LaGiButton } from '../components/LaGiButton'
@@ -22,7 +24,8 @@ const DISCLAIMER =
 
 /** M2 lớp 1 — pattern: result summary (page-patterns). */
 export function ManKetQua() {
-  const [params, setParams] = useSearchParams()
+  const [params] = useSearchParams()
+  const doiGioi = useDoiGioi()
   const tham = docThamSoKetQua(params)
   const hopLe = tham !== null
 
@@ -40,18 +43,11 @@ export function ManKetQua() {
   const rigId = rigIdFromLunarYear(lunarYear)
   const { canChi } = canChiNam(lunarYear)
   const tMu = tuoiMu(lunarYear, 2027)
-  const sao = saoChieuMenh(tMu, gioi)
+  /** Chưa chọn Nam | Nữ: hiện sao của cả hai, không tự đoán. */
+  const dsGioi: GioiTinh[] = gioi ? [gioi] : ['nam', 'nu']
   const thaiTue = danhGiaThaiTue2027(rigId)
   const tamTai = danhGiaTamTai(rigId, 2027)
   const mau = mauHopTheoNamAm(lunarYear)
-
-  /** Chỉ đổi gioi trên URL, giữ nam, truocTet, thang3, khongNho, amLich; thay mục lịch sử và không cuộn trang. */
-  function doiGioi(moi: 'nam' | 'nu') {
-    if (moi === gioi) return
-    const tiep = new URLSearchParams(params)
-    tiep.set('gioi', moi)
-    setParams(tiep, { replace: true, preventScrollReset: true })
-  }
 
   return (
     <main className="page-with-sticky kq">
@@ -63,27 +59,10 @@ export function ManKetQua() {
         <p className="muted kq-sinh-nam">
           {amLich ? `Năm âm lịch ${nam}` : `Sinh năm ${nam} (dương lịch)`}
         </p>
-        <div className="kq-gioi" role="group" aria-label="Giới tính">
-          {(
-            [
-              ['nam', 'Nam', Mars],
-              ['nu', 'Nữ', Venus],
-            ] as const
-          ).map(([id, ten, Icon]) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={gioi === id}
-              onClick={() => doiGioi(id)}
-            >
-              <Icon size={20} strokeWidth={2.4} aria-hidden="true" />
-              {ten}
-            </button>
-          ))}
-        </div>
+        <ChonGioi gioi={gioi} onChon={doiGioi} />
         <Link
           className="btn-secondary kq-xem-nguoi-khac"
-          to={amLich ? urlNamSinh(null, gioi) : urlSuaNamSinh(nam, gioi)}
+          to={urlNamSinh(amLich ? null : nam)}
         >
           <ArrowLeftRight size={20} aria-hidden="true" />
           Xem tuổi người khác
@@ -102,10 +81,18 @@ export function ManKetQua() {
             <strong>Sao chiếu mệnh 2027</strong>
             <LaGiButton muc="sao_chieu_menh" />
           </div>
-          <div className="kq-dong">
-            <span>{sao.ten}</span>
-            <MucDoBadge nhan={sao.nhan} mucDo={sao.mucDo} />
-          </div>
+          {dsGioi.map((g) => {
+            const sao = saoChieuMenh(tMu, g)
+            return (
+              <div key={g} className="kq-dong">
+                <span>
+                  {gioi ? null : `${TEN_GIOI[g]}: `}
+                  {sao.ten}
+                </span>
+                <MucDoBadge nhan={sao.nhan} mucDo={sao.mucDo} />
+              </div>
+            )
+          })}
         </li>
         <li className="card">
           <div className="muc-tieu-de">

@@ -17,36 +17,25 @@ export function parseGiap(raw: string | null): RigId | null {
   return raw && isRigId(raw) ? raw : null
 }
 
-/** URL M1 điền sẵn năm + giới tính; giap: hiện sẵn các năm của con giáp đó; amLich: năm chọn từ chip (âm lịch). */
-export function urlNamSinh(
-  nam?: number | string | null,
-  gioi?: GioiTinh | null,
-  giap?: RigId | null,
-  amLich = false,
-): string {
+/** URL M1 điền sẵn năm; giap: hiện sẵn các năm của con giáp đó; amLich: năm chọn từ chip (âm lịch). */
+export function urlNamSinh(nam?: number | string | null, giap?: RigId | null, amLich = false): string {
   const p = new URLSearchParams()
   if (giap) p.set('giap', giap)
   if (nam != null && String(nam).length > 0) p.set('nam', String(nam))
-  if (gioi) p.set('gioi', gioi)
   if (amLich) p.set('amLich', '1')
   const q = p.toString()
   return q ? `/nam-sinh?${q}` : '/nam-sinh'
 }
 
 /** Route bước hỏi trước/sau Tết. */
-export function urlNamSinhThang(nam: number, gioi: GioiTinh): string {
-  const p = new URLSearchParams({ nam: String(nam), gioi })
-  return `/nam-sinh/thang?${p.toString()}`
+export function urlNamSinhThang(nam: number): string {
+  return `/nam-sinh/thang?nam=${nam}`
 }
 
-/** Chọn thẳng năm âm lịch từ chip con giáp: không hỏi tháng, vào kết quả luôn. */
-export function urlKetQuaAmLich(namAm: number, gioi: GioiTinh): string {
-  const p = new URLSearchParams({ nam: String(namAm), gioi, truocTet: '0', amLich: '1' })
+/** Chọn thẳng năm âm lịch từ chip con giáp: không hỏi tháng, vào kết quả luôn. Giới tính chọn ở trang kết quả. */
+export function urlKetQuaAmLich(namAm: number): string {
+  const p = new URLSearchParams({ nam: String(namAm), truocTet: '0', amLich: '1' })
   return `/ket-qua?${p.toString()}`
-}
-
-export function urlSuaNamSinh(nam: number, gioi: GioiTinh): string {
-  return urlNamSinh(nam, gioi)
 }
 
 /**

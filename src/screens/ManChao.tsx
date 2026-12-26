@@ -39,7 +39,7 @@ export function ManChao() {
         <KhoeThiepMau />
         <div className="zodiac-grid" aria-label="12 con giáp">
           {RIG_IDS.map((id) => (
-            <Link key={id} to={urlNamSinh(null, null, id)} className="zodiac-tile zodiac-tile--link">
+            <Link key={id} to={urlNamSinh(null, id)} className="zodiac-tile zodiac-tile--link">
               <img
                 src={urlConGiapAnh(id, 'nhun_mung')}
                 alt=""

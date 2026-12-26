@@ -9,32 +9,29 @@ import {
   urlCachTinh,
   urlNamSinh,
   urlNamSinhThang,
-  urlSuaNamSinh,
 } from '../src/lib/dieu-huong'
 
 describe('điều hướng 5–9', () => {
-  it('mục 5: Xem tuổi người khác giữ nam + gioi trên URL M1', () => {
-    expect(urlSuaNamSinh(1990, 'nam')).toBe('/nam-sinh?nam=1990&gioi=nam')
-    expect(urlNamSinh(1990, 'nu')).toContain('nam=1990')
-    expect(urlNamSinh(1990, 'nu')).toContain('gioi=nu')
+  it('mục 5: Xem tuổi người khác giữ năm trên URL M1, không mang giới tính', () => {
+    expect(urlNamSinh(1990)).toBe('/nam-sinh?nam=1990')
     const kq = readFileSync(path.resolve('src/screens/ManKetQua.tsx'), 'utf8')
     expect(kq).toContain('Xem tuổi người khác')
     expect(kq).not.toContain('Sửa năm sinh')
-    expect(kq).toContain('urlSuaNamSinh')
+    expect(kq).toContain('urlNamSinh(amLich ? null : nam)')
     expect(kq.includes('>Quay lại<')).toBe(false)
   })
 
   it('mục 5–6: M1 đọc query; bước Tết là route riêng nên Back giữ dữ liệu', () => {
     expect(parseNamSinh('1990')).toBe(1990)
     expect(parseGioi('nu')).toBe('nu')
-    expect(urlNamSinhThang(1990, 'nam')).toBe('/nam-sinh/thang?nam=1990&gioi=nam')
+    expect(urlNamSinhThang(1990)).toBe('/nam-sinh/thang?nam=1990')
     const m1 = readFileSync(path.resolve('src/screens/ManNamSinh.tsx'), 'utf8')
     expect(m1).toContain('useSearchParams')
     expect(m1).toContain('urlNamSinhThang')
     expect(m1).toContain('replaceState')
-    expect(m1).toContain('urlNamSinh(nam, gioiTinh, giap, tuChip)')
+    expect(m1).toContain('urlNamSinh(nam, giap, tuChip)')
     const thang = readFileSync(path.resolve('src/screens/ManNamSinhThang.tsx'), 'utf8')
-    expect(thang).toContain('urlNamSinh(nam, gioi)')
+    expect(thang).toContain('urlNamSinh(nam)')
     const app = readFileSync(path.resolve('src/App.tsx'), 'utf8')
     expect(app).toContain('/nam-sinh/thang')
   })

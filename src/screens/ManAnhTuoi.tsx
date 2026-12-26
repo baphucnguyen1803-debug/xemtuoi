@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { LIEN_KET, laUrlHttps } from '../config/lien-ket'
+import { ChonGioi } from '../components/ChonGioi'
 import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
 import { NhuAnh } from '../components/NhuAnh'
 import { duLieuAnhTuoi } from '../anh-tuoi/du-lieu-anh-tuoi'
@@ -8,6 +9,8 @@ import { ANH_TUOI_H, ANH_TUOI_W, TEN_TOI_DA, veAnhTuoi } from '../anh-tuoi/veAnh
 import { textChiaSeAnhTuoi } from '../lib/chia-se'
 import { guiSuKien } from '../lib/ga'
 import { docThamSoKetQua } from '../lib/tham-so-ket-qua'
+import type { GioiTinh } from '../lib/sao-chieu-menh'
+import { useDoiGioi } from '../lib/use-doi-gioi'
 import { useTaiAnhVe } from '../lib/use-tai-anh-ve'
 import { canvasToJpegBlob, canvasToJpegDataUrl } from '../thiep/veThiep'
 
@@ -25,7 +28,10 @@ export function ManAnhTuoi() {
   return <NoiDungAnhTuoi namAm={tham.namAm} gioi={tham.gioi} search={params.toString()} />
 }
 
-function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: 'nam' | 'nu'; search: string }) {
+function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: GioiTinh | null; search: string }) {
+  const doiGioi = useDoiGioi()
+  /** Đã chọn Nam | Nữ ở trang kết quả thì không hỏi lại; chưa chọn thì giữ công tắc suốt lúc ở trang này. */
+  const [hoiGioi] = useState(gioi === null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [ten, setTen] = useState('')
   const [tenVe, setTenVe] = useState('')
@@ -119,6 +125,7 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: 'nam' | 
         <p id="goi-y-ten" className="muted" style={{ margin: '8px 0 16px' }}>
           Để trống thì ảnh ghi “Bạn”. Tên chỉ nằm trên máy của bạn.
         </p>
+        {hoiGioi ? <ChonGioi gioi={gioi} onChon={doiGioi} /> : null}
         {loi ? <p role="alert">{loi}</p> : null}
         <div className="anh-tuoi-khung">
           {previewUrl ? (

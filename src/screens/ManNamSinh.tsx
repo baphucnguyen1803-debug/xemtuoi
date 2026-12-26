@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Mars, Venus } from 'lucide-react'
-import { parseGiap, parseGioi, parseNamSinh, urlKetQuaAmLich, urlNamSinh, urlNamSinhThang } from '../lib/dieu-huong'
+import { parseGiap, parseNamSinh, urlKetQuaAmLich, urlNamSinh, urlNamSinhThang } from '../lib/dieu-huong'
 import { namTheoConGiap } from '../lib/nam-theo-con-giap'
 import { CON_GIAP_TEN } from '../lib/rig'
 import { duongDanTrongApp } from '../lib/duong-dan'
-import type { GioiTinh } from '../lib/sao-chieu-menh'
 
-/** M1 — pattern: form wizard step (forms). Query ?nam=&gioi= điền sẵn; ?giap= hiện các năm của con giáp. */
+/** M1 — pattern: form wizard step (forms). Query ?nam= điền sẵn; ?giap= hiện các năm của con giáp.
+ * Không hỏi giới tính ở đây: chọn Nam | Nữ ngay trên trang kết quả. */
 export function ManNamSinh() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -21,14 +20,11 @@ export function ManNamSinh() {
     const n = parseNamSinh(params.get('nam'))
     return params.get('amLich') === '1' && giap != null && n != null && namTheoConGiap(giap).includes(n)
   })
-  const [gioiTinh, setGioiTinh] = useState<GioiTinh | null>(() => parseGioi(params.get('gioi')))
   const [loi, setLoi] = useState('')
 
   useEffect(() => {
     const n = parseNamSinh(params.get('nam'))
-    const g = parseGioi(params.get('gioi'))
     if (n != null) setNamSinh(String(n))
-    if (g) setGioiTinh(g)
   }, [params])
 
   const nam = Number(namSinh)
@@ -42,21 +38,17 @@ export function ManNamSinh() {
       setLoi('Web đang hỗ trợ năm sinh từ 1930 đến 2026.')
       return false
     }
-    if (!gioiTinh) {
-      setLoi('Bạn chọn Nam hoặc Nữ để xem sao chiếu mệnh.')
-      return false
-    }
     setLoi('')
     return true
   }
 
   function onXemTuoi() {
-    if (!validateNam() || !gioiTinh) return
-    // Gắn năm + giới tính lên URL M1 trước khi sang bước sau,
+    if (!validateNam()) return
+    // Gắn năm lên URL M1 trước khi sang bước sau,
     // để nút Back của điện thoại quay về form còn nguyên dữ liệu.
-    const m1 = urlNamSinh(nam, gioiTinh, giap, tuChip)
+    const m1 = urlNamSinh(nam, giap, tuChip)
     window.history.replaceState(window.history.state, '', duongDanTrongApp(m1))
-    navigate(tuChip ? urlKetQuaAmLich(nam, gioiTinh) : urlNamSinhThang(nam, gioiTinh))
+    navigate(tuChip ? urlKetQuaAmLich(nam) : urlNamSinhThang(nam))
   }
 
   return (
@@ -113,43 +105,6 @@ export function ManNamSinh() {
             color: 'var(--navy)',
           }}
         />
-        <p className="muted" style={{ marginTop: 12 }}>
-          Cần giới tính vì sao chiếu mệnh tính khác nhau cho nam và nữ.
-        </p>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-          <button
-            type="button"
-            className="btn-secondary"
-            aria-pressed={gioiTinh === 'nam'}
-            style={{
-              minHeight: 56,
-              fontSize: 18,
-              gap: 8,
-              background: gioiTinh === 'nam' ? 'var(--cream)' : 'var(--white)',
-              borderColor: gioiTinh === 'nam' ? 'var(--navy)' : 'var(--teal)',
-            }}
-            onClick={() => setGioiTinh('nam')}
-          >
-            <Mars size={24} strokeWidth={2.4} aria-hidden="true" />
-            Nam
-          </button>
-          <button
-            type="button"
-            className="btn-secondary"
-            aria-pressed={gioiTinh === 'nu'}
-            style={{
-              minHeight: 56,
-              fontSize: 18,
-              gap: 8,
-              background: gioiTinh === 'nu' ? 'var(--cream)' : 'var(--white)',
-              borderColor: gioiTinh === 'nu' ? 'var(--navy)' : 'var(--teal)',
-            }}
-            onClick={() => setGioiTinh('nu')}
-          >
-            <Venus size={24} strokeWidth={2.4} aria-hidden="true" />
-            Nữ
-          </button>
-        </div>
         {loi ? (
           <p id="loi-nam" role="alert" style={{ color: 'var(--navy)', marginTop: 12 }}>
             {loi}

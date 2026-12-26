@@ -108,9 +108,8 @@ describe('chọn con giáp ở trang đầu → chip năm sinh', () => {
     expect(nut(h, '1987').getAttribute('aria-pressed')).toBe('false')
     await go(o, '1999')
     expect(nut(h, '1999').getAttribute('aria-pressed')).toBe('false')
-    await bam(nut(h, 'Nữ'))
     await bam(nut(h, 'Xem tuổi'))
-    expect(viTri).toBe('/nam-sinh/thang?nam=1999&gioi=nu')
+    expect(viTri).toBe('/nam-sinh/thang?nam=1999')
   })
 
   for (const id of RIG_IDS) {
@@ -119,9 +118,8 @@ describe('chọn con giáp ở trang đầu → chip năm sinh', () => {
         const h = await ve(`/nam-sinh?giap=${id}`)
         expect(h.textContent).toContain('Năm tính theo âm lịch.')
         await bam(nut(h, String(nam)))
-        await bam(nut(h, 'Nữ'))
         await bam(nut(h, 'Xem tuổi'))
-        const q = `nam=${nam}&gioi=nu&truocTet=0&amLich=1`
+        const q = `nam=${nam}&truocTet=0&amLich=1`
         expect(viTri).toBe(`/ket-qua?${q}`)
         expect(h.querySelector('h1')?.textContent).toBe(
           `Tuổi ${CON_GIAP_TEN[id]} · ${canChiNam(nam).canChi} ${nam}`,
@@ -133,7 +131,7 @@ describe('chọn con giáp ở trang đầu → chip năm sinh', () => {
         expect(link(h, 'Xem thêm về tuổi của bạn').getAttribute('href')).toBe(`/xem-them?${q}`)
         expect(link(h, 'Cách tính').getAttribute('href')).toBe(`/cach-tinh?${q}`)
         const p = new URLSearchParams(q)
-        expect(docThamSoKetQua(p)).toEqual({ nam, amLich: true, gioi: 'nu', namAm: nam })
+        expect(docThamSoKetQua(p)).toEqual({ nam, amLich: true, gioi: null, namAm: nam })
         const vd = viDuCachTinh(p)
         expect([vd.lunarYear, vd.rigId, vd.tuoiMu]).toEqual([nam, id, 2027 - nam + 1])
         expect(viTriBanTrenThanh(vd)).toBeNull()
@@ -157,7 +155,7 @@ describe('chọn con giáp ở trang đầu → chip năm sinh', () => {
     await bam(nut(h, 'Nữ'))
     expect(viTri).toBe('/ket-qua?nam=1987&gioi=nu&truocTet=0&amLich=1')
     // năm âm không được điền vào ô năm sinh dương của người khác
-    expect(link(h, 'Xem tuổi người khác').getAttribute('href')).toBe('/nam-sinh?gioi=nu')
+    expect(link(h, 'Xem tuổi người khác').getAttribute('href')).toBe('/nam-sinh')
   })
 
   it('Cách tính ghi năm âm lịch; quay lại trang nhập thì chip vẫn đang chọn', async () => {
@@ -166,10 +164,10 @@ describe('chọn con giáp ở trang đầu → chip năm sinh', () => {
     expect(h.textContent).toContain('Bạn chọn năm âm lịch 1987: tuổi Mão.')
     act(() => root!.unmount())
     host!.remove()
-    h = await ve('/nam-sinh?giap=mao&nam=1987&gioi=nu&amLich=1')
+    h = await ve('/nam-sinh?giap=mao&nam=1987&amLich=1')
     expect(nut(h, '1987').getAttribute('aria-pressed')).toBe('true')
     await bam(nut(h, 'Xem tuổi'))
-    expect(viTri).toBe('/ket-qua?nam=1987&gioi=nu&truocTet=0&amLich=1')
+    expect(viTri).toBe('/ket-qua?nam=1987&truocTet=0&amLich=1')
   })
 
   it('giap lạ hoặc không có: trang nhập như cũ, không có chip', async () => {

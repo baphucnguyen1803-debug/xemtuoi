@@ -137,7 +137,21 @@ describe('trang kết quả: công tắc Nam | Nữ', () => {
     expect(link('Xem thêm về tuổi của bạn').getAttribute('href')).toBe(
       '/xem-them?nam=1995&gioi=nu&truocTet=0',
     )
-    expect(link('Xem tuổi người khác').getAttribute('href')).toBe('/nam-sinh?nam=1995&gioi=nu')
+    expect(link('Xem tuổi người khác').getAttribute('href')).toBe('/nam-sinh?nam=1995')
+  })
+
+  it('chưa chọn giới tính: hai nút chưa sáng, hiện sao của cả Nam và Nữ; bấm Nữ thì chỉ còn sao của nữ', async () => {
+    const h = await ve('/ket-qua?nam=1987&truocTet=0&amLich=1')
+    expect([...h.querySelectorAll('.kq-gioi button')].map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false'])
+    expect(sao(h)).toContain('Nam: Thái Dương')
+    expect(sao(h)).toContain('Nữ: Thổ Tú')
+    await act(async () => {
+      nutGioi(h, 'Nữ').click()
+    })
+    expect(viTri).toBe('/ket-qua?nam=1987&truocTet=0&amLich=1&gioi=nu')
+    expect(sao(h)).toContain('Thổ Tú')
+    expect(sao(h)).not.toContain('Thái Dương')
+    expect(sao(h)).not.toContain('Nữ:')
   })
 })
 
@@ -160,10 +174,10 @@ describe('trang nhập năm sinh', () => {
     expect(o.selectionEnd).toBe(4)
   })
 
-  it('từ "Xem tuổi người khác" sang trang nhập thì điền sẵn năm và giới tính đang xem', async () => {
+  it('không hỏi giới tính ở trang nhập (chọn ở trang kết quả)', async () => {
     const h = await ve('/nam-sinh?nam=1995&gioi=nu')
-    const nu = [...h.querySelectorAll('button')].find((b) => b.textContent === 'Nữ')!
-    expect(nu.getAttribute('aria-pressed')).toBe('true')
+    expect([...h.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Xem tuổi'])
+    expect(h.textContent).not.toContain('giới tính')
   })
 })
 

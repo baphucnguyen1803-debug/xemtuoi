@@ -6,6 +6,8 @@ import { tuoiData, type MucDoSao, type NhanMucDo } from './tuoi-data'
 
 export type GioiTinh = 'nam' | 'nu'
 
+export const TEN_GIOI: Record<GioiTinh, string> = { nam: 'Nam', nu: 'Nữ' }
+
 export type SaoChieuMenh = {
   ten: string
   mucDo: MucDoSao

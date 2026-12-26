@@ -183,7 +183,6 @@ describe.skipIf(!CHROME)('riêng tư: đi hết luồng trên bản build Pages'
     await bam('Xem tuổi 2027')
     await toi('nam-sinh')
     await page.type('#nam-sinh', String(NAM_SINH))
-    await bam('Nam')
     await bam('Xem tuổi')
     await toi('nam-sinh/thang')
     await bam('Tôi sinh từ tháng 3 trở đi')

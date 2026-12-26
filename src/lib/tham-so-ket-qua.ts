@@ -6,7 +6,8 @@ export type ThamSoKetQua = {
   nam: number
   /** true = người dùng chọn chip năm âm lịch, không hỏi tháng. */
   amLich: boolean
-  gioi: GioiTinh
+  /** null = chưa chọn Nam | Nữ: trang hiện sao của cả hai. */
+  gioi: GioiTinh | null
   /** Năm âm lịch đã tính (chọn thẳng năm âm, trước Tết, tháng 3 trở đi, "không nhớ"). */
   namAm: number
 }
@@ -14,13 +15,13 @@ export type ThamSoKetQua = {
 /**
  * Đọc tham số dùng chung của /ket-qua, /xem-them, /anh-tuoi: nam, gioi, truocTet, thang3, khongNho, amLich.
  * amLich=1: `nam` đã là năm âm lịch, dùng thẳng, không xét trước/sau Tết.
- * Trả về null khi thiếu hoặc sai (trang gọi LinkKetQuaSai).
+ * Trả về null khi năm thiếu hoặc sai (trang gọi LinkKetQuaSai). Thiếu gioi vẫn hợp lệ.
  */
 export function docThamSoKetQua(params: URLSearchParams): ThamSoKetQua | null {
   const nam = Number(params.get('nam'))
   const g = params.get('gioi')
   const gioi: GioiTinh | null = g === 'nam' || g === 'nu' ? g : null
-  if (!gioi || !Number.isInteger(nam) || nam < 1930 || nam > 2026) return null
+  if (!Number.isInteger(nam) || nam < 1930 || nam > 2026) return null
   const amLich = params.get('amLich') === '1'
   const thang3 = params.get('thang3') === '1'
   const khongNho = params.get('khongNho') === '1'

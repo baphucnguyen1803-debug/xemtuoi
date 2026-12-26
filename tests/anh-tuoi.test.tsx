@@ -14,7 +14,7 @@ import { danhGiaThaiTue2027 } from '../src/lib/thai-tue'
 import { mauHopTheoNamAm } from '../src/lib/menh-mau'
 import { tuoiMu } from '../src/lib/amlich'
 
-const lanVe: Array<{ ten: string }> = []
+const lanVe: Array<{ ten: string; sao: Array<{ gioi: string; ten: string }> }> = []
 /** địa chỉ blob → tên đã vẽ vào ảnh đó */
 const urlTen = new Map<string, string>()
 
@@ -22,8 +22,8 @@ vi.mock('../src/anh-tuoi/veAnhTuoi', () => ({
   ANH_TUOI_W: 1080,
   ANH_TUOI_H: 1920,
   TEN_TOI_DA: 30,
-  veAnhTuoi: async (canvas: HTMLCanvasElement, d: { ten: string }) => {
-    lanVe.push({ ten: d.ten })
+  veAnhTuoi: async (canvas: HTMLCanvasElement, d: { ten: string; sao: Array<{ gioi: string; ten: string }> }) => {
+    lanVe.push({ ten: d.ten, sao: d.sao })
     canvas.dataset.ten = d.ten
     canvas.width = 1080
     canvas.height = 1920
@@ -117,9 +117,9 @@ describe('dữ liệu ảnh khớp trang kết quả: 12 tuổi × nam/nữ', ()
 
         expect(d.rigId).toBe(rig)
         expect(chu).toContain(`Tuổi ${CON_GIAP_TEN[rig]} · ${d.canChi} ${d.namAm}`)
-        expect(d.sao.ten).toBe(sao.ten)
+        expect(d.sao.map((s) => s.ten)).toEqual([sao.ten])
         expect(chu).toContain(sao.ten)
-        expect(d.sao.muc).toBe(sao.mucDo === 'xau' ? 'luu_y' : sao.mucDo)
+        expect(d.sao[0].muc).toBe(sao.mucDo === 'xau' ? 'luu_y' : sao.mucDo)
         // Thái Tuế: chữ trên ảnh là chữ trên trang, bỏ phần ngoặc và đổi "và" thành dấu phẩy
         const tomTat = chinhTa(tt.tomTat)
           .replace(/\s*\(.*\)$/, '')
@@ -160,10 +160,9 @@ describe('trang /anh-tuoi', () => {
   it('tham số sai thì hiện LinkKetQuaSai', async () => {
     for (const p of [
       '/anh-tuoi',
-      '/anh-tuoi?nam=1995',
       '/anh-tuoi?nam=abc&gioi=nam',
       '/anh-tuoi?nam=2050&gioi=nu',
-      '/anh-tuoi?nam=1995&gioi=x',
+      '/anh-tuoi?gioi=nam',
     ]) {
       act(() => root?.unmount())
       host?.remove()
@@ -171,6 +170,24 @@ describe('trang /anh-tuoi', () => {
       expect(h.querySelector('[role="alert"]'), p).toBeTruthy()
       expect(h.querySelector('input'), p).toBeNull()
     }
+  })
+
+  it('chưa chọn giới tính: vẫn vào được, ảnh ghi sao của cả nam và nữ; chọn xong thì chỉ còn 1 sao, công tắc vẫn ở đó', async () => {
+    const h = await ve('/anh-tuoi?nam=1987&truocTet=0&amLich=1')
+    await cho(400)
+    expect(h.querySelector('.kq-gioi')).toBeTruthy()
+    expect(lanVe.at(-1)?.sao.map((s) => `${s.gioi} ${s.ten}`)).toEqual(['Nam Thái Dương', 'Nữ Thổ Tú'])
+    await act(async () => {
+      ;[...h.querySelectorAll('button')].find((b) => b.textContent === 'Nữ')!.click()
+    })
+    await cho(400)
+    expect(lanVe.at(-1)?.sao.map((s) => s.ten)).toEqual(['Thổ Tú'])
+    expect(h.querySelector('.kq-gioi')).toBeTruthy()
+  })
+
+  it('đã chọn giới tính ở trang kết quả thì không hỏi lại', async () => {
+    const h = await ve(DUONG)
+    expect(h.querySelector('.kq-gioi')).toBeNull()
   })
 
   it('nhận cùng tham số với /ket-qua: truocTet, thang3, khongNho đổi năm âm', async () => {

@@ -7,7 +7,7 @@ import { canChiNam, rigIdFromLunarYear, tuoiMu } from '../lib/amlich'
 import { mauHopTheoNamAm, type NguHanh } from '../lib/menh-mau'
 import { tuoiTheoQuanHe } from '../lib/quan-he-dia-chi'
 import { CON_GIAP_TEN, type RigId } from '../lib/rig'
-import { saoChieuMenh, type GioiTinh } from '../lib/sao-chieu-menh'
+import { saoChieuMenh, TEN_GIOI, type GioiTinh } from '../lib/sao-chieu-menh'
 import { danhGiaTamTai } from '../lib/tam-tai'
 import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { tuoiData } from '../lib/tuoi-data'
@@ -34,7 +34,8 @@ export type AnhTuoiDuLieu = {
   namAm: number
   tuoiMu: number
   menh: { ten: string; nghia: string; hanh: NguHanh }
-  sao: { ten: string; ngan: string; muc: MucAnh }
+  /** 1 sao khi đã chọn Nam | Nữ; 2 sao (nam trước, nữ sau) khi chưa chọn. */
+  sao: Array<{ gioi: string; ten: string; ngan: string; muc: MucAnh }>
   thaiTue: { ten: string; phu: string; muc: MucAnh }
   tamTai: { gap: boolean; ten: string; phu: string; nam: number[]; muc: MucAnh }
   mau: { banMenh: string[]; tuongSinh: string[] }
@@ -44,11 +45,11 @@ export type AnhTuoiDuLieu = {
 
 const mucTu = (m: string): MucAnh => (m === 'xau' ? 'luu_y' : (m as MucAnh))
 
-export function duLieuAnhTuoi(opts: { ten: string; namAm: number; gioi: GioiTinh }): AnhTuoiDuLieu {
+export function duLieuAnhTuoi(opts: { ten: string; namAm: number; gioi: GioiTinh | null }): AnhTuoiDuLieu {
   const { namAm, gioi } = opts
   const rigId = rigIdFromLunarYear(namAm)
   const tMu = tuoiMu(namAm, 2027)
-  const sao = saoChieuMenh(tMu, gioi)
+  const dsGioi: GioiTinh[] = gioi ? [gioi] : ['nam', 'nu']
   const tt = danhGiaThaiTue2027(rigId)
   const tam = danhGiaTamTai(rigId, 2027)
   const mau = mauHopTheoNamAm(namAm)
@@ -62,7 +63,10 @@ export function duLieuAnhTuoi(opts: { ten: string; namAm: number; gioi: GioiTinh
     namAm,
     tuoiMu: tMu,
     menh: { ten: mau.menhTen, nghia: mau.menhNghia, hanh: mau.hanh },
-    sao: { ten: sao.ten, ngan: SAO_NGAN[sao.ten] ?? '', muc: mucTu(sao.mucDo) },
+    sao: dsGioi.map((g) => {
+      const sao = saoChieuMenh(tMu, g)
+      return { gioi: TEN_GIOI[g], ten: sao.ten, ngan: SAO_NGAN[sao.ten] ?? '', muc: mucTu(sao.mucDo) }
+    }),
     thaiTue: {
       ten: tt.phamPhoBien
         ? (tt.quanHe ?? 'Phạm Thái Tuế').replace(/\s*\(.*\)$/, '').replace(' và ', ', ')

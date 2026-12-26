@@ -1,16 +1,15 @@
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { tetSolarDate } from '../lib/amlich'
-import { parseGioi, parseNamSinh, urlNamSinh } from '../lib/dieu-huong'
+import { parseNamSinh, urlNamSinh } from '../lib/dieu-huong'
 import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
 
-/** M1b — hỏi tháng / trước sau Tết. Route riêng để Back về M1 còn năm + giới tính. */
+/** M1b — hỏi tháng / trước sau Tết. Route riêng để Back về M1 còn năm. */
 export function ManNamSinhThang() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const nam = parseNamSinh(params.get('nam'))
-  const gioi = parseGioi(params.get('gioi'))
 
-  if (nam == null || !gioi) {
+  if (nam == null) {
     return <LinkKetQuaSai />
   }
 
@@ -26,10 +25,7 @@ export function ManNamSinhThang() {
     thang3TroDi?: boolean
     khongNho?: boolean
   }) {
-    const q = new URLSearchParams({
-      nam: String(nam),
-      gioi: gioi!,
-    })
+    const q = new URLSearchParams({ nam: String(nam) })
     if (opts.thang3TroDi) q.set('thang3', '1')
     else if (opts.khongNho) q.set('khongNho', '1')
     else if (opts.beforeTet != null) q.set('truocTet', opts.beforeTet ? '1' : '0')
@@ -40,7 +36,7 @@ export function ManNamSinhThang() {
 
   return (
     <main>
-      <Link className="btn-secondary" to={urlNamSinh(nam, gioi)}>
+      <Link className="btn-secondary" to={urlNamSinh(nam)}>
         Quay lại
       </Link>
       <div className="card" style={{ marginTop: 16 }}>
