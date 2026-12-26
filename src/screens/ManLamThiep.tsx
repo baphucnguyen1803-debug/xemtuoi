@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Baby, Briefcase, Check, Handshake, Heart, Smile, Users, type LucideIcon } from 'lucide-react'
+import { Baby, Briefcase, Check, Eye, Handshake, Heart, Smile, Users, type LucideIcon } from 'lucide-react'
 import { NutQuayLai } from '../components/NutQuayLai'
 import { ThuLai } from '../components/ThuLai'
 import { khoPhien } from '../lib/kho-phien'
@@ -975,6 +975,7 @@ export function ManLamThiep() {
           disabled={loiQuaDai}
           aria-disabled={loiQuaDai}
         >
+          <Eye size={22} aria-hidden="true" />
           Xem thiệp
         </button>
       </div>

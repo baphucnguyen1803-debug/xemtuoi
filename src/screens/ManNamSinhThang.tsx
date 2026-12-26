@@ -1,4 +1,5 @@
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
 import { tetSolarDate } from '../lib/amlich'
 import { parseNamSinh, urlNamSinh } from '../lib/dieu-huong'
 import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
@@ -36,7 +37,8 @@ export function ManNamSinhThang() {
 
   return (
     <main>
-      <Link className="btn-secondary" to={urlNamSinh(nam)}>
+      <Link className="btn-secondary nut-lui" to={urlNamSinh(nam)}>
+        <ArrowLeft size={20} strokeWidth={2.4} aria-hidden="true" />
         Quay lại
       </Link>
       <div className="card" style={{ marginTop: 16 }}>

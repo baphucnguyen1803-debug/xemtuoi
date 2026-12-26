@@ -1,8 +1,11 @@
 import { useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ChonConGiap } from '../components/ChonConGiap'
+import { GuiLink } from '../components/GuiLink'
 import { HanhTrinh } from '../components/HanhTrinh'
 import { NutQuayLai } from '../components/NutQuayLai'
+import { TheoDoiKenh } from '../components/TheoDoiKenh'
+import { linkChiaSe } from '../lib/chia-se'
 import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { parseGiap, urlVuiTet } from '../lib/dieu-huong'
 import { guiSuKien } from '../lib/ga'
@@ -65,6 +68,14 @@ function KetQuaXongDat({ giap }: { giap: RigId }) {
           không phải lời khuyên. Tổng hợp từ các trang lịch âm và báo điện tử.
         </p>
       </div>
+      <GuiLink
+        className="btn-primary"
+        chu="Gửi cho người thân"
+        link={linkChiaSe('xong_dat', 'xong-dat', giap)}
+        tieuDe="Tuổi xông đất 2027"
+        suKien="gui_xong_dat"
+      />
+      <TheoDoiKenh />
       <HanhTrinh vua="xong-dat" />
     </main>
   )

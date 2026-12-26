@@ -213,7 +213,9 @@ describe.skipIf(!CHROME)('riêng tư: đi hết luồng trên bản build Pages'
     await page.type('#ten-anh-tuoi', TEN_ANH)
     await bam('Tải ảnh về')
 
-    await bam('Làm thiệp Tết')
+    // Thẻ "Thử tiếp" cuối trang gợi ý mục chưa thử đầu tiên: làm thiệp
+    await page.waitForSelector('.ht-tiep')
+    await page.evaluate(() => document.querySelector<HTMLElement>('.ht-tiep')!.click())
     await toi('lam-thiep')
     await page.type('#gui', TEN_GUI)
     await page.type('#tu', TEN_TU)
@@ -282,7 +284,7 @@ describe.skipIf(!CHROME)('riêng tư: đi hết luồng trên bản build Pages'
     }
   })
 
-  it('lệnh gtag: địa chỉ sạch đặt trước js và config, đủ 6 sự kiện, không kèm tham số', () => {
+  it('lệnh gtag: địa chỉ sạch đặt trước js và config, đủ 7 sự kiện, không kèm tham số', () => {
     const thuTu = lenhGa.slice(0, 5).map((l) => l[0])
     expect(thuTu).toEqual(['set', 'set', 'js', 'config', 'event'])
     const chu = JSON.stringify(lenhGa)
@@ -298,6 +300,7 @@ describe.skipIf(!CHROME)('riêng tư: đi hết luồng trên bản build Pages'
         'gui_thiep',
         'sao_chep_link',
         'mo_fanpage',
+        'thu_tiep',
       ]),
     )
   })
@@ -316,6 +319,7 @@ describe.skipIf(!CHROME)('riêng tư: đi hết luồng trên bản build Pages'
       'gui_thiep',
       'sao_chep_link',
       'mo_fanpage',
+      'thu_tiep',
       'user_engagement',
     ])
       expect([...ten]).toContain(t)

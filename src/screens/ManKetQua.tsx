@@ -166,20 +166,14 @@ export function ManKetQua() {
       <HanhTrinh vua="xem-tuoi" />
 
       <ThanhDinhDay className="sticky-cta">
-        <Link
-          className="btn-primary"
-          to={`/anh-tuoi?${params.toString()}`}
-          style={{ textDecoration: 'none', marginTop: 0 }}
-        >
-          Tải ảnh tuổi của tôi
-        </Link>
-        <Link
-          className="btn-secondary"
-          to="/lam-thiep"
-          style={{ width: '100%', marginTop: 8, display: 'flex' }}
-        >
-          Làm thiệp Tết
-        </Link>
+        <div className="vt-nut">
+          <Link className="btn-primary" to={`/anh-tuoi?${params.toString()}`}>
+            Tải ảnh tuổi của tôi
+          </Link>
+          <Link className="btn-secondary" to="/lam-thiep">
+            Làm thiệp Tết
+          </Link>
+        </div>
       </ThanhDinhDay>
     </main>
   )

@@ -12,7 +12,7 @@ export function ThuLai({ onThu }: { onThu: () => void }) {
   }, [])
   return (
     <button type="button" className="btn-primary" onClick={onThu}>
-      <RotateCw size={20} aria-hidden="true" style={{ marginRight: 8 }} />
+      <RotateCw size={20} aria-hidden="true" />
       Thử lại
     </button>
   )

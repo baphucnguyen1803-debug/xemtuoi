@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Calculator, ChevronDown } from 'lucide-react'
+import { ArrowLeft, Calculator, ChevronDown } from 'lucide-react'
 import { canChiNam, rigIdFromLunarYear } from '../lib/amlich'
 import { daiSao, TEN_GIOI, type GioiTinh } from '../lib/sao-chieu-menh'
 import {
@@ -60,7 +60,8 @@ export function ManXemThem() {
 
   return (
     <main>
-      <Link className="btn-secondary" to={`/ket-qua?${params.toString()}`}>
+      <Link className="btn-secondary nut-lui" to={`/ket-qua?${params.toString()}`}>
+        <ArrowLeft size={20} strokeWidth={2.4} aria-hidden="true" />
         Quay lại
       </Link>
       <div className="card" style={{ marginTop: 16 }}>

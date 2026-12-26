@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
 import { parseGiap, parseNamSinh, urlKetQuaAmLich, urlNamSinh, urlNamSinhThang } from '../lib/dieu-huong'
 import { namTheoConGiap } from '../lib/nam-theo-con-giap'
 import { CON_GIAP_TEN } from '../lib/rig'
@@ -53,7 +54,8 @@ export function ManNamSinh() {
 
   return (
     <main>
-      <Link className="btn-secondary" to="/">
+      <Link className="btn-secondary nut-lui" to="/">
+        <ArrowLeft size={20} strokeWidth={2.4} aria-hidden="true" />
         Quay lại
       </Link>
       <div className="card" style={{ marginTop: 16 }}>
@@ -94,7 +96,7 @@ export function ManNamSinh() {
             setNamSinh(e.target.value.replace(/\D/g, '').slice(0, 4))
             setTuChip(false)
           }}
-          aria-describedby={loi ? 'loi-nam' : undefined}
+          aria-describedby={loi ? 'loi-nam' : 'goi-y-nam'}
           style={{
             width: '100%',
             minHeight: 56,
@@ -105,6 +107,11 @@ export function ManNamSinh() {
             color: 'var(--navy)',
           }}
         />
+        {loi ? null : (
+          <p id="goi-y-nam" className="muted" style={{ margin: '8px 0 0' }}>
+            {giap ? 'Hoặc gõ năm sinh trên giấy tờ.' : 'Ví dụ: 1987. Không cần ngày giờ sinh.'}
+          </p>
+        )}
         {loi ? (
           <p id="loi-nam" role="alert" style={{ color: 'var(--navy)', marginTop: 12 }}>
             {loi}

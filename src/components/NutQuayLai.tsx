@@ -1,3 +1,4 @@
+import { ArrowLeft } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { dichQuayLai } from '../lib/dieu-huong'
 
@@ -14,12 +15,13 @@ export function NutQuayLai({ fallback = '/', label = 'Quay lại' }: Props) {
   return (
     <button
       type="button"
-      className="btn-secondary"
+      className="btn-secondary nut-lui"
       onClick={() => {
         if (dichQuayLai() === 'back') navigate(-1)
         else navigate(fallback)
       }}
     >
+      <ArrowLeft size={20} strokeWidth={2.4} aria-hidden="true" />
       {label}
     </button>
   )

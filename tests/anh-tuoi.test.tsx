@@ -238,18 +238,20 @@ describe('trang /anh-tuoi', () => {
     expect(lanVe.at(-1)?.ten).toBe('Hồng Phúc')
   })
 
-  it('nút chính Tải ảnh về (sau khi ảnh sẵn sàng), rồi Làm thiệp Tết và Theo dõi kênh', async () => {
+  it('nút chính Gửi ảnh, nút phụ Tải ảnh về cùng hàng, rồi nút cam mở fanpage', async () => {
     const h = await ve(DUONG)
     await cho(400)
-    expect([...h.querySelectorAll('.btn-primary')].map((b) => b.textContent)).toEqual(['Tải ảnh về'])
+    expect([...h.querySelectorAll('.btn-primary')].map((b) => b.textContent)).toEqual(['Gửi ảnh'])
+    expect([...h.querySelectorAll('.vt-nut button')].map((b) => b.textContent)).toEqual(['Gửi ảnh', 'Tải ảnh về'])
     const sau = [...h.querySelectorAll('a.btn-secondary')].map((a) => a.textContent)
-    expect(sau).toEqual(['Quay lại', 'Làm thiệp Tết', 'Theo dõi kênh "Lều báo Happy"', 'Xem cả 6 mục'])
+    expect(sau).toEqual(['Quay lại', 'Xem cả 6 mục'])
     const dl = h.querySelector<HTMLAnchorElement>('a[download]')!
     expect(dl.getAttribute('download')).toBe('ho-so-tuoi-2027.jpg')
-    // Nút tải nằm trước Làm thiệp Tết và Theo dõi kênh
+    // Nút gửi nằm trước lời mời theo dõi kênh
     const nut = h.querySelector('.btn-primary')!
-    const lam = [...h.querySelectorAll('a')].find((a) => a.textContent === 'Làm thiệp Tết')!
-    expect(nut.compareDocumentPosition(lam) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const kenh = h.querySelector('.btn-kenh')!
+    expect(kenh.textContent).toBe('Mở fanpage Facebook')
+    expect(nut.compareDocumentPosition(kenh) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('Android/desktop: Tải ảnh về tải file ho-so-tuoi-2027.jpg', async () => {
@@ -272,7 +274,8 @@ describe('trang /anh-tuoi', () => {
     const h = await ve(DUONG)
     await cho(400)
     const o = h.querySelector<HTMLInputElement>('#ten-anh-tuoi')!
-    const nut = () => h.querySelector<HTMLButtonElement>('.btn-primary')!
+    const nut = () => h.querySelector<HTMLButtonElement>('.vt-nut .btn-secondary')!
+    const gui = () => h.querySelector<HTMLButtonElement>('.vt-nut .btn-primary')!
     const dl = h.querySelector<HTMLAnchorElement>('a[download]')!
     const tai: string[] = []
     dl.click = function (this: HTMLAnchorElement) {
@@ -289,9 +292,11 @@ describe('trang /anh-tuoi', () => {
     // phím đầu tiên: khoá ngay, trước cả mốc 300ms
     await go('H')
     expect(nut().disabled).toBe(true)
-    expect(nut().textContent).toBe('Đang chuẩn bị ảnh…')
+    expect(gui().disabled).toBe(true)
+    expect(gui().textContent).toBe('Đang chuẩn bị ảnh…')
     await act(async () => {
       nut().click()
+      gui().click()
     })
     expect(tai).toEqual([])
     await go('Hồng Phúc')
@@ -310,6 +315,7 @@ describe('trang /anh-tuoi', () => {
     expect(nut().disabled).toBe(true)
     await act(async () => {
       nut().click()
+      gui().click()
     })
     expect(tai).toHaveLength(1)
     await cho(600)

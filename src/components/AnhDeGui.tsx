@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { Download, Send } from 'lucide-react'
+import { NhacLuuAnh } from './NhacLuuAnh'
 import { ThuLai } from './ThuLai'
 import { guiSuKien, type SuKienGa } from '../lib/ga'
 import { useTaiAnhVe } from '../lib/use-tai-anh-ve'
@@ -96,6 +98,7 @@ export function useAnhDeGui(p: Props) {
       <div className="vt-nut">
         {inApp ? null : (
           <button type="button" className="btn-primary" onClick={bam(chiaSe, p.suKienGui)} disabled={!sanSang}>
+            <Send size={20} aria-hidden="true" />
             {sanSang ? p.nutGui : cho}
           </button>
         )}
@@ -105,14 +108,11 @@ export function useAnhDeGui(p: Props) {
           onClick={bam(taiAnhVe, p.suKienTai)}
           disabled={!sanSang}
         >
+          <Download size={20} aria-hidden="true" />
           {inApp && !sanSang ? cho : 'Tải ảnh về'}
         </button>
       </div>
-      {inApp ? (
-        <p className="muted vt-nhac">Nếu không tải được: nhấn giữ ảnh → Lưu ảnh</p>
-      ) : iosSafari && !huongDanLuu ? (
-        <p className="muted vt-nhac">Mẹo: trong bảng chia sẻ, chọn Lưu hình ảnh.</p>
-      ) : null}
+      <NhacLuuAnh inApp={inApp} iosSafari={iosSafari && !huongDanLuu} />
       {toast ? (
         <p role="status" className="vt-nhac">
           <strong>{toast}</strong>

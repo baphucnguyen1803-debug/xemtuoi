@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useAnhDeGui } from '../components/AnhDeGui'
 import { ChonConGiap } from '../components/ChonConGiap'
 import { HanhTrinh } from '../components/HanhTrinh'
+import { TheoDoiKenh } from '../components/TheoDoiKenh'
 import { NutQuayLai } from '../components/NutQuayLai'
 import { ThanhDinhDay } from '../components/ThanhDinhDay'
 import { textChiaSeVuiTet } from '../lib/chia-se'
@@ -95,6 +96,7 @@ function LamSticker({ giap }: { giap: RigId }) {
           ))}
         </div>
       </div>
+      <TheoDoiKenh />
       <HanhTrinh vua="sticker" />
       <ThanhDinhDay className="sticky-cta">{nut}</ThanhDinhDay>
     </main>

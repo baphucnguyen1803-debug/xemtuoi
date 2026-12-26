@@ -2,8 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AlertCircle, CheckCircle2, Clock, Compass, Heart, MinusCircle } from 'lucide-react'
 import { ChonConGiap } from '../components/ChonConGiap'
+import { GuiLink } from '../components/GuiLink'
 import { HanhTrinh } from '../components/HanhTrinh'
 import { NutQuayLai } from '../components/NutQuayLai'
+import { TheoDoiKenh } from '../components/TheoDoiKenh'
+import { linkChiaSe } from '../lib/chia-se'
 import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { parseGiap, urlVuiTet } from '../lib/dieu-huong'
 import { guiSuKien } from '../lib/ga'
@@ -60,6 +63,14 @@ function Lich({ giap }: { giap: RigId }) {
         <p className="muted" style={{ margin: '12px 0 0' }}>Ngày hoàng đạo, không xung tuổi {ten}, tránh Tam Nương và Nguyệt Kỵ.</p>
       </div>
 
+      <GuiLink
+        className="btn-primary"
+        chu="Gửi cho người thân"
+        link={linkChiaSe('lich_tet', 'lich-tet', giap)}
+        tieuDe="Lịch Tết 2027 theo tuổi"
+        suKien="gui_lich_tet"
+      />
+
       <ul className="lc-ds">
         {ds.filter((n) => het || n.am <= 10).map((n) => (
           <Ngay key={n.am} n={n} tuoi={ten} />
@@ -74,6 +85,7 @@ function Lich({ giap }: { giap: RigId }) {
         Nội dung theo quan niệm dân gian, chỉ nhằm mục đích tham khảo thông tin, không phải lời khuyên. Tổng hợp
         từ các trang lịch âm và báo điện tử.
       </p>
+      <TheoDoiKenh />
       <HanhTrinh vua="lich-tet" />
     </main>
   )

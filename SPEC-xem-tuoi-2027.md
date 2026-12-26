@@ -242,13 +242,14 @@ Cách hoạt động:
 - Điện thoại: nút Chia sẻ mở bảng chia sẻ của máy (Web Share API, gửi kèm file ảnh), chọn Zalo hoặc Messenger.
 - Máy không hỗ trợ: nút Tải về.
 - **Trình duyệt bên trong Zalo hoặc Facebook** thường chặn tải file. Khi phát hiện đang mở trong các trình duyệt này, chỉ hiện ảnh thiệp to, nút "Tải ảnh về" và dòng "Nếu không tải được: nhấn giữ ảnh → Lưu ảnh". Không có nút "Mở bằng trình duyệt" vì nút này không hoạt động.
+- Thiệp, ảnh tuổi, sticker và lộc dùng chung một hàng nút: "Gửi…" (chính) và "Tải ảnh về" (phụ); trong Zalo, Facebook chỉ còn "Tải ảnh về". Xông đất và lịch Tết có nút "Gửi cho người thân" gửi link trang đang xem.
 - Thiệp vẽ ngay trên máy người dùng bằng `<canvas>`; tên người gửi và người nhận không gửi đi đâu.
 
 ---
 
 ## 9. Kéo người xem về kênh (không thu thập dữ liệu)
 
-- Dưới thiệp: tiêu đề Theo dõi kênh "Lều báo Happy", nút "Mở fanpage Facebook". Nút "Xem clip 12 con giáp" chỉ hiện khi đã có link playlist; link trống thì không hiện nút.
+- Cuối 6 trang có kết quả (gửi thiệp, ảnh tuổi, sticker, lộc, xông đất, lịch Tết): thẻ `TheoDoiKenh`, tiêu đề Theo dõi kênh "Lều báo Happy", nút "Mở fanpage Facebook" màu cam. Màu cam chỉ dùng cho nút này. Nút "Xem clip 12 con giáp" chỉ hiện khi đã có link playlist; link trống thì không hiện nút.
 - Mỗi con giáp có một trang tĩnh riêng, ví dụ `/tuoi/ngo/`, với ảnh xem trước (og:image) và tiêu đề riêng. Không dùng dạng `/?tuoi=ngo`, vì Facebook và Zalo đọc ảnh xem trước từ HTML tĩnh nên mọi link dạng đó sẽ hiện cùng một ảnh. 12 ảnh xem trước dựng sẵn từ ảnh con giáp 3D.
 - Gắn UTM vào mọi link trong caption, để biết người vào từ fanpage, TikTok hay YouTube.
 
@@ -269,7 +270,7 @@ Cách hoạt động:
 - Vite + React + TypeScript (hoặc Next.js xuất tĩnh), xuất trang tĩnh, không máy chủ, không cơ sở dữ liệu. File hướng dẫn cho Cursor: `AGENTS.md` ở thư mục gốc (trỏ tới SPEC và `.ux-profile.md`).
 - three.js cho con giáp 3D, dùng lại `rigCore.ts`.
 - Thư viện âm lịch: bản mã nguồn mở theo thuật toán Hồ Ngọc Đức.
-- Bản GitHub Pages: Google Analytics 4 (có cookie `_ga`), mã đặt qua `VITE_GA_ID`. Sự kiện chỉ có tên, không kèm tham số: xem (`xem_ket_qua`, `rut_loc`, `xem_xong_dat`, `xem_lich_tet`), tải ảnh (`tai_anh_tuoi`, `tai_thiep`, `tai_sticker`, `tai_anh_loc`), gửi (`gui_thiep`, `gui_sticker`, `gui_loc`, `gui_link_web`, `sao_chep_link`), hành trình (`thu_tiep`, `thu_het_6_muc`), kênh (`mo_fanpage`). Link khách gửi đi kèm `utm_source` là `thiep`, `anh_tuoi`, `sticker`, `loc` hoặc `link_web`, `utm_medium=share`, `utm_campaign=tet2027` (`linkChiaSe` trong `src/lib/chia-se.ts`). Không có tên, lời chúc, năm sinh, giới tính trong sự kiện. Bản Vercel: Vercel Web Analytics (không cookie), chỉ đếm lượt xem.
+- Bản GitHub Pages: Google Analytics 4 (có cookie `_ga`), mã đặt qua `VITE_GA_ID`. Sự kiện chỉ có tên, không kèm tham số: xem (`xem_ket_qua`, `rut_loc`, `xem_xong_dat`, `xem_lich_tet`), tải ảnh (`tai_anh_tuoi`, `tai_thiep`, `tai_sticker`, `tai_anh_loc`), gửi (`gui_thiep`, `gui_anh_tuoi`, `gui_sticker`, `gui_loc`, `gui_xong_dat`, `gui_lich_tet`, `gui_link_web`, `sao_chep_link`), hành trình (`thu_tiep`, `thu_het_6_muc`), kênh (`mo_fanpage`). Link khách gửi đi kèm `utm_source` là `thiep`, `anh_tuoi`, `sticker`, `loc`, `xong_dat`, `lich_tet` hoặc `link_web`, `utm_medium=share`, `utm_campaign=tet2027` (`linkChiaSe` trong `src/lib/chia-se.ts`). Không có tên, lời chúc, năm sinh, giới tính trong sự kiện. Bản Vercel: Vercel Web Analytics (không cookie), chỉ đếm lượt xem.
 - Làm cho điện thoại trước. Thử trên iPhone Safari, Android Chrome, trình duyệt trong Zalo và Facebook.
 - **Tải theo nhu cầu:** three.js và mô hình 3D chỉ tải khi tới màn hình kết quả (tách gói code), không nằm trong lần tải đầu.
 - **Máy cũ:** chạy được trên iOS 14 trở lên và Android Chrome 90 trở lên (đặt mức build tương ứng).

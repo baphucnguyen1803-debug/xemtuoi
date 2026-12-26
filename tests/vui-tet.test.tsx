@@ -245,7 +245,7 @@ describe('rút lộc', () => {
 describe('đếm riêng gửi và tải (GA)', () => {
   it.each([
     ['/sticker?giap=mao', 'Gửi sticker', 'gui_sticker', 'tai_sticker'],
-    ['/rut-loc', 'Gửi lộc cho người thân', 'gui_loc', 'tai_anh_loc'],
+    ['/rut-loc', 'Gửi lộc', 'gui_loc', 'tai_anh_loc'],
   ])('%s: %s → %s, Tải ảnh về → %s', async (duong, nutGui, suKienGui, suKienTai) => {
     const ga = await import('../src/lib/ga')
     const gui = vi.spyOn(ga, 'guiSuKien')

@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { LIEN_KET, laUrlHttps } from '../config/lien-ket'
+import { ArrowLeft, Download, Send } from 'lucide-react'
 import { HanhTrinh } from '../components/HanhTrinh'
 import { ChonGioi } from '../components/ChonGioi'
 import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
 import { NhuAnh } from '../components/NhuAnh'
+import { NhacLuuAnh } from '../components/NhacLuuAnh'
+import { TheoDoiKenh } from '../components/TheoDoiKenh'
 import { ThuLai } from '../components/ThuLai'
 import { duLieuAnhTuoi } from '../anh-tuoi/du-lieu-anh-tuoi'
 import { ANH_TUOI_H, ANH_TUOI_W, TEN_TOI_DA, veAnhTuoi } from '../anh-tuoi/veAnhTuoi'
@@ -43,7 +45,7 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: GioiTinh
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   /** Tên mà ảnh đang hiển thị / sẵn sàng tải được vẽ bằng. null = đang vẽ. */
   const [anhSanCho, setAnhSanCho] = useState<string | null>(null)
-  const { taiRef, loi, setLoi, toast, huongDanLuu, inApp, iosSafari, datAnh, taiAnhVe } = useTaiAnhVe({
+  const { taiRef, loi, setLoi, toast, huongDanLuu, inApp, iosSafari, datAnh, chiaSe, taiAnhVe } = useTaiAnhVe({
     tenFile: TEN_FILE,
     tieuDe: 'Hồ sơ tuổi 2027',
     vanBan: textChiaSeAnhTuoi(),
@@ -96,6 +98,11 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: GioiTinh
     }
   }, [tenVe, namAm, gioi, datAnh, setLoi, lanVe])
 
+  function bamGuiAnh() {
+    chiaSe()
+    guiSuKien('gui_anh_tuoi')
+  }
+
   function bamTaiAnh() {
     taiAnhVe()
     guiSuKien('tai_anh_tuoi')
@@ -103,7 +110,8 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: GioiTinh
 
   return (
     <main>
-      <Link className="btn-secondary" to={`/ket-qua?${search}`}>
+      <Link className="btn-secondary nut-lui" to={`/ket-qua?${search}`}>
+        <ArrowLeft size={20} strokeWidth={2.4} aria-hidden="true" />
         Quay lại
       </Link>
       <div className="card" style={{ marginTop: 16 }}>
@@ -168,44 +176,31 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: GioiTinh
           }}
         />
       ) : (
-        <button type="button" className="btn-primary" onClick={bamTaiAnh} disabled={!sanSang}>
-          {sanSang ? 'Tải ảnh về' : 'Đang chuẩn bị ảnh…'}
-        </button>
+        <div className="vt-nut">
+          {inApp ? null : (
+            <button type="button" className="btn-primary" onClick={bamGuiAnh} disabled={!sanSang}>
+              <Send size={20} aria-hidden="true" />
+              {sanSang ? 'Gửi ảnh' : 'Đang chuẩn bị ảnh…'}
+            </button>
+          )}
+          <button
+            type="button"
+            className={inApp ? 'btn-primary' : 'btn-secondary'}
+            onClick={bamTaiAnh}
+            disabled={!sanSang}
+          >
+            <Download size={20} aria-hidden="true" />
+            {inApp && !sanSang ? 'Đang chuẩn bị ảnh…' : 'Tải ảnh về'}
+          </button>
+        </div>
       )}
-      {inApp ? (
-        <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
-          Nếu không tải được: nhấn giữ ảnh → Lưu ảnh
-        </p>
-      ) : iosSafari && !huongDanLuu ? (
-        <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
-          Mẹo: trong bảng chia sẻ, chọn Lưu hình ảnh.
-        </p>
-      ) : null}
+      <NhacLuuAnh inApp={inApp} iosSafari={iosSafari && !huongDanLuu} />
       {toast ? (
-        <p role="status" style={{ marginTop: 12, fontWeight: 700 }}>
-          {toast}
+        <p role="status" className="nhac-luu">
+          <strong>{toast}</strong>
         </p>
       ) : null}
-
-      <Link
-        className="btn-secondary"
-        to="/lam-thiep"
-        style={{ width: '100%', marginTop: 8, minHeight: 56, display: 'flex' }}
-      >
-        Làm thiệp Tết
-      </Link>
-      {laUrlHttps(LIEN_KET.fanpage) ? (
-        <a
-          className="btn-secondary"
-          href={LIEN_KET.fanpage}
-          onClick={() => guiSuKien('mo_fanpage')}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ width: '100%', marginTop: 8, minHeight: 48, display: 'flex' }}
-        >
-          Theo dõi kênh &quot;Lều báo Happy&quot;
-        </a>
-      ) : null}
+      <TheoDoiKenh />
       <HanhTrinh vua="xem-tuoi" />
     </main>
   )

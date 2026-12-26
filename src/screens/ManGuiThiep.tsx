@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { ArrowLeft, Copy, Download, Plus, Send } from 'lucide-react'
 import { LIEN_KET, laUrlHttps } from '../config/lien-ket'
 import { cauChucData } from '../lib/cau-chuc'
 import { textChiaSeThiep, urlChiaSeThiep } from '../lib/chia-se'
@@ -10,6 +11,8 @@ import { guiTrenThiep, loadThiepDraft, saveThiepDraft } from '../thiep/thiep-sta
 import { MoThiep } from '../components/MoThiep'
 import { HanhTrinh } from '../components/HanhTrinh'
 import { NhuAnh } from '../components/NhuAnh'
+import { NhacLuuAnh } from '../components/NhacLuuAnh'
+import { TheoDoiKenh } from '../components/TheoDoiKenh'
 import { ThuLai } from '../components/ThuLai'
 import { dichQuayLai } from '../lib/dieu-huong'
 import { khoPhien } from '../lib/kho-phien'
@@ -154,13 +157,14 @@ export function ManGuiThiep() {
         />
       ) : null}
       <Link
-        className="btn-secondary"
+        className="btn-secondary nut-lui"
         to="/lam-thiep"
         onClick={(e) => {
           e.preventDefault()
           veLamThiep()
         }}
       >
+        <ArrowLeft size={20} strokeWidth={2.4} aria-hidden="true" />
         Quay lại
       </Link>
       <div className="card" style={{ marginTop: 16 }}>
@@ -188,85 +192,48 @@ export function ManGuiThiep() {
 
       {loi && !previewUrl ? (
         <ThuLai onThu={() => setLanVe((n) => n + 1)} />
-      ) : inApp ? (
-        <>
-          <button type="button" className="btn-primary" onClick={bamTaiThiep} disabled={!sanSang}>
-            {sanSang ? 'Tải ảnh về' : 'Đang chuẩn bị ảnh…'}
-          </button>
-          <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
-            Nếu không tải được: nhấn giữ ảnh → Lưu ảnh
-          </p>
-        </>
       ) : (
-        <>
-          <button type="button" className="btn-primary" onClick={bamGuiThiep} disabled={!sanSang}>
-            {sanSang ? 'Gửi thiệp' : 'Đang chuẩn bị ảnh…'}
-          </button>
+        <div className="vt-nut">
+          {inApp ? null : (
+            <button type="button" className="btn-primary" onClick={bamGuiThiep} disabled={!sanSang}>
+              <Send size={20} aria-hidden="true" />
+              {sanSang ? 'Gửi thiệp' : 'Đang chuẩn bị ảnh…'}
+            </button>
+          )}
           <button
             type="button"
-            className="btn-secondary"
-            style={{ width: '100%', marginTop: 8, minHeight: 56 }}
+            className={inApp ? 'btn-primary' : 'btn-secondary'}
             onClick={bamTaiThiep}
             disabled={!sanSang}
           >
-            {sanSang ? 'Tải ảnh về' : 'Đang chuẩn bị ảnh…'}
+            <Download size={20} aria-hidden="true" />
+            {inApp && !sanSang ? 'Đang chuẩn bị ảnh…' : 'Tải ảnh về'}
           </button>
-          {iosSafari && !huongDanLuu ? (
-            <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
-              Mẹo: trong bảng chia sẻ, chọn Lưu hình ảnh.
-            </p>
-          ) : null}
-          <button
-            type="button"
-            className="btn-secondary"
-            style={{ width: '100%', marginTop: 8, minHeight: 48 }}
-            onClick={() => void saoChepLink()}
-          >
-            Sao chép link mời làm thiệp
-          </button>
-        </>
+        </div>
       )}
-
+      <NhacLuuAnh inApp={inApp} iosSafari={iosSafari && !huongDanLuu} />
       {toast ? (
-        <p role="status" style={{ marginTop: 12, fontWeight: 700 }}>
-          {toast}
+        <p role="status" className="nhac-luu">
+          <strong>{toast}</strong>
         </p>
       ) : null}
 
-      <div className="card" style={{ marginTop: 16 }}>
-        <h2 style={{ fontSize: 20, margin: '0 0 8px' }}>Theo dõi kênh &quot;Lều báo Happy&quot;</h2>
-        {laUrlHttps(LIEN_KET.fanpage) ? (
-          <a
-            className="btn-secondary"
-            href={LIEN_KET.fanpage}
-            onClick={() => guiSuKien('mo_fanpage')}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ width: '100%', minHeight: 48 }}
-          >
-            Mở fanpage Facebook
-          </a>
-        ) : null}
-        {laUrlHttps(LIEN_KET.playlist12ConGiap) ? (
-          <a
-            className="btn-secondary"
-            href={LIEN_KET.playlist12ConGiap}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ width: '100%', marginTop: 8, minHeight: 48 }}
-          >
-            Xem clip 12 con giáp
-          </a>
-        ) : null}
-        <button
-          type="button"
-          className="btn-secondary"
-          style={{ width: '100%', marginTop: 8, minHeight: 48 }}
-          onClick={lamThemThiep}
-        >
-          Làm thêm thiệp cho người khác
-        </button>
-      </div>
+      <button type="button" className="btn-secondary vt-rong" onClick={lamThemThiep}>
+        <Plus size={20} aria-hidden="true" />
+        Làm thêm thiệp cho người khác
+      </button>
+      {/* Trong Zalo/Facebook không mở được bảng chia sẻ, nên sao chép link là cách duy nhất để mời người khác. */}
+      <button type="button" className="btn-secondary vt-rong" onClick={() => void saoChepLink()}>
+        <Copy size={20} aria-hidden="true" />
+        Sao chép link mời làm thiệp
+      </button>
+
+      {laUrlHttps(LIEN_KET.playlist12ConGiap) ? (
+        <a className="btn-secondary vt-rong" href={LIEN_KET.playlist12ConGiap} target="_blank" rel="noopener noreferrer">
+          Xem clip 12 con giáp
+        </a>
+      ) : null}
+      <TheoDoiKenh />
       <HanhTrinh vua="lam-thiep" />
     </main>
   )

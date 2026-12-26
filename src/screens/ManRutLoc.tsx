@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { Gift } from 'lucide-react'
 import { useAnhDeGui } from '../components/AnhDeGui'
 import { HanhTrinh } from '../components/HanhTrinh'
+import { TheoDoiKenh } from '../components/TheoDoiKenh'
 import { NutQuayLai } from '../components/NutQuayLai'
 import { textChiaSeVuiTet } from '../lib/chia-se'
 import { assetUrl } from '../lib/duong-dan'
@@ -53,6 +55,7 @@ function RutLocTrongNgay() {
             </span>
           </div>
           <button type="button" className="btn-primary" onClick={bamRut} disabled={dangMo}>
+            <Gift size={22} aria-hidden="true" />
             {dangMo ? 'Đang mở bao lì xì…' : 'Rút lộc hôm nay'}
           </button>
         </div>
@@ -74,7 +77,7 @@ function TheLoc({ loc }: { loc: LocHomNay }) {
     alt: `${ten}: ${cau}`,
     rong: LOC_W,
     cao: LOC_H,
-    nutGui: 'Gửi lộc cho người thân',
+    nutGui: 'Gửi lộc',
     suKienGui: 'gui_loc',
     suKienTai: 'tai_anh_loc',
     khungClass: 'rl-anh',
@@ -87,6 +90,7 @@ function TheLoc({ loc }: { loc: LocHomNay }) {
         {anh}
       </div>
       {nut}
+      <TheoDoiKenh />
     </>
   )
 }

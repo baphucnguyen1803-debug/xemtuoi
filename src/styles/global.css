@@ -176,6 +176,7 @@ p {
 
 .btn-primary {
   display: flex;
+  gap: 8px;
   align-items: center;
   justify-content: center;
   width: 100%;
@@ -198,6 +199,7 @@ p {
 
 .btn-secondary {
   display: inline-flex;
+  gap: 8px;
   align-items: center;
   justify-content: center;
   min-height: 48px;
@@ -368,6 +370,8 @@ a {
 
 .lt-ten label {
   display: block;
+  /* Chữ nằm thẳng trên nền xanh trời: navy đậm hơn để đủ tương phản 7:1 */
+  color: #16294a;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
@@ -548,7 +552,7 @@ a {
   padding: 0 6px;
   border-radius: 6px;
   background: var(--orange);
-  color: var(--navy);
+  color: #16294a;
   font-size: 16px;
   font-weight: 800;
   line-height: 20px;
@@ -1253,6 +1257,7 @@ a {
 
 .vt-nut {
   display: grid;
+  grid-template-columns: 1.4fr 1fr;
   gap: 8px;
 }
 
@@ -1263,16 +1268,73 @@ a {
   margin-top: 0;
 }
 
-.sticky-cta .vt-nut {
-  grid-template-columns: 1.4fr 1fr;
-}
-
-.sticky-cta .vt-nut > :only-child {
+.vt-nut > :only-child {
   grid-column: 1 / -1;
 }
 
-.rl + .vt-nut {
+.card + .vt-nut {
   margin-top: 16px;
+}
+
+.vt-nut a,
+.vt-nut button {
+  padding-inline: 8px;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+.btn-primary svg,
+.btn-secondary svg,
+.btn-kenh svg {
+  flex-shrink: 0;
+}
+
+/* Nút theo dõi kênh: màu cam, chỉ dùng cho việc này. Chữ 19px đậm vì navy trên cam đạt 5,5:1. */
+.btn-kenh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 8px 16px;
+  border-radius: var(--radius-btn);
+  background: var(--orange);
+  color: var(--navy);
+  font-size: 19px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-kenh:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.tdk {
+  margin-top: 16px;
+}
+
+.tdk h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.tdk p {
+  margin: 0 0 12px;
+}
+
+/* Lời nhắc sau nút: nền kem để chữ không nằm trực tiếp trên nền xanh */
+.nhac-luu {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-btn);
+  background: var(--cream);
+  font-size: 16px;
+  line-height: 1.35;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .vt-nhac {

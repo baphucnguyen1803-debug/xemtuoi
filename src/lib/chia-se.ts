@@ -1,11 +1,14 @@
 import { siteUrl } from './duong-dan'
 
 /** Khách tới từ đâu: mỗi loại ảnh hoặc link khách gửi đi có một nguồn riêng, để GA đếm loại nào kéo thêm người. */
-export type NguonChiaSe = 'thiep' | 'anh_tuoi' | 'sticker' | 'loc' | 'link_web'
+export type NguonChiaSe = 'thiep' | 'anh_tuoi' | 'sticker' | 'loc' | 'xong_dat' | 'lich_tet' | 'link_web'
 
-/** Link khách gửi đi: chỉ kèm 3 tham số utm cố định, không có gì về người gửi. */
-export function linkChiaSe(nguon: NguonChiaSe, duong = ''): string {
-  return `${siteUrl()}/${duong}?utm_source=${nguon}&utm_medium=share&utm_campaign=tet2027`
+/**
+ * Link khách gửi đi: 3 tham số utm cố định, không có gì về người gửi.
+ * giap: con giáp của trang đang xem, để người nhận mở ra thấy đúng trang đó.
+ */
+export function linkChiaSe(nguon: NguonChiaSe, duong = '', giap?: string): string {
+  return `${siteUrl()}/${duong}?${giap ? `giap=${giap}&` : ''}utm_source=${nguon}&utm_medium=share&utm_campaign=tet2027`
 }
 
 /** Link chia sẻ thiệp có UTM (SPEC mục 9). */

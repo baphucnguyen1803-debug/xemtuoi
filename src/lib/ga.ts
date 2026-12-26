@@ -7,6 +7,7 @@
  */
 export type SuKienGa =
   | 'xem_ket_qua'
+  | 'gui_anh_tuoi'
   | 'tai_anh_tuoi'
   | 'tai_thiep'
   | 'gui_thiep'
@@ -18,7 +19,9 @@ export type SuKienGa =
   | 'gui_loc'
   | 'tai_anh_loc'
   | 'xem_xong_dat'
+  | 'gui_xong_dat'
   | 'xem_lich_tet'
+  | 'gui_lich_tet'
   | 'gui_link_web'
   | 'thu_tiep'
   | 'thu_het_6_muc'
