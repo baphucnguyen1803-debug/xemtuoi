@@ -14,6 +14,12 @@ export function textChiaSeAnhTuoi(): string {
   return `Hồ sơ tuổi 2027 của tôi. Xem tuổi của bạn tại: ${siteUrl()}`
 }
 
+/** Lời kèm khi gửi sticker hoặc ảnh lộc. */
+export function textChiaSeVuiTet(duong: 'sticker' | 'rut-loc'): string {
+  const loi = duong === 'sticker' ? 'Sticker con giáp ngày Tết, lấy tại' : 'Lộc Tết hôm nay của tôi. Rút lộc của bạn tại'
+  return `${loi}: ${siteUrl()}/${duong}`
+}
+
 export function isInAppBrowser(ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''): boolean {
   return /FBAN|FBAV|FB_IAB|Messenger|Zalo|ZALO|Line\//i.test(ua)
 }

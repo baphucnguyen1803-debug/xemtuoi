@@ -1,0 +1,153 @@
+{
+  "ghi_chu": "Câu vui, không phải lời đoán. Chủ kênh duyệt trước khi sửa hoặc thêm.",
+  "sticker": {
+    "cau": [
+      "Phát tài nha!",
+      "Lì xì đâu ạ?",
+      "Chúc Tết ạ!",
+      "Nghỉ Tết rồi!",
+      "Vui quá nè!",
+      "Mừng tuổi!",
+      "Về quê thôi!",
+      "Ăn Tết thôi!"
+    ],
+    "cau_con_giap": "Tuổi {ten} đây!",
+    "cau_theo_dang": {
+      "nhun_mung": "Phát tài nha!",
+      "cui_chao": "Chúc Tết ạ!",
+      "ngang_dau": "Vui quá nè!",
+      "li_xi": "Lì xì đâu ạ?",
+      "nhay_cang": "Nghỉ Tết rồi!"
+    }
+  },
+  "loc": [
+    {
+      "ten": "Lộc cười",
+      "cau": "Cười nhiều một chút, cả nhà vui theo."
+    },
+    {
+      "ten": "Lộc ăn",
+      "cau": "Mâm nào cũng có món bạn thích."
+    },
+    {
+      "ten": "Lộc ngủ",
+      "cau": "Ngủ một giấc ngon, sáng dậy khoẻ người."
+    },
+    {
+      "ten": "Lộc bạn cũ",
+      "cau": "Bạn cũ nhắn tin, hẹn một buổi cà phê."
+    },
+    {
+      "ten": "Lộc về nhà",
+      "cau": "Về tới cửa đã nghe tiếng cười."
+    },
+    {
+      "ten": "Lộc học",
+      "cau": "Học thêm một điều mới, dùng được lâu dài."
+    },
+    {
+      "ten": "Lộc đi chơi",
+      "cau": "Một chuyến đi gần, mang về nhiều chuyện vui."
+    },
+    {
+      "ten": "Lộc khoẻ",
+      "cau": "Mỗi ngày đi bộ một chút, người nhẹ hẳn ra."
+    },
+    {
+      "ten": "Lộc gặp gỡ",
+      "cau": "Gặp đúng người vui tính, nói chuyện quên giờ."
+    },
+    {
+      "ten": "Lộc thương",
+      "cau": "Có người đang nhớ bạn mà chưa kịp nói."
+    },
+    {
+      "ten": "Lộc bếp",
+      "cau": "Nồi thịt kho năm nay vừa miệng cả nhà."
+    },
+    {
+      "ten": "Lộc xanh",
+      "cau": "Cây bạn trồng ra thêm lá mới."
+    },
+    {
+      "ten": "Lộc bất ngờ",
+      "cau": "Lục túi áo cũ, biết đâu có tờ tiền để quên."
+    },
+    {
+      "ten": "Lộc việc",
+      "cau": "Chia việc lớn thành việc nhỏ, làm dần là xong."
+    },
+    {
+      "ten": "Lộc thảnh thơi",
+      "cau": "Có một buổi chiều không phải vội."
+    },
+    {
+      "ten": "Lộc khen",
+      "cau": "Được khen một câu, vui cả tuần."
+    },
+    {
+      "ten": "Lộc quà",
+      "cau": "Món quà nhỏ tới đúng lúc."
+    },
+    {
+      "ten": "Lộc nhạc",
+      "cau": "Nghe lại bài hát cũ, thấy mình trẻ ra."
+    },
+    {
+      "ten": "Lộc chuyện vui",
+      "cau": "Kể một chuyện vui, cả bàn cùng cười."
+    },
+    {
+      "ten": "Lộc ảnh đẹp",
+      "cau": "Chụp được tấm ảnh cả nhà ai cũng cười tươi."
+    },
+    {
+      "ten": "Lộc trà",
+      "cau": "Một ấm trà nóng, một người ngồi cùng."
+    },
+    {
+      "ten": "Lộc nắng",
+      "cau": "Ra ngoài mười phút, nắng ấm đầy vai."
+    },
+    {
+      "ten": "Lộc gọn gàng",
+      "cau": "Dọn xong một góc nhà, lòng nhẹ hẳn."
+    },
+    {
+      "ten": "Lộc đèn xanh",
+      "cau": "Đèn vừa xanh đúng lúc bạn tới."
+    },
+    {
+      "ten": "Lộc con cháu",
+      "cau": "Con cháu ríu rít, nhà không lúc nào buồn."
+    },
+    {
+      "ten": "Lộc ông bà",
+      "cau": "Được nghe ông bà kể chuyện ngày xưa."
+    },
+    {
+      "ten": "Lộc bền",
+      "cau": "Chậm một chút mà chắc, rồi cũng tới nơi."
+    },
+    {
+      "ten": "Lộc bỏ ống",
+      "cau": "Bỏ ống mỗi ngày một ít, cuối năm bất ngờ."
+    },
+    {
+      "ten": "Lộc hoa nở",
+      "cau": "Cành mai nhà bạn nở đúng sáng mùng 1."
+    },
+    {
+      "ten": "Lộc lời hay",
+      "cau": "Nói một câu dễ thương, nhận lại hai câu."
+    },
+    {
+      "ten": "Lộc món mới",
+      "cau": "Thử một món mới, hoá ra hợp miệng."
+    },
+    {
+      "ten": "Lộc bình an",
+      "cau": "Cả nhà khoẻ mạnh, vậy là đủ vui."
+    }
+  ]
+}

@@ -922,6 +922,428 @@ a {
   font-size: 22px;
 }
 
+/* ——— Trang vui Tết: sticker, xông đất, lịch Tết, rút lộc ——— */
+.vt-dau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vt-dau h1 {
+  margin: 0;
+}
+
+.lc-gio {
+  white-space: nowrap;
+}
+
+.vt-luoi-khung h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.vt-luoi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.vt-o {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px 12px;
+  border: 2px solid var(--teal);
+  border-radius: var(--radius-btn);
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.vt-o img {
+  width: 100%;
+  height: 92px;
+  object-fit: contain;
+}
+
+.vt-o:focus-visible,
+.vt-dang button:focus-visible,
+.vt-cau button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.vt-sticker {
+  display: grid;
+  place-items: center;
+  height: min(38vh, 340px);
+  min-height: 220px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--sky) 55%, var(--white));
+}
+
+.vt-sticker img {
+  width: auto;
+  height: min(38vh, 340px);
+  min-height: 220px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.vt-dang {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.vt-dang button {
+  min-height: 56px;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-btn);
+  background: color-mix(in srgb, var(--sky) 35%, var(--white));
+  cursor: pointer;
+}
+
+.vt-dang button[aria-pressed='true'] {
+  border-color: var(--navy);
+  background: var(--white);
+}
+
+.vt-dang img {
+  display: block;
+  width: 100%;
+  height: 48px;
+  object-fit: contain;
+}
+
+.vt-cau {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vt-cau button {
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 2px solid var(--teal);
+  border-radius: var(--radius-btn);
+  background: var(--white);
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vt-cau button[aria-pressed='true'] {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.vt-sticker ~ h2,
+.vt-dau + h2 {
+  margin: 16px 0 8px;
+  font-size: 20px;
+}
+
+.vt-nut {
+  display: grid;
+  gap: 8px;
+}
+
+.vt-nut .btn-primary,
+.vt-nut .btn-secondary {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 0;
+}
+
+.sticky-cta .vt-nut {
+  grid-template-columns: 1.4fr 1fr;
+}
+
+.sticky-cta .vt-nut > :only-child {
+  grid-column: 1 / -1;
+}
+
+.rl + .vt-nut {
+  margin-top: 16px;
+}
+
+.vt-nhac {
+  margin: 8px 0 0;
+}
+
+.vt-nguon {
+  margin: 12px 0 0;
+}
+
+.vt-rong {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 12px;
+}
+
+.xd-nhom {
+  margin: 20px 0 8px;
+  font-size: 20px;
+}
+
+.xd-ds,
+.lc-ds,
+.lc-dep,
+.lc-nhan {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xd-ds {
+  display: grid;
+  gap: 8px;
+}
+
+.xd-o {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  border: 2px solid var(--orange);
+  border-radius: var(--radius-btn);
+  background: var(--white);
+}
+
+.xd-o.xd-tot {
+  border-color: var(--green);
+}
+
+.xd-o.xd-tranh {
+  border-color: var(--red);
+}
+
+.xd-o img {
+  flex: none;
+  object-fit: contain;
+}
+
+.xd-o.xd-tranh img {
+  width: 56px;
+  height: 56px;
+  margin: 0 10px;
+}
+
+.xd-o div {
+  display: grid;
+  gap: 2px;
+}
+
+.xd-o strong {
+  font-size: 20px;
+}
+
+.xd-nam {
+  font-size: 17px;
+}
+
+.lc-dep {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.lc-dep li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px 10px;
+  border: 2px solid var(--green);
+  border-radius: var(--radius-btn);
+  background: var(--white);
+  font-size: 16px;
+  text-align: center;
+}
+
+.lc-dep strong {
+  font-size: 20px;
+}
+
+.lc-dep img {
+  object-fit: contain;
+}
+
+.lc-dep-hop {
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.lc-ds {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.lc-ngay-dau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lc-ngay-dau div {
+  display: grid;
+}
+
+.lc-ngay-ten {
+  font-size: 24px;
+}
+
+.lc-ngay-dau img {
+  flex: none;
+  object-fit: contain;
+}
+
+.lc-nhan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+
+.lc-nhan li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 2px solid var(--orange);
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.lc-nhan li.lc-tot {
+  border-color: var(--green);
+}
+
+.lc-nhan li.lc-tranh {
+  border-color: var(--red);
+}
+
+.lc-dong {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0 0;
+}
+
+.lc-dong svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.rl {
+  text-align: center;
+}
+
+.rl-bao {
+  position: relative;
+  width: 200px;
+  height: 268px;
+  margin: 24px auto 28px;
+  border-radius: 18px;
+  background: var(--red);
+  box-shadow: inset 0 0 0 5px var(--cream-dam), 0 10px 20px rgb(31 58 104 / 25%);
+  cursor: pointer;
+  animation: rl-lac 2.6s ease-in-out infinite;
+}
+
+.rl-nap {
+  position: absolute;
+  inset: 5px 5px auto;
+  height: 96px;
+  background: var(--orange);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 350ms ease-out;
+}
+
+.rl-logo {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 44px;
+  display: grid;
+  place-items: center;
+  height: 84px;
+  border-radius: 14px;
+  background: var(--cream);
+}
+
+.rl-mo {
+  animation: rl-mo 650ms ease-in both;
+}
+
+.rl-mo .rl-nap {
+  transform: scaleY(-0.7);
+}
+
+@keyframes rl-lac {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+  78% {
+    transform: rotate(-4deg);
+  }
+  86% {
+    transform: rotate(4deg);
+  }
+  94% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes rl-mo {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.08) rotate(-3deg);
+  }
+  100% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-bao,
+  .rl-mo {
+    animation: none;
+  }
+
+  .rl-nap {
+    transition: none;
+  }
+}
+
+.rl-anh img {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 12px auto 0;
+  border-radius: 12px;
+}
+
 /* ——— "Bạn đứng ở đâu năm 2027": 3 bước kể chuyện ——— */
 .bd {
   font-size: 18px;

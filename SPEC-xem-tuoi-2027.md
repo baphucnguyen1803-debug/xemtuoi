@@ -123,6 +123,20 @@ Mỗi thẻ kết bằng ghi chú tham khảo ở mục 0 và nút "Cách tính"
 - Tính theo quy tắc lịch vạn niên, ghi rõ hệ quy tắc đang dùng và nguồn. Đối chiếu từng ngày với ít nhất 2 trang lịch vạn niên (ví dụ xemlicham.com, ngaydep.com). Ngày nào hai nguồn khác nhau thì ghi chú, không tự chọn.
 - Ca kiểm có sẵn: mùng 3 Tết (8/2/2027) là ngày Mậu Ngọ, Bạch Hổ hắc đạo, xung tuổi Bính Tý và Giáp Tý (theo ngaydep.com).
 
+### 6.1 Bốn trang vui Tết
+
+Mở từ lưới "Vui Tết" ở trang đầu và trang kết quả. Ba trang đầu nhận `?giap=<id>`; thiếu hoặc sai thì hỏi con giáp trước.
+
+| Trang | Nội dung | Dữ liệu |
+|---|---|---|
+| `/sticker` | Chọn con giáp, 1 trong 5 dáng và câu chữ (hoặc không chữ); gửi hoặc tải ảnh PNG | `data/vui-tet.json`, `public/sticker/` |
+| `/xong-dat` | Theo tuổi chủ nhà: nên mời, nên cân nhắc, nên tránh, kèm lý do | `data/tet-2027.json`, `data/tuoi-2027.json` |
+| `/lich-tet` | Mùng 1 đến Rằm theo tuổi: tối đa 3 ngày đẹp, giờ đẹp, hướng xuất hành, ngày hợp và xung tuổi | `data/tet-2027.json` |
+| `/rut-loc` | Mỗi ngày (giờ Việt Nam) rút một câu vui; gửi hoặc tải ảnh lộc | `data/vui-tet.json` |
+
+- Rút lộc chỉ lưu trên máy khách ngày rút, số câu, con giáp (con giáp trên thẻ do máy chọn ngẫu nhiên). Không lưu tên hay năm sinh, không gửi đi đâu.
+- `/xong-dat` và `/lich-tet` có ghi chú tham khảo ở mục 0.
+
 ---
 
 ## 7. Con giáp 3D
@@ -249,7 +263,7 @@ Cách hoạt động:
 - Vite + React + TypeScript (hoặc Next.js xuất tĩnh), xuất trang tĩnh, không máy chủ, không cơ sở dữ liệu. File hướng dẫn cho Cursor: `AGENTS.md` ở thư mục gốc (trỏ tới SPEC và `.ux-profile.md`).
 - three.js cho con giáp 3D, dùng lại `rigCore.ts`.
 - Thư viện âm lịch: bản mã nguồn mở theo thuật toán Hồ Ngọc Đức.
-- Bản GitHub Pages: Google Analytics 4 (có cookie `_ga`), mã đặt qua `VITE_GA_ID`. Sự kiện: `xem_ket_qua`, `tai_anh_tuoi`, `tai_thiep`, `gui_thiep`, `sao_chep_link`, `mo_fanpage`. Không có tên, lời chúc, năm sinh, giới tính trong sự kiện. Bản Vercel: Vercel Web Analytics (không cookie), chỉ đếm lượt xem.
+- Bản GitHub Pages: Google Analytics 4 (có cookie `_ga`), mã đặt qua `VITE_GA_ID`. Sự kiện: `xem_ket_qua`, `tai_anh_tuoi`, `tai_thiep`, `gui_thiep`, `sao_chep_link`, `mo_fanpage`, `tai_sticker`, `rut_loc`, `tai_anh_loc`. Không có tên, lời chúc, năm sinh, giới tính trong sự kiện. Bản Vercel: Vercel Web Analytics (không cookie), chỉ đếm lượt xem.
 - Làm cho điện thoại trước. Thử trên iPhone Safari, Android Chrome, trình duyệt trong Zalo và Facebook.
 - **Tải theo nhu cầu:** three.js và mô hình 3D chỉ tải khi tới màn hình kết quả (tách gói code), không nằm trong lần tải đầu.
 - **Máy cũ:** chạy được trên iOS 14 trở lên và Android Chrome 90 trở lên (đặt mức build tương ứng).

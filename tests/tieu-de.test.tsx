@@ -19,6 +19,10 @@ const MONG_DOI: Array<[string, string]> = [
   ['/cach-tinh?nam=1987&gioi=nu', 'Cách tính · Lều báo Happy'],
   ['/lam-thiep?giap=mao', 'Làm thiệp Tết · Lều báo Happy'],
   ['/gui-thiep', 'Gửi thiệp · Lều báo Happy'],
+  ['/sticker?giap=mao', 'Sticker con giáp · Lều báo Happy'],
+  ['/xong-dat?giap=mao', 'Tuổi xông đất 2027 · Lều báo Happy'],
+  ['/lich-tet?giap=mao', 'Lịch Tết theo tuổi · Lều báo Happy'],
+  ['/rut-loc', 'Rút lộc Tết · Lều báo Happy'],
   ['/khong-co-trang-nay', 'Không tìm thấy trang · Lều báo Happy'],
 ]
 

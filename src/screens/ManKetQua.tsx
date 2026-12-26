@@ -17,6 +17,7 @@ import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
 import { LaGiButton } from '../components/LaGiButton'
 import { MauSwatch } from '../components/MauSwatch'
 import { DongNguonTongHop } from '../components/DongNguonTongHop'
+import { VuiTet } from '../components/VuiTet'
 import { ThanhDinhDay } from '../components/ThanhDinhDay'
 
 const DISCLAIMER =
@@ -154,6 +155,10 @@ export function ManKetQua() {
       </Link>
 
       <DongNguonTongHop search={params.toString()} />
+
+      <div className="card" style={{ marginTop: 16 }}>
+        <VuiTet tieuDe={`Tết này của tuổi ${tenConGiap(lunarYear)}`} giap={rigId} />
+      </div>
 
       <ThanhDinhDay className="sticky-cta">
         <Link

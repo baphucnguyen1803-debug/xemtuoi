@@ -17,6 +17,11 @@ export function parseGiap(raw: string | null): RigId | null {
   return raw && isRigId(raw) ? raw : null
 }
 
+/** Trang vui Tết; giap: mở sẵn đúng con giáp. */
+export function urlVuiTet(trang: 'sticker' | 'xong-dat' | 'lich-tet', giap?: RigId | null): string {
+  return giap ? `/${trang}?giap=${giap}` : `/${trang}`
+}
+
 /** URL M1 điền sẵn năm; giap: hiện sẵn các năm của con giáp đó; amLich: năm chọn từ chip (âm lịch). */
 export function urlNamSinh(nam?: number | string | null, giap?: RigId | null, amLich = false): string {
   const p = new URLSearchParams()

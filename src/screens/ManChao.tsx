@@ -1,19 +1,13 @@
 import { Link } from 'react-router-dom'
-import { Sparkles, Shield, Palette, Gift, BadgeCheck } from 'lucide-react'
+import { BadgeCheck } from 'lucide-react'
 import { RIG_IDS, CON_GIAP_TEN } from '../lib/rig'
 import { urlNamSinh } from '../lib/dieu-huong'
 import { coGa } from '../lib/ga'
 import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { LogoPlaceholder } from '../components/LogoPlaceholder'
 import { KhoeThiepMau } from '../components/KhoeThiepMau'
+import { VuiTet } from '../components/VuiTet'
 import { DemNguocTetChip } from '../components/DemNguocTet'
-
-const LOI_ICH = [
-  { icon: Sparkles, text: 'Sao chiếu mệnh 2027' },
-  { icon: Shield, text: 'Thái Tuế, Tam Tai' },
-  { icon: Palette, text: 'Màu hợp mệnh' },
-  { icon: Gift, text: 'Thiệp Tết có tên người nhận' },
-] as const
 
 /** M0 — pattern: single-focus welcome (page-patterns). */
 export function ManChao() {
@@ -52,46 +46,7 @@ export function ManChao() {
           ))}
         </div>
 
-        <ul
-          style={{
-            listStyle: 'none',
-            padding: 0,
-            margin: '16px 0 0',
-            display: 'grid',
-            gap: 12,
-          }}
-        >
-          {LOI_ICH.map(({ icon: Icon, text }) => (
-            <li
-              key={text}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 12,
-                fontSize: 18,
-                color: 'var(--navy)',
-              }}
-            >
-              <span
-                aria-hidden="true"
-                style={{
-                  width: 40,
-                  height: 40,
-                  minWidth: 40,
-                  borderRadius: 12,
-                  background: 'var(--cream)',
-                  border: '2px solid var(--teal)',
-                  display: 'grid',
-                  placeItems: 'center',
-                  color: 'var(--navy)',
-                }}
-              >
-                <Icon size={22} strokeWidth={2.4} />
-              </span>
-              {text}
-            </li>
-          ))}
-        </ul>
+        <VuiTet tieuDe="Vui Tết cùng con giáp" />
 
         <p
           className="muted"

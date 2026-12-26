@@ -14,6 +14,10 @@ export const TIEU_DE: Record<string, string> = {
   '/cach-tinh': 'Cách tính · Lều báo Happy',
   '/lam-thiep': 'Làm thiệp Tết · Lều báo Happy',
   '/gui-thiep': 'Gửi thiệp · Lều báo Happy',
+  '/sticker': 'Sticker con giáp · Lều báo Happy',
+  '/xong-dat': 'Tuổi xông đất 2027 · Lều báo Happy',
+  '/lich-tet': 'Lịch Tết theo tuổi · Lều báo Happy',
+  '/rut-loc': 'Rút lộc Tết · Lều báo Happy',
 }
 
 export const TIEU_DE_KHONG_THAY = 'Không tìm thấy trang · Lều báo Happy'

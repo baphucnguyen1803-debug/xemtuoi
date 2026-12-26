@@ -1,0 +1,310 @@
+{
+  "phien_ban": "2026-12-26",
+  "lich": {
+    "ghi_chu": "Can chi, hoàng đạo, giờ hoàng đạo, Tam Nương, Nguyệt Kỵ: mùng 1 tới Rằm theo xemlicham.com. Hướng Hỷ thần, Tài thần: mùng 1–10 theo cccsonline.click và vansu365.com (khớp nhau cả 10 ngày); 11–15 suy theo can của ngày, trùng can với mùng 1–5.",
+    "ngay": [
+      {
+        "am": 1,
+        "duong": "2027-02-06",
+        "can_chi": "Bính Thìn",
+        "hoang_dao": true,
+        "sao": "Kim Quỹ",
+        "gio": [
+          "Dần",
+          "Thìn",
+          "Tỵ",
+          "Thân",
+          "Dậu",
+          "Hợi"
+        ],
+        "hy_than": "Tây Nam",
+        "tai_than": "Đông"
+      },
+      {
+        "am": 2,
+        "duong": "2027-02-07",
+        "can_chi": "Đinh Tỵ",
+        "hoang_dao": true,
+        "sao": "Kim Đường",
+        "gio": [
+          "Sửu",
+          "Thìn",
+          "Ngọ",
+          "Mùi",
+          "Tuất",
+          "Hợi"
+        ],
+        "hy_than": "Nam",
+        "tai_than": "Đông"
+      },
+      {
+        "am": 3,
+        "duong": "2027-02-08",
+        "can_chi": "Mậu Ngọ",
+        "hoang_dao": false,
+        "sao": "Bạch Hổ",
+        "gio": [
+          "Tý",
+          "Sửu",
+          "Mão",
+          "Ngọ",
+          "Thân",
+          "Dậu"
+        ],
+        "hy_than": "Đông Nam",
+        "tai_than": "Bắc",
+        "kieng": "Tam Nương"
+      },
+      {
+        "am": 4,
+        "duong": "2027-02-09",
+        "can_chi": "Kỷ Mùi",
+        "hoang_dao": true,
+        "sao": "Ngọc Đường",
+        "gio": [
+          "Dần",
+          "Mão",
+          "Tỵ",
+          "Thân",
+          "Tuất",
+          "Hợi"
+        ],
+        "hy_than": "Đông Bắc",
+        "tai_than": "Nam"
+      },
+      {
+        "am": 5,
+        "duong": "2027-02-10",
+        "can_chi": "Canh Thân",
+        "hoang_dao": false,
+        "sao": "Thiên Lao",
+        "gio": [
+          "Tý",
+          "Sửu",
+          "Thìn",
+          "Tỵ",
+          "Mùi",
+          "Tuất"
+        ],
+        "hy_than": "Tây Bắc",
+        "tai_than": "Tây Nam",
+        "kieng": "Nguyệt Kỵ"
+      },
+      {
+        "am": 6,
+        "duong": "2027-02-11",
+        "can_chi": "Tân Dậu",
+        "hoang_dao": false,
+        "sao": "Huyền Vũ",
+        "gio": [
+          "Tý",
+          "Dần",
+          "Mão",
+          "Ngọ",
+          "Mùi",
+          "Dậu"
+        ],
+        "hy_than": "Tây Nam",
+        "tai_than": "Tây Nam"
+      },
+      {
+        "am": 7,
+        "duong": "2027-02-12",
+        "can_chi": "Nhâm Tuất",
+        "hoang_dao": true,
+        "sao": "Tư Mệnh",
+        "gio": [
+          "Dần",
+          "Thìn",
+          "Tỵ",
+          "Thân",
+          "Dậu",
+          "Hợi"
+        ],
+        "hy_than": "Nam",
+        "tai_than": "Tây",
+        "kieng": "Tam Nương"
+      },
+      {
+        "am": 8,
+        "duong": "2027-02-13",
+        "can_chi": "Quý Hợi",
+        "hoang_dao": false,
+        "sao": "Câu Trận",
+        "gio": [
+          "Sửu",
+          "Thìn",
+          "Ngọ",
+          "Mùi",
+          "Tuất",
+          "Hợi"
+        ],
+        "hy_than": "Đông Nam",
+        "tai_than": "Tây Bắc"
+      },
+      {
+        "am": 9,
+        "duong": "2027-02-14",
+        "can_chi": "Giáp Tý",
+        "hoang_dao": true,
+        "sao": "Thanh Long",
+        "gio": [
+          "Tý",
+          "Sửu",
+          "Mão",
+          "Ngọ",
+          "Thân",
+          "Dậu"
+        ],
+        "hy_than": "Đông Bắc",
+        "tai_than": "Đông Nam"
+      },
+      {
+        "am": 10,
+        "duong": "2027-02-15",
+        "can_chi": "Ất Sửu",
+        "hoang_dao": true,
+        "sao": "Minh Đường",
+        "gio": [
+          "Dần",
+          "Mão",
+          "Tỵ",
+          "Thân",
+          "Tuất",
+          "Hợi"
+        ],
+        "hy_than": "Tây Bắc",
+        "tai_than": "Đông Nam"
+      },
+      {
+        "am": 11,
+        "duong": "2027-02-16",
+        "can_chi": "Bính Dần",
+        "hoang_dao": false,
+        "sao": "Thiên Hình",
+        "gio": [
+          "Tý",
+          "Sửu",
+          "Thìn",
+          "Tỵ",
+          "Mùi",
+          "Tuất"
+        ],
+        "hy_than": "Tây Nam",
+        "tai_than": "Đông"
+      },
+      {
+        "am": 12,
+        "duong": "2027-02-17",
+        "can_chi": "Đinh Mão",
+        "hoang_dao": false,
+        "sao": "Chu Tước",
+        "gio": [
+          "Tý",
+          "Dần",
+          "Mão",
+          "Ngọ",
+          "Mùi",
+          "Dậu"
+        ],
+        "hy_than": "Nam",
+        "tai_than": "Đông"
+      },
+      {
+        "am": 13,
+        "duong": "2027-02-18",
+        "can_chi": "Mậu Thìn",
+        "hoang_dao": true,
+        "sao": "Kim Quỹ",
+        "gio": [
+          "Dần",
+          "Thìn",
+          "Tỵ",
+          "Thân",
+          "Dậu",
+          "Hợi"
+        ],
+        "hy_than": "Đông Nam",
+        "tai_than": "Bắc",
+        "kieng": "Tam Nương"
+      },
+      {
+        "am": 14,
+        "duong": "2027-02-19",
+        "can_chi": "Kỷ Tỵ",
+        "hoang_dao": true,
+        "sao": "Kim Đường",
+        "gio": [
+          "Sửu",
+          "Thìn",
+          "Ngọ",
+          "Mùi",
+          "Tuất",
+          "Hợi"
+        ],
+        "hy_than": "Đông Bắc",
+        "tai_than": "Nam",
+        "kieng": "Nguyệt Kỵ"
+      },
+      {
+        "am": 15,
+        "duong": "2027-02-20",
+        "can_chi": "Canh Ngọ",
+        "hoang_dao": false,
+        "sao": "Bạch Hổ",
+        "gio": [
+          "Tý",
+          "Sửu",
+          "Mão",
+          "Ngọ",
+          "Thân",
+          "Dậu"
+        ],
+        "hy_than": "Tây Bắc",
+        "tai_than": "Tây Nam"
+      }
+    ],
+    "nguon": [
+      {
+        "ten": "Lịch âm — Ngày tốt đầu năm 2027",
+        "link": "https://www.xemlicham.com/ngay-tot-dau-nam/2027",
+        "ngay_truy_cap": "2026-12-26"
+      },
+      {
+        "ten": "Lịch âm hôm nay — Ngày giờ xuất hành đầu năm Đinh Mùi 2027",
+        "link": "https://cccsonline.click/ngay-gio-xuat-hanh-dau-nam-dinh-mui-2027.html",
+        "ngay_truy_cap": "2026-12-26"
+      },
+      {
+        "ten": "Vạn Sự 365 — Ngày tốt xuất hành Tết 2027",
+        "link": "https://vansu365.com/ngay-tot-xuat-hanh-tet-2027",
+        "ngay_truy_cap": "2026-12-26"
+      }
+    ]
+  },
+  "xong_dat": {
+    "ghi_chu": "Hợp chủ nhà = tam hợp hoặc nhị hợp (lục hợp). Vướng hạn 2027 = phạm Thái Tuế hoặc gặp Tam Tai, lấy từ data/tuoi-2027.json. Sửu (xung năm Mùi) và Mùi (năm tuổi) tránh với mọi chủ nhà, theo xemlicham.com.",
+    "khac_biet_nguon": "Một số trang xếp thêm tuổi Thìn vào nhóm nên cân nhắc năm 2027; phần lớn trang vẫn coi Thìn là hợp với chủ nhà tuổi Tý, Thân, Dậu.",
+    "tranh_moi_nha": {
+      "suu": "Xung với năm Đinh Mùi",
+      "mui": "Đang là năm tuổi"
+    },
+    "nguon": [
+      {
+        "ten": "Lịch âm — Tuổi xông đất 2027",
+        "link": "https://www.xemlicham.com/tuoi-xong-dat/2027",
+        "ngay_truy_cap": "2026-12-26"
+      },
+      {
+        "ten": "Cường Duyên — Tuổi xông nhà 2027 theo tuổi gia chủ",
+        "link": "https://cuongduyen.vn/tuoi-xong-nha-2027",
+        "ngay_truy_cap": "2026-12-26"
+      },
+      {
+        "ten": "Điện Máy Xanh — Tuổi xông đất 2027 Đinh Mùi",
+        "link": "https://www.dienmayxanh.com/kinh-nghiem-hay/tuoi-xong-dat-2027-1604341",
+        "ngay_truy_cap": "2026-12-26"
+      }
+    ]
+  }
+}

@@ -8,14 +8,16 @@ type Opts = {
   tieuDe: string
   /** Lời kèm khi chia sẻ. */
   vanBan: string
+  /** Kiểu ảnh; sticker nền trong dùng PNG. */
+  kieu?: 'image/jpeg' | 'image/png'
 }
 
 /**
- * Tải / chia sẻ một ảnh JPEG đã vẽ sẵn. Dùng chung cho trang Gửi thiệp và trang Ảnh hồ sơ tuổi:
+ * Tải / chia sẻ một ảnh đã vẽ sẵn. Dùng chung cho Gửi thiệp, Ảnh hồ sơ tuổi, Sticker và Rút lộc:
  * iPhone/iPad Safari mở bảng chia sẻ (có "Lưu hình ảnh"); Android và máy tính tải file;
  * trình duyệt trong Zalo/Facebook không tải được nên nhắc nhấn giữ ảnh → Lưu ảnh.
  */
-export function useTaiAnhVe({ tenFile, tieuDe, vanBan }: Opts) {
+export function useTaiAnhVe({ tenFile, tieuDe, vanBan, kieu = 'image/jpeg' }: Opts) {
   const fileRef = useRef<File | null>(null)
   const blobUrlRef = useRef<string | null>(null)
   const taiRef = useRef<HTMLAnchorElement>(null)
@@ -33,9 +35,9 @@ export function useTaiAnhVe({ tenFile, tieuDe, vanBan }: Opts) {
 
   /** Gọi khi ảnh vẽ xong (blob + object URL) hoặc null khi bắt đầu vẽ lại. */
   const datAnh = useCallback((blob: Blob | null, url: string | null) => {
-    fileRef.current = blob ? new File([blob], tenFile, { type: 'image/jpeg' }) : null
+    fileRef.current = blob ? new File([blob], tenFile, { type: kieu }) : null
     blobUrlRef.current = url
-  }, [tenFile])
+  }, [tenFile, kieu])
 
   function taiFileSan() {
     const a = taiRef.current
