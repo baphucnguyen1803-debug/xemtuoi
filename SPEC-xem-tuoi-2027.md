@@ -81,7 +81,7 @@ Không lên mạng nếu bộ kiểm thử ở mục 12 chưa qua hết, dù ph�
 
 ## 4. Xem tuổi
 
-**Nhập:** năm sinh, giới tính (vì sao chiếu mệnh tính khác nhau giữa nam và nữ), ngày sinh nếu sinh tháng 1–2.
+**Nhập:** năm sinh, ngày sinh nếu sinh tháng 1–2. Trang nhập năm sinh không hỏi giới tính: chọn Nam | Nữ ở trang kết quả (vì sao chiếu mệnh tính khác nhau giữa nam và nữ), chưa chọn thì hiện sao của cả hai.
 
 **Kết quả** (mỗi dòng có nút "Nguồn" mở ra tên trang và đường link):
 
@@ -323,7 +323,7 @@ Hồ sơ UX đầy đủ nằm ở file `.ux-profile.md` (đặt ở thư mục 
 | Màn hình | Nội dung | Nút chính |
 |---|---|---|
 | M0 Chào | Logo kênh, 12 con giáp 3D xếp vòng (chuyển động nhẹ), câu "Xem tuổi năm 2027 và làm thiệp Tết tặng cả nhà" | "Bắt đầu" |
-| M1 Năm sinh | Ô năm sinh 4 số; 2 nút lớn Nam / Nữ có hình; một dòng giải thích "Cần giới tính vì sao chiếu mệnh tính khác nhau cho nam và nữ" | "Xem tuổi của tôi" |
+| M1 Năm sinh | Ô năm sinh 4 số. Không hỏi giới tính: chọn Nam \| Nữ ở trang kết quả (M2), chưa chọn thì hiện sao của cả hai | "Xem tuổi của tôi" |
 | M1b Tháng sinh (chỉ hiện khi cần) | Hình tờ lịch tháng 1–2 với mốc Tết năm sinh của người đó; câu hỏi "Bạn sinh trước hay sau ngày [Tết năm đó]?" với 2 nút lớn; nút phụ "Tôi không nhớ" (lấy theo năm dương lịch, kèm ghi chú) | Một trong hai nút |
 | M2 Kết quả lớp 1 | Như mục 5 | "Làm thiệp Tết" |
 | M3 Xem thêm | 3 thẻ lớp 2 (mục 5) | Không có nút chính; cuối trang có "Làm thiệp Tết" |
@@ -357,7 +357,7 @@ Mỗi phần có nút **"Cách tính"** mở một thẻ hình, theo cùng khuô
 
 ### 16.5 Chủ kênh tự thử flow (sau khi Cursor dựng xong)
 Thử trên điện thoại thật, mở link Vercel từ tin nhắn Zalo (để thử cả trình duyệt trong Zalo):
-1. Vào trang, bấm "Bắt đầu", nhập năm sinh của mình, chọn giới tính: kết quả lớp 1 hiện đúng con giáp, sao, Thái Tuế, Tam Tai.
+1. Vào trang, bấm "Bắt đầu", nhập năm sinh của mình (không hỏi giới tính): kết quả lớp 1 hiện đúng con giáp, sao của cả Nam và Nữ, Thái Tuế, Tam Tai. Chọn Nam | Nữ ở trang kết quả thì chỉ còn sao của giới đó.
 2. Thử năm sinh tháng 1–2 (ví dụ 1990): web hỏi thêm sinh trước hay sau Tết, kết quả đổi đúng Kỷ Tỵ hoặc Canh Ngọ.
 3. Bấm "Xem thêm": 3 thẻ mở được, mỗi thẻ có nguồn và ghi chú tham khảo.
 4. Bấm "Làm thiệp Tết", chọn mẫu Trời xanh mai vàng, con giáp người nhận, điền Gửi "Bố mẹ", Từ tên mình.

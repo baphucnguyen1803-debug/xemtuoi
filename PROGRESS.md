@@ -141,3 +141,4 @@
   - `tests/rieng-tu-trinh-duyet.test.ts` chạy gtag.js thật, chặn mọi lần gửi số liệu và soát từng request
   - Tiêu đề riêng cho từng trang (`src/lib/tieu-de.ts`), chỉ theo đường dẫn; `DoLuotXem` đổi tiêu đề trước rồi mới gửi `page_view`, kèm `page_title` để không lẫn tên trang khi chuyển trang nhanh. Thêm trang mới thì thêm tiêu đề, test sẽ báo nếu thiếu
 - [x] Sửa ngũ hành, giới tính: căn giữa ô Con giáp ở Cách tính; vẽ lại `VongNguHanh`; /nam-sinh không hỏi giới tính, thiếu `gioi` thì hiện sao cả Nam và Nữ (`ChonGioi`, `useDoiGioi`); test đối chiếu bảng sao 2027
+- [x] Tài liệu: SPEC ghi trang nhập năm sinh không hỏi giới tính, chọn Nam | Nữ ở trang kết quả; AGENTS ghi `VongNguHanh.tsx` là ngoại lệ về màu
