@@ -118,6 +118,30 @@ describe('có VITE_GA_ID', () => {
     expect(suKien()).toEqual(['page_view'])
   })
 
+  it('đi hết hành trình: mỗi mục có sự kiện riêng, thu_het_6_muc chỉ gửi một lần, không sự kiện nào kèm tham số', async () => {
+    const kho = new Map<string, string>([['xemtuoi-da-thu', '["xem-tuoi","lam-thiep","sticker","rut-loc"]']])
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => kho.get(k) ?? null,
+      setItem: (k: string, v: string) => void kho.set(k, v),
+      removeItem: (k: string) => void kho.delete(k),
+    })
+    const tiep = () => act(async () => document.querySelector<HTMLElement>('.ht-tiep')!.click())
+    await ve('/xong-dat?giap=mao')
+    await tiep()
+    expect(location.pathname).toBe('/lich-tet')
+    if (!location.search) await act(async () => document.querySelector<HTMLElement>('.zodiac-tile')!.click())
+    expect(suKien().filter((t) => t !== 'page_view').sort()).toEqual(
+      ['thu_het_6_muc', 'thu_tiep', 'xem_lich_tet', 'xem_xong_dat'],
+    )
+    await bam('Đổi tuổi')
+    await act(async () => document.querySelector<HTMLElement>('.zodiac-tile')!.click())
+    expect(suKien().filter((t) => t === 'thu_het_6_muc')).toHaveLength(1)
+    const ds = lenh().filter((l) => l[0] === 'event')
+    expect(ds.every((l) => l.length === 2)).toBe(true)
+    expect(JSON.stringify(lenh())).not.toMatch(/giap=/)
+    vi.unstubAllGlobals()
+  })
+
   it('trang đầu ghi rõ dùng Google Analytics', async () => {
     await ve('/')
     expect(document.body.textContent).toContain('không lưu tên và năm sinh của bạn.')

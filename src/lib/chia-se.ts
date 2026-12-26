@@ -1,8 +1,16 @@
 import { siteUrl } from './duong-dan'
 
+/** Khách tới từ đâu: mỗi loại ảnh hoặc link khách gửi đi có một nguồn riêng, để GA đếm loại nào kéo thêm người. */
+export type NguonChiaSe = 'thiep' | 'anh_tuoi' | 'sticker' | 'loc' | 'link_web'
+
+/** Link khách gửi đi: chỉ kèm 3 tham số utm cố định, không có gì về người gửi. */
+export function linkChiaSe(nguon: NguonChiaSe, duong = ''): string {
+  return `${siteUrl()}/${duong}?utm_source=${nguon}&utm_medium=share&utm_campaign=tet2027`
+}
+
 /** Link chia sẻ thiệp có UTM (SPEC mục 9). */
 export function urlChiaSeThiep(): string {
-  return `${siteUrl()}/?utm_source=thiep&utm_medium=share`
+  return linkChiaSe('thiep')
 }
 
 export function textChiaSeThiep(): string {
@@ -11,13 +19,13 @@ export function textChiaSeThiep(): string {
 
 /** Lời kèm khi chia sẻ ảnh hồ sơ tuổi. */
 export function textChiaSeAnhTuoi(): string {
-  return `Hồ sơ tuổi 2027 của tôi. Xem tuổi của bạn tại: ${siteUrl()}`
+  return `Hồ sơ tuổi 2027 của tôi. Xem tuổi của bạn tại: ${linkChiaSe('anh_tuoi')}`
 }
 
 /** Lời kèm khi gửi sticker hoặc ảnh lộc. */
 export function textChiaSeVuiTet(duong: 'sticker' | 'rut-loc'): string {
   const loi = duong === 'sticker' ? 'Sticker con giáp ngày Tết, lấy tại' : 'Lộc Tết hôm nay của tôi. Rút lộc của bạn tại'
-  return `${loi}: ${siteUrl()}/${duong}`
+  return `${loi}: ${linkChiaSe(duong === 'sticker' ? 'sticker' : 'loc', duong)}`
 }
 
 export function isInAppBrowser(ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''): boolean {

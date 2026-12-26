@@ -12,9 +12,16 @@ export type SuKienGa =
   | 'gui_thiep'
   | 'sao_chep_link'
   | 'mo_fanpage'
+  | 'gui_sticker'
   | 'tai_sticker'
   | 'rut_loc'
+  | 'gui_loc'
   | 'tai_anh_loc'
+  | 'xem_xong_dat'
+  | 'xem_lich_tet'
+  | 'gui_link_web'
+  | 'thu_tiep'
+  | 'thu_het_6_muc'
 
 const UTM_GIU = ['utm_source', 'utm_medium', 'utm_campaign']
 

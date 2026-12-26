@@ -269,7 +269,7 @@ Cách hoạt động:
 - Vite + React + TypeScript (hoặc Next.js xuất tĩnh), xuất trang tĩnh, không máy chủ, không cơ sở dữ liệu. File hướng dẫn cho Cursor: `AGENTS.md` ở thư mục gốc (trỏ tới SPEC và `.ux-profile.md`).
 - three.js cho con giáp 3D, dùng lại `rigCore.ts`.
 - Thư viện âm lịch: bản mã nguồn mở theo thuật toán Hồ Ngọc Đức.
-- Bản GitHub Pages: Google Analytics 4 (có cookie `_ga`), mã đặt qua `VITE_GA_ID`. Sự kiện: `xem_ket_qua`, `tai_anh_tuoi`, `tai_thiep`, `gui_thiep`, `sao_chep_link`, `mo_fanpage`, `tai_sticker`, `rut_loc`, `tai_anh_loc`. Không có tên, lời chúc, năm sinh, giới tính trong sự kiện. Bản Vercel: Vercel Web Analytics (không cookie), chỉ đếm lượt xem.
+- Bản GitHub Pages: Google Analytics 4 (có cookie `_ga`), mã đặt qua `VITE_GA_ID`. Sự kiện chỉ có tên, không kèm tham số: xem (`xem_ket_qua`, `rut_loc`, `xem_xong_dat`, `xem_lich_tet`), tải ảnh (`tai_anh_tuoi`, `tai_thiep`, `tai_sticker`, `tai_anh_loc`), gửi (`gui_thiep`, `gui_sticker`, `gui_loc`, `gui_link_web`, `sao_chep_link`), hành trình (`thu_tiep`, `thu_het_6_muc`), kênh (`mo_fanpage`). Link khách gửi đi kèm `utm_source` là `thiep`, `anh_tuoi`, `sticker`, `loc` hoặc `link_web`, `utm_medium=share`, `utm_campaign=tet2027` (`linkChiaSe` trong `src/lib/chia-se.ts`). Không có tên, lời chúc, năm sinh, giới tính trong sự kiện. Bản Vercel: Vercel Web Analytics (không cookie), chỉ đếm lượt xem.
 - Làm cho điện thoại trước. Thử trên iPhone Safari, Android Chrome, trình duyệt trong Zalo và Facebook.
 - **Tải theo nhu cầu:** three.js và mô hình 3D chỉ tải khi tới màn hình kết quả (tách gói code), không nằm trong lần tải đầu.
 - **Máy cũ:** chạy được trên iOS 14 trở lên và Android Chrome 90 trở lên (đặt mức build tương ứng).

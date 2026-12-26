@@ -15,7 +15,9 @@ type Props = {
   rong: number
   cao: number
   nutGui: string
-  suKien: SuKienGa
+  /** Đếm riêng gửi và tải: trong Zalo/Facebook chỉ có nút tải. */
+  suKienGui: SuKienGa
+  suKienTai: SuKienGa
   khungClass: string
 }
 
@@ -65,9 +67,9 @@ export function useAnhDeGui(p: Props) {
     }
   }, [khoa, kieu, datAnh, setLoi, lanVe])
 
-  const bam = (viec: () => void) => () => {
+  const bam = (viec: () => void, suKien: SuKienGa) => () => {
     viec()
-    guiSuKien(p.suKien)
+    guiSuKien(suKien)
   }
 
   const anh = (
@@ -93,14 +95,14 @@ export function useAnhDeGui(p: Props) {
     <>
       <div className="vt-nut">
         {inApp ? null : (
-          <button type="button" className="btn-primary" onClick={bam(chiaSe)} disabled={!sanSang}>
+          <button type="button" className="btn-primary" onClick={bam(chiaSe, p.suKienGui)} disabled={!sanSang}>
             {sanSang ? p.nutGui : cho}
           </button>
         )}
         <button
           type="button"
           className={inApp ? 'btn-primary' : 'btn-secondary'}
-          onClick={bam(taiAnhVe)}
+          onClick={bam(taiAnhVe, p.suKienTai)}
           disabled={!sanSang}
         >
           {inApp && !sanSang ? cho : 'Tải ảnh về'}

@@ -336,10 +336,10 @@ describe('trang /anh-tuoi', () => {
     expect(h.querySelector<HTMLButtonElement>('.btn-primary')!.disabled).toBe(false)
   })
 
-  it('lời kèm khi chia sẻ: "Hồ sơ tuổi 2027 của tôi. Xem tuổi của bạn tại: <siteUrl>"', async () => {
+  it('lời kèm khi chia sẻ: "Hồ sơ tuổi 2027 của tôi. Xem tuổi của bạn tại: <siteUrl>", kèm nguồn anh_tuoi', async () => {
     const { textChiaSeAnhTuoi } = await import('../src/lib/chia-se')
     const { siteUrl } = await import('../src/lib/duong-dan')
-    expect(textChiaSeAnhTuoi()).toBe(`Hồ sơ tuổi 2027 của tôi. Xem tuổi của bạn tại: ${siteUrl()}`)
+    expect(textChiaSeAnhTuoi()).toBe(`Hồ sơ tuổi 2027 của tôi. Xem tuổi của bạn tại: ${siteUrl()}/?utm_source=anh_tuoi&utm_medium=share&utm_campaign=tet2027`)
   })
 
   it('Tên không lên URL, sessionStorage, localStorage hay cookie', async () => {

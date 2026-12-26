@@ -75,7 +75,8 @@ function TheLoc({ loc }: { loc: LocHomNay }) {
     rong: LOC_W,
     cao: LOC_H,
     nutGui: 'Gửi lộc cho người thân',
-    suKien: 'tai_anh_loc',
+    suKienGui: 'gui_loc',
+    suKienTai: 'tai_anh_loc',
     khungClass: 'rl-anh',
   })
   return (

@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Send } from 'lucide-react'
-import { isAbortError } from '../lib/chia-se'
-import { siteUrl } from '../lib/duong-dan'
+import { isAbortError, linkChiaSe } from '../lib/chia-se'
 import { guiSuKien } from '../lib/ga'
 
 /** Cách mở lại web dễ nhất với người ít rành máy: gửi link cho chính mình (hoặc người thân) qua Zalo. */
@@ -18,8 +17,8 @@ export function GuiLinkWeb() {
   }
 
   function bam() {
-    const link = `${siteUrl()}/`
-    guiSuKien('sao_chep_link')
+    const link = linkChiaSe('link_web')
+    guiSuKien('gui_link_web')
     if (typeof navigator.share !== 'function') {
       void saoChep(link)
       return

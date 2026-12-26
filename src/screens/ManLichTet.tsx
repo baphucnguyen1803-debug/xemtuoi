@@ -6,6 +6,7 @@ import { HanhTrinh } from '../components/HanhTrinh'
 import { NutQuayLai } from '../components/NutQuayLai'
 import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { parseGiap, urlVuiTet } from '../lib/dieu-huong'
+import { guiSuKien } from '../lib/ga'
 import { nhoGiap } from '../lib/hanh-trinh'
 import { CON_GIAP_TEN, type RigId } from '../lib/rig'
 import { gioBanNgay, lichTheoTuoi, ngayDep, tenNgayAm, tenNgayDuong, type NgayTheoTuoi } from '../vui-tet/lich-tet'
@@ -34,6 +35,7 @@ function Lich({ giap }: { giap: RigId }) {
   const ds = lichTheoTuoi(giap)
   const dep = ngayDep(ds)
   useEffect(() => nhoGiap(giap), [giap])
+  useEffect(() => guiSuKien('xem_lich_tet'), [])
   return (
     <main>
       <NutQuayLai />

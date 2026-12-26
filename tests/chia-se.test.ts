@@ -3,7 +3,10 @@ import {
   isAbortError,
   isInAppBrowser,
   isIosSafari,
+  linkChiaSe,
+  textChiaSeAnhTuoi,
   textChiaSeThiep,
+  textChiaSeVuiTet,
   urlChiaSeThiep,
 } from '../src/lib/chia-se'
 
@@ -19,6 +22,18 @@ describe('chiaSe', () => {
     expect(urlChiaSeThiep()).toContain('utm_medium=share')
     expect(textChiaSeThiep()).toMatch(/Làm thiệp Tết con giáp/)
     expect(textChiaSeThiep()).toContain(urlChiaSeThiep())
+  })
+
+  it('mỗi loại chia sẻ có nguồn riêng, đúng trang, chỉ kèm 3 tham số utm', () => {
+    expect(textChiaSeVuiTet('sticker')).toContain('/sticker?utm_source=sticker&')
+    expect(textChiaSeVuiTet('rut-loc')).toContain('/rut-loc?utm_source=loc&')
+    expect(textChiaSeAnhTuoi()).toContain('/?utm_source=anh_tuoi&')
+    for (const n of ['thiep', 'anh_tuoi', 'sticker', 'loc', 'link_web'] as const)
+      expect([...new URL(linkChiaSe(n)).searchParams]).toEqual([
+        ['utm_source', n],
+        ['utm_medium', 'share'],
+        ['utm_campaign', 'tet2027'],
+      ])
   })
 
   it('chữ hiển thị bỏ UTM, link sao chép vẫn giữ UTM', () => {

@@ -56,7 +56,8 @@ function LamSticker({ giap }: { giap: RigId }) {
     rong: STICKER_CANH,
     cao: STICKER_CANH,
     nutGui: 'Gửi sticker',
-    suKien: 'tai_sticker',
+    suKienGui: 'gui_sticker',
+    suKienTai: 'tai_sticker',
     khungClass: 'vt-sticker',
   })
 

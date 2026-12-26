@@ -22,7 +22,7 @@ describe('BASE_URL và VITE_SITE_URL', () => {
     expect(siteUrl()).toBe('https://tuoi.tripleb.blog')
     expect(tenMienTrenThiep()).toBe('tuoi.tripleb.blog')
     expect(urlChiaSeThiep()).toBe(
-      'https://tuoi.tripleb.blog/?utm_source=thiep&utm_medium=share',
+      'https://tuoi.tripleb.blog/?utm_source=thiep&utm_medium=share&utm_campaign=tet2027',
     )
   })
 

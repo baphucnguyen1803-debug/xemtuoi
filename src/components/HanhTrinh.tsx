@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight, LayoutGrid } from 'lucide-react'
+import { guiSuKien } from '../lib/ga'
 import { CAC_MUC, ghiDaThu, giapDangXem, mucDaThu, mucTiepTheo, type MucId } from '../lib/hanh-trinh'
 
 /**
@@ -8,7 +9,15 @@ import { CAC_MUC, ghiDaThu, giapDangXem, mucDaThu, mucTiepTheo, type MucId } fro
  * vua: mục vừa thử xong ở trang này (bỏ trống nếu chưa làm gì). dangO: mục đang đứng, không gợi ý lại chính nó.
  */
 export function HanhTrinh({ vua, dangO = vua }: { vua?: MucId; dangO?: MucId }) {
-  const [daThu] = useState(() => (vua ? ghiDaThu(vua) : mucDaThu()))
+  const [{ daThu, vuaHet }] = useState(() => {
+    const cu = mucDaThu()
+    const daThu = vua ? ghiDaThu(vua) : cu
+    return { daThu, vuaHet: cu.length < CAC_MUC.length && daThu.length === CAC_MUC.length }
+  })
+  // Chỉ đếm đúng lúc khách vừa thử xong mục cuối, không đếm lại ở các lần mở sau.
+  useEffect(() => {
+    if (vuaHet) guiSuKien('thu_het_6_muc')
+  }, [vuaHet])
   const tiep = mucTiepTheo(dangO && !daThu.includes(dangO) ? [...daThu, dangO] : daThu)
   const het = daThu.length === CAC_MUC.length
   return (
@@ -20,7 +29,7 @@ export function HanhTrinh({ vua, dangO = vua }: { vua?: MucId; dangO?: MucId }) 
         ))}
       </div>
       {tiep ? (
-        <Link className="ht-tiep" to={tiep.den(giapDangXem())}>
+        <Link className="ht-tiep" to={tiep.den(giapDangXem())} onClick={() => guiSuKien('thu_tiep')}>
           <img src={tiep.anh} alt="" width={76} height={76} loading="lazy" />
           <span>
             <span>Thử tiếp</span>

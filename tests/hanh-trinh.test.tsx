@@ -153,14 +153,16 @@ describe('đường về và đường quay lại web', () => {
     }
   })
 
-  it('Gửi link web: máy có bảng chia sẻ thì mở bảng; không có thì sao chép link gốc, không kèm tham số', async () => {
+  it('Gửi link web: máy có bảng chia sẻ thì mở bảng; không có thì sao chép link, chỉ kèm nguồn link_web', async () => {
     const chep = vi.fn(async () => {})
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: chep } })
     await ve('/')
     const nut = () => [...h.querySelectorAll('button')].find((b) => b.textContent === 'Gửi link web')!
     await bam(nut())
     expect(chep).toHaveBeenCalledTimes(1)
-    expect(String((chep.mock.calls as unknown[][])[0][0])).not.toContain('?')
+    expect(String((chep.mock.calls as unknown[][])[0][0])).toMatch(
+      /\/\?utm_source=link_web&utm_medium=share&utm_campaign=tet2027$/,
+    )
     expect(h.querySelector('[role="status"]')?.textContent).toContain('Đã sao chép link')
     const share = vi.fn(async () => {})
     Object.defineProperty(navigator, 'share', { configurable: true, value: share })

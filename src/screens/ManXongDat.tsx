@@ -1,9 +1,11 @@
+import { useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ChonConGiap } from '../components/ChonConGiap'
 import { HanhTrinh } from '../components/HanhTrinh'
 import { NutQuayLai } from '../components/NutQuayLai'
 import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { parseGiap, urlVuiTet } from '../lib/dieu-huong'
+import { guiSuKien } from '../lib/ga'
 import { CON_GIAP_TEN, type RigId } from '../lib/rig'
 import { tet2027 } from '../vui-tet/du-lieu'
 import { tuoiXongDat, type NguoiXongDat } from '../vui-tet/xong-dat'
@@ -29,6 +31,7 @@ export function ManXongDat() {
 function KetQuaXongDat({ giap }: { giap: RigId }) {
   const ten = CON_GIAP_TEN[giap]
   const { nenMoi, canNhac, nenTranh } = tuoiXongDat(giap)
+  useEffect(() => guiSuKien('xem_xong_dat'), [])
   const coThin = [...nenMoi, ...canNhac].some((n) => n.id === 'thin')
   return (
     <main>

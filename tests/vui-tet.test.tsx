@@ -241,3 +241,22 @@ describe('rút lộc', () => {
     expect(Object.keys(JSON.parse(localStorage.getItem(KEY_LOC)!)).sort()).toEqual(['ngay', 'rigId', 'so'])
   })
 })
+
+describe('đếm riêng gửi và tải (GA)', () => {
+  it.each([
+    ['/sticker?giap=mao', 'Gửi sticker', 'gui_sticker', 'tai_sticker'],
+    ['/rut-loc', 'Gửi lộc cho người thân', 'gui_loc', 'tai_anh_loc'],
+  ])('%s: %s → %s, Tải ảnh về → %s', async (duong, nutGui, suKienGui, suKienTai) => {
+    const ga = await import('../src/lib/ga')
+    const gui = vi.spyOn(ga, 'guiSuKien')
+    rutLoc()
+    await ve(duong)
+    await act(async () => new Promise((r) => setTimeout(r, 50)))
+    for (const chu of [nutGui, 'Tải ảnh về'])
+      await act(async () =>
+        [...document.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent === chu)!.click(),
+      )
+    expect(gui.mock.calls.map((c) => c[0]).filter((t) => /gui_|tai_/.test(t))).toEqual([suKienGui, suKienTai])
+    gui.mockRestore()
+  })
+})
