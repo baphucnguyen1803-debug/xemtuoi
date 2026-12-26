@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { ChonConGiap } from '../components/ChonConGiap'
+import { HanhTrinh } from '../components/HanhTrinh'
 import { NutQuayLai } from '../components/NutQuayLai'
-import { VuiTet } from '../components/VuiTet'
 import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { parseGiap, urlVuiTet } from '../lib/dieu-huong'
 import { CON_GIAP_TEN, type RigId } from '../lib/rig'
@@ -21,9 +21,7 @@ export function ManXongDat() {
         <p className="muted">Xem nên mời ai xông đất sáng mùng 1 Tết, thứ Bảy 6/2/2027.</p>
         <ChonConGiap den={(id) => urlVuiTet('xong-dat', id)} />
       </div>
-      <div className="card" style={{ marginTop: 16 }}>
-        <VuiTet tieuDe="Vui Tết tiếp" bo="xong-dat" />
-      </div>
+      <HanhTrinh dangO="xong-dat" />
     </main>
   )
 }
@@ -61,13 +59,10 @@ function KetQuaXongDat({ giap }: { giap: RigId }) {
         ) : null}
         <p className="disclaimer" style={{ marginTop: 16 }}>
           Năm sinh tính theo âm lịch. Nội dung theo quan niệm dân gian, chỉ nhằm mục đích tham khảo thông tin,
-          không phải lời khuyên.
+          không phải lời khuyên. Tổng hợp từ các trang lịch âm và báo điện tử.
         </p>
       </div>
-      <div className="card" style={{ marginTop: 16 }}>
-        <VuiTet tieuDe="Vui Tết tiếp" giap={giap} bo="xong-dat" />
-      </div>
-      <p className="muted vt-nguon">Nội dung tổng hợp từ các trang lịch âm và báo điện tử.</p>
+      <HanhTrinh vua="xong-dat" />
     </main>
   )
 }

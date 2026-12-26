@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { theCsp } from './csp-pages.mjs'
+import { TRANG_CHIA_SE } from './gen-trang-chia-se.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const html = readFileSync(path.join(root, 'dist/index.html'), 'utf8')
@@ -48,7 +49,7 @@ if (!html.includes('/xemtuoi/assets/')) {
   process.exit(1)
 }
 
-for (const ten of ['index.html', '404.html']) {
+for (const ten of ['index.html', '404.html', 'sticker/index.html', ...TRANG_CHIA_SE.map((t) => `${t}.html`)]) {
   const trang = readFileSync(path.join(root, 'dist', ten), 'utf8')
   const viTriCsp = trang.indexOf(theCsp())
   if (viTriCsp < 0 || viTriCsp > trang.indexOf('<script')) {

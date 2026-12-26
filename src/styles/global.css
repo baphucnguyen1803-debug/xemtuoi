@@ -76,14 +76,23 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-direction: column;
+  gap: 2px;
   background: var(--cream);
   border-radius: 12px;
   text-decoration: none;
 }
 
+.header-logo-chu {
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
 .main-duoi-logo {
-  /* trang không có nút Quay lại: đẩy thẻ xuống dưới logo góc phải (cao tới ~56px) */
-  margin-top: 48px;
+  /* trang không có nút Quay lại: đẩy thẻ xuống dưới logo góc phải (cao tới ~74px) */
+  margin-top: 68px;
 }
 
 .header-logo img {
@@ -939,38 +948,221 @@ a {
   white-space: nowrap;
 }
 
-.vt-luoi-khung h2 {
-  margin: 0 0 12px;
-  font-size: 20px;
+.tieu-de-muc {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.td-h1 {
+  margin: 0;
+}
+
+.vt-dan {
+  margin: 4px 0 16px;
 }
 
 .vt-luoi {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 14px 10px;
 }
 
 .vt-o {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 10px 8px 12px;
+  padding: 12px 6px 10px;
   border: 2px solid var(--teal);
-  border-radius: var(--radius-btn);
+  border-radius: var(--radius-card);
   background: var(--white);
   color: var(--navy);
-  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.35;
   text-align: center;
   text-decoration: none;
 }
 
-.vt-o img {
-  width: 100%;
-  height: 92px;
+.vt-o strong {
+  margin-top: 6px;
+  font-size: 19px;
+}
+
+.vt-o-noi {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 1px var(--navy);
+}
+
+.vt-nhan {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  padding: 2px 12px;
+  border-radius: 99px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.vt-hinh {
+  position: relative;
+  display: block;
+}
+
+.vt-hinh img {
+  display: block;
+  width: 104px;
+  height: 76px;
   object-fit: contain;
 }
 
+.vt-o[data-muc='lam-thiep'] img {
+  width: 44px;
+  margin: 0 30px;
+  border-radius: 5px;
+}
+
+.vt-icon {
+  position: absolute;
+  right: -10px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--white);
+  border-radius: 99px;
+  background: var(--cream-dam);
+}
+
+.vt-xong {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.vt-xong svg {
+  color: var(--green);
+}
+
+.ktm {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ktm a {
+  display: block;
+  border-radius: 10px;
+}
+
+.ktm img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.td-cam-ket {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+.td-cam-ket svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--green);
+}
+
+.td-cam-ket p {
+  margin: 0;
+}
+
+.td-cam-ket span {
+  display: block;
+  margin-top: 4px;
+}
+
+/* Cuối trang: đã thử mấy mục và mục nên mở tiếp */
+.ht {
+  margin-top: 16px;
+}
+
+.ht h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.ht > p {
+  margin: 12px 0 0;
+}
+
+.ht-vach {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.ht-vach span {
+  height: 10px;
+  border: 2px solid var(--navy);
+  border-radius: 99px;
+  background: var(--white);
+}
+
+.ht-vach .ht-day {
+  background: var(--navy);
+}
+
+.ht-tiep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 2px solid var(--navy);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.ht-tiep img {
+  flex: none;
+  object-fit: contain;
+}
+
+.ht-tiep > span {
+  display: grid;
+  flex: 1;
+  font-size: 17px;
+}
+
+.ht-tiep strong {
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.ht-tiep svg {
+  flex: none;
+}
+
+/* Chữ thường không đặt thẳng lên nền xanh trời (chưa đủ tương phản) */
+.dong-tren-nen {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-btn);
+  background: var(--cream);
+}
+
+.ht-tiep:focus-visible,
+.ktm a:focus-visible,
 .vt-o:focus-visible,
 .vt-dang button:focus-visible,
 .vt-cau button:focus-visible {
@@ -999,8 +1191,13 @@ a {
 .vt-dang {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  margin-top: 12px;
+  gap: 6px;
+}
+
+@media (max-width: 359px) {
+  .vt-dang {
+    gap: 3px;
+  }
 }
 
 .vt-dang button {
@@ -1087,6 +1284,7 @@ a {
 }
 
 .vt-rong {
+  gap: 8px;
   width: 100%;
   min-height: 56px;
   margin-top: 12px;
@@ -2376,11 +2574,11 @@ button.bd-muc:focus-visible {
 
 /* ——— Nút Định nghĩa (icon Info) và hộp giải thích dưới đáy ——— */
 .la-gi-nut {
-  /* vùng chạm 44px, lề âm để chỉ chiếm chỗ bằng vòng 32px nhìn thấy */
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
-  margin: -6px;
+  /* vùng chạm 48px, lề âm để chỉ chiếm chỗ bằng vòng 32px nhìn thấy */
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  margin: -8px;
   display: inline-grid;
   place-items: center;
   padding: 0;

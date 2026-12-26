@@ -59,7 +59,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image()
     img.onload = () => resolve(img)
-    img.onerror = () => reject(new Error(`Không tải được ảnh: ${src}`))
+    img.onerror = () => reject(new Error('Không tải được hình. Bạn kiểm tra mạng rồi thử lại nhé.'))
     img.src = src
   })
 }

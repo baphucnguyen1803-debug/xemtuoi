@@ -1,13 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAnhDeGui } from '../components/AnhDeGui'
 import { ChonConGiap } from '../components/ChonConGiap'
+import { HanhTrinh } from '../components/HanhTrinh'
 import { NutQuayLai } from '../components/NutQuayLai'
 import { ThanhDinhDay } from '../components/ThanhDinhDay'
-import { VuiTet } from '../components/VuiTet'
 import { textChiaSeVuiTet } from '../lib/chia-se'
 import { DANG_THIEP, type ConGiapPose } from '../lib/con-giap-anh'
 import { parseGiap, urlVuiTet } from '../lib/dieu-huong'
+import { nhoGiap } from '../lib/hanh-trinh'
 import { CON_GIAP_TEN, type RigId } from '../lib/rig'
 import { vuiTet } from '../vui-tet/du-lieu'
 import { STICKER_CANH, urlSticker, veSticker } from '../vui-tet/ve'
@@ -27,7 +28,7 @@ export function ManSticker() {
           <p className="muted">Chạm một con giáp để làm sticker gửi Zalo.</p>
           <ChonConGiap den={(id) => urlVuiTet('sticker', id)} />
         </div>
-        <VuiTetCard giap={null} />
+        <HanhTrinh dangO="sticker" />
       </main>
     )
   }
@@ -41,6 +42,8 @@ function LamSticker({ giap }: { giap: RigId }) {
   const chu = chuChon ?? DU_LIEU.cau_theo_dang[dang]
   const ten = CON_GIAP_TEN[giap]
   const cauTuoi = DU_LIEU.cau_con_giap.replace('{ten}', ten)
+
+  useEffect(() => nhoGiap(giap), [giap])
 
   const { anh, nut } = useAnhDeGui({
     ve: (canvas) => veSticker(canvas, { rigId: giap, dang, chu }),
@@ -68,6 +71,7 @@ function LamSticker({ giap }: { giap: RigId }) {
           </Link>
         </div>
         {anh}
+        <h2>1. Chọn dáng</h2>
         <div className="vt-dang" role="group" aria-label="Chọn dáng">
           {DANG_THIEP.map((d) => (
             <button
@@ -81,7 +85,7 @@ function LamSticker({ giap }: { giap: RigId }) {
             </button>
           ))}
         </div>
-        <h2>Chọn câu</h2>
+        <h2>2. Chọn câu</h2>
         <div className="vt-cau" role="group" aria-label="Chọn câu">
           {[...DU_LIEU.cau, cauTuoi, ''].map((t) => (
             <button key={t || 'khong'} type="button" aria-pressed={chu === t} onClick={() => setChuChon(t)}>
@@ -90,16 +94,8 @@ function LamSticker({ giap }: { giap: RigId }) {
           ))}
         </div>
       </div>
-      <VuiTetCard giap={giap} />
+      <HanhTrinh vua="sticker" />
       <ThanhDinhDay className="sticky-cta">{nut}</ThanhDinhDay>
     </main>
-  )
-}
-
-function VuiTetCard({ giap }: { giap: RigId | null }) {
-  return (
-    <div className="card" style={{ marginTop: 16 }}>
-      <VuiTet tieuDe="Vui Tết tiếp" giap={giap} bo="sticker" />
-    </div>
   )
 }

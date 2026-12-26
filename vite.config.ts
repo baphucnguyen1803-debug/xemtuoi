@@ -38,6 +38,9 @@ function siteUrlHtml(): Plugin {
   }
 }
 
+/** Các file test mở Chrome thật (puppeteer). */
+const TEST_TRINH_DUYET = ['tests/*-trinh-duyet.test.ts', 'tests/nut-man-hinh-dau.test.ts']
+
 export default defineConfig({
   base: chuanBase(process.env.VITE_BASE),
   plugins: [react(), rebaseFontUrls(chuanBase(process.env.VITE_BASE)), siteUrlHtml()],
@@ -52,7 +55,25 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
-    exclude: ['tests/thiep-snapshot.test.ts'],
+    // Test mở Chrome chạy lần lượt, mỗi lúc một Chrome: mở cả chục Chrome cùng lúc thì trang có thể bị đóng giữa chừng.
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'thuong',
+          include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
+          exclude: ['tests/thiep-snapshot.test.ts', ...TEST_TRINH_DUYET],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'trinh-duyet',
+          include: TEST_TRINH_DUYET,
+          pool: 'forks',
+          poolOptions: { forks: { singleFork: true } },
+        },
+      },
+    ],
   },
 })

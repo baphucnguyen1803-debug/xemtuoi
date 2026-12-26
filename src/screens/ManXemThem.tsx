@@ -15,6 +15,7 @@ import { danhGiaThaiTue2027 } from '../lib/thai-tue'
 import { danhGiaTamTai } from '../lib/tam-tai'
 import { CON_GIAP_TEN } from '../lib/rig'
 import { MucDoBadge } from '../components/MucDoBadge'
+import { HanhTrinh } from '../components/HanhTrinh'
 import { ChonGioi } from '../components/ChonGioi'
 import { BanDungODau } from '../components/BanDungODau'
 import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
@@ -211,13 +212,7 @@ export function ManXemThem() {
         <DongNguonTongHop search={params.toString()} />
       </div>
 
-      <Link
-        className="btn-primary"
-        to="/lam-thiep"
-        style={{ textDecoration: 'none', marginTop: 16 }}
-      >
-        Làm thiệp Tết
-      </Link>
+      <HanhTrinh vua="xem-tuoi" />
     </main>
   )
 }

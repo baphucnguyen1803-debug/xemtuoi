@@ -29,7 +29,7 @@ afterEach(() => {
 })
 
 describe('chuyển trang', () => {
-  it('cuộn trang đầu rồi bấm Làm thiệp ngay thì về đầu trang', async () => {
+  it('cuộn trang đầu rồi bấm Làm thiệp Tết thì về đầu trang', async () => {
     scrollYGia = 0
     Object.defineProperty(window, 'scrollY', { configurable: true, get: () => scrollYGia })
     window.scrollTo = ((...args: unknown[]) => {
@@ -49,7 +49,7 @@ describe('chuyển trang', () => {
     })
 
     scrollYGia = 836
-    const nut = [...document.querySelectorAll('a')].find((a) => a.textContent === 'Làm thiệp ngay')
+    const nut = document.querySelector<HTMLElement>('[data-muc="lam-thiep"]')
     expect(nut).toBeTruthy()
     await act(async () => {
       nut!.click()

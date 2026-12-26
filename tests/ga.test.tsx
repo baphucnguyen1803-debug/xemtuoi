@@ -129,7 +129,7 @@ describe('không có VITE_GA_ID', () => {
   it('không nạp gì, không ghi dataLayer, không hiện dòng Google Analytics', async () => {
     vi.stubEnv('VITE_GA_ID', '')
     await ve('/')
-    await bam('Xem tuổi 2027')
+    await act(async () => document.querySelector<HTMLElement>('[data-muc="xem-tuoi"]')!.click())
     vi.advanceTimersByTime(5000)
     expect(theGtag()).toHaveLength(0)
     expect(w.dataLayer).toBeUndefined()

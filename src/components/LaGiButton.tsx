@@ -14,7 +14,7 @@ export function tenMucLaGi(tieuDe: string): string {
 
 /**
  * Nút tròn nhỏ (icon Info) đặt cạnh tiêu đề mục; bấm mở hộp giải thích dưới đáy.
- * Đọc tieu_de / noi_dung từ la_gi trong data. Vòng nhìn thấy 32px, vùng chạm 44px, nhãn đọc: "Định nghĩa: <mục>".
+ * Đọc tieu_de / noi_dung từ la_gi trong data. Vòng nhìn thấy 32px, vùng chạm 48px, nhãn đọc: "Định nghĩa: <mục>".
  */
 export function LaGiButton({ muc }: Props) {
   const [mo, setMo] = useState(false)

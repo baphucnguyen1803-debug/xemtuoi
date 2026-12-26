@@ -67,6 +67,7 @@ describe('A1. Trang kết quả: ít nút, rõ thứ bậc', () => {
     expect(bar.querySelector('.btn-primary')?.getAttribute('href')).toBe('/anh-tuoi?nam=1995&gioi=nam&truocTet=0')
     expect([...h.querySelectorAll('.btn-secondary')].map((b) => b.textContent).sort()).toEqual([
       'Làm thiệp Tết',
+      'Xem cả 6 mục',
       'Xem thêm về tuổi của bạn',
       'Xem tuổi người khác',
     ])

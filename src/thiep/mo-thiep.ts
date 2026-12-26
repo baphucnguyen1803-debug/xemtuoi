@@ -1,3 +1,4 @@
+import { khoPhien, type KhoNho } from '../lib/kho-phien'
 import type { ThiepDraft } from './thiep-state'
 
 /** Cờ do trang làm thiệp bật khi bấm "Xem thiệp"; trang gửi đọc rồi xoá. */
@@ -15,7 +16,7 @@ export function giamChuyenDong(): boolean {
 }
 
 /** Chỉ đọc, không đổi gì: có nên chạy hiệu ứng mở thiệp lúc vào trang gửi không. */
-export function nenMoThiep(draft: ThiepDraft | null, storage: Storage = sessionStorage): boolean {
+export function nenMoThiep(draft: ThiepDraft | null, storage: KhoNho = khoPhien): boolean {
   if (!draft) return false
   if (giamChuyenDong()) return false
   if (storage.getItem(KEY_MO_THIEP) !== '1') return false
@@ -23,7 +24,7 @@ export function nenMoThiep(draft: ThiepDraft | null, storage: Storage = sessionS
 }
 
 /** Gọi trong effect lúc vào trang: xoá cờ, ghi nhớ thiệp đã mở. */
-export function ghiNhoDaMo(draft: ThiepDraft | null, daChay: boolean, storage: Storage = sessionStorage): void {
+export function ghiNhoDaMo(draft: ThiepDraft | null, daChay: boolean, storage: KhoNho = khoPhien): void {
   storage.removeItem(KEY_MO_THIEP)
   if (draft && daChay) storage.setItem(KEY_DA_MO_THIEP, danhTinhThiep(draft))
 }

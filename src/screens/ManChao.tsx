@@ -1,77 +1,48 @@
-import { Link } from 'react-router-dom'
 import { BadgeCheck } from 'lucide-react'
-import { RIG_IDS, CON_GIAP_TEN } from '../lib/rig'
 import { urlNamSinh } from '../lib/dieu-huong'
 import { coGa } from '../lib/ga'
-import { urlConGiapAnh } from '../lib/con-giap-anh'
+import { useHomNay } from '../lib/use-hom-nay'
+import { ChonConGiap } from '../components/ChonConGiap'
 import { LogoPlaceholder } from '../components/LogoPlaceholder'
 import { KhoeThiepMau } from '../components/KhoeThiepMau'
-import { VuiTet } from '../components/VuiTet'
 import { DemNguocTetChip } from '../components/DemNguocTet'
+import { GuiLinkWeb } from '../components/GuiLinkWeb'
+import { VuiTet } from '../components/VuiTet'
 
-/** M0 — pattern: single-focus welcome (page-patterns). */
+/** M0 — pattern: marketing route "home", bảng chọn 6 mục (page-patterns). */
 export function ManChao() {
+  // Để web mở qua đêm: đếm ngược và nhãn "Có lộc mới" tính lại theo ngày mới.
+  const homNay = useHomNay()
   return (
     <main>
-      <LogoPlaceholder />
+      <LogoPlaceholder width={132} />
+      <div className="card" style={{ marginTop: 12 }}>
+        <DemNguocTetChip key={`dem-${homNay}`} />
+        <h1 className="td-h1">Tết này bạn muốn làm gì?</h1>
+        <VuiTet key={homNay} />
+      </div>
+
       <div className="card" style={{ marginTop: 16 }}>
-        <DemNguocTetChip />
-        <h1>Xem tuổi năm 2027 và làm thiệp Tết tặng cả nhà</h1>
-        <p className="muted">
-          Chọn năm sinh, xem mình đứng đâu trong năm Đinh Mùi, rồi làm thiệp gửi Zalo.
-        </p>
-        <Link className="btn-primary" to="/lam-thiep" style={{ textDecoration: 'none', marginTop: 12 }}>
-          Làm thiệp ngay
-        </Link>
-        <Link
-          className="btn-secondary"
-          to="/nam-sinh"
-          style={{ width: '100%', marginTop: 8, minHeight: 48 }}
-        >
-          Xem tuổi 2027
-        </Link>
+        <h2 className="tieu-de-muc">Bạn tuổi con gì?</h2>
+        <p style={{ margin: 0 }}>Chạm con giáp của bạn để xem tuổi 2027.</p>
+        <ChonConGiap den={(id) => urlNamSinh(null, id)} />
+      </div>
+
+      <div className="card" style={{ marginTop: 16 }}>
+        <h2 className="tieu-de-muc">Thiệp có tên người nhận</h2>
+        <p style={{ margin: 0 }}>Chạm một thiệp để tự làm thiệp của bạn.</p>
         <KhoeThiepMau />
-        <div className="zodiac-grid" aria-label="12 con giáp">
-          {RIG_IDS.map((id) => (
-            <Link key={id} to={urlNamSinh(null, id)} className="zodiac-tile zodiac-tile--link">
-              <img
-                src={urlConGiapAnh(id, 'nhun_mung')}
-                alt=""
-                width={160}
-                height={160}
-                draggable={false}
-              />
-              <span className="zodiac-tile__ten">{CON_GIAP_TEN[id]}</span>
-            </Link>
-          ))}
-        </div>
+      </div>
 
-        <VuiTet tieuDe="Vui Tết cùng con giáp" />
+      <GuiLinkWeb />
 
-        <p
-          className="muted"
-          style={{
-            marginTop: 16,
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: 8,
-            fontSize: 16,
-          }}
-        >
-          <BadgeCheck
-            size={22}
-            strokeWidth={2.4}
-            aria-hidden="true"
-            style={{ flexShrink: 0, marginTop: 2, color: 'var(--green)' }}
-          />
-          <span>Miễn phí, không cần đăng ký, không lưu tên và năm sinh của bạn.</span>
+      <div className="card td-cam-ket">
+        <BadgeCheck size={22} strokeWidth={2.4} aria-hidden="true" />
+        <p>
+          Miễn phí, không cần đăng ký, không lưu tên và năm sinh của bạn.
+          {coGa() ? <span>Web dùng Google Analytics để đếm lượt xem.</span> : null}
         </p>
       </div>
-      {coGa() ? (
-        <p className="muted" style={{ margin: '16px 0 0', textAlign: 'center' }}>
-          Web dùng Google Analytics để đếm lượt xem.
-        </p>
-      ) : null}
     </main>
   )
 }

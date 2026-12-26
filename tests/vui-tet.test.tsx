@@ -6,6 +6,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CAN, CHI, jdFromDate, solarToLunar } from '../src/lib/amlich'
 import { DANG_THIEP } from '../src/lib/con-giap-anh'
+import { KEY_DA_THU } from '../src/lib/hanh-trinh'
 import { CON_GIAP_TEN, RIG_IDS, type RigId } from '../src/lib/rig'
 import { tet2027, vuiTet } from '../src/vui-tet/du-lieu'
 import { gioBanNgay, lichTheoTuoi, ngayDep, tenNgayDuong } from '../src/vui-tet/lich-tet'
@@ -155,6 +156,7 @@ class KhoGia {
 
 beforeEach(() => {
   vi.stubGlobal('localStorage', new KhoGia())
+  sessionStorage.clear()
   window.scrollTo = () => {}
   HTMLCanvasElement.prototype.toBlob = function (cb: BlobCallback, kieu?: string) {
     cb(new Blob(['x'], { type: kieu }))
@@ -171,19 +173,6 @@ afterEach(() => {
 })
 
 describe('các trang vui Tết', () => {
-  it('trang đầu có 4 ô mở đúng trang; trang kết quả mang theo con giáp, không mang năm sinh', async () => {
-    await ve('/')
-    expect([...host.querySelectorAll('.vt-o')].map((a) => a.getAttribute('href'))).toEqual(['/sticker', '/xong-dat', '/lich-tet', '/rut-loc'])
-    act(() => root!.unmount())
-    await ve('/ket-qua?nam=1987&truocTet=0&amLich=1')
-    expect([...host.querySelectorAll('.vt-o')].map((a) => a.getAttribute('href'))).toEqual([
-      '/sticker?giap=mao',
-      '/xong-dat?giap=mao',
-      '/lich-tet?giap=mao',
-      '/rut-loc',
-    ])
-  })
-
   it('sticker: chọn con giáp, đổi dáng thì đổi câu theo dáng; đã chọn câu thì giữ câu', async () => {
     await ve('/sticker')
     await bam(nut('Mão'))
@@ -248,7 +237,7 @@ describe('rút lộc', () => {
     })
     expect(host.querySelector('h1')?.textContent).toBe('Lộc hôm nay của bạn')
     expect(veLoc).toHaveLength(1)
-    expect(Object.keys(localStorage)).toEqual([KEY_LOC])
+    expect(Object.keys(localStorage).sort()).toEqual([KEY_DA_THU, KEY_LOC].sort())
     expect(Object.keys(JSON.parse(localStorage.getItem(KEY_LOC)!)).sort()).toEqual(['ngay', 'rigId', 'so'])
   })
 })

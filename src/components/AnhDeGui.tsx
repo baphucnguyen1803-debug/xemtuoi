@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ThuLai } from './ThuLai'
 import { guiSuKien, type SuKienGa } from '../lib/ga'
 import { useTaiAnhVe } from '../lib/use-tai-anh-ve'
 
@@ -23,6 +24,9 @@ export function useAnhDeGui(p: Props) {
   const [url, setUrl] = useState<string | null>(null)
   /** Khoá của ảnh đang hiện; khác `khoa` nghĩa là ảnh mới chưa xong, chưa cho gửi. */
   const [xong, setXong] = useState<string | null>(null)
+  /** Vẽ hỏng (thường do rớt mạng); lanVe tăng lên để vẽ lại. */
+  const [veHong, setVeHong] = useState(false)
+  const [lanVe, setLanVe] = useState(0)
   const { taiRef, loi, setLoi, toast, huongDanLuu, inApp, iosSafari, datAnh, chiaSe, taiAnhVe } = useTaiAnhVe(p)
   const veRef = useRef(p.ve)
   veRef.current = p.ve
@@ -33,6 +37,8 @@ export function useAnhDeGui(p: Props) {
     let huy = false
     let anh: string | null = null
     datAnh(null, null)
+    setLoi('')
+    setVeHong(false)
     ;(async () => {
       try {
         const canvas = document.createElement('canvas')
@@ -45,9 +51,10 @@ export function useAnhDeGui(p: Props) {
         datAnh(blob, anh)
         setUrl(anh)
         setXong(khoa)
-        setLoi('')
       } catch (e) {
-        if (!huy) setLoi(e instanceof Error ? e.message : 'Không tạo được ảnh. Bạn thử lại nhé.')
+        if (huy) return
+        setVeHong(true)
+        setLoi(e instanceof Error ? e.message : 'Không tạo được ảnh. Bạn thử lại nhé.')
       }
     })()
     return () => {
@@ -56,7 +63,7 @@ export function useAnhDeGui(p: Props) {
       // Ảnh cũ còn hiện tới khi ảnh mới xong
       if (cu) window.setTimeout(() => URL.revokeObjectURL(cu), 2000)
     }
-  }, [khoa, kieu, datAnh, setLoi])
+  }, [khoa, kieu, datAnh, setLoi, lanVe])
 
   const bam = (viec: () => void) => () => {
     viec()
@@ -69,7 +76,7 @@ export function useAnhDeGui(p: Props) {
       <div className={p.khungClass}>
         {url ? (
           <img src={url} alt={p.alt} width={p.rong} height={p.cao} />
-        ) : (
+        ) : veHong ? null : (
           <p className="muted">Đang vẽ ảnh…</p>
         )}
       </div>
@@ -80,7 +87,9 @@ export function useAnhDeGui(p: Props) {
   )
 
   const cho = 'Đang chuẩn bị ảnh…'
-  const nut = (
+  const nut = veHong ? (
+    <ThuLai onThu={() => setLanVe((n) => n + 1)} />
+  ) : (
     <>
       <div className="vt-nut">
         {inApp ? null : (

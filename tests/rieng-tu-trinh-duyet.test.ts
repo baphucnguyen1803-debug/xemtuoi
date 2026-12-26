@@ -180,7 +180,8 @@ describe.skipIf(!CHROME)('riêng tư: đi hết luồng trên bản build Pages'
 
   it('trang đầu → kết quả 3D → xem thêm → ảnh tuổi → làm thiệp → gửi thiệp, không lỗi CSP', async () => {
     await page.goto(`${origin}${GOC}`, { waitUntil: 'networkidle0', timeout: 60000 })
-    await bam('Xem tuổi 2027')
+    await page.waitForSelector('[data-muc="xem-tuoi"]')
+    await page.evaluate(() => document.querySelector<HTMLElement>('[data-muc="xem-tuoi"]')!.click())
     await toi('nam-sinh')
     await page.type('#nam-sinh', String(NAM_SINH))
     await bam('Xem tuổi')

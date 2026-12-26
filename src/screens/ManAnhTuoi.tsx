@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { LIEN_KET, laUrlHttps } from '../config/lien-ket'
+import { HanhTrinh } from '../components/HanhTrinh'
 import { ChonGioi } from '../components/ChonGioi'
 import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
 import { NhuAnh } from '../components/NhuAnh'
+import { ThuLai } from '../components/ThuLai'
 import { duLieuAnhTuoi } from '../anh-tuoi/du-lieu-anh-tuoi'
 import { ANH_TUOI_H, ANH_TUOI_W, TEN_TOI_DA, veAnhTuoi } from '../anh-tuoi/veAnhTuoi'
 import { textChiaSeAnhTuoi } from '../lib/chia-se'
@@ -35,6 +37,9 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: GioiTinh
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [ten, setTen] = useState('')
   const [tenVe, setTenVe] = useState('')
+  /** Vẽ hỏng (thường do rớt mạng); lanVe tăng lên để vẽ lại. */
+  const [veHong, setVeHong] = useState(false)
+  const [lanVe, setLanVe] = useState(0)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   /** Tên mà ảnh đang hiển thị / sẵn sàng tải được vẽ bằng. null = đang vẽ. */
   const [anhSanCho, setAnhSanCho] = useState<string | null>(null)
@@ -60,6 +65,7 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: GioiTinh
     let objectUrl: string | null = null
     datAnh(null, null)
     setAnhSanCho(null)
+    setVeHong(false)
     ;(async () => {
       try {
         await veAnhTuoi(canvas, duLieuAnhTuoi({ ten: tenVe, namAm, gioi }))
@@ -76,7 +82,9 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: GioiTinh
           setPreviewUrl(canvasToJpegDataUrl(canvas, 0.92))
         }
       } catch (e) {
-        if (!huy) setLoi(e instanceof Error ? e.message : 'Không vẽ được ảnh.')
+        if (huy) return
+        setLoi(e instanceof Error ? e.message : 'Không vẽ được ảnh.')
+        setVeHong(true)
       }
     })()
     return () => {
@@ -86,7 +94,7 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: GioiTinh
       const cu = objectUrl
       if (cu) window.setTimeout(() => URL.revokeObjectURL(cu), 1000)
     }
-  }, [tenVe, namAm, gioi, datAnh, setLoi])
+  }, [tenVe, namAm, gioi, datAnh, setLoi, lanVe])
 
   function bamTaiAnh() {
     taiAnhVe()
@@ -127,32 +135,43 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: GioiTinh
         </p>
         {hoiGioi ? <ChonGioi gioi={gioi} onChon={doiGioi} /> : null}
         {loi ? <p role="alert">{loi}</p> : null}
-        <div className="anh-tuoi-khung">
-          {previewUrl ? (
-            <NhuAnh tiLe={`${ANH_TUOI_W} / ${ANH_TUOI_H}`}>
-              <img
-                src={previewUrl}
-                alt="Ảnh hồ sơ tuổi 2027 xem trước"
-                width={ANH_TUOI_W}
-                height={ANH_TUOI_H}
-                style={{ width: '100%', height: '100%', borderRadius: 12, display: 'block' }}
-              />
-            </NhuAnh>
-          ) : (
-            <p className="muted" style={{ margin: 0 }}>
-              Đang vẽ ảnh…
-            </p>
-          )}
-        </div>
+        {veHong && !previewUrl ? null : (
+          <div className="anh-tuoi-khung">
+            {previewUrl ? (
+              <NhuAnh tiLe={`${ANH_TUOI_W} / ${ANH_TUOI_H}`}>
+                <img
+                  src={previewUrl}
+                  alt="Ảnh hồ sơ tuổi 2027 xem trước"
+                  width={ANH_TUOI_W}
+                  height={ANH_TUOI_H}
+                  style={{ width: '100%', height: '100%', borderRadius: 12, display: 'block' }}
+                />
+              </NhuAnh>
+            ) : (
+              <p className="muted" style={{ margin: 0 }}>
+                Đang vẽ ảnh…
+              </p>
+            )}
+          </div>
+        )}
         <canvas ref={canvasRef} style={{ display: 'none' }} aria-hidden="true" />
         <a ref={taiRef} href={previewUrl ?? undefined} download={TEN_FILE} hidden>
           Tải ảnh hồ sơ tuổi
         </a>
       </div>
 
-      <button type="button" className="btn-primary" onClick={bamTaiAnh} disabled={!sanSang}>
-        {sanSang ? 'Tải ảnh về' : 'Đang chuẩn bị ảnh…'}
-      </button>
+      {veHong ? (
+        <ThuLai
+          onThu={() => {
+            setLoi('')
+            setLanVe((n) => n + 1)
+          }}
+        />
+      ) : (
+        <button type="button" className="btn-primary" onClick={bamTaiAnh} disabled={!sanSang}>
+          {sanSang ? 'Tải ảnh về' : 'Đang chuẩn bị ảnh…'}
+        </button>
+      )}
       {inApp ? (
         <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
           Nếu không tải được: nhấn giữ ảnh → Lưu ảnh
@@ -187,6 +206,7 @@ function NoiDungAnhTuoi({ namAm, gioi, search }: { namAm: number; gioi: GioiTinh
           Theo dõi kênh &quot;Lều báo Happy&quot;
         </a>
       ) : null}
+      <HanhTrinh vua="xem-tuoi" />
     </main>
   )
 }

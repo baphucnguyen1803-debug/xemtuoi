@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AlertCircle, CheckCircle2, Clock, Compass, Heart, MinusCircle } from 'lucide-react'
 import { ChonConGiap } from '../components/ChonConGiap'
+import { HanhTrinh } from '../components/HanhTrinh'
 import { NutQuayLai } from '../components/NutQuayLai'
-import { VuiTet } from '../components/VuiTet'
 import { urlConGiapAnh } from '../lib/con-giap-anh'
 import { parseGiap, urlVuiTet } from '../lib/dieu-huong'
+import { nhoGiap } from '../lib/hanh-trinh'
 import { CON_GIAP_TEN, type RigId } from '../lib/rig'
 import { gioBanNgay, lichTheoTuoi, ngayDep, tenNgayAm, tenNgayDuong, type NgayTheoTuoi } from '../vui-tet/lich-tet'
 
@@ -22,9 +23,7 @@ export function ManLichTet() {
         <p className="muted">Xem ngày Tết nào hợp tuổi, giờ và hướng xuất hành.</p>
         <ChonConGiap den={(id) => urlVuiTet('lich-tet', id)} />
       </div>
-      <div className="card" style={{ marginTop: 16 }}>
-        <VuiTet tieuDe="Vui Tết tiếp" bo="lich-tet" />
-      </div>
+      <HanhTrinh dangO="lich-tet" />
     </main>
   )
 }
@@ -34,6 +33,7 @@ function Lich({ giap }: { giap: RigId }) {
   const ten = CON_GIAP_TEN[giap]
   const ds = lichTheoTuoi(giap)
   const dep = ngayDep(ds)
+  useEffect(() => nhoGiap(giap), [giap])
   return (
     <main>
       <NutQuayLai />
@@ -69,12 +69,10 @@ function Lich({ giap }: { giap: RigId }) {
         </button>
       )}
       <p className="disclaimer card" style={{ marginTop: 16 }}>
-        Nội dung theo quan niệm dân gian, chỉ nhằm mục đích tham khảo thông tin, không phải lời khuyên.
+        Nội dung theo quan niệm dân gian, chỉ nhằm mục đích tham khảo thông tin, không phải lời khuyên. Tổng hợp
+        từ các trang lịch âm và báo điện tử.
       </p>
-      <div className="card" style={{ marginTop: 16 }}>
-        <VuiTet tieuDe="Vui Tết tiếp" giap={giap} bo="lich-tet" />
-      </div>
-      <p className="muted vt-nguon">Nội dung tổng hợp từ các trang lịch âm và báo điện tử.</p>
+      <HanhTrinh vua="lich-tet" />
     </main>
   )
 }

@@ -125,7 +125,7 @@ Mỗi thẻ kết bằng ghi chú tham khảo ở mục 0 và nút "Cách tính"
 
 ### 6.1 Bốn trang vui Tết
 
-Mở từ lưới "Vui Tết" ở trang đầu và trang kết quả. Ba trang đầu nhận `?giap=<id>`; thiếu hoặc sai thì hỏi con giáp trước.
+Mở từ bảng chọn ở trang đầu và thẻ `HanhTrinh` cuối trang (mục 6.2). Ba trang đầu nhận `?giap=<id>`; thiếu hoặc sai thì hỏi con giáp trước.
 
 | Trang | Nội dung | Dữ liệu |
 |---|---|---|
@@ -136,6 +136,12 @@ Mở từ lưới "Vui Tết" ở trang đầu và trang kết quả. Ba trang �
 
 - Rút lộc chỉ lưu trên máy khách ngày rút, số câu, con giáp (con giáp trên thẻ do máy chọn ngẫu nhiên). Không lưu tên hay năm sinh, không gửi đi đâu.
 - `/xong-dat` và `/lich-tet` có ghi chú tham khảo ở mục 0.
+
+### 6.2 Trang đầu và gợi ý mục tiếp
+
+- **Trang đầu là bảng chọn 6 mục**, lấy từ `CAC_MUC` trong `src/lib/hanh-trinh.ts`: Xem tuổi 2027, Làm thiệp Tết, Sticker Tết, Rút lộc Tết, Tuổi xông đất, Lịch Tết. Thứ tự trong `CAC_MUC` cũng là thứ tự gợi ý. Mục nên mở có nhãn "Bắt đầu ở đây" hoặc "Thử tiếp"; mục đã mở ghi "Đã thử".
+- **Cuối mỗi trang tính năng có thẻ `HanhTrinh`:** đã thử mấy mục, gợi ý một mục chưa thử, nút "Xem cả 6 mục" về trang đầu.
+- **Máy khách chỉ nhớ** mục đã thử, con giáp đang xem (đóng trang là quên) và lộc trong ngày (mục 6.1). Không nhớ tên, năm sinh, giới tính; không gửi đi đâu. Riêng bản nháp thiệp đang làm giữ tạm trong tab, đóng tab là mất.
 
 ---
 
@@ -336,7 +342,7 @@ Hồ sơ UX đầy đủ nằm ở file `.ux-profile.md` (đặt ở thư mục 
 
 | Màn hình | Nội dung | Nút chính |
 |---|---|---|
-| M0 Chào | Logo kênh, 12 con giáp 3D xếp vòng (chuyển động nhẹ), câu "Xem tuổi năm 2027 và làm thiệp Tết tặng cả nhà" | "Bắt đầu" |
+| M0 Trang đầu | Logo kênh, câu "Tết này bạn muốn làm gì?", bảng chọn 6 mục (mục 6.2); bên dưới có 12 con giáp để xem tuổi, thiệp mẫu và nút "Gửi link web" | Ô có nhãn "Bắt đầu ở đây" hoặc "Thử tiếp" |
 | M1 Năm sinh | Ô năm sinh 4 số. Không hỏi giới tính: chọn Nam \| Nữ ở trang kết quả (M2), chưa chọn thì hiện sao của cả hai | "Xem tuổi của tôi" |
 | M1b Tháng sinh (chỉ hiện khi cần) | Hình tờ lịch tháng 1–2 với mốc Tết năm sinh của người đó; câu hỏi "Bạn sinh trước hay sau ngày [Tết năm đó]?" với 2 nút lớn; nút phụ "Tôi không nhớ" (lấy theo năm dương lịch, kèm ghi chú) | Một trong hai nút |
 | M2 Kết quả lớp 1 | Như mục 5 | "Làm thiệp Tết" |
@@ -360,7 +366,7 @@ Mỗi phần có nút **"Cách tính"** mở một thẻ hình, theo cùng khuô
 
 | Chỗ | Câu |
 |---|---|
-| Nút trang đầu | Bắt đầu |
+| Nhãn ô nên mở ở trang đầu | Bắt đầu ở đây / Thử tiếp |
 | Nút xem tuổi | Xem tuổi của tôi |
 | Lỗi năm sinh | Bạn nhập năm sinh 4 chữ số, ví dụ 1990. |
 | Năm ngoài khoảng | Web đang hỗ trợ năm sinh từ 1930 đến 2026. |
@@ -371,7 +377,7 @@ Mỗi phần có nút **"Cách tính"** mở một thẻ hình, theo cùng khuô
 
 ### 16.5 Chủ kênh tự thử flow (sau khi Cursor dựng xong)
 Thử trên điện thoại thật, mở link Vercel từ tin nhắn Zalo (để thử cả trình duyệt trong Zalo):
-1. Vào trang, bấm "Bắt đầu", nhập năm sinh của mình (không hỏi giới tính): kết quả lớp 1 hiện đúng con giáp, sao của cả Nam và Nữ, Thái Tuế, Tam Tai. Chọn Nam | Nữ ở trang kết quả thì chỉ còn sao của giới đó.
+1. Vào trang, chạm ô "Xem tuổi 2027", nhập năm sinh của mình (không hỏi giới tính): kết quả lớp 1 hiện đúng con giáp, sao của cả Nam và Nữ, Thái Tuế, Tam Tai. Chọn Nam | Nữ ở trang kết quả thì chỉ còn sao của giới đó.
 2. Thử năm sinh tháng 1–2 (ví dụ 1990): web hỏi thêm sinh trước hay sau Tết, kết quả đổi đúng Kỷ Tỵ hoặc Canh Ngọ.
 3. Bấm "Xem thêm": 3 thẻ mở được, mỗi thẻ có nguồn và ghi chú tham khảo.
 4. Bấm "Làm thiệp Tết", chọn mẫu Trời xanh mai vàng, con giáp người nhận, điền Gửi "Bố mẹ", Từ tên mình.

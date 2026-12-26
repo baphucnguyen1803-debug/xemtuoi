@@ -7,6 +7,7 @@ import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chenCsp } from './csp-pages.mjs'
+import { taoTrangChiaSe } from './gen-trang-chia-se.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -44,6 +45,7 @@ const trangChinh = path.join(dist, 'index.html')
 writeFileSync(trangChinh, chenCsp(readFileSync(trangChinh, 'utf8')))
 copyFileSync(path.join(dist, 'index.html'), path.join(dist, '404.html'))
 writeFileSync(path.join(dist, '.nojekyll'), '')
+await taoTrangChiaSe(root, process.env.VITE_SITE_URL)
 
 run('node', ['scripts/check-pages-base.mjs'])
 console.log('[build:pages] Xong — dist sẵn sàng cho GitHub Pages /xemtuoi/')

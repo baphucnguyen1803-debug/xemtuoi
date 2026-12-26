@@ -11,7 +11,7 @@ export function DongNguonTongHop({ search }: { search?: string }) {
         <span>Cách tính</span>
         <ChevronRight className="nut-cach-tinh-mui-ten" size={22} aria-hidden="true" />
       </Link>
-      <p className="muted" style={{ fontSize: 17, margin: '12px 0 0' }}>
+      <p className="muted dong-tren-nen">
         Nội dung tổng hợp từ các trang lịch âm và báo điện tử.
       </p>
     </div>

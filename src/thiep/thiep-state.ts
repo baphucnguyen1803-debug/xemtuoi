@@ -1,6 +1,7 @@
 import type { MauThiepId } from './types'
 import type { RigId } from '../lib/rig'
 import type { LoaiBangMau } from '../lib/bang-mau-thiep'
+import { khoPhien } from '../lib/kho-phien'
 import { laDangHopLe, type ConGiapPose } from '../lib/con-giap-anh'
 
 const KEY = 'xemtuoi-thiep-draft'
@@ -27,12 +28,12 @@ export type MauNhanDraft = {
 }
 
 export function saveThiepDraft(draft: ThiepDraft): void {
-  sessionStorage.setItem(KEY, JSON.stringify(draft))
+  khoPhien.setItem(KEY, JSON.stringify(draft))
 }
 
 export function loadThiepDraft(): ThiepDraft | null {
   try {
-    const raw = sessionStorage.getItem(KEY)
+    const raw = khoPhien.getItem(KEY)
     if (!raw) return null
     const d = JSON.parse(raw) as ThiepDraft & { kho?: unknown }
     // Bản nháp cũ có khổ Vuông (feed): bỏ qua trường này, thiệp chỉ còn khổ dọc.
@@ -45,7 +46,7 @@ export function loadThiepDraft(): ThiepDraft | null {
 }
 
 export function clearThiepDraft(): void {
-  sessionStorage.removeItem(KEY)
+  khoPhien.removeItem(KEY)
 }
 
 /** Chữ mẫu trên thiệp khi ô Gửi còn trống. */

@@ -8,7 +8,11 @@ import { useTaiAnhVe } from '../lib/use-tai-anh-ve'
 import { canvasToJpegBlob, canvasToJpegDataUrl, veThiep } from '../thiep/veThiep'
 import { guiTrenThiep, loadThiepDraft, saveThiepDraft } from '../thiep/thiep-state'
 import { MoThiep } from '../components/MoThiep'
+import { HanhTrinh } from '../components/HanhTrinh'
 import { NhuAnh } from '../components/NhuAnh'
+import { ThuLai } from '../components/ThuLai'
+import { dichQuayLai } from '../lib/dieu-huong'
+import { khoPhien } from '../lib/kho-phien'
 import { ghiNhoDaMo, nenMoThiep } from '../thiep/mo-thiep'
 
 const TEN_FILE = 'thiep-tet-2027.jpg'
@@ -29,6 +33,7 @@ export function ManGuiThiep() {
   const [sanSang, setSanSang] = useState(false)
   const { taiRef, loi, setLoi, toast, setToast, huongDanLuu, inApp, iosSafari, datAnh, chiaSe, taiAnhVe } =
     useTaiAnhVe({ tenFile: TEN_FILE, tieuDe: 'Thiệp Tết Đinh Mùi 2027', vanBan: textChiaSeThiep() })
+  const [lanVe, setLanVe] = useState(0)
   const [draft] = useState(() => loadThiepDraft())
   // Hiệu ứng mở thiệp: quyết định một lần lúc vào trang (không đọc lại khi đổi khổ/màu).
   const [dangMo, setDangMo] = useState(() => nenMoThiep(loadThiepDraft()))
@@ -47,6 +52,7 @@ export function ManGuiThiep() {
     let objectUrl: string | null = null
     datAnh(null, null)
     setSanSang(false)
+    setLoi('')
     ;(async () => {
       try {
         await veThiep(canvas, {
@@ -72,7 +78,7 @@ export function ManGuiThiep() {
           setSanSang(false)
         }
       } catch (e) {
-        setLoi(e instanceof Error ? e.message : 'Không vẽ được thiệp.')
+        if (!cancelled) setLoi(e instanceof Error ? e.message : 'Không vẽ được thiệp.')
       }
     })()
     return () => {
@@ -80,7 +86,7 @@ export function ManGuiThiep() {
       datAnh(null, null)
       if (objectUrl) URL.revokeObjectURL(objectUrl)
     }
-  }, [draft, datAnh])
+  }, [draft, datAnh, setLoi, lanVe])
 
   async function saoChepLink() {
     try {
@@ -102,6 +108,15 @@ export function ManGuiThiep() {
     guiSuKien('tai_thiep')
   }
 
+  /**
+   * Về trang làm thiệp. Lùi một bước chứ không mở trang mới: mở mới thì nút "Quay lại" bên đó
+   * lại đưa về đây, khách đi vòng mãi giữa hai trang.
+   */
+  function veLamThiep() {
+    if (dichQuayLai() === 'back') navigate(-1)
+    else navigate('/lam-thiep')
+  }
+
   function lamThemThiep() {
     if (!draft) return
     saveThiepDraft({
@@ -114,8 +129,8 @@ export function ManGuiThiep() {
       ve2: draft.ve2,
       mau_nhan: draft.mau_nhan ? { loai: draft.mau_nhan.loai } : undefined,
     })
-    sessionStorage.setItem(KEY_LAM_THEM, '1')
-    navigate('/lam-thiep')
+    khoPhien.setItem(KEY_LAM_THEM, '1')
+    veLamThiep()
   }
 
   if (!draft) {
@@ -138,7 +153,14 @@ export function ManGuiThiep() {
           onXong={() => setDangMo(false)}
         />
       ) : null}
-      <Link className="btn-secondary" to="/lam-thiep">
+      <Link
+        className="btn-secondary"
+        to="/lam-thiep"
+        onClick={(e) => {
+          e.preventDefault()
+          veLamThiep()
+        }}
+      >
         Quay lại
       </Link>
       <div className="card" style={{ marginTop: 16 }}>
@@ -154,7 +176,7 @@ export function ManGuiThiep() {
                 style={{ width: '100%', borderRadius: 12, display: 'block' }}
               />
             </NhuAnh>
-          ) : (
+          ) : loi ? null : (
             <p className="muted">Đang vẽ thiệp…</p>
           )}
         </div>
@@ -164,7 +186,9 @@ export function ManGuiThiep() {
         </a>
       </div>
 
-      {inApp ? (
+      {loi && !previewUrl ? (
+        <ThuLai onThu={() => setLanVe((n) => n + 1)} />
+      ) : inApp ? (
         <>
           <button type="button" className="btn-primary" onClick={bamTaiThiep} disabled={!sanSang}>
             {sanSang ? 'Tải ảnh về' : 'Đang chuẩn bị ảnh…'}
@@ -243,6 +267,7 @@ export function ManGuiThiep() {
           Làm thêm thiệp cho người khác
         </button>
       </div>
+      <HanhTrinh vua="lam-thiep" />
     </main>
   )
 }

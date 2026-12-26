@@ -17,7 +17,7 @@ export const CANH_BAO_LOI_DAI = 'Lời chúc dài quá, bạn rút gọn giúp n
 export const CANH_BAO_TEN_DAI = 'Tên dài quá 40 ký tự'
 export const NHAC_TEN_DAI = 'Tên hơi dài, bạn viết gọn lại nhé'
 export const CANH_BAO_LINK_SAI =
-  'Link không hợp lệ. Bạn nhập lại năm sinh và giới tính nhé.'
+  'Link không hợp lệ. Bạn nhập lại năm sinh nhé.'
 
 export type ThiepChuInput = {
   mau: MauThiepId

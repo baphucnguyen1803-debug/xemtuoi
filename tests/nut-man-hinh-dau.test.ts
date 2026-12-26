@@ -12,7 +12,7 @@ function timChrome(): string | null {
 
 const CHROME = timChrome()
 
-describe.skipIf(!CHROME)('nút trang đầu nằm trong màn hình đầu', () => {
+describe.skipIf(!CHROME)('bảng chọn trang đầu nằm trong màn hình đầu', () => {
   let server: ViteDevServer
   let browser: Browser
   let page: Page
@@ -42,23 +42,20 @@ describe.skipIf(!CHROME)('nút trang đầu nằm trong màn hình đầu', () =
   })
 
   for (const man of [
-    { w: 390, h: 844 },
-    { w: 375, h: 667 },
+    { w: 390, h: 844, o: 6 },
+    { w: 375, h: 667, o: 4 },
   ]) {
-    it(`Làm thiệp ngay thấy hết ở ${man.w}×${man.h}`, async () => {
+    it(`${man.w}×${man.h}: khách mới thấy ${man.o} mục mà chưa cần cuộn`, async () => {
       await page.setViewport({ width: man.w, height: man.h, deviceScaleFactor: 1 })
       await page.goto(`${origin}/`, { waitUntil: 'networkidle0', timeout: 60000 })
-      const day = await page.evaluate(() => {
-        const nut = [...document.querySelectorAll('a')].find((a) => a.textContent?.trim() === 'Làm thiệp ngay')
-        const xem = [...document.querySelectorAll('a')].find((a) => a.textContent?.trim() === 'Xem tuổi 2027')
-        return {
-          lam: nut?.getBoundingClientRect().bottom ?? Infinity,
-          xem: xem?.getBoundingClientRect().bottom ?? Infinity,
-          cao: window.innerHeight,
-        }
-      })
-      expect(day.lam).toBeLessThanOrEqual(day.cao)
-      expect(day.xem).toBeLessThanOrEqual(day.cao)
+      // Tính là thấy khi hình và tên mục nằm trọn trong màn hình
+      const thay = await page.evaluate(
+        () =>
+          [...document.querySelectorAll('[data-muc] strong')].filter((e) => e.getBoundingClientRect().bottom <= window.innerHeight)
+            .length,
+      )
+      expect(await page.evaluate(() => document.querySelectorAll('[data-muc]').length)).toBe(6)
+      expect(thay).toBeGreaterThanOrEqual(man.o)
     }, 30000)
   }
 })

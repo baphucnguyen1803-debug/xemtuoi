@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useAnhDeGui } from '../components/AnhDeGui'
+import { HanhTrinh } from '../components/HanhTrinh'
 import { NutQuayLai } from '../components/NutQuayLai'
-import { VuiTet } from '../components/VuiTet'
 import { textChiaSeVuiTet } from '../lib/chia-se'
 import { assetUrl } from '../lib/duong-dan'
 import { guiSuKien } from '../lib/ga'
+import { useHomNay } from '../lib/use-hom-nay'
 import { vuiTet } from '../vui-tet/du-lieu'
 import { locHomNay, rutLoc, type LocHomNay } from '../vui-tet/loc'
 import { LOC_H, LOC_W, veLoc } from '../vui-tet/ve'
@@ -13,6 +14,11 @@ const MO_MS = 650
 
 /** Rút lộc Tết — pattern: single-focus action, then share result (page-patterns). */
 export function ManRutLoc() {
+  // Để web mở qua đêm: sang ngày mới thì có bao lì xì mới.
+  return <RutLocTrongNgay key={useHomNay()} />
+}
+
+function RutLocTrongNgay() {
   const [loc, setLoc] = useState<LocHomNay | null>(() => locHomNay())
   const [dangMo, setDangMo] = useState(false)
 
@@ -51,9 +57,7 @@ export function ManRutLoc() {
           </button>
         </div>
       )}
-      <div className="card" style={{ marginTop: 16 }}>
-        <VuiTet tieuDe="Vui Tết tiếp" giap={null} bo="rut-loc" />
-      </div>
+      {loc ? <HanhTrinh key="xong" vua="rut-loc" /> : <HanhTrinh key="chua" dangO="rut-loc" />}
     </main>
   )
 }
@@ -78,12 +82,10 @@ function TheLoc({ loc }: { loc: LocHomNay }) {
     <>
       <div className="card rl" style={{ marginTop: 16 }}>
         <h1>Lộc hôm nay của bạn</h1>
+        <p className="muted">Mai bạn quay lại rút lộc mới nhé.</p>
         {anh}
       </div>
       {nut}
-      <p className="vt-nguon" style={{ textAlign: 'center' }}>
-        <strong>Mai bạn quay lại rút lộc mới nhé.</strong>
-      </p>
     </>
   )
 }

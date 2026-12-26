@@ -12,6 +12,8 @@ import {
 import { useNavigate } from 'react-router-dom'
 import { Baby, Briefcase, Check, Handshake, Heart, Smile, Users, type LucideIcon } from 'lucide-react'
 import { NutQuayLai } from '../components/NutQuayLai'
+import { ThuLai } from '../components/ThuLai'
+import { khoPhien } from '../lib/kho-phien'
 import { RIG_IDS, CON_GIAP_TEN, type RigId } from '../lib/rig'
 import { rigIdFromLunarYear, tetSolarDate } from '../lib/amlich'
 import {
@@ -154,6 +156,9 @@ export function ManLamThiep() {
   const [loaiMau, setLoaiMau] = useState<LoaiBangMau>(init.loaiMau)
   const [namSinhRaw, setNamSinhRaw] = useState(init.namSinh)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  /** Hình của thiệp tải hỏng (thường do rớt mạng); lanVe tăng lên để vẽ lại. */
+  const [veHong, setVeHong] = useState(false)
+  const [lanVe, setLanVe] = useState(0)
   const [hienThemCau, setHienThemCau] = useState(false)
   const [canhBaoTen, setCanhBaoTen] = useState('')
   const [toast, setToast] = useState('')
@@ -200,8 +205,9 @@ export function ManLamThiep() {
   }, [])
 
   useEffect(() => {
-    if (sessionStorage.getItem('xemtuoi-lam-them') !== '1') return
-    sessionStorage.removeItem('xemtuoi-lam-them')
+    if (khoPhien.getItem('xemtuoi-lam-them') !== '1') return
+    khoPhien.removeItem('xemtuoi-lam-them')
+    window.scrollTo(0, 0)
     setToast('Thiệp mới — nhập tên người nhận')
     setCanFocusGui(true)
   }, [])
@@ -330,8 +336,11 @@ export function ManLamThiep() {
           })
           if (cancelled) return
           setPreviewUrl(canvasToJpegDataUrl(canvas, 0.85))
+          setVeHong(false)
         } catch {
-          if (!cancelled) setPreviewUrl(null)
+          if (cancelled) return
+          setPreviewUrl(null)
+          setVeHong(true)
         }
       })()
     }, DEBOUNCE_XEM_TRUOC)
@@ -340,7 +349,7 @@ export function ManLamThiep() {
       window.clearTimeout(timer)
     }
     // mauNhanKhoa thay cho mảng mauNhan để không vẽ lại khi mảng đổi tham chiếu
-  }, [mau, rigId, dangChon, guiVe, tu, loiHienThi, cauDoi, cauDoiIdx, mauNhanKhoa])
+  }, [mau, rigId, dangChon, guiVe, tu, loiHienThi, cauDoi, cauDoiIdx, mauNhanKhoa, lanVe])
 
   function moTab(id: TabId) {
     setTab(id)
@@ -385,7 +394,7 @@ export function ManLamThiep() {
           ? undefined
           : { loai: loaiMau, namSinh: namSinh ?? undefined, mau: mauNhan },
     })
-    sessionStorage.setItem(KEY_MO_THIEP, '1')
+    khoPhien.setItem(KEY_MO_THIEP, '1')
     navigate('/gui-thiep')
   }
 
@@ -456,7 +465,7 @@ export function ManLamThiep() {
               </NhuAnh>
             ) : (
               <p className="muted" style={{ margin: 0 }}>
-                Đang vẽ thiệp…
+                {veHong ? 'Không tải được hình.' : 'Đang vẽ thiệp…'}
               </p>
             )}
           </div>
@@ -508,6 +517,17 @@ export function ManLamThiep() {
           ) : null}
         </div>
         </div>
+        {veHong ? (
+          <div role="alert" className="lt-nhac-ten">
+            Không tải được hình. Bạn kiểm tra mạng rồi thử lại nhé.
+            <ThuLai
+              onThu={() => {
+                setVeHong(false)
+                setLanVe((n) => n + 1)
+              }}
+            />
+          </div>
+        ) : null}
         {canhBaoTen ? (
           <p role="alert" className="lt-nhac-ten">
             {canhBaoTen}

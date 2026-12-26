@@ -143,3 +143,5 @@
 - [x] Sửa ngũ hành, giới tính: căn giữa ô Con giáp ở Cách tính; vẽ lại `VongNguHanh`; /nam-sinh không hỏi giới tính, thiếu `gioi` thì hiện sao cả Nam và Nữ (`ChonGioi`, `useDoiGioi`); test đối chiếu bảng sao 2027
 - [x] Tài liệu: SPEC ghi trang nhập năm sinh không hỏi giới tính, chọn Nam | Nữ ở trang kết quả; AGENTS ghi `VongNguHanh.tsx` là ngoại lệ về màu
 - [x] Vui Tết: thêm 4 trang `/sticker`, `/xong-dat`, `/lich-tet`, `/rut-loc` (dữ liệu `data/tet-2027.json`, `data/vui-tet.json`, 60 hình `public/sticker/`), lưới mở trang ở trang đầu và trang kết quả, 3 sự kiện GA `tai_sticker`, `rut_loc`, `tai_anh_loc`
+- [x] Trang đầu thành bảng chọn 6 mục (`CAC_MUC`, `src/lib/hanh-trinh.ts`); thẻ `HanhTrinh` cuối mỗi trang tính năng gợi ý mục tiếp; logo góc phải kèm chữ "Trang đầu"; nút "Gửi link web"
+- [x] Sửa luồng: Quay lại không vòng, sang ngày mới, Thử lại khi rớt mạng, bộ nhớ bị chặn, trang tĩnh cho link chia sẻ (scripts/gen-trang-chia-se.mjs)

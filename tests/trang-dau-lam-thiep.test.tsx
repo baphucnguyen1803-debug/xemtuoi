@@ -58,21 +58,15 @@ afterEach(() => {
 })
 
 describe('trang đầu và làm thiệp', () => {
-  it('trang đầu có 3 ảnh thiệp mẫu và 2 nút đúng link', async () => {
+  it('trang đầu có 3 thiệp mẫu xếp cạnh nhau, thiệp nào cũng mở trang làm thiệp', async () => {
     await ve('/')
-    const anh = [...document.querySelectorAll('img')].filter((img) =>
-      (img.getAttribute('src') ?? '').includes('/thiep-mau/'),
-    )
-    expect(anh).toHaveLength(3)
+    const anh = [...document.querySelectorAll('.ktm img')]
     expect(anh.map((img) => img.getAttribute('src'))).toEqual([
       '/thiep-mau/bao-li-xi-dan.jpg',
       '/thiep-mau/troi-xanh-mai-vang-mui.jpg',
       '/thiep-mau/tem-thu-hoi.jpg',
     ])
-    const lam = [...document.querySelectorAll('a')].find((a) => a.textContent === 'Làm thiệp ngay')
-    const xem = [...document.querySelectorAll('a')].find((a) => a.textContent === 'Xem tuổi 2027')
-    expect(lam?.getAttribute('href')).toBe('/lam-thiep')
-    expect(xem?.getAttribute('href')).toBe('/nam-sinh')
+    for (const a of document.querySelectorAll('.ktm a')) expect(a.getAttribute('href')).toBe('/lam-thiep')
     expect(document.body.textContent).toContain('Miễn phí, không cần đăng ký, không lưu tên và năm sinh của bạn.')
   })
 

@@ -243,7 +243,7 @@ describe('trang /anh-tuoi', () => {
     await cho(400)
     expect([...h.querySelectorAll('.btn-primary')].map((b) => b.textContent)).toEqual(['Tải ảnh về'])
     const sau = [...h.querySelectorAll('a.btn-secondary')].map((a) => a.textContent)
-    expect(sau).toEqual(['Quay lại', 'Làm thiệp Tết', 'Theo dõi kênh "Lều báo Happy"'])
+    expect(sau).toEqual(['Quay lại', 'Làm thiệp Tết', 'Theo dõi kênh "Lều báo Happy"', 'Xem cả 6 mục'])
     const dl = h.querySelector<HTMLAnchorElement>('a[download]')!
     expect(dl.getAttribute('download')).toBe('ho-so-tuoi-2027.jpg')
     // Nút tải nằm trước Làm thiệp Tết và Theo dõi kênh

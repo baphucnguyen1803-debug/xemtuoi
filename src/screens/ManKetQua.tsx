@@ -9,6 +9,7 @@ import { danhGiaTamTai } from '../lib/tam-tai'
 import { mauHopTheoNamAm } from '../lib/menh-mau'
 import { urlNamSinh } from '../lib/dieu-huong'
 import { guiSuKien } from '../lib/ga'
+import { nhoGiap } from '../lib/hanh-trinh'
 import { useDoiGioi } from '../lib/use-doi-gioi'
 import { MucDoBadge } from '../components/MucDoBadge'
 import { ChonGioi } from '../components/ChonGioi'
@@ -17,7 +18,7 @@ import { LinkKetQuaSai } from '../components/LinkKetQuaSai'
 import { LaGiButton } from '../components/LaGiButton'
 import { MauSwatch } from '../components/MauSwatch'
 import { DongNguonTongHop } from '../components/DongNguonTongHop'
-import { VuiTet } from '../components/VuiTet'
+import { HanhTrinh } from '../components/HanhTrinh'
 import { ThanhDinhDay } from '../components/ThanhDinhDay'
 
 const DISCLAIMER =
@@ -34,6 +35,12 @@ export function ManKetQua() {
   useEffect(() => {
     if (hopLe) guiSuKien('xem_ket_qua')
   }, [hopLe])
+
+  const giap = tham ? rigIdFromLunarYear(tham.namAm) : null
+  // Nhớ con giáp để Sticker, Lịch Tết mở sẵn đúng con; đóng trang là quên.
+  useEffect(() => {
+    if (giap) nhoGiap(giap)
+  }, [giap])
 
   if (!tham) {
     return <LinkKetQuaSai />
@@ -156,9 +163,7 @@ export function ManKetQua() {
 
       <DongNguonTongHop search={params.toString()} />
 
-      <div className="card" style={{ marginTop: 16 }}>
-        <VuiTet tieuDe={`Tết này của tuổi ${tenConGiap(lunarYear)}`} giap={rigId} />
-      </div>
+      <HanhTrinh vua="xem-tuoi" />
 
       <ThanhDinhDay className="sticky-cta">
         <Link

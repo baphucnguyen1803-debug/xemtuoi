@@ -1,33 +1,60 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { urlConGiapAnh } from '../lib/con-giap-anh'
-import { urlVuiTet } from '../lib/dieu-huong'
-import type { RigId } from '../lib/rig'
-import { urlSticker } from '../vui-tet/ve'
+import { CalendarDays, Check, DoorOpen, Gift, Mail, Smile, Sparkles, type LucideIcon } from 'lucide-react'
+import { CAC_MUC, giapDangXem, mucDaThu, mucTiepTheo, type MucId } from '../lib/hanh-trinh'
+import { locHomNay } from '../vui-tet/loc'
 
-type Trang = 'sticker' | 'xong-dat' | 'lich-tet' | 'rut-loc' | 'lam-thiep'
+const ICON: Record<MucId, LucideIcon> = {
+  'xem-tuoi': Sparkles,
+  'lam-thiep': Mail,
+  sticker: Smile,
+  'rut-loc': Gift,
+  'xong-dat': DoorOpen,
+  'lich-tet': CalendarDays,
+}
 
-/** Lưới ô mở các trang vui Tết. bo: trang đang đứng, thay bằng ô Làm thiệp Tết. */
-export function VuiTet({ tieuDe, giap, bo }: { tieuDe: string; giap?: RigId | null; bo?: Trang }) {
-  const o: Array<{ trang: Trang; ten: string; den: string; anh: string }> = [
-    { trang: 'sticker', ten: 'Sticker Tết', den: urlVuiTet('sticker', giap), anh: urlSticker(giap ?? 'mao', 'nhun_mung') },
-    { trang: 'xong-dat', ten: 'Tuổi xông đất', den: urlVuiTet('xong-dat', giap), anh: urlConGiapAnh('ngo', 'cui_chao') },
-    { trang: 'lich-tet', ten: 'Lịch Tết', den: urlVuiTet('lich-tet', giap), anh: urlConGiapAnh('tuat', 'ngang_dau') },
-    { trang: 'rut-loc', ten: 'Rút lộc Tết', den: '/rut-loc', anh: urlSticker('mui', 'li_xi') },
-    { trang: 'lam-thiep', ten: 'Làm thiệp Tết', den: '/lam-thiep', anh: urlConGiapAnh('thin', 'nhun_mung') },
-  ]
+/** Trang đầu: bảng chọn 6 mục. Mục nên mở tiếp có nhãn; mục đã mở có dấu "Đã thử". */
+export function VuiTet() {
+  const [daThu] = useState(mucDaThu)
+  const [giap] = useState(giapDangXem)
+  const [coLocMoi] = useState(() => daThu.includes('rut-loc') && locHomNay() === null)
+  const tiep = mucTiepTheo(daThu)
   return (
-    <section className="vt-luoi-khung">
-      <h2>{tieuDe}</h2>
+    <>
+      <p className="vt-dan">
+        {daThu.length === 0
+          ? 'Có 6 mục, chạm vào hình để mở.'
+          : tiep
+            ? `Bạn đã thử ${daThu.length} trong 6 mục. Chạm hình để mở tiếp.`
+            : 'Bạn đã thử hết 6 mục. Chạm hình để mở lại.'}
+      </p>
       <div className="vt-luoi">
-        {o
-          .filter((x) => x.trang !== (bo ?? 'lam-thiep'))
-          .map((x) => (
-            <Link key={x.trang} to={x.den} className="vt-o">
-              <img src={x.anh} alt="" width={120} height={108} loading="lazy" draggable={false} />
-              <span>{x.ten}</span>
+        {CAC_MUC.map((m) => {
+          const Icon = ICON[m.id]
+          const xong = daThu.includes(m.id)
+          const nhan =
+            m.id === tiep?.id ? (daThu.length ? 'Thử tiếp' : 'Bắt đầu ở đây') : m.id === 'rut-loc' && coLocMoi ? 'Có lộc mới' : null
+          return (
+            <Link key={m.id} to={m.den(giap)} className={`vt-o${nhan ? ' vt-o-noi' : ''}`} data-muc={m.id}>
+              {nhan ? <span className="vt-nhan">{nhan}</span> : null}
+              <span className="vt-hinh">
+                <img src={m.anh} alt="" width={120} height={76} draggable={false} />
+                <span className="vt-icon">
+                  <Icon size={20} strokeWidth={2.4} aria-hidden="true" />
+                </span>
+              </span>
+              <strong>{m.ten}</strong>
+              {xong && !nhan ? (
+                <span className="vt-xong">
+                  <Check size={18} strokeWidth={3} aria-hidden="true" /> Đã thử
+                </span>
+              ) : (
+                <span>{m.moTa}</span>
+              )}
             </Link>
-          ))}
+          )
+        })}
       </div>
-    </section>
+    </>
   )
 }

@@ -34,7 +34,7 @@ function taiAnh(src: string): Promise<HTMLImageElement> {
   return new Promise((ok, loi) => {
     const i = new Image()
     i.onload = () => ok(i)
-    i.onerror = () => loi(new Error(`Không tải được ảnh: ${src}`))
+    i.onerror = () => loi(new Error('Không tải được hình. Bạn kiểm tra mạng rồi thử lại nhé.'))
     i.src = src
   })
 }
